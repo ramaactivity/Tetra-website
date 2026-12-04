@@ -18,12 +18,15 @@ disesuaikan untuk Tetra.
 - Tetra Ops membaca daftar artikel lewat `GET /api/artikel` dengan header
   `x-ops-secret` = env `OPS_SECRET` (di Ops: `WEBSITE_OPS_SECRET`).
 
-## Env di Vercel (diisi manual)
+## Env di Vercel (production, terpasang 4 Des 2026 lewat API)
 
 | Env | Untuk |
 |---|---|
 | `CRON_SECRET` | Mengamankan `/api/cron/artikel` (Vercel mengirimnya otomatis ke cron) |
-| `OPS_SECRET` | Jembatan ke Tetra Ops (`/api/artikel`) |
+| `OPS_SECRET` | Jembatan ke Tetra Ops (`/api/artikel`); nilainya sama dengan `WEBSITE_OPS_SECRET` di proyek Vercel `tetra-ops` |
+
+Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashboard. Salinan ada di
+`.env.local` website & Tetra Ops. Kalau diganti, ganti di dua proyek sekaligus lalu deploy ulang keduanya.
 
 ## Aturan isi (dicek `npm run cek-artikel`)
 
