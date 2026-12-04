@@ -72,7 +72,11 @@ export const viewport: Viewport = {
 // CSS can gate the loader + hidden reveal states (no FOUC for JS users; full
 // content for no-JS). `lite` = the visitor asked to save data, or is on a very
 // slow link (2G) — they skip the cinematic intro and get content immediately.
-const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduced');if(matchMedia('(pointer: coarse)').matches)d.classList.add('touch');if(sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
+// Phones (coarse pointer, ≤768px) are flagged `reduced` too: Rama asked for no
+// motion on HP so the site feels lighter — they get the static reduced-motion
+// layout (no loader, no scroll reveals, no marquees). Keep in sync with the
+// PHONE query in globals.css/mobile.css reduced-motion blocks.
+const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(matchMedia('(pointer: coarse)').matches)d.classList.add('touch');if(sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
 
 export default function RootLayout({
   children,

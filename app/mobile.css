@@ -786,7 +786,7 @@ picture.rsp {
     min-width: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .wa-sticky {
     transition: none;
   }

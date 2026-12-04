@@ -812,7 +812,7 @@ header.solid {
     filter: blur(28px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .hero-fluid b {
     animation: none;
   }
@@ -1055,7 +1055,7 @@ header.solid {
     transform: translate(0, 0) rotate(0deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .hg {
     animation: none;
   }
@@ -1242,7 +1242,7 @@ header.solid {
     transform: translateX(-50%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .marquee-track {
     animation: none;
     justify-content: center;
@@ -1645,7 +1645,7 @@ header.solid {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .gmarq {
     overflow-x: auto;
   }
@@ -2187,7 +2187,7 @@ html.reduced .why-prog {
   0% { transform: scale(0.7); opacity: 0.85; }
   100% { transform: scale(1.55); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .ip-card, .ip-led, .iw-sheen, .iw-drop, .ic-rect, .ic-pen, .is-shot, .is-reticle,
   .iq-scan, .ipr, .icr-ring {
     animation: none;
@@ -2646,7 +2646,7 @@ html.js:not(.reduced) .why-deck .rcard:nth-child(6) {
   right: 9px;
   background: var(--gold);
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .prn-out,
   .prn-out img,
   .dprint .gloss,
@@ -3289,7 +3289,7 @@ html.reduced #img4p {
 }
 
 /* Reduced motion: neutralize CSS transitions/animations as a safety net */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   *,
   *::before,
   *::after {
@@ -3324,7 +3324,7 @@ html.reduced #img4p {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .grain {
     display: none;
   }
@@ -3445,7 +3445,7 @@ html.cursor-on [role="button"] {
     background-position: 92% 70%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .hero-grad {
     animation: none;
   }
@@ -4452,7 +4452,7 @@ header nav a.lnk:hover .roll span {
 }
 
 /* ====================== reduced motion: freeze loops =================== */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .pl-spark,
   .pl-keychain-ico .sway2,
   .pl-price-num {
@@ -5018,7 +5018,7 @@ html.reduced .gx-controls {
   margin: 0 0 22px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .gx-track { animation: none !important; }
   .gx-tape-track { animation: none !important; }
   .gx-lane { transform: none !important; }
@@ -5509,7 +5509,7 @@ html.cursor-on .wa-sheet .wa-time {
 .wa-sticky {
   display: none;
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .wa-chip,
   .wa-x,
   .wa-cal-day,

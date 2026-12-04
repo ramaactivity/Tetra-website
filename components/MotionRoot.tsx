@@ -66,7 +66,8 @@ export default function MotionRoot() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // `reduced` is set before paint by layout.tsx FLAGS: OS reduced-motion OR a phone.
+    const reduced = document.documentElement.classList.contains("reduced");
     const touch = window.matchMedia("(pointer: coarse)").matches;
 
     // Reduced motion: CSS already reveals content + hides the loader. Do nothing.
