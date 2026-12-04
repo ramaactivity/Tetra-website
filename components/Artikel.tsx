@@ -280,7 +280,7 @@ export function ArtikelDetail({ slug }: { slug: string }) {
               <div className="artikel-cta">
                 <p>Sudah punya tanggal acara? Ceritakan tanggal, lokasi, dan jumlah tamunya ke admin.</p>
                 <div className="area-cta">
-                  <WaButton label="Cek Jadwal & Harga" />
+                  <WaButton label="Cek Jadwal & Harga" asal="artikel" />
                   <a className="btn" href="/harga-sewa-photobooth">
                     Lihat Harga
                   </a>

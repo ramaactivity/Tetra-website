@@ -102,7 +102,7 @@ export default async function AreaPage({ params }: Props) {
             {area.lead}
           </p>
           <div className="area-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" lokasi={area.name} />
+            <WaButton label="Cek Jadwal & Harga" asal="area" lokasi={area.name} />
             <a className="btn" href="/galeri">
               Lihat Galeri
             </a>

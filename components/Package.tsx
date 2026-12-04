@@ -30,7 +30,7 @@ export default function Package() {
             Booking sekarang sebelum penuh.
           </p>
           <div className="pkg-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" />
+            <WaButton label="Cek Jadwal & Harga" asal="paket" />
             <a className="btn" href="/harga-sewa-photobooth">
               Lihat Harga
             </a>

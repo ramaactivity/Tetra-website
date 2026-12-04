@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
+import { catatWa } from "@/lib/kunjungan";
 import { halamanDariPath, waLink, waMessage, type WaDetail } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 
@@ -26,7 +27,8 @@ import { getLenis } from "@/lib/lenis";
 
 type Prefill = Partial<Omit<WaDetail, "halaman">> & { halaman?: string };
 
-const WaCtx = createContext<((prefill: Prefill) => void) | null>(null);
+// asal = tombol mana yang diklik (header, hero, …) untuk penghitung klik WA di Tetra Ops.
+const WaCtx = createContext<((prefill: Prefill, asal: string) => void) | null>(null);
 
 const ACARA = [
   "Wedding",
@@ -324,7 +326,10 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
 
   const halaman = prefill.halaman ?? halamanDariPath(pathname ?? "/");
 
-  const open = useCallback((p: Prefill) => {
+  const asalRef = useRef("lain");
+  const open = useCallback((p: Prefill, asal: string) => {
+    asalRef.current = asal;
+    catatWa("buka-form", asal);
     setPrefill(p);
     setForm({
       ...KOSONG,
@@ -337,6 +342,10 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const tutup = useCallback(() => dialogRef.current?.close(), []);
+  const lanjutWa = useCallback(() => {
+    catatWa("klik-wa", asalRef.current);
+    tutup();
+  }, [tutup]);
 
   // Kunci scroll latar selama sheet terbuka.
   // overflow:hidden saja tidak cukup — Lenis menggulir lewat scrollTo
@@ -599,7 +608,7 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
               href={waLink(waMessage(detail))}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={tutup}
+              onClick={lanjutWa}
             >
               Lanjut ke WhatsApp
               {terisi > 0 && <span className="wa-count">{terisi} terisi</span>}
@@ -609,7 +618,7 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
               href={waLink(waMessage({ halaman }))}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={tutup}
+              onClick={lanjutWa}
             >
               Chat langsung tanpa isi
             </a>
@@ -622,6 +631,8 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
 
 type WaButtonProps = Prefill & {
   label: string;
+  /** Penanda tombol untuk penghitung klik WA (huruf kecil & tanda hubung), mis. "hero". */
+  asal?: string;
   className?: string;
   ariaLabel?: string;
   children?: React.ReactNode;
@@ -633,6 +644,7 @@ type WaButtonProps = Prefill & {
  */
 export function WaButton({
   label,
+  asal = "lain",
   className = "btn fill",
   ariaLabel,
   children,
@@ -650,9 +662,9 @@ export function WaButton({
       rel="noopener noreferrer"
       aria-label={ariaLabel}
       onClick={(e) => {
-        if (!open) return; // tanpa provider: biarkan tautan asli jalan
+        if (!open) return catatWa("klik-wa", asal); // tanpa provider: tautan asli jalan
         e.preventDefault();
-        open({ ...prefill, halaman });
+        open({ ...prefill, halaman }, asal);
       }}
     >
       {children ?? label}
@@ -693,7 +705,7 @@ export function WaSticky() {
   return (
     <div className={`wa-sticky${tampil ? " on" : ""}`} aria-hidden={!tampil}>
       {/* visibility:hidden saat tersembunyi → ikut keluar dari urutan tab */}
-      <WaButton label="Chat Admin" className="wa-sticky-btn" />
+      <WaButton label="Chat Admin" asal="sticky-hp" className="wa-sticky-btn" />
     </div>
   );
 }

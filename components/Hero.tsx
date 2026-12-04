@@ -30,7 +30,7 @@ export default function Hero() {
             instan. Memori nyata yang beneran disimpan para tamu.
           </p>
           <div className="cta" id="hc">
-            <WaButton label="Cek Jadwal & Harga" />
+            <WaButton label="Cek Jadwal & Harga" asal="hero" />
             <a className="btn" href="#galeri" data-scroll="#galeri">
               Lihat Galeri
             </a>

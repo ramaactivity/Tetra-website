@@ -43,6 +43,7 @@ export default function CtaFooter() {
           <div data-rv>
             <WaButton
               label="Cek Jadwal & Harga"
+              asal="penutup"
               className="btn fill wa-cta-lg"
             />
           </div>
@@ -62,7 +63,7 @@ export default function CtaFooter() {
             </div>
             <div className="col">
               <h3>Kontak</h3>
-              <WaButton label="Chat Admin (WhatsApp)" className="" />
+              <WaButton label="Chat Admin (WhatsApp)" asal="kontak-footer" className="" />
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                 Instagram {INSTAGRAM_HANDLE}
               </a>

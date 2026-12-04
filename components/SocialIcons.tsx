@@ -46,7 +46,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
       <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok Tetra Photobooth">
         <TiktokIcon />
       </a>
-      <WaButton label="" className="" ariaLabel="Chat Admin Tetra di WhatsApp">
+      <WaButton label="" asal="ikon-sosial" className="" ariaLabel="Chat Admin Tetra di WhatsApp">
         <WaIcon />
       </WaButton>
     </div>

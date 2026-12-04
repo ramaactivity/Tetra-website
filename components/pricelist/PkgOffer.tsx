@@ -69,6 +69,7 @@ export default function PkgOffer({ pkg }: { pkg: Pkg }) {
 
       <WaButton
         label="Booking paket ini"
+        asal="pricelist-paket"
         className="btn fill pl-pkg-cta"
         paket={`${pkg.name} - ${short(tier.label)}`}
       />

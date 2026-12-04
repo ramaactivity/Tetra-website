@@ -105,7 +105,7 @@ export default async function EventPage({ params }: Props) {
             {ev.lead}
           </p>
           <div className="area-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" acara={ev.name} />
+            <WaButton label="Cek Jadwal & Harga" asal="acara" acara={ev.name} />
             <a className="btn" href="/harga-sewa-photobooth">
               Lihat Harga
             </a>

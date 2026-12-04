@@ -9,7 +9,7 @@ export default function StickyActions() {
       <a className="pl-sticky-btn ghost" href={PDF_URL} download={PDF_NAME}>
         Download PDF
       </a>
-      <WaButton label="Booking via WhatsApp" className="pl-sticky-btn fill" />
+      <WaButton label="Booking via WhatsApp" asal="pricelist-bawah" className="pl-sticky-btn fill" />
     </div>
   );
 }

@@ -55,7 +55,7 @@ export default function Header() {
             )
           )}
           <SocialLinks className="hdr-socials" />
-          <WaButton label="Chat Admin" />
+          <WaButton label="Chat Admin" asal="header" />
         </nav>
       </div>
     </header>

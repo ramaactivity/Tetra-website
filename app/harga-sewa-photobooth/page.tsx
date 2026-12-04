@@ -174,7 +174,7 @@ export default function HargaPage() {
             se-Jabodetabek. Tidak ada biaya cetak per lembar, tidak ada biaya kejutan.
           </p>
           <div className="area-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" />
+            <WaButton label="Cek Jadwal & Harga" asal="harga" />
             <a className="btn" href="/pricelist">
               Minta Pricelist Lengkap
             </a>

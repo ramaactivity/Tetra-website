@@ -38,6 +38,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
       "Data kontak tamu berupa nama, nomor WhatsApp, atau alamat surel. Data ini bersifat opsional dan hanya dikumpulkan apabila tamu mengisinya sendiri di perangkat untuk menerima salinan hasil foto. Tamu yang memilih tidak mengisi tetap dapat mengunduh hasil foto melalui QR code tanpa memberikan data apa pun.",
       "Data pemesanan klien berupa nama, nomor telepon, alamat surel, serta tanggal dan lokasi acara, yang dibutuhkan untuk penjadwalan dan penagihan.",
       "Untuk pembayaran non-tunai, transaksi diproses oleh penyedia layanan pembayaran berlisensi. Kami menerima konfirmasi status pembayaran dan identitas transaksi, namun tidak pernah menyimpan nomor kartu maupun kredensial pembayaran Anda.",
+      "Statistik kunjungan situs: halaman yang dibuka, situs asal (mis. Google), jenis perangkat, kota perkiraan, dan klik tombol WhatsApp. Kami tidak memakai cookie pelacak dan tidak menyimpan alamat IP; setiap pengunjung hanya ditandai kode acak yang berganti setiap hari, sehingga tidak bisa dipakai untuk mengenali Anda. Data ini hanya untuk melihat halaman mana yang berguna.",
     ],
   },
   {

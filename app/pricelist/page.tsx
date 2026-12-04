@@ -48,7 +48,7 @@ export default function PricelistPage() {
               untuk acaramu, lalu amankan tanggalmu bareng admin kami.
             </p>
             <div className="pl-hero-actions" data-rv>
-              <WaButton label="Booking via WhatsApp" />
+              <WaButton label="Booking via WhatsApp" asal="pricelist" />
               <a className="btn" href={BOOKING_URL}>
                 Booking Online
               </a>
