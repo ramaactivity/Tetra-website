@@ -1208,3 +1208,37 @@ footer details.col > summary::-webkit-details-marker {
     color: #1a150e;
   }
 }
+
+/* Target sentuh ≥44 px untuk sisa tautan kecil di HP (hasil ukur ulang tahap 2) */
+@media (max-width: 768px) {
+  header .nlogo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -8px 0; /* area sentuh 44px tanpa menambah tinggi header (tetap 50px, lihat .pl-chips-wrap) */
+  }
+  .pl-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .gal-socials a {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+  .gal-socials a i {
+    font-size: 12px;
+  }
+  .gal-socials > span {
+    font-size: 13px;
+  }
+  footer .ftr-area .ftr-sub {
+    padding: 12px 14px 12px 0;
+  }
+  .artikel-remah a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

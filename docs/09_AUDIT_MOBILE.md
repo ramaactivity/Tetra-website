@@ -72,3 +72,28 @@ beranda, /harga-sewa-photobooth, /pricelist, /galeri, /photobooth/wedding, /sewa
 10. Polaroid halaman area/acara diperbaiki; semua target sentuh ≥44 px; teks isi minimal 14 px.
 
 Ukur ulang dengan skrip yang sama (`hp.mjs`, tinggi halaman + jumlah target kecil) dan screenshot iPhone/Android.
+
+## Status (4 Des 2026, malam)
+
+Nilai Rama setelah tahap 1: 4,5/10. Tahap 2 dikerjakan setelahnya.
+
+- ✅ Tahap 1: tab bar, menu sheet, header logo saja, papan logo, footer akordeon (bea483e).
+- ✅ Akar masalah ditemukan: sejak HP ber-flag `reduced` (33f0141), carousel HP ikut mati dan jatuh ke
+  tumpukan desktop. Pola geser kini lepas dari animasi (91a4704):
+  - Kenapa Tetra dan Format cetak (beranda + /galeri) jadi kartu geser dengan titik penanda (`SwipeDots`).
+  - Galeri beranda: satu baris geser.
+  - Form WA tanpa kontrol bawaan browser: sakelar + chip bulan.
+  - Harga ringkas jadi daftar berbaris.
+- ✅ /pricelist HP: chip jadi tab, hanya paket terpilih yang tampil (8089cf3).
+- ✅ Target sentuh: logo header, chip, pil sosmed galeri, breadcrumb artikel, sub-area footer ≥44 px.
+
+| Halaman (HP 390 px) | Awal | Sekarang |
+| --- | --- | --- |
+| Beranda | 11,7 layar · 46 target kecil | 8,5 layar · 10 |
+| /pricelist | 15,2 layar · 75 target kecil | ±4 layar per tab · 7 |
+| /galeri | 6,9 layar | 5,9 layar, Format kini tampil lengkap |
+
+Sisa yang sengaja belum diubah (butuh keputusan Rama):
+- Judul pricelist berbahasa Inggris ("Capture fond memories…"), mengikuti PDF pricelist.
+- Tab Ketentuan pricelist menampilkan nomor rekening BCA (konten lama; halaman noindex yang dibagikan admin).
+- Tautan di dalam kalimat (halaman area/acara) tetap ukuran teks, sesuai pengecualian WCAG untuk tautan inline.
