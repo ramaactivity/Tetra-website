@@ -1,0 +1,69 @@
+# 08 — Artikel SEO & GEO (tetraphoto.com/artikel)
+
+Dibuat 4 Des 2026. Pola diambil dari tiskacatering.com (playbook SEO/GEO Tiska, Des 2026),
+disesuaikan untuk Tetra.
+
+## Cara kerja
+
+- Isi artikel = file TypeScript di `content/artikel/<slug>.ts`, didaftarkan di
+  `content/artikel/index.ts`. Tidak ada database.
+- Satu pintu baca: `lib/artikel` (`artikelTayang`, `artikelBySlug`). Halaman, sitemap,
+  llms.txt, dan API Tetra Ops semuanya lewat sini — jangan memfilter artikel di tempat lain.
+- **Terbit otomatis**: artikel tayang saat tanggal `terbit` (WIB) tiba. Halaman `/artikel`,
+  `/artikel/[slug]`, `sitemap.xml`, dan `llms.txt` memakai ISR 1 jam; cron Vercel
+  `5 17 * * *` (00.05 WIB) memanggil `/api/cron/artikel` untuk revalidate + ping IndexNow
+  (Bing/Yandex) bagi artikel yang terbit hari itu.
+- Menahan artikel: majukan `terbit` atau hapus dari registri, lalu push. (Belum ada tombol
+  "tahan" seperti Tiska — perlu penyimpanan; ditunda.)
+- Tetra Ops membaca daftar artikel lewat `GET /api/artikel` dengan header
+  `x-ops-secret` = env `OPS_SECRET` (di Ops: `WEBSITE_OPS_SECRET`).
+
+## Env di Vercel (diisi manual)
+
+| Env | Untuk |
+|---|---|
+| `CRON_SECRET` | Mengamankan `/api/cron/artikel` (Vercel mengirimnya otomatis ke cron) |
+| `OPS_SECRET` | Jembatan ke Tetra Ops (`/api/artikel`) |
+
+## Aturan isi (dicek `npm run cek-artikel`)
+
+- `judul` ≤ 70 karakter, `ringkasan` 90–160 karakter.
+- `jawaban` 35–75 kata, berdiri sendiri, langsung menjawab keyword (untuk AI Overview / ChatGPT).
+- Isi ≥ 800 kata, ≥ 3 H2 (sebagian besar berupa pertanyaan, kalimat pertama langsung menjawab),
+  tabel ≤ 4 kolom, ≥ 3 tautan internal termasuk ≥ 1 landing page (harga/acara/area), ≥ 3 FAQ.
+- Tautan ke artikel lain hanya ke artikel yang terbit di tanggal sama atau lebih awal.
+- Setiap "Rp" harus persis ada di `lib/pricelist.ts` / `lib/facts.ts`. Format "1,5 juta" / "500rb" dilarang.
+- Kata terlarang: hype (terbaik, termurah, dijamin, …), klise AI (menghadirkan, momen berharga,
+  bukan sekadar, …), dan nama pesaing.
+- Sampul = foto cetakan dari `public/images` (lihat `lib/gallery.ts` untuk judul acaranya);
+  `sampulAlt` menggambarkan cetakannya, bukan adegan yang tidak ada di foto.
+
+## Aturan fakta (tidak dicek otomatis — wajib dibaca)
+
+- Sumber fakta hanya `lib/facts.ts`, `lib/pricelist.ts`, `lib/events.ts`, dan halaman legal.
+- Jangan tulis "semua paket cetak unlimited": 360° Spin, Photo Stage Only, Magazine Box Only
+  tanpa cetakan fisik (`TANPA_CETAK`). Magazine Box tidak termasuk transport gratis.
+- Kapasitas: 1 booth ≈ 200 orang / 3 jam; di atas itu dan tamu datang serentak → 2 titik booth
+  (ketersediaan & biaya dikonfirmasi admin).
+- Jangan klaim riwayat klien ("paling sering dipilih") atau mekanisme alat yang tidak tertulis.
+- Tidak pernah menayangkan nomor rekening atau alamat rumah.
+
+## Jadwal
+
+| Terbit | Slug | Keyword |
+|---|---|---|
+| Jum 4 Des 2026 | beda-photobooth-dan-photobox | photobooth dan photobox |
+| Jum 4 Des 2026 | berapa-jam-sewa-photobooth | berapa jam sewa photobooth |
+| Jum 4 Des 2026 | photobooth-untuk-natal | photobooth untuk natal |
+| Sel 8 Des 2026 | ukuran-area-photobooth | ukuran area photobooth |
+| Jum 11 Des 2026 | photobooth-untuk-perpisahan-sekolah | photobooth untuk perpisahan |
+
+Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
+photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
+
+## Menambah artikel
+
+1. Salin salah satu file di `content/artikel/`, ganti slug/judul/isi/terbit.
+2. Daftarkan di `content/artikel/index.ts`.
+3. `npm run cek-artikel` sampai ✅ semua.
+4. Commit + push → tayang sendiri saat tanggal `terbit`.

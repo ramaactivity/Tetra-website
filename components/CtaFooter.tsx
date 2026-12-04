@@ -3,6 +3,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL, TIKTOK_HANDLE, TIKTOK_URL, EMAIL, LEGA
 import { SocialLinks } from "./SocialIcons";
 import { WaButton } from "./Wa";
 import Pic from "./Pic";
+import Link from "next/link";
 import { AREAS } from "@/lib/areas";
 import { EVENTS } from "@/lib/events";
 
@@ -74,6 +75,7 @@ export default function CtaFooter() {
               <h3>Jelajah</h3>
               <a href="/galeri">Galeri</a>
               <a href="/harga-sewa-photobooth">Harga</a>
+              <Link href="/artikel">Artikel</Link>
               <a href="/#format" data-scroll="#format">Format</a>
               <a href="/#cara" data-scroll="#cara">Cara Kerja</a>
               {/* Satu-satunya tautan dari situs ini ke Tetra Visual. Tanpanya

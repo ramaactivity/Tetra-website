@@ -12,12 +12,15 @@ import {
   PAJAK_NOTE,
 } from "@/lib/facts";
 import { LEGAL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { artikelTayang, pathArtikel } from "@/lib/artikel";
 
 // Ringkasan situs untuk mesin AI (llmstxt.org). Semua angka diturunkan dari
 // lib/pricelist.ts + lib/facts.ts supaya tidak pernah beda dengan halaman.
 // Pola dari tiskacatering.com. Jujur saja: opsional, Google mengabaikannya;
 // gunanya untuk asisten AI yang membaca situs langsung.
-export const dynamic = "force-static";
+// ISR per jam (bukan force-static) supaya daftar artikel ikut bertambah saat
+// artikel terjadwal tayang; cron /api/cron/artikel me-revalidate tengah malam.
+export const revalidate = 3600;
 
 const SITE = "https://tetraphoto.com";
 const { min, max } = priceRange();
@@ -29,7 +32,7 @@ const paket = PACKAGES.map(
     }`
 ).join("\n");
 
-const BODY = `# Tetra Photobooth
+const body = (artikel: string) => `# Tetra Photobooth
 
 > Jasa sewa photobooth (photo booth) untuk acara, berbasis di Kota Bogor dan
 > melayani seluruh Jabodetabek. Photobooth cetak instan unlimited, 360° spin
@@ -83,13 +86,21 @@ ${AREAS.map(
 - [Kebijakan Refund](${SITE}/kebijakan-refund)
 - [Kebijakan Privasi](${SITE}/privasi)
 
+## Artikel
+
+- [Semua artikel](${SITE}/artikel): panduan sewa photobooth per topik.
+${artikel}
+
 ## Layanan saudara
 
 - [Tetra Visual](https://visual.tetraphoto.com/): jasa foto dan video dokumentasi acara (situs terpisah).
 `;
 
 export function GET() {
-  return new Response(BODY, {
+  const artikel = artikelTayang()
+    .map((p) => `- [${p.judul}](${SITE}${pathArtikel(p.slug)}): ${p.ringkasan}`)
+    .join("\n");
+  return new Response(body(artikel), {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
 }
