@@ -76,6 +76,11 @@ export default function CtaFooter() {
               <a href="/harga-sewa-photobooth">Harga</a>
               <a href="/#format" data-scroll="#format">Format</a>
               <a href="/#cara" data-scroll="#cara">Cara Kerja</a>
+              {/* Satu-satunya tautan dari situs ini ke Tetra Visual. Tanpanya
+                  Google menemukan 119 halaman visual.tetraphoto.com dari
+                  sitemap saja dan menundanya berbulan-bulan (GSC, Des 2026). */}
+              <a href="https://visual.tetraphoto.com/">Jasa Foto &amp; Video Dokumentasi</a>
+              <a href="https://visual.tetraphoto.com/work/">Portofolio Tetra Visual</a>
             </div>
             <div className="col">
               <h3>Jenis Acara</h3>
