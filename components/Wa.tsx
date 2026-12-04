@@ -77,6 +77,18 @@ const fmtBulan = (y: number, m: number) =>
     new Date(y, m, 1)
   );
 
+/** 12 bulan ke depan (mulai bulan ini) untuk tamu yang belum tahu tanggal pastinya; nilai "YYYY-MM". */
+const BULAN_DEPAN = () => {
+  const h = hariIni();
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(h.getFullYear(), h.getMonth() + i, 1);
+    return {
+      nilai: iso(d).slice(0, 7),
+      label: new Intl.DateTimeFormat("id-ID", { month: "short", year: "2-digit" }).format(d),
+    };
+  });
+};
+
 /** Pilihan jam tiap 30 menit, rentang yang masuk akal untuk acara. */
 const JAM_OPSI = Array.from({ length: 32 }, (_, i) => {
   const menit = 8 * 60 + i * 30; // 08.00 sampai 23.30
@@ -466,23 +478,30 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
                     onChange={(v) => set("tanggal", v)}
                   />
                 ) : (
-                  <input
-                    className="wa-input"
-                    type="month"
-                    aria-label="Bulan acara"
-                    min={iso(hariIni()).slice(0, 7)}
-                    value={form.bulan}
-                    onChange={(e) => set("bulan", e.target.value)}
-                  />
+                  <div className="wa-chips" role="group" aria-label="Bulan acara">
+                    {BULAN_DEPAN().map((b) => (
+                      <button
+                        type="button"
+                        key={b.nilai}
+                        className={`wa-chip${form.bulan === b.nilai ? " on" : ""}`}
+                        aria-pressed={form.bulan === b.nilai}
+                        onClick={() => set("bulan", b.nilai)}
+                      >
+                        {b.label}
+                      </button>
+                    ))}
+                  </div>
                 )}
-                <label className="wa-toggle">
-                  <input
-                    type="checkbox"
-                    checked={!form.tanggalPasti}
-                    onChange={(e) => set("tanggalPasti", !e.target.checked)}
-                  />
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={!form.tanggalPasti}
+                  className="wa-toggle"
+                  onClick={() => set("tanggalPasti", !form.tanggalPasti)}
+                >
+                  <span className="wa-switch" aria-hidden />
                   Belum pasti, baru tahu bulannya
-                </label>
+                </button>
               </div>
 
               <div className="wa-field">

@@ -3,6 +3,7 @@
 // the homepage so MotionRoot's `formatStory()` animates it automatically; only
 // the section id and the right-hand copy differ.
 import FormatStage from "@/components/format/FormatStage";
+import FormatCards from "@/components/format/FormatCards";
 
 export default function GaleriFormat() {
   return (
@@ -70,6 +71,8 @@ export default function GaleriFormat() {
                 <span className="badge">★ Manis buat kenang-kenangan</span>
               </div>
             </div>
+
+            <FormatCards id="fcards-galeri" />
           </div>
         </div>
       </div>

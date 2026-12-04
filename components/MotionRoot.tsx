@@ -211,7 +211,6 @@ export default function MotionRoot() {
       whyStory();
 
       /* ---- WHY mobile carousel: track the active dot + click-to-scroll ---- */
-      whyCarousel();
 
       /* ---- process timeline ---- */
       gsap.to("#stepProg", {
@@ -605,43 +604,6 @@ export default function MotionRoot() {
             scrollTrigger: { trigger: ".why", start: "top top", end: holdPx, scrub: 1.2, invalidateOnRefresh: true },
           }
         );
-      }
-
-      /* ===== WHY mobile carousel — active-dot tracking + click-to-scroll =====
-         On mobile the deck is a horizontal scroll-snap carousel (see mobile.css).
-         Light up the dot for the most-visible card, and let dots scroll to a
-         card. No-op on desktop (the deck isn't a scroller there). */
-      function whyCarousel() {
-        if (window.innerWidth > 768 || !("IntersectionObserver" in window)) return;
-        const deck = document.getElementById("wdeck");
-        const dotsWrap = document.getElementById("whyDots");
-        if (!deck || !dotsWrap) return;
-        const cards = Array.from(deck.querySelectorAll<HTMLElement>(".rcard"));
-        const dots = Array.from(dotsWrap.querySelectorAll<HTMLElement>("span"));
-        if (!cards.length || dots.length !== cards.length) return;
-        const setActive = (i: number) =>
-          dots.forEach((d, k) => d.classList.toggle("on", k === i));
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting && e.intersectionRatio >= 0.6) {
-                const i = cards.indexOf(e.target as HTMLElement);
-                if (i >= 0) setActive(i);
-              }
-            });
-          },
-          { root: deck, threshold: [0.6] }
-        );
-        cards.forEach((c) => io.observe(c));
-        cleanups.push(() => io.disconnect());
-        const handlers: Array<[HTMLElement, () => void]> = [];
-        dots.forEach((d, i) => {
-          const h = () =>
-            cards[i].scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-          d.addEventListener("click", h);
-          handlers.push([d, h]);
-        });
-        cleanups.push(() => handlers.forEach(([d, h]) => d.removeEventListener("click", h)));
       }
 
       /* ===== pause looping animations in sections that are off-screen ===== */

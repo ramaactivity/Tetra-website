@@ -3,6 +3,7 @@
 // /galeri), RIGHT = the copy that cycles with each act. The GSAP timeline
 // (formatStory in MotionRoot) drives the stage groups + caption opacity.
 import FormatStage from "./format/FormatStage";
+import FormatCards from "./format/FormatCards";
 
 export default function FormatScrolly() {
   return (
@@ -49,6 +50,8 @@ export default function FormatScrolly() {
                 <span className="badge">★ Lagi tren · lebih hemat</span>
               </div>
             </div>
+
+            <FormatCards id="fcards" />
           </div>
         </div>
       </div>

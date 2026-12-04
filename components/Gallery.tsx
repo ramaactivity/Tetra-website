@@ -27,7 +27,7 @@ export default function Gallery() {
             <div className="gmarq-group" key={dup} aria-hidden={dup === 1 || undefined}>
               {groupItems.map((g, k) => (
                 <button
-                  className="gitem"
+                  className={k < items.length ? "gitem" : "gitem dup"}
                   key={`${dup}-${k}`}
                   type="button"
                   tabIndex={dup === 1 ? -1 : 0}

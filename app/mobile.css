@@ -35,11 +35,6 @@ picture.rsp {
   display: none;
 }
 
-/* "Kenapa Tetra" carousel dots are mobile-only — hidden by default so DESKTOP
-   (which uses the pinned deck) never shows them. */
-.why-dots {
-  display: none;
-}
 
 
 @media (max-width: 768px) {
@@ -357,10 +352,10 @@ picture.rsp {
      One card shows with a peek of the next; native scroll-snap, no scroll-trap.
      Breaks out of the .wrap padding so cards run edge-to-edge with a clean peek.
      (Selector mirrors the desktop-fallback specificity so it wins the cascade.) */
-  html.js:not(.reduced) .why {
+  :is(html.js:not(.reduced), html.reduced) .why {
     padding: 48px 0;
   }
-  html.js:not(.reduced) .why-deck {
+  :is(html.js:not(.reduced), html.reduced) .why-deck {
     display: flex;
     flex-direction: row;
     gap: 14px;
@@ -374,10 +369,10 @@ picture.rsp {
     margin: 0 -24px;
     padding: 10px 24px 12px;
   }
-  html.js:not(.reduced) .why-deck::-webkit-scrollbar {
+  :is(html.js:not(.reduced), html.reduced) .why-deck::-webkit-scrollbar {
     display: none;
   }
-  html.js:not(.reduced) .why-deck .rcard {
+  :is(html.js:not(.reduced), html.reduced) .why-deck .rcard {
     position: static;
     flex: 0 0 auto;
     width: 82vw;
@@ -399,26 +394,6 @@ picture.rsp {
   }
   .rc-title {
     margin: 14px 8px 6px;
-  }
-  /* carousel position dots (mobile only) */
-  html.js:not(.reduced) .why-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 20px;
-  }
-  .why-dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.22);
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s, width 0.3s;
-  }
-  .why-dots span.on {
-    width: 20px;
-    border-radius: 4px;
-    background: var(--gold);
   }
 
   /* ---- package manifest: tighter rows ---- */
@@ -1025,5 +1000,199 @@ footer details.col > summary::-webkit-details-marker {
   }
   .hero .trust {
     font-size: 12px;
+  }
+}
+
+/* ============================================================================
+   TAHAP 2 HP (docs/09_AUDIT_MOBILE.md) — isi halaman pakai pola geser ala aplikasi.
+   HP selalu ber-flag `reduced` (tanpa animasi), tapi menggeser dengan jari bukan
+   animasi: deretan kartu tetap jalan di HP.
+   ========================================================================== */
+.swipe-dots,
+.fmt-cards {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* ---- titik penanda deretan geser ---- */
+  .swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .swipe-dots button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .swipe-dots button.on {
+    width: 20px;
+    background: var(--gold);
+  }
+
+  /* Kolom grid pembungkus deretan geser wajib minmax(0,1fr): kolom 1fr ikut selebar isi scroller
+     dan seluruh halaman melebar (sempat jadi 961px di iPhone). */
+  .why2,
+  .fgrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .why2 > *,
+  .fgrid > * {
+    min-width: 0;
+  }
+
+  /* ---- Kenapa Tetra: kartu geser, teks isi lebih besar ---- */
+  .rc-title {
+    font-size: 21px;
+  }
+  .rc-desc {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ---- Format cetak: panggung animasi diganti 3 kartu geser ---- */
+  .fpin {
+    min-height: 0;
+    padding: 52px 0 44px;
+  }
+  .fstage-wrap,
+  .fcaps {
+    display: none;
+  }
+  .fcopy {
+    text-align: left;
+  }
+  .fmt-cards {
+    display: flex;
+    gap: 12px;
+    margin: 22px -24px 0;
+    padding: 4px 24px 6px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 24px;
+    scrollbar-width: none;
+  }
+  .fmt-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .fmt-cards li {
+    flex: 0 0 76vw;
+    max-width: 300px;
+    scroll-snap-align: start;
+    padding: 12px 12px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .fmt-card-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 210px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 45%, rgba(200, 169, 106, 0.16), rgba(255, 255, 255, 0.02) 70%);
+  }
+  .fmt-card-img img {
+    width: auto;
+    max-width: 88%;
+    max-height: 186px;
+    border: 4px solid #fff;
+    border-radius: 3px;
+    box-shadow: var(--sh);
+  }
+  .fmt-card-nm {
+    margin: 14px 4px 0;
+    font-family: var(--disp);
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .fmt-card-sz {
+    margin: 4px 4px 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--gold2);
+  }
+  .fmt-cards p {
+    margin: 8px 4px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.86;
+  }
+  .fmt-card-tren {
+    display: inline-block;
+    margin: 12px 4px 0;
+    padding: 5px 11px;
+    border-radius: 100px;
+    border: 1px solid rgba(200, 169, 106, 0.5);
+    font-size: 12px;
+    color: var(--gold2);
+  }
+
+  /* ---- Kilas Momen (beranda): satu baris foto yang digeser, tanpa duplikat pita berjalan ---- */
+  .gmarq.rev,
+  .gitem.dup {
+    display: none;
+  }
+  .gmarq {
+    -webkit-mask-image: none;
+    mask-image: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    scrollbar-width: none;
+  }
+  .gmarq::-webkit-scrollbar {
+    display: none;
+  }
+  .gmarq-group {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .gitem {
+    height: 230px;
+    scroll-snap-align: start;
+  }
+
+  /* ---- Cara kerja: langkah lebih rapat ---- */
+  .step {
+    padding-bottom: 26px;
+  }
+  .step p {
+    font-size: 15px;
+  }
+
+  /* ---- pricelist: petunjuk bahwa baris chip bisa digeser ---- */
+  .pl-chips-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #14100c);
+  }
+}
+
+/* Harga ringkas (HP): daftar harga berbaris, nama paket kiri, harga kanan */
+@media (max-width: 768px) {
+  .harga-list h3 {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .harga-list .harga-sep {
+    display: none;
+  }
+  .harga-list .harga-rp {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold2);
   }
 }

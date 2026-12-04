@@ -6,6 +6,8 @@
 // illustration (no photos) that matches its narrative. Falls back to a static
 // stack on mobile / no-JS / reduced-motion.
 
+import SwipeDots from "./SwipeDots";
+
 // Pure-CSS/SVG illustration per reason (context-matched, looping).
 function Illo({ kind }: { kind: string }) {
   if (kind === "speed") {
@@ -233,13 +235,8 @@ export default function WhyTetra() {
             ))}
           </div>
 
-          {/* Mobile-only carousel dots (hidden on desktop via CSS). MotionRoot
-              wires active-state tracking + click-to-scroll on touch. */}
-          <div className="why-dots" id="whyDots" aria-hidden>
-            {REASONS.map((r, i) => (
-              <span key={r.no} className={i === 0 ? "on" : undefined} />
-            ))}
-          </div>
+          {/* HP: deck jadi deretan kartu geser; titik penanda (disembunyikan di desktop lewat CSS). */}
+          <SwipeDots target="wdeck" count={REASONS.length} />
         </div>
       </div>
     </section>

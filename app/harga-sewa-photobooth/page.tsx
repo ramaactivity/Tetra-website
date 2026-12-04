@@ -195,11 +195,14 @@ export default function HargaPage() {
             tergantung paket dan durasi. Rincian tiap durasi dan layanan tambahan
             kami kirim langsung lewat WhatsApp.
           </p>
-          <div className="area-grid">
+          <div className="area-grid harga-list">
             {PACKAGES.map((p) => (
               <div className="area-point" data-rv key={p.id}>
+                {/* HP: nama kiri, harga kanan (daftar harga yang bisa dipindai); desktop tetap satu baris teks */}
                 <h3>
-                  {p.name} — mulai {fmtIDR(fromPrice(p))}
+                  <span>{p.name}</span>
+                  <span className="harga-sep"> — </span>
+                  <span className="harga-rp">mulai {fmtIDR(fromPrice(p))}</span>
                 </h3>
                 <p>{p.blurb}</p>
               </div>
