@@ -1,0 +1,95 @@
+import { AREAS } from "@/lib/areas";
+import { EVENTS } from "@/lib/events";
+import { PACKAGES, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
+import {
+  TRANSPORT_SENTENCE,
+  TRANSPORT_MAGAZINE_EXCLUDED,
+  VENUE_SENTENCE,
+  CREW_SENTENCE,
+  DP_MIN,
+  PELUNASAN,
+  TANPA_CETAK,
+  PAJAK_NOTE,
+} from "@/lib/facts";
+import { LEGAL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+
+// Ringkasan situs untuk mesin AI (llmstxt.org). Semua angka diturunkan dari
+// lib/pricelist.ts + lib/facts.ts supaya tidak pernah beda dengan halaman.
+// Pola dari tiskacatering.com. Jujur saja: opsional, Google mengabaikannya;
+// gunanya untuk asisten AI yang membaca situs langsung.
+export const dynamic = "force-static";
+
+const SITE = "https://tetraphoto.com";
+const { min, max } = priceRange();
+
+const paket = PACKAGES.map(
+  (p) =>
+    `- ${p.name}: mulai ${fmtIDR(fromPrice(p))}. ${p.blurb}${
+      (TANPA_CETAK as readonly string[]).includes(p.name) ? " (Tanpa cetakan fisik.)" : ""
+    }`
+).join("\n");
+
+const BODY = `# Tetra Photobooth
+
+> Jasa sewa photobooth (photo booth) untuk acara, berbasis di Kota Bogor dan
+> melayani seluruh Jabodetabek. Photobooth cetak instan unlimited, 360° spin
+> video booth, magazine box, dan photo stage; frame didesain custom per acara
+> dan softfile realtime lewat QR code.
+
+Tetra Photobooth membawa booth, kamera, lighting, printer, properti, dan
+operator ke lokasi acara: pernikahan, ulang tahun, wisuda, corporate event,
+dan aktivasi brand. Usaha perorangan milik ${LEGAL.owner}, NIB ${LEGAL.nib}
+(KBLI ${LEGAL.kbli}), berjalan sejak Januari 2025.
+
+Fakta ringkas:
+
+- Harga paket ${fmtIDR(min)} sampai ${fmtIDR(max)}, tergantung paket dan durasi.
+- ${TRANSPORT_SENTENCE} Pengecualian Magazine Box: ${TRANSPORT_MAGAZINE_EXCLUDED.toLowerCase()}.
+- ${VENUE_SENTENCE}
+- ${CREW_SENTENCE}.
+- Booking dengan DP minimal ${DP_MIN}. ${PELUNASAN}.
+- ${PAJAK_NOTE}
+- Photobox (bilik swafoto di mal, bayar per sesi) berbeda dengan photobooth
+  sewaan: Tetra datang ke acara dengan operator dan frame bertema acara.
+- Kontak utama lewat WhatsApp (tombol di setiap halaman). Instagram dan TikTok:
+  ${INSTAGRAM_URL} · ${TIKTOK_URL}
+
+## Paket
+
+${paket}
+
+## Halaman utama
+
+- [Beranda](${SITE}/): profil, format cetak, paket, cara kerja, FAQ.
+- [Harga sewa photobooth](${SITE}/harga-sewa-photobooth): harga mulai per paket, yang termasuk, dan ketentuan.
+- [Galeri](${SITE}/galeri): hasil cetak dan dokumentasi acara.
+
+## Jenis acara
+
+${EVENTS.map((e) => `- [Photobooth ${e.name}](${SITE}/photobooth/${e.slug}): ${e.description}`).join("\n")}
+
+## Area layanan
+
+${AREAS.map(
+  (a) =>
+    `- [Sewa Photobooth ${a.name}](${SITE}/sewa-photobooth/${a.slug})${
+      a.parent ? ` (bagian dari ${AREAS.find((x) => x.slug === a.parent)?.name ?? a.parent})` : ""
+    }`
+).join("\n")}
+
+## Kebijakan
+
+- [Syarat & Ketentuan](${SITE}/syarat-ketentuan)
+- [Kebijakan Refund](${SITE}/kebijakan-refund)
+- [Kebijakan Privasi](${SITE}/privasi)
+
+## Layanan saudara
+
+- [Tetra Visual](https://visual.tetraphoto.com/): jasa foto dan video dokumentasi acara (situs terpisah).
+`;
+
+export function GET() {
+  return new Response(BODY, {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
+}

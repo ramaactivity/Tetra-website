@@ -1,10 +1,10 @@
 import { WA_NUMBER, INSTAGRAM_URL, TIKTOK_URL, EMAIL } from "@/lib/site";
-import { PACKAGES, fromPrice } from "@/lib/pricelist";
+import { PACKAGES, fromPrice, priceRange, fmtIDR } from "@/lib/pricelist";
 
 // LocalBusiness + WebSite structured data (schema.org) — rendered once on the
 // homepage. Helps Google understand who we are, where we operate, and what we
-// offer; feeds the Knowledge Panel and local results. Prices intentionally
-// omitted (pricelist is shared privately via WhatsApp).
+// offer; feeds the Knowledge Panel and local results. Package "from" prices
+// mirror the public /harga-sewa-photobooth page (lib/pricelist.ts).
 const BUSINESS = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
@@ -22,7 +22,7 @@ const BUSINESS = {
     "Jasa sewa photobooth premium berbasis di Bogor, melayani seluruh Jabodetabek. Cetak instan unlimited, free desain frame custom, dan softfile realtime untuk wedding, ulang tahun, wisuda, dan corporate event.",
   telephone: `+${WA_NUMBER}`,
   email: EMAIL,
-  priceRange: "Rp 1.500.000 - Rp 7.000.000",
+  priceRange: `${fmtIDR(priceRange().min)} - ${fmtIDR(priceRange().max)}`,
   currenciesAccepted: "IDR",
   paymentAccepted: "Transfer Bank, Tunai, QRIS",
   // Jam balas chat admin, bukan jam operasional toko fisik. Ubah di sini kalau

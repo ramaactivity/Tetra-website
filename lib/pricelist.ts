@@ -17,6 +17,19 @@ export const fromPrice = (p: Pkg): number =>
 export const fmtIDR = (n: number): string =>
   "Rp " + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
+/** Rentang harga paket seluruh katalog (tanpa tier Extend). Satu sumber untuk
+ *  FAQ, JSON-LD priceRange, dan llms.txt — jangan tulis angkanya manual. */
+export const priceRange = () => {
+  const all = PACKAGES.flatMap((p) =>
+    p.tiers
+      .filter((t) => !/extend/i.test(t.label))
+      .map((t) => ({ price: t.price, label: `${p.name} ${t.label.replace(/ Unlimited$/, "")}` }))
+  );
+  const lo = all.reduce((a, b) => (b.price < a.price ? b : a));
+  const hi = all.reduce((a, b) => (b.price > a.price ? b : a));
+  return { min: lo.price, max: hi.price, minLabel: lo.label, maxLabel: hi.label };
+};
+
 import {
   TRANSPORT_FREE,
   TRANSPORT_MAGAZINE_EXCLUDED,

@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { AREA_CLASSIC, LISTRIK_CLASSIC, MEJA_KURSI } from "@/lib/facts";
+import { AREA_CLASSIC, LISTRIK_CLASSIC, MEJA_KURSI, TRANSPORT_SENTENCE } from "@/lib/facts";
+import { priceRange, fmtIDR } from "@/lib/pricelist";
+
+const { min, max, minLabel, maxLabel } = priceRange();
 
 const ITEMS = [
   {
     q: "Berapa harganya?",
-    a: "Tergantung paket, durasi, dan format. Chat admin kami, pricelist lengkap langsung kami kirim sesuai kebutuhan acaramu.",
+    a: `Mulai ${fmtIDR(min)} sampai ${fmtIDR(max)}, tergantung paket dan durasi. Paling hemat ${minLabel}, paling lengkap ${maxLabel}. Rincian per paket ada di halaman Harga, atau chat admin untuk penawaran sesuai acaramu.`,
   },
   {
     q: "Area jangkauannya mana aja?",
-    a: "Berbasis di Bogor, melayani seluruh area Jabodetabek. Untuk lokasi lebih jauh, ada biaya transport yang kami infokan di awal.",
+    a: `Berbasis di Bogor, melayani seluruh Jabodetabek. ${TRANSPORT_SENTENCE}`,
   },
   {
     q: "Frame-nya bisa custom?",
@@ -19,6 +22,10 @@ const ITEMS = [
   {
     q: "Butuh apa aja dari kami?",
     a: `Cukup area sekitar ${AREA_CLASSIC} dengan sumber listrik ${LISTRIK_CLASSIC} di dekatnya, plus ${MEJA_KURSI}. Sisanya — booth, properti, operator — kami yang bawa.`,
+  },
+  {
+    q: "Photobooth sama photobox bedanya apa?",
+    a: "Photobox (atau photo box) biasanya bilik swafoto di mal: pengunjung datang sendiri dan bayar per sesi. Photobooth sewaan seperti Tetra dibawa ke acaramu lengkap dengan operator, frame didesain sesuai tema, dan tamu foto sepuasnya selama durasi sewa. Di paket Photobooth Classic, hasilnya langsung dicetak di tempat.",
   },
   {
     q: "Hasil cetaknya awet?",
