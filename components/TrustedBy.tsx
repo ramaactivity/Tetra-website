@@ -101,6 +101,16 @@ export default function TrustedBy() {
           <Group items={CLIENTS} hidden />
         </div>
       </div>
+      {/* HP: papan logo diam satu kartu putih (12 nama terbesar), bukan pita berjalan yang terpotong di tepi
+          layar. Pita di atas disembunyikan di HP, jadi grid inilah yang dibaca pembaca layar di sana. */}
+      <ul className="trust-grid" aria-label="Klien Tetra Photobooth">
+        {CLIENTS.slice(0, 12).map((c) => (
+          <li key={c.name} className={c.tall ? "tall" : undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
       <div className="marquee rev" aria-hidden>
         <div className="marquee-track">
           <Group items={CLIENTS_B} />

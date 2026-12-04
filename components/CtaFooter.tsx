@@ -6,6 +6,7 @@ import Pic from "./Pic";
 import Link from "next/link";
 import { AREAS } from "@/lib/areas";
 import { EVENTS } from "@/lib/events";
+import LipatFooter from "./LipatFooter";
 
 // CTA + Footer. The prototype's "Preview situs" toast and the footer's preview
 // fine-print are intentionally removed for production.
@@ -51,6 +52,7 @@ export default function CtaFooter() {
       </section>
 
       <footer>
+        <LipatFooter />
         <div className="wrap">
           <div className="top">
             <div className="col">
@@ -61,8 +63,10 @@ export default function CtaFooter() {
                 {LEGAL.owner} · NIB {LEGAL.nib}
               </p>
             </div>
-            <div className="col">
-              <h3>Kontak</h3>
+            <details className="col" open>
+              <summary>
+                <h3>Kontak</h3>
+              </summary>
               <WaButton label="Chat Admin (WhatsApp)" asal="kontak-footer" className="" />
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                 Instagram {INSTAGRAM_HANDLE}
@@ -71,9 +75,11 @@ export default function CtaFooter() {
                 TikTok {TIKTOK_HANDLE}
               </a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </div>
-            <div className="col">
-              <h3>Jelajah</h3>
+            </details>
+            <details className="col" open>
+              <summary>
+                <h3>Jelajah</h3>
+              </summary>
               <a href="/galeri">Galeri</a>
               <a href="/harga-sewa-photobooth">Harga</a>
               <Link href="/artikel">Artikel</Link>
@@ -84,17 +90,21 @@ export default function CtaFooter() {
                   sitemap saja dan menundanya berbulan-bulan (GSC, Des 2026). */}
               <a href="https://visual.tetraphoto.com/">Jasa Foto &amp; Video Dokumentasi</a>
               <a href="https://visual.tetraphoto.com/work/">Portofolio Tetra Visual</a>
-            </div>
-            <div className="col">
-              <h3>Jenis Acara</h3>
+            </details>
+            <details className="col" open>
+              <summary>
+                <h3>Jenis Acara</h3>
+              </summary>
               {EVENTS.map((e) => (
                 <a key={e.slug} href={`/photobooth/${e.slug}`}>
                   Photobooth {e.name}
                 </a>
               ))}
-            </div>
-            <div className="col">
-              <h3>Area Layanan</h3>
+            </details>
+            <details className="col" open>
+              <summary>
+                <h3>Area Layanan</h3>
+              </summary>
               {/* Kota utama dulu, lalu sub-areanya. Semua 16 halaman area
                   ditaut dari sini supaya tidak ada yang hanya bergantung pada
                   tautan dari halaman hub — sub-area sempat tidak terjangkau
@@ -115,13 +125,15 @@ export default function CtaFooter() {
                   ))}
                 </span>
               ))}
-            </div>
-            <div className="col">
-              <h3>Legal</h3>
+            </details>
+            <details className="col" open>
+              <summary>
+                <h3>Legal</h3>
+              </summary>
               <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
               <a href="/kebijakan-refund">Kebijakan Refund</a>
               <a href="/privasi">Kebijakan Privasi</a>
-            </div>
+            </details>
           </div>
           <div className="brand">
             <img src="/images/word-white.png" alt="Tetra Photobooth" />

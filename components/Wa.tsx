@@ -18,7 +18,6 @@ import { getLenis } from "@/lib/lenis";
 //  - <WaProvider> memegang mini-form dan dipasang sekali di root layout;
 //  - <WaButton> merender <a href> asli (tetap jalan tanpa JS) dan, kalau JS
 //    hidup, mencegat klik untuk membuka mini-form;
-//  - <WaSticky> adalah bar chat khusus layar HP.
 // Tidak ada komponen lain yang boleh merakit waLink() sendiri.
 //
 // Date & time picker sengaja dibuat sendiri, bukan input type="date"/"time":
@@ -669,43 +668,5 @@ export function WaButton({
     >
       {children ?? label}
     </a>
-  );
-}
-
-/**
- * Bar chat bawah khusus layar HP. Muncul setelah CTA atas keluar layar dan
- * sembunyi lagi saat blok kontak di footer terlihat, supaya tidak dobel.
- * /pricelist sudah punya barnya sendiri (StickyActions).
- */
-export function WaSticky() {
-  const [tampil, setTampil] = useState(false);
-  const pathname = usePathname() ?? "/";
-
-  useEffect(() => {
-    if (pathname === "/pricelist") return;
-    const atas = document.querySelector("#hc, .area-cta");
-    const bawah = document.querySelector("#kontak");
-    if (!atas && !bawah) return;
-
-    const terlihat = new Map<Element, boolean>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) terlihat.set(e.target, e.isIntersecting);
-        setTampil(![...terlihat.values()].some(Boolean));
-      },
-      { rootMargin: "0px 0px -10% 0px" }
-    );
-    if (atas) io.observe(atas);
-    if (bawah) io.observe(bawah);
-    return () => io.disconnect();
-  }, [pathname]);
-
-  if (pathname === "/pricelist") return null;
-
-  return (
-    <div className={`wa-sticky${tampil ? " on" : ""}`} aria-hidden={!tampil}>
-      {/* visibility:hidden saat tersembunyi → ikut keluar dari urutan tab */}
-      <WaButton label="Chat Admin" asal="sticky-hp" className="wa-sticky-btn" />
-    </div>
   );
 }

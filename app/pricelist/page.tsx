@@ -4,7 +4,6 @@ import CtaFooter from "@/components/CtaFooter";
 import Pic from "@/components/Pic";
 import PriceNav from "@/components/pricelist/PriceNav";
 import PackageBlock from "@/components/pricelist/PackageBlock";
-import StickyActions from "@/components/pricelist/StickyActions";
 import { WaButton } from "@/components/Wa";
 import { BOOKING_URL } from "@/lib/site";
 import {
@@ -224,8 +223,6 @@ export default function PricelistPage() {
       <CtaFooter />
 
       {/* clears the mobile sticky action bar so the footer isn't covered */}
-      <div className="pl-foot-pad" aria-hidden />
-      <StickyActions />
     </>
   );
 }

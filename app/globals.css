@@ -4376,8 +4376,6 @@ header nav a.lnk:hover .roll span {
 }
 .pl-download-inner .btn { flex: 0 0 auto; }
 
-/* mobile sticky action bar (shown only on phones) */
-.pl-sticky { display: none; }
 
 /* ===================== DESKTOP: full-screen sections ==================== */
 @media (min-width: 861px) {
@@ -5053,6 +5051,9 @@ html.reduced .gx-controls {
 .area-prints {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* tiap cetakan setinggi fotonya sendiri; tanpa ini kartu foto landscape ikut setinggi photostrip
+     dan bagian bawahnya kosong putih */
+  align-items: start;
   gap: clamp(14px, 2.4vw, 28px);
   margin-top: clamp(34px, 6vh, 56px);
 }
@@ -5505,16 +5506,11 @@ html.cursor-on .wa-sheet .wa-time {
   padding: 18px 34px;
 }
 
-/* Bar chat bawah: hanya layar HP (aturan tampil ada di mobile.css) */
-.wa-sticky {
-  display: none;
-}
 @media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .wa-chip,
   .wa-x,
   .wa-cal-day,
-  .wa-time,
-  .wa-sticky {
+  .wa-time {
     transition: none;
   }
   .wa-pop {

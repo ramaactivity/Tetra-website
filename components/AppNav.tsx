@@ -1,0 +1,61 @@
+import { AREAS } from "@/lib/areas";
+import { EVENTS } from "@/lib/events";
+import { BOOKING_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { IgIcon, TiktokIcon } from "./SocialIcons";
+import TabBar from "./TabBar";
+
+// Isi menu HP (bottom sheet dari tab "Menu"). Dirender di server supaya EVENTS/AREAS tidak ikut ke
+// bundle browser. Daftar berbaris dengan panah, seperti halaman pengaturan aplikasi di HP.
+
+function Baris({ href, children, luar }: { href: string; children: React.ReactNode; luar?: boolean }) {
+  return (
+    <a className="menu-row" href={href} {...(luar && { target: "_blank", rel: "noopener noreferrer" })}>
+      <span>{children}</span>
+      <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+        <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </a>
+  );
+}
+
+export default function AppNav() {
+  return (
+    <TabBar>
+      <div className="menu-group">
+        <Baris href="/pricelist">Pricelist lengkap</Baris>
+        <Baris href="/harga-sewa-photobooth">Harga sewa ringkas</Baris>
+        <Baris href="/galeri">Galeri</Baris>
+        <Baris href="/artikel">Artikel &amp; panduan</Baris>
+        <Baris href="/#format">Format cetak</Baris>
+        <Baris href="/#cara">Cara kerja</Baris>
+        <Baris href={BOOKING_URL}>Booking online</Baris>
+      </div>
+      <div className="menu-label">Jenis acara</div>
+      <div className="menu-group">
+        {EVENTS.map((e) => (
+          <Baris key={e.slug} href={`/photobooth/${e.slug}`}>
+            {e.name}
+          </Baris>
+        ))}
+      </div>
+      <div className="menu-label">Area layanan</div>
+      <div className="menu-group">
+        {AREAS.filter((a) => !a.parent).map((a) => (
+          <Baris key={a.slug} href={`/sewa-photobooth/${a.slug}`}>
+            {a.name}
+          </Baris>
+        ))}
+      </div>
+      <div className="menu-social">
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+          <IgIcon />
+          Instagram
+        </a>
+        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
+          <TiktokIcon />
+          TikTok
+        </a>
+      </div>
+    </TabBar>
+  );
+}

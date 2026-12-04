@@ -6,7 +6,8 @@ import Loader from "@/components/Loader";
 import Ribbon from "@/components/Ribbon";
 import MotionRoot from "@/components/MotionRoot";
 import { Kunjungan } from "@/components/Kunjungan";
-import { WaProvider, WaSticky } from "@/components/Wa";
+import AppNav from "@/components/AppNav";
+import { WaProvider } from "@/components/Wa";
 
 // Display / headlines — Marcellus (italic emphasis rendered synthetically via font-style:italic)
 const marcellus = Marcellus({
@@ -67,6 +68,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#15120e",
+  // Tab bar HP memakai env(safe-area-inset-bottom) supaya tidak tertutup garis home iPhone.
+  viewportFit: "cover",
 };
 
 // Runs before first paint: flags JS/reduced-motion/touch + a `lite` profile so
@@ -93,7 +96,7 @@ export default function RootLayout({
         <Loader />
         <WaProvider>
           {children}
-          <WaSticky />
+          <AppNav />
           <Kunjungan />
         </WaProvider>
         {/* atmosphere overlays (fixed, non-interactive) */}
