@@ -40,7 +40,7 @@ export default function PricelistPage() {
               Pricelist 2026
             </span>
             <h1 className="pl-hero-title" data-rv>
-              Capture fond memories, <span className="it">where every click lasts forever</span>.
+              Abadikan momennya, <span className="it">bawa pulang kenangannya</span>.
             </h1>
             <p className="lead pl-hero-lead" data-rv>
               Daftar harga &amp; paket lengkap Tetra Photobooth. Pilih yang paling pas

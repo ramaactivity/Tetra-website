@@ -397,7 +397,8 @@ export const BOOKING_TERMS: string[] = [
   `Minimal booking DP sebesar ${DP_MIN}`,
   "Melakukan DP sama dengan keep tanggal",
   PELUNASAN,
-  "Pembayaran hanya ke rekening BCA 0954965224 (Muhamad Ramadan Saputra)",
+  // Nomor rekening tidak ditayangkan (sama dengan S&K): detailnya dikirim admin bersama invoice.
+  "Pembayaran ke rekening resmi atas nama pemilik usaha; detail rekening dikirim admin bersama invoice",
   "Untuk pembayaran melalui wedding / event organizer harap konfirmasi terlebih dahulu maksimal H-7 sebelum pembayaran",
   "Reschedule dapat dilakukan maksimal H-30 sebelum acara dan jika tanggal masih kosong",
   "DP yang sudah masuk tidak dapat diambil kembali",
