@@ -64,6 +64,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Bing Webmaster Tools (cadangan public/BingSiteAuth.xml).
+  verification: { other: { "msvalidate.01": "BF445EB48CDB6BB12F7B4B27DA0B998C" } },
 };
 
 export const viewport: Viewport = {
