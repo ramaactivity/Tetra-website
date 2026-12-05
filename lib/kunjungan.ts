@@ -2,7 +2,7 @@
 // <Kunjungan /> di root layout mencatat tiap halaman yang dibuka, <WaButton> mencatat klik WhatsApp.
 // Data dikirim ke fungsi situs sendiri /api/kunjungan (app/api/kunjungan/route.ts), yang meneruskannya ke Tetra Ops.
 
-type Kiriman = { p: string; r: string; s: string | null; e?: "buka-form" | "klik-wa"; l?: string };
+type Kiriman = { p: string; r: string; s: string | null; e?: "buka-form" | "klik-wa" | "klik-booking"; l?: string };
 
 let asal: { r: string; s: string | null } | null = null;
 let terakhir: string | null = null;
@@ -41,7 +41,10 @@ export function catatHalaman(path: string) {
   terakhir = path;
 }
 
-/** Klik WhatsApp: "buka-form" = tombol diklik (mini-form terbuka), "klik-wa" = WhatsApp benar-benar dibuka. */
-export function catatWa(e: "buka-form" | "klik-wa", label: string) {
+/**
+ * Klik WhatsApp: "buka-form" = tombol diklik (mini-form terbuka), "klik-wa" = WhatsApp benar-benar dibuka.
+ * "klik-booking" = tautan Booking online (components/BookingLink.tsx).
+ */
+export function catatWa(e: "buka-form" | "klik-wa" | "klik-booking", label: string) {
   kirim({ p: location.pathname, r: asal?.r ?? document.referrer, s: asal?.s ?? null, e, l: label });
 }

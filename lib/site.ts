@@ -114,7 +114,8 @@ export function halamanDariPath(pathname: string): string {
 }
 
 /** Booking online & portal klien (Tetra Ops). */
-export const BOOKING_URL = "https://booking.tetraphoto.com";
+// utm_source=website → Tetra Ops mencatat asal "Website" di corong booking (DR-091 P2 #15).
+export const BOOKING_URL = "https://booking.tetraphoto.com/?utm_source=website";
 
 export const INSTAGRAM_HANDLE = "@tetraphotobooth";
 export const INSTAGRAM_URL = "https://www.instagram.com/tetraphotobooth/";

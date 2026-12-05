@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { WaButton } from "./Wa";
 import { SocialLinks } from "./SocialIcons";
+import { catatWa } from "@/lib/kunjungan";
 import { BOOKING_URL } from "@/lib/site";
 
 const NAV = [
@@ -37,7 +38,12 @@ export default function Header() {
           {NAV.map((n) =>
             n.page ? (
               // Real route → plain navigation (no smooth-scroll hijack).
-              <a key={n.id} className="lnk" href={n.id}>
+              <a
+                key={n.id}
+                className="lnk"
+                href={n.id}
+                onClick={n.id === BOOKING_URL ? () => catatWa("klik-booking", "header") : undefined}
+              >
                 <span className="roll">
                   <span>{n.label}</span>
                   <span aria-hidden>{n.label}</span>

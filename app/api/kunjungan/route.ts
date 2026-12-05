@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const hari = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
   const visitor = createHash("sha256").update(`${rahasia}|${hari}|${ip}|${ua}`).digest("hex").slice(0, 16);
-  const jenis = isi.e === "buka-form" || isi.e === "klik-wa" ? isi.e : null;
+  const jenis = isi.e === "buka-form" || isi.e === "klik-wa" || isi.e === "klik-booking" ? isi.e : null;
   const label = /^[a-z0-9-]{1,40}$/.test(String(isi.l ?? "")) ? String(isi.l) : null;
 
   const r = await fetch(OPS, {

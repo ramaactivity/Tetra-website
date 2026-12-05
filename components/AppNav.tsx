@@ -1,19 +1,24 @@
 import { AREAS } from "@/lib/areas";
 import { EVENTS } from "@/lib/events";
-import { BOOKING_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { BookingLink } from "./BookingLink";
 import { IgIcon, TiktokIcon } from "./SocialIcons";
 import TabBar from "./TabBar";
 
 // Isi menu HP (bottom sheet dari tab "Menu"). Dirender di server supaya EVENTS/AREAS tidak ikut ke
 // bundle browser. Daftar berbaris dengan panah, seperti halaman pengaturan aplikasi di HP.
 
+const panah = (
+  <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+    <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 function Baris({ href, children, luar }: { href: string; children: React.ReactNode; luar?: boolean }) {
   return (
     <a className="menu-row" href={href} {...(luar && { target: "_blank", rel: "noopener noreferrer" })}>
       <span>{children}</span>
-      <svg viewBox="0 0 24 24" aria-hidden focusable="false">
-        <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      {panah}
     </a>
   );
 }
@@ -28,7 +33,10 @@ export default function AppNav() {
         <Baris href="/artikel">Artikel &amp; panduan</Baris>
         <Baris href="/#format">Format cetak</Baris>
         <Baris href="/#cara">Cara kerja</Baris>
-        <Baris href={BOOKING_URL}>Booking online</Baris>
+        <BookingLink asal="menu-hp" className="menu-row">
+          <span>Booking online</span>
+          {panah}
+        </BookingLink>
       </div>
       <div className="menu-label">Jenis acara</div>
       <div className="menu-group">

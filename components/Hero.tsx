@@ -1,3 +1,4 @@
+import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
 import PrintStack from "./hero/PrintStack";
@@ -31,9 +32,10 @@ export default function Hero() {
           </p>
           <div className="cta" id="hc">
             <WaButton label="Cek Jadwal & Harga" asal="hero" />
-            <a className="btn" href="#galeri" data-scroll="#galeri">
-              Lihat Galeri
-            </a>
+            {/* DR-091 (Tetra Ops): yang sudah tahu tanggalnya bisa langsung booking sendiri; galeri tetap di menu & beberapa bagian di bawah. */}
+            <BookingLink asal="hero" className="btn">
+              Booking Online
+            </BookingLink>
           </div>
           <div className="trust" id="ht">
             <span className="stars">★★★★★</span>
