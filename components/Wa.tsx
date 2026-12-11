@@ -64,6 +64,7 @@ const PAKET = [
   "360° Spin Video Booth",
   "Magazine Box",
   "Photo Stage",
+  "Mingle Photobooth",
 ];
 
 const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];

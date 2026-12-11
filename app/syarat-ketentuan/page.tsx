@@ -49,7 +49,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "2. Ruang lingkup layanan",
     p: [
-      "Kami menyediakan dua jenis layanan. Pertama, sewa photobooth untuk acara, mencakup Unlimited Photobooth, 360° Spin Video Booth, Magazine Box, Photo Stage, dan Keychain Photobooth Station, yang dipesan per paket dan per durasi.",
+      "Kami menyediakan dua jenis layanan. Pertama, sewa photobooth untuk acara, mencakup Unlimited Photobooth, 360° Spin Video Booth, Magazine Box, Photo Stage, Mingle Photobooth, dan Keychain Photobooth Station, yang dipesan per paket dan per durasi.",
       "Kedua, layanan photobox mandiri yang dibayar per sesi oleh tamu di lokasi. Rincian paket, durasi, dan harga tersedia di halaman Harga, serta pricelist lengkap yang dikirim admin lewat WhatsApp.",
     ],
   },

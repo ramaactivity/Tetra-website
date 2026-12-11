@@ -5,7 +5,7 @@
 // ganti-nama, dan faktanya konsisten dengan homepage — basis Bogor, transport
 // gratis se-Jabodetabek, setup ±1 jam sebelum acara, butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC, AREA_MAGAZINE, LISTRIK_MAGAZINE, TRANSPORT_FREE } from "./facts";
+import { AREA_CLASSIC, AREA_MAGAZINE, LISTRIK_MAGAZINE, MINGLE_POLAROID, TRANSPORT_FREE } from "./facts";
 import { PACKAGES, fmtIDR, fromPrice } from "./pricelist";
 
 import type { GalleryCategory } from "./gallery";
@@ -342,6 +342,57 @@ export const EVENTS: EventKind[] = [
       {
         q: "Kapan magazine box dipasang?",
         a: "Untuk paket dengan photobooth, loading dilakukan 3 jam sebelum jam mulai. Untuk magazine box saja, pemasangan H-1 malam atau di hari acara, dan dibongkar paling lambat pukul 23.00.",
+      },
+    ],
+  },
+  {
+    slug: "mingle",
+    name: "Mingle",
+    title: "Sewa Mingle Photobooth Bogor & Jabodetabek",
+    description:
+      "Sewa mingle photobooth di Bogor & Jabodetabek: fotografer keliling menghampiri tamu, foto dicetak unlimited di meja cetak atau disimpan lewat QR. Tanpa booth, tanpa antre.",
+    h1Tail: "Mingle",
+    lead: "Photobooth yang mendatangi tamu. Fotografer kami berkeliling di tengah acara, tamu melihat dirinya di layar sebelum difoto, lalu cetakannya tinggal diambil di meja cetak.",
+    story: [
+      "Mingle photobooth adalah photobooth tanpa bilik. Alih-alih menunggu tamu datang ke satu sudut, fotografer membawa kamera portable dan menghampiri tamu di meja makan, di dekat pelaminan, atau saat mereka berkumpul. Tamu tidak perlu meninggalkan kursinya, dan tamu yang biasanya enggan antre, termasuk orang tua dan keluarga sepuh, ikut terfoto.",
+      "Ada dua paket. Mingle Photobooth datang dengan dua crew: satu fotografer keliling dan satu operator di meja cetak. Setiap foto mendapat nomor ambil, jadi tamu tahu cetakan mana miliknya. Mingle File Only cukup satu fotografer tanpa cetakan; tamu menyimpan foto berbingkai lewat QR code.",
+    ],
+    points: [
+      {
+        h: "Tanpa antre, tanpa booth",
+        p: "Tidak ada bilik dan backdrop yang memakan tempat. Latar fotonya adalah dekorasi venue-mu sendiri, jadi cocok untuk venue yang padat atau dekorasi yang tidak ingin terhalang.",
+      },
+      {
+        h: "Tamu melihat dirinya dulu",
+        p: "Kamera dilengkapi layar yang menghadap tamu, lengkap dengan bingkai acara, sehingga tamu tahu posisi dan potongannya sebelum difoto.",
+      },
+      {
+        h: "Cetakan bernomor",
+        p: "Foto dikirim ke meja cetak dan dicetak unlimited selama durasi. Nomor ambil di tiap foto membuat tamu mudah menemukan cetakannya.",
+      },
+      {
+        h: "Satu galeri untuk semua foto",
+        p: "Seluruh foto masuk galeri acara yang sama dan bisa diunduh sekaligus. Tamu juga bisa menyimpan fotonya sendiri lewat QR code.",
+      },
+    ],
+    gallery: null,
+    pkgs: ["mingle", "mingle-file"],
+    faq: [
+      {
+        q: "Berapa harga sewa mingle photobooth?",
+        a: `Mingle Photobooth dengan cetak unlimited mulai ${fmtIDR(fromPrice(pkg("mingle")))} untuk 2 jam. Mingle File Only tanpa cetak mulai ${fmtIDR(fromPrice(pkg("mingle-file")))} untuk 2 jam. Harga tiap durasi ada di tabel di atas. ${TRANSPORT_FREE}.`,
+      },
+      {
+        q: "Apa beda mingle photobooth dengan photobooth biasa?",
+        a: "Photobooth biasa berdiri di satu titik dengan backdrop, dan tamu yang datang ke sana. Mingle photobooth tidak memakai bilik: fotografer yang mendatangi tamu, dan latar fotonya adalah dekorasi venue.",
+      },
+      {
+        q: "Apa yang perlu disiapkan di venue?",
+        a: "Untuk paket dengan cetak, siapkan satu meja dan sumber listrik untuk meja cetak. Mingle File Only tidak butuh meja atau listrik khusus.",
+      },
+      {
+        q: "Format cetaknya apa saja?",
+        a: `Cetak unlimited dalam format 2R photostrip atau 4R. Layout polaroid-style tersedia dengan tambahan ${MINGLE_POLAROID}.`,
       },
     ],
   },

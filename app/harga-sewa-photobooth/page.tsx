@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: "Apakah harga sudah termasuk cetak foto?",
-    a: `Untuk paket yang mencetak, ya: cetak unlimited selama durasi sewa tanpa biaya per lembar, lengkap dengan frame custom, crew, properti, dan softfile. Tiga paket memang tidak menghasilkan cetakan fisik karena bentuknya berbeda: ${TANPA_CETAK.join(", ")}. Ketiganya memberi hasil digital yang diunduh tamu lewat QR code.`,
+    a: `Untuk paket yang mencetak, ya: cetak unlimited selama durasi sewa tanpa biaya per lembar, lengkap dengan frame custom, crew, properti, dan softfile. Beberapa paket memang tidak menghasilkan cetakan fisik karena bentuknya berbeda: ${TANPA_CETAK.join(", ")}. Semuanya memberi hasil digital yang diunduh tamu lewat QR code.`,
   },
   {
     q: "Ada biaya transport tambahan?",

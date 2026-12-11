@@ -41,6 +41,7 @@ import {
   LISTRIK_MAGAZINE,
   PELUNASAN,
   DP_MIN,
+  MINGLE_POLAROID,
   CREW_SENTENCE,
   DURASI_PANJANG_NOTE,
 } from "./facts";
@@ -279,6 +280,64 @@ export const PACKAGES: Pkg[] = [
       },
     ],
   },
+  {
+    id: "mingle",
+    name: "Mingle Photobooth",
+    tag: "Mingle",
+    blurb:
+      "Tanpa booth dan tanpa antre: fotografer keliling menghampiri tamu di meja, di pelaminan, atau di tengah acara, lalu fotonya dicetak unlimited di meja cetak.",
+    tiers: [
+      { label: "2 Jam Unlimited", price: 2300000 },
+      { label: "3 Jam Unlimited", price: 2800000 },
+      { label: "4 Jam Unlimited", price: 3300000 },
+      { label: "5 Jam Unlimited", price: 3800000 },
+      { label: "6 Jam Unlimited", price: 4300000 },
+      { label: "8 Jam Unlimited", price: 5300000 },
+      { label: "1 Jam OTS Extend", price: 600000 },
+    ],
+    includes: [
+      "Dua crew: fotografer keliling dan operator meja cetak",
+      "Kamera portable dengan layar yang memperlihatkan tamu sebelum difoto",
+      "Cetak foto unlimited di meja cetak (2R photostrip atau 4R)",
+      "Nomor ambil di tiap foto supaya tamu mudah menemukan cetakannya",
+      "Desain frame foto custom sesuai acara",
+      "Akses softfile real-time via QR code",
+      "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
+      TRANSPORT_FREE,
+    ],
+    extras: [
+      {
+        title: "Catatan",
+        items: [
+          "Tanpa booth dan backdrop: latar foto adalah dekorasi venue-mu sendiri",
+          `Layout polaroid-style tambah ${MINGLE_POLAROID}`,
+          "Klien menyiapkan 1 meja dan sumber listrik untuk meja cetak",
+        ],
+      },
+    ],
+  },
+  {
+    id: "mingle-file",
+    name: "Mingle File Only",
+    tag: "Mingle",
+    blurb:
+      "Fotografer keliling memotret tamu, lalu tamu menyimpan foto berbingkai lewat QR code. Tanpa cetak, tanpa booth, dan ringan untuk venue yang padat.",
+    tiers: [
+      { label: "2 Jam Unlimited", price: 1600000 },
+      { label: "3 Jam Unlimited", price: 2000000 },
+      { label: "4 Jam Unlimited", price: 2400000 },
+      { label: "5 Jam Unlimited", price: 2900000 },
+      { label: "6 Jam Unlimited", price: 3400000 },
+      { label: "8 Jam Unlimited", price: 4400000 },
+    ],
+    includes: [
+      "Satu fotografer keliling dengan kamera portable",
+      "Foto berbingkai sesuai desain acara, tanpa cetakan fisik",
+      "Softfile via QR code langsung setelah difoto",
+      "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
+      TRANSPORT_FREE,
+    ],
+  },
 ];
 
 /** Standalone experience add-on (priced per piece, not by duration). */
@@ -374,7 +433,7 @@ export const LAYOUTS: Layout[] = [
 ];
 
 export const ADDITIONAL: Tier[] = [
-  { label: "Voucher photobooth 100 pcs", price: 25000 },
+  { label: "Voucher photobooth 100 pcs", price: 35000 },
   { label: "Guest book photo 25 lembar", price: 200000 },
   { label: "Photomagnet 50 cetak", price: 650000 },
   { label: "Break time / 1 jam", price: 150000 },
@@ -460,6 +519,7 @@ export const PRICE_NAV: { id: string; label: string }[] = [
   { id: "spin360", label: "360° Spin" },
   { id: "magazine-plus", label: "Magazine" },
   { id: "photostage", label: "Photo Stage" },
+  { id: "mingle", label: "Mingle" },
   { id: "tambahan", label: "Tambahan" },
   { id: "pilihan", label: "Format" },
   { id: "ketentuan", label: "Ketentuan" },

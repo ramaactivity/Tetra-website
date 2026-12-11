@@ -36,6 +36,9 @@ export const SPIN_KAPASITAS = "2–4 orang (maks. 250 kg)";
 export const AREA_MAGAZINE = "4 × 5 meter";
 export const LISTRIK_MAGAZINE = "±700 watt";
 
+/** Mingle: layout polaroid-style adalah add-on khusus Mingle (DR-078 Tetra Ops). */
+export const MINGLE_POLAROID = "Rp 500.000";
+
 export const DP_MIN = "Rp 500.000";
 export const PELUNASAN =
   "Pelunasan dilakukan paling lambat H-1 sebelum acara";
@@ -75,6 +78,7 @@ export const TANPA_CETAK = [
   "360° Spin Video Booth",
   "Photo Stage Only",
   "Magazine Box Only",
+  "Mingle File Only",
 ] as const;
 
 /**
