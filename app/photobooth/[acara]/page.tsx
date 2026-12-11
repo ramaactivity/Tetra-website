@@ -9,6 +9,7 @@ import { GALLERY } from "@/lib/gallery";
 import { AREAS } from "@/lib/areas";
 import { WaButton } from "@/components/Wa";
 import { BUSINESS_REF } from "@/lib/facts";
+import { PACKAGES, fmtIDR } from "@/lib/pricelist";
 
 // Halaman layanan per jenis acara — SEO untuk query "photobooth wedding",
 // "photobooth ulang tahun", "sewa 360 photobooth", dst. Statis penuh.
@@ -39,6 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const pkgsOf = (ev: { pkgs?: string[] }) =>
+  (ev.pkgs ?? []).map((id) => PACKAGES.find((p) => p.id === id)!);
+
 function jsonLd(ev: NonNullable<ReturnType<typeof getEvent>>) {
   const url = `https://tetraphoto.com/photobooth/${ev.slug}`;
   return [
@@ -51,6 +55,17 @@ function jsonLd(ev: NonNullable<ReturnType<typeof getEvent>>) {
       description: ev.description,
       provider: BUSINESS_REF,
       areaServed: AREAS.filter((a) => !a.parent).map((a) => ({ "@type": "City", name: a.name })),
+      ...(ev.pkgs && {
+        offers: pkgsOf(ev).flatMap((p) =>
+          p.tiers.map((t) => ({
+            "@type": "Offer",
+            name: `${p.name} — ${t.label}`,
+            price: t.price,
+            priceCurrency: "IDR",
+            url,
+          })),
+        ),
+      }),
     },
     {
       "@context": "https://schema.org",
@@ -96,7 +111,7 @@ export default async function EventPage({ params }: Props) {
       <section className="gx-hero">
         <div className="wrap">
           <span className="eyebrow" data-rv>
-            Jenis Acara · {ev.name}
+            {ev.pkgs ? "Layanan" : "Jenis Acara"} · {ev.name}
           </span>
           <h1 className="gx-title" data-rv>
             Sewa Photobooth <span className="it">{ev.h1Tail}</span>.
@@ -105,7 +120,11 @@ export default async function EventPage({ params }: Props) {
             {ev.lead}
           </p>
           <div className="area-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" asal="acara" acara={ev.name} />
+            {ev.pkgs ? (
+              <WaButton label="Cek Jadwal & Harga" asal="layanan" paket={pkgsOf(ev)[0].name} />
+            ) : (
+              <WaButton label="Cek Jadwal & Harga" asal="acara" acara={ev.name} />
+            )}
             <a className="btn" href="/harga-sewa-photobooth">
               Lihat Harga
             </a>
@@ -141,6 +160,37 @@ export default async function EventPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      {ev.pkgs && (
+        <>
+          <Divider />
+          <section className="area-points" id="harga">
+            <div className="wrap">
+              <h2 className="sec-title" data-rv>
+                Harga sewa <span className="it">{ev.name}</span> per durasi.
+              </h2>
+              <div className="ev-harga">
+                {pkgsOf(ev).map((p) => (
+                  <div data-rv key={p.id}>
+                    <h3>{p.name}</h3>
+                    <ul className="pl-tiers">
+                      {p.tiers.map((t) => (
+                        <li className="pl-tier" key={t.label}>
+                          <span className="pl-tier-label">{t.label}</span>
+                          <span className="pl-tier-price">{fmtIDR(t.price)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a className="ev-harga-more" href={`/pricelist#${p.id}`}>
+                      Isi paket &amp; ketentuan
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       <Divider />
 

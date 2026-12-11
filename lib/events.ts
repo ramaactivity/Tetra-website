@@ -5,7 +5,8 @@
 // ganti-nama, dan faktanya konsisten dengan homepage — basis Bogor, transport
 // gratis se-Jabodetabek, setup ±1 jam sebelum acara, butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC } from "./facts";
+import { AREA_CLASSIC, AREA_MAGAZINE, LISTRIK_MAGAZINE, TRANSPORT_FREE } from "./facts";
+import { PACKAGES, fmtIDR, fromPrice } from "./pricelist";
 
 import type { GalleryCategory } from "./gallery";
 
@@ -29,7 +30,13 @@ export interface EventKind {
   /** Kategori galeri yang ditampilkan; kosong berarti tidak ada strip galeri */
   gallery: GalleryCategory | null;
   faq: EventFaq[];
+  /** Halaman produk (bukan jenis acara): id paket di PACKAGES yang tabel harga
+   *  per durasinya ditampilkan + masuk schema Offer. */
+  pkgs?: string[];
 }
+
+const pkg = (id: string) => PACKAGES.find((p) => p.id === id)!;
+const tier = (id: string, label: string) => pkg(id).tiers.find((t) => t.label.startsWith(label))!.price;
 
 export const EVENTS: EventKind[] = [
   {
@@ -263,10 +270,11 @@ export const EVENTS: EventKind[] = [
       },
     ],
     gallery: null,
+    pkgs: ["spin360"],
     faq: [
       {
         q: "Berapa harga sewa 360 photobooth?",
-        a: "Paket 360° Spin Video Booth dimulai dari Rp 2.500.000 untuk dua jam unlimited. Rincian tiap durasi kami kirim lewat WhatsApp.",
+        a: `Paket 360° Spin Video Booth mulai ${fmtIDR(fromPrice(pkg("spin360")))} untuk 2 jam unlimited, sampai ${fmtIDR(tier("spin360", "8 Jam"))} untuk 8 jam. Harga tiap durasi ada di tabel di atas. ${TRANSPORT_FREE}.`,
       },
       {
         q: "Butuh ruang seberapa luas?",
@@ -279,6 +287,61 @@ export const EVENTS: EventKind[] = [
       {
         q: "Apakah tamu tetap dapat cetakan fisik?",
         a: "Paket 360° menghasilkan video, bukan cetakan. Kalau tamu ingin membawa pulang lembaran fisik juga, gabungkan dengan paket Unlimited Photobooth dalam satu acara.",
+      },
+    ],
+  },
+  {
+    slug: "magazine-box",
+    name: "Magazine Box",
+    title: "Sewa Magazine Box Photobooth Bogor & Jabodetabek",
+    description:
+      "Sewa magazine box photobooth di Bogor & Jabodetabek: sampul majalah seukuran manusia untuk foto bergaya editorial. Pilih paket plus photobooth cetak unlimited, atau magazine box saja 8 jam.",
+    h1Tail: "Magazine Box",
+    lead: "Sampul majalah seukuran manusia, lengkap dengan nama dan tanggal acaramu. Tamu tinggal berdiri di dalamnya, dan setiap foto langsung terlihat seperti cover edisi khusus.",
+    story: [
+      "Magazine box adalah bingkai berbentuk sampul majalah yang berdiri di area acara. Tamu masuk ke dalam bingkai, berpose, dan hasilnya foto bergaya editorial yang rapi tanpa perlu properti tambahan. Format ini cocok untuk resepsi, lamaran, sweet seventeen, dan acara kantor yang ingin punya satu spot foto ikonik.",
+      "Ada dua cara memakainya. Paket Magazine Box + Photobooth Classic datang dengan crew, kamera, dan printer, jadi foto dari dalam sampul langsung dicetak unlimited untuk tamu. Paket Magazine Box Only berupa instalasi saja selama 8 jam tanpa crew standby, cocok kalau tamu cukup memotret pakai HP masing-masing.",
+    ],
+    points: [
+      {
+        h: "Spot foto yang langsung dikenali",
+        p: "Bentuk sampul majalah sudah akrab bagi semua umur, jadi tamu tidak perlu diarahkan untuk tahu cara berpose di dalamnya.",
+      },
+      {
+        h: "Nama & tanggal acara di sampul",
+        p: "Judul acara, nama, tanggal, dan barcode kecil di sampul bisa diganti sesuai acaramu. Headline utama majalah tetap seperti desain aslinya.",
+      },
+      {
+        h: "Bisa dengan atau tanpa cetak",
+        p: "Gabungkan dengan photobooth cetak unlimited supaya tamu pulang membawa lembaran fisik, atau ambil instalasinya saja untuk foto dari HP.",
+      },
+      {
+        h: "Dirancang untuk dalam ruangan",
+        p: `Magazine box hanya untuk indoor dan butuh area sekitar ${AREA_MAGAZINE}. Setelah dipasang, posisinya tidak dipindah sampai acara selesai.`,
+      },
+    ],
+    gallery: null,
+    pkgs: ["magazine-plus", "magazine-only"],
+    faq: [
+      {
+        q: "Berapa harga sewa magazine box photobooth?",
+        a: `Magazine Box Only ${fmtIDR(fromPrice(pkg("magazine-only")))} untuk 8 jam. Magazine Box + Photobooth Classic mulai ${fmtIDR(fromPrice(pkg("magazine-plus")))} untuk 3 jam unlimited. Harga tiap durasi ada di tabel di atas.`,
+      },
+      {
+        q: "Apakah sudah termasuk biaya transport?",
+        a: "Belum. Berbeda dengan paket photobooth lain, magazine box tidak termasuk transport gratis. Nominal transportnya kami infokan di awal.",
+      },
+      {
+        q: "Butuh area dan listrik seberapa?",
+        a: `Siapkan area dalam ruangan sekitar ${AREA_MAGAZINE}. Paket dengan photobooth butuh listrik ${LISTRIK_MAGAZINE}; magazine box saja cukup ±100 watt.`,
+      },
+      {
+        q: "Tulisan di sampul bisa diganti apa saja?",
+        a: "Nama, judul acara, tanggal, dan tulisan kecil seperti barcode bisa diganti. Headline utama majalah tetap; kalau ingin diganti juga, ada biaya mulai Rp 350.000. Logo Tetra Photobooth di sampul tidak dapat dihilangkan.",
+      },
+      {
+        q: "Kapan magazine box dipasang?",
+        a: "Untuk paket dengan photobooth, loading dilakukan 3 jam sebelum jam mulai. Untuk magazine box saja, pemasangan H-1 malam atau di hari acara, dan dibongkar paling lambat pukul 23.00.",
       },
     ],
   },

@@ -5158,6 +5158,30 @@ html.reduced .gx-controls {
   line-height: 1.7;
   font-size: 15px;
 }
+/* Tabel harga per durasi di halaman layanan (360°, Magazine Box) */
+.ev-harga {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(26px, 4vh, 40px);
+}
+.ev-harga h3 {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 24px);
+  margin-bottom: 10px;
+}
+.ev-harga .pl-tiers { grid-template-columns: 1fr; }
+.ev-harga .pl-tier-label { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ev-harga .pl-tier-price { font-variant-numeric: tabular-nums; }
+.ev-harga-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--gold2);
+  font-size: 14px;
+}
 .area-faq {
   margin-top: clamp(26px, 4vh, 40px);
   border-top: 1px solid var(--line);
