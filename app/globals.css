@@ -829,13 +829,18 @@ header.solid {
 .amb-off *::after {
   animation-play-state: paused !important;
 }
+.hero .eyebrow .he-price {
+  display: block;
+  margin-top: 8px;
+  color: var(--gold2);
+}
 .hero .eyebrow {
   font-size: clamp(11px, 1.4vh, 13px);
   letter-spacing: 0.42em;
   opacity: 0;
   transform: translateY(18px);
 }
-.hero h1 {
+.hero .hero-title {
   font-family: var(--disp);
   font-weight: 400;
   /* same scale as the Manifesto statement (.manifesto p) */
@@ -844,14 +849,14 @@ header.solid {
   letter-spacing: -0.014em;
   margin: 0;
 }
-.hero h1 .w {
+.hero .hero-title .w {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
   padding: 0.05em 0.1em 0.22em;
   margin: -0.05em -0.1em -0.22em;
 }
-.hero h1 .wi {
+.hero .hero-title .wi {
   display: inline-block;
   transform: translateY(130%);
 }
@@ -2885,6 +2890,41 @@ html.js:not(.reduced) .why-deck .rcard:nth-child(6) {
   font-family: var(--disp);
   letter-spacing: 0;
 }
+.tcard {
+  margin: 0;
+}
+.tcard .q {
+  margin: 0;
+}
+/* rating summary — links to the Google profile so the number can be checked */
+.trate {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 3vh;
+  color: inherit;
+  text-decoration: none;
+}
+.trate-num {
+  font-family: var(--disp);
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  color: var(--gold);
+}
+.trate-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.trate-meta .stars {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.trate:hover u {
+  color: var(--gold);
+}
 
 /* faq */
 .faq {
@@ -4029,6 +4069,29 @@ header nav a.lnk:hover .roll span {
 .pl-extend b {
   font-family: var(--disp);
   font-weight: 400;
+  color: var(--gold2);
+}
+
+/* compact offer (public price page): smaller price inside a 3-column list */
+.pl-offer--compact {
+  margin-top: 18px;
+  gap: 14px;
+}
+.pl-offer--compact .pl-price-num {
+  font-size: clamp(32px, 3vw, 40px);
+}
+.pl-offer--compact .pl-pkg-cta {
+  align-self: flex-start;
+}
+.harga-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  border: 1px solid rgba(200, 169, 106, 0.5);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--gold2);
 }
 

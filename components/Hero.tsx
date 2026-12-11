@@ -1,6 +1,7 @@
 import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
+import { hargaMulai } from "@/lib/pricelist";
 import PrintStack from "./hero/PrintStack";
 
 export default function Hero() {
@@ -12,10 +13,13 @@ export default function Hero() {
       </div>
       <div className="wrap">
         <div className="hero-copy">
-          <h2 className="eyebrow" id="he">
-            Sewa Photobooth Premium · Bogor &amp; Jabodetabek
-          </h2>
-          <h1 id="h1">
+          {/* H1 = baris kata kunci + harga (yang dibaca Google & AI); kalimat puitis di
+              bawahnya tetap judul visual, tapi berupa <p> (keputusan Rama 11 Des 2026). */}
+          <h1 className="eyebrow" id="he">
+            Sewa Photobooth Bogor &amp; Jabodetabek{" "}
+            <span className="he-price">Mulai {hargaMulai()}</span>
+          </h1>
+          <p className="hero-title" id="h1">
             {/* br-m forces the same 3-line break on mobile as desktop wraps to
                 naturally; hidden on desktop so the desktop layout is unchanged. */}
             Sesuatu untuk{" "}
@@ -25,7 +29,7 @@ export default function Hero() {
             <span className="nbk">
               untuk <span className="it">dikenang</span>.
             </span>
-          </h1>
+          </p>
           <p className="sub" id="hs">
             Photobooth yang mengubah experience acaramu menjadi souvenir cetak
             instan. Memori nyata yang beneran disimpan para tamu.

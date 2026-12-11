@@ -464,3 +464,11 @@ export const PRICE_NAV: { id: string; label: string }[] = [
   { id: "pilihan", label: "Format" },
   { id: "ketentuan", label: "Ketentuan" },
 ];
+
+/** Harga mulai paket photobooth utama (Unlimited Photobooth, tier terpendek),
+ *  ditulis singkat untuk judul & H1 beranda: "Rp2 juta". Diturunkan dari
+ *  PACKAGES supaya judul ikut berubah saat harga berubah. */
+export const hargaMulai = (): string => {
+  const n = fromPrice(PACKAGES.find((p) => p.id === "unlimited")!);
+  return `Rp${String(n / 1_000_000).replace(".", ",")} juta`;
+};

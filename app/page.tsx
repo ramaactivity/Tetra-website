@@ -10,6 +10,7 @@ import FormatScrolly from "@/components/FormatScrolly";
 import Package from "@/components/Package";
 import Process from "@/components/Process";
 import Faq from "@/components/Faq";
+import Testimonials from "@/components/Testimonials";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
 
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
 
 // Story arc: Hook → bukti cepat → lihat hasil → kenapa beda → bentuknya →
 // apa yang didapat → semudah ini → objeksi → aksi.
-// Testimoni dicabut 4 Des 2026: kutipannya placeholder (salah satunya memakai
-// nama klien asli). Pasang lagi hanya dengan ulasan asli (mis. dari GBP).
+// Testimoni placeholder dicabut 4 Des 2026; sejak 11 Des diganti ulasan Google
+// asli (lib/reviews.ts), tepat setelah Paket + Cara Kerja.
 export default function Home() {
   return (
     <>
@@ -49,6 +50,7 @@ export default function Home() {
 
       <Package />
       <Process />
+      <Testimonials />
 
       <Divider />
 

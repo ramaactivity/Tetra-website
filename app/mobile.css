@@ -25,7 +25,7 @@ picture.rsp {
    hidden by default so DESKTOP keeps its original 4-line layout untouched; the
    mobile layer below reveals them (and hides the desktop breaks) for 7 lines. */
 .manifesto br.br-m,
-.hero h1 br.br-m {
+.hero .hero-title br.br-m {
   display: none;
 }
 
@@ -206,11 +206,11 @@ picture.rsp {
     font-size: 10.5px;
     letter-spacing: 0.34em;
   }
-  .hero h1 {
+  .hero .hero-title {
     font-size: clamp(27px, 7.8vw, 38px);
     line-height: 1.14;
   }
-  .hero h1 br.br-m {
+  .hero .hero-title br.br-m {
     display: inline;
   }
   .hero .sub {
@@ -1178,24 +1178,6 @@ footer details.col > summary::-webkit-details-marker {
   }
 }
 
-/* Harga ringkas (HP): daftar harga berbaris, nama paket kiri, harga kanan */
-@media (max-width: 768px) {
-  .harga-list h3 {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .harga-list .harga-sep {
-    display: none;
-  }
-  .harga-list .harga-rp {
-    font-family: var(--sans);
-    font-size: 15px;
-    font-variant-numeric: tabular-nums;
-    color: var(--gold2);
-  }
-}
-
 /* Pricelist (HP): baris chip = tab; hanya kelompok paket yang dipilih yang tampil (PriceNav.tsx) */
 @media (max-width: 768px) {
   .pl-off {
@@ -1311,3 +1293,33 @@ footer details.col > summary::-webkit-details-marker {
     opacity: 0.7;
   }
 }
+
+/* Ulasan Google (HP): kartu geser seperti Format & Kenapa Tetra, bukan tumpukan 3 kartu */
+@media (max-width: 768px) {
+  .tgrid {
+    display: flex;
+    gap: 12px;
+    margin: 24px -24px 0;
+    padding: 0 24px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 24px;
+    scrollbar-width: none;
+  }
+  .tgrid::-webkit-scrollbar {
+    display: none;
+  }
+  .tgrid .tcard {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  .trate {
+    min-height: 44px;
+    margin-top: 18px;
+  }
+  .trate-num {
+    font-size: 44px;
+  }
+}
+

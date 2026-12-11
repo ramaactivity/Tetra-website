@@ -11,7 +11,17 @@ import Collapsible from "./Collapsible";
 // CTA carries the chosen duration into the chat.
 const isExtend = (t: Tier) => /extend/i.test(t.label);
 
-export default function PkgOffer({ pkg }: { pkg: Pkg }) {
+// `compact` (halaman harga publik): hanya durasi → harga → tombol WA, tanpa daftar
+// fasilitas & ketentuan yang panjang. `asal` = label klik WA di Tetra Ops.
+export default function PkgOffer({
+  pkg,
+  compact = false,
+  asal = "pricelist-paket",
+}: {
+  pkg: Pkg;
+  compact?: boolean;
+  asal?: string;
+}) {
   const durations = pkg.tiers.filter((t) => !isExtend(t));
   const extend = pkg.tiers.find(isExtend);
   const [sel, setSel] = useState(0);
@@ -21,7 +31,7 @@ export default function PkgOffer({ pkg }: { pkg: Pkg }) {
   const short = (label: string) => label.replace(/\s+unlimited\s*$/i, "");
 
   return (
-    <div className="pl-offer" data-rv>
+    <div className={`pl-offer${compact ? " pl-offer--compact" : ""}`} data-rv>
       {durations.length > 1 && (
         <div className="pl-durs-block">
           <span className="pl-offer-label" id={`${pkg.id}-durasi`}>
@@ -57,9 +67,9 @@ export default function PkgOffer({ pkg }: { pkg: Pkg }) {
         </p>
       )}
 
-      <FeatsDisclosure items={pkg.includes} />
+      {!compact && <FeatsDisclosure items={pkg.includes} />}
 
-      {pkg.extras && pkg.extras.length > 0 && (
+      {!compact && pkg.extras && pkg.extras.length > 0 && (
         <div className="pl-extras">
           {pkg.extras.map((e) => (
             <Collapsible key={e.title} title={e.title} items={e.items} />
@@ -69,7 +79,7 @@ export default function PkgOffer({ pkg }: { pkg: Pkg }) {
 
       <WaButton
         label="Booking paket ini"
-        asal="pricelist-paket"
+        asal={asal}
         className="btn fill pl-pkg-cta"
         paket={`${pkg.name} - ${short(tier.label)}`}
       />

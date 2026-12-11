@@ -7,6 +7,8 @@ import { AREAS } from "@/lib/areas";
 const CITIES = AREAS.filter((a) => !a.parent);
 import { PACKAGES, fromPrice, fmtIDR } from "@/lib/pricelist";
 import { WaButton } from "@/components/Wa";
+import PkgOffer from "@/components/pricelist/PkgOffer";
+import Testimonials from "@/components/Testimonials";
 import {
   BUSINESS_REF,
   TRANSPORT_SENTENCE,
@@ -24,7 +26,8 @@ import {
 
 // Halaman harga publik — menjawab query "harga sewa photobooth" yang tidak
 // bisa ditangkap /pricelist (noindex, dibagikan privat via WhatsApp).
-// Hanya harga terendah per paket yang ditampilkan; rincian tier tetap privat.
+// Sejak 11 Des 2026 (keputusan Rama) tiap paket punya pilihan durasi → harga,
+// memakai komponen yang sama dengan /pricelist (varian ringkas).
 // Angka diturunkan dari PACKAGES supaya tidak pernah beda dengan pricelist.
 
 const TITLE = "Harga Sewa Photobooth Bogor & Jabodetabek 2026";
@@ -190,26 +193,23 @@ export default function HargaPage() {
             Harga sewa photobooth per <span className="it">paket</span>.
           </h2>
           <p className="lead area-p" data-rv>
-            Angka di bawah adalah harga terendah tiap paket, yaitu durasi paling singkat.
-            Keseluruhan tarif kami berkisar {fmtIDR(LOW)} sampai {fmtIDR(HIGH)},
-            tergantung paket dan durasi. Rincian tiap durasi dan layanan tambahan
-            kami kirim langsung lewat WhatsApp.
+            Pilih durasi di tiap paket untuk melihat harganya. Keseluruhan tarif kami
+            berkisar {fmtIDR(LOW)} sampai {fmtIDR(HIGH)}, tergantung paket dan durasi.
+            Layanan tambahan dan backdrop luxury kami rinci lewat WhatsApp.
           </p>
           <div className="area-grid harga-list">
             {PACKAGES.map((p) => (
               <div className="area-point" data-rv key={p.id}>
-                {/* HP: nama kiri, harga kanan (daftar harga yang bisa dipindai); desktop tetap satu baris teks */}
-                <h3>
-                  <span>{p.name}</span>
-                  <span className="harga-sep"> — </span>
-                  <span className="harga-rp">mulai {fmtIDR(fromPrice(p))}</span>
-                </h3>
+                {p.id === "unlimited" && <span className="harga-badge">Rekomendasi kami</span>}
+                <h3>{p.name}</h3>
                 <p>{p.blurb}</p>
+                <PkgOffer pkg={p} compact asal="harga-paket" />
               </div>
             ))}
           </div>
         </div>
       </section>
+      <Testimonials />
 
       <Divider />
 

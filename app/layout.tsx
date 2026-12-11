@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { hargaMulai } from "@/lib/pricelist";
 import { Marcellus, Outfit } from "next/font/google";
 import "./globals.css";
 import "./mobile.css";
@@ -25,13 +26,13 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const SITE_DESCRIPTION =
-  "Sewa photobooth premium di Bogor & Jabodetabek. Cetak instan unlimited, frame custom gratis, softfile realtime via QR. Untuk wedding, ulang tahun & corporate event.";
+const SITE_DESCRIPTION = `Sewa photobooth di Bogor & Jabodetabek mulai ${hargaMulai()} (2 jam unlimited). Cetak instan, frame custom gratis, softfile via QR untuk wedding, ulang tahun & corporate.`;
+const SITE_TITLE = `Sewa Photobooth Bogor & Jabodetabek Mulai ${hargaMulai().replace("juta", "Juta")} — Tetra Photobooth`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tetraphoto.com"),
   title: {
-    default: "Sewa Photobooth Bogor & Jabodetabek — Tetra Photobooth",
+    default: SITE_TITLE,
     template: "%s — Tetra Photobooth",
   },
   description: SITE_DESCRIPTION,
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "/",
     siteName: "Tetra Photobooth",
-    title: "Sewa Photobooth Bogor & Jabodetabek — Tetra Photobooth",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
