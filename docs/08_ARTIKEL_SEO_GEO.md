@@ -60,9 +60,20 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 4 Des 2026 | photobooth-untuk-natal | photobooth untuk natal |
 | Sel 8 Des 2026 | ukuran-area-photobooth | ukuran area photobooth |
 | Jum 11 Des 2026 | photobooth-untuk-perpisahan-sekolah | photobooth untuk perpisahan |
+| Jum 11 Des 2026 | photobooth-murah-bogor | photobooth murah bogor |
+| Jum 11 Des 2026 | photobooth-wedding-bogor | photobooth wedding bogor |
+| Jum 11 Des 2026 | photobox-bogor | photobox bogor |
+| Jum 11 Des 2026 | vendor-photobooth-bogor | vendor photobooth bogor |
+| Jum 11 Des 2026 | photobooth-gratis-bogor | photobooth gratis bogor |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
+
+Seri lokal Bogor (11 Des 2026) menyasar keyword halaman-1 yang dikuasai halaman harga, listicle photobox,
+dan konten sosmed kompetitor (riset SERP 11 Des di Chrome). Sampulnya foto cetakan asli dari acara Bogor,
+diambil lewat API Tetra Ops (`WEBSITE_TOKEN`, baca saja) → `/api/studio-konten/acara` lalu `/foto?kode=`;
+URL presigned 1 hari, jadi file disalin ke `public/images/a-*` (jpg/webp/avif + `-sm`). Hati-hati: sebagian
+`strip` adalah layout cetak 4R yang diputar 90° (dua salinan per kertas) — putar balik & potong sebelum dipakai.
 
 ## Menambah artikel
 
