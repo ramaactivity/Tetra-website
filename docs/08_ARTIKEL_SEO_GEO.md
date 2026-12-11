@@ -65,6 +65,15 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | photobox-bogor | photobox bogor |
 | Jum 11 Des 2026 | vendor-photobooth-bogor | vendor photobooth bogor |
 | Jum 11 Des 2026 | photobooth-gratis-bogor | photobooth gratis bogor |
+| Jum 11 Des 2026 | photobooth-gathering-sentul | photobooth gathering sentul |
+| Jum 11 Des 2026 | outing-kantor-sentul | outing kantor sentul |
+| Jum 11 Des 2026 | acara-natal-kantor | acara natal kantor |
+| Jum 11 Des 2026 | acara-tahun-baru-kantor | acara tahun baru kantor |
+| Jum 11 Des 2026 | bukber-kantor | bukber kantor |
+| Jum 11 Des 2026 | halal-bihalal-kantor | halal bihalal kantor |
+| Jum 11 Des 2026 | photobooth-lebaran | photobooth lebaran |
+| Jum 11 Des 2026 | mingle-photobooth | mingle photobooth |
+| Jum 11 Des 2026 | mingle-photobooth-vs-photobooth | mingle photobooth vs photobooth |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
@@ -74,6 +83,8 @@ dan konten sosmed kompetitor (riset SERP 11 Des di Chrome). Sampulnya foto cetak
 diambil lewat API Tetra Ops (`WEBSITE_TOKEN`, baca saja) → `/api/studio-konten/acara` lalu `/foto?kode=`;
 URL presigned 1 hari, jadi file disalin ke `public/images/a-*` (jpg/webp/avif + `-sm`). Hati-hati: sebagian
 `strip` adalah layout cetak 4R yang diputar 90° (dua salinan per kertas) — putar balik & potong sebelum dipakai.
+
+**Seri musiman & Mingle (11 Des 2026).** Sembilan artikel evergreen (tanpa tahun, tanpa "bulan ini") untuk klaster Sentul, Natal/tahun baru kantor, Ramadan–Lebaran, dan Mingle. Musim Ramadan/Syawal ditulis "bergeser ±11 hari tiap tahun Masehi" supaya aman dibaca kapan pun. Angka asli dari Ops (sesi, jam tersibuk, cetakan per sesi) disebut per jenis acara + kota, tanpa nama klien. Sampul: strip asli rombongan tamu muda (bukan foto sendirian, bukan wajah pengantin tanpa izin). Pengantin Sa'adah & Muhammed (Al-Mansuriah Hall) **tidak mengizinkan wajah mereka dipakai**; tamunya boleh.
 
 ## Menambah artikel
 

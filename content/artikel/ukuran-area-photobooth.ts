@@ -10,8 +10,8 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "ukuran area photobooth",
   terbit: "2026-12-08",
-  sampul: "/images/a-backdrop.jpg",
-  sampulAlt: "Pasangan pengantin berbusana merah marun berfoto di depan backdrop tirai krem dan rangkaian bunga",
+  sampul: "/images/a-area-booth.jpg",
+  sampulAlt: "Cetakan photostrip photobooth pernikahan: empat tamu muda berkebaya berpose ceria di depan backdrop tirai ungu dengan rangkaian bunga di kedua sisi",
   terkait: ["/harga-sewa-photobooth", "/photobooth/360-spin-booth", "/photobooth/wedding"],
   isi: `Salah satu pertanyaan yang paling sering datang dari panitia dan pengelola gedung adalah photobooth itu ukuran berapa. Jawabannya berbeda untuk tiap jenis booth, dan perbedaannya cukup besar: area magazine box jauh lebih luas daripada photobooth classic. Artikel ini merangkum kebutuhan ruang, listrik, dan perlengkapan untuk setiap paket, supaya kamu bisa mengecek denahnya sebelum booking.
 
