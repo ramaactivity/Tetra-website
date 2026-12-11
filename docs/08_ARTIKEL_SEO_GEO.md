@@ -74,6 +74,16 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | photobooth-lebaran | photobooth lebaran |
 | Jum 11 Des 2026 | mingle-photobooth | mingle photobooth |
 | Jum 11 Des 2026 | mingle-photobooth-vs-photobooth | mingle photobooth vs photobooth |
+| Jum 11 Des 2026 | harga-photobooth-wedding | harga photobooth wedding |
+| Jum 11 Des 2026 | photobooth-wisuda | photobooth wisuda |
+| Jum 11 Des 2026 | photobooth-acara-kantor | photobooth acara kantor (hub) |
+| Jum 11 Des 2026 | photobooth-ulang-tahun-anak | photobooth ulang tahun anak |
+| Jum 11 Des 2026 | photobooth-sweet-seventeen | photobooth sweet seventeen |
+| Jum 11 Des 2026 | sewa-360-video-booth | sewa 360 video booth |
+| Jum 11 Des 2026 | magazine-box-photobooth | magazine box photobooth |
+| Jum 11 Des 2026 | ukuran-frame-photobooth | ukuran frame photobooth |
+| Jum 11 Des 2026 | photobooth-unlimited | photobooth unlimited |
+| Jum 11 Des 2026 | photobooth-lamaran | photobooth lamaran |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.

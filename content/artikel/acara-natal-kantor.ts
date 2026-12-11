@@ -54,7 +54,7 @@ Photobooth paling ramai setelah ibadah selesai dan selama makan malam. Di peraya
 Dari pola itu, ada dua hal yang bisa langsung dipakai panitia:
 
 - **Durasi sewa harus menutup jam makan.** Untuk acara malam seperti contoh rundown di atas, tiga jam sudah cukup.
-- **Jeda booth saat ibadah.** Crew kami bisa menghentikan sesi sementara supaya ruangan tetap khidmat, lalu membukanya lagi setelah renungan selesai.
+- **Jeda booth saat ibadah.** Sesi bisa dihentikan sementara supaya ruangan tetap khidmat, lalu dibuka lagi setelah renungan selesai. Jeda ini masuk ke durasi sewa. Kalau tidak ingin jam sewa terpotong, ambil tambahan break time Rp 150.000 per jam dan informasikan sebelum hari H.
 
 Ide frame, warna backdrop, dan isi properti untuk tema Natal dibahas lengkap di artikel [photobooth untuk Natal](/artikel/photobooth-untuk-natal).
 
@@ -100,7 +100,7 @@ Penjelasan layanan untuk acara perusahaan ada di halaman [photobooth corporate e
     },
     {
       q: "Apakah photobooth bisa dijeda saat ibadah?",
-      a: "Bisa. Crew kami menghentikan sesi sementara supaya ruangan tetap khidmat, lalu membukanya lagi setelah ibadah selesai.",
+      a: "Bisa. Sesi dihentikan sementara supaya ruangan tetap khidmat, lalu dibuka lagi setelah ibadah selesai. Supaya jam sewa tidak terpotong, ambil tambahan break time Rp 150.000 per jam.",
     },
     {
       q: "Berapa biaya photobooth untuk Natal kantor?",

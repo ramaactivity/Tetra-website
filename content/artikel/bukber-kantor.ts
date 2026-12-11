@@ -65,7 +65,7 @@ Apa pun venuenya, pastikan tiga hal: tempat shalat yang cukup untuk peserta, tak
 
 Photobooth di acara bukber punya dua jam ramai. Yang pertama sebelum maghrib, ketika peserta yang datang awal menunggu berbuka. Yang kedua dan biasanya paling padat adalah setelah shalat maghrib, saat makan dan ramah tamah. Di acara perusahaan yang kami layani, jam tersibuk sering jatuh antara pukul 18.00 dan 19.00, dan satu jam itu bisa menampung sepertiga sampai lebih dari separuh seluruh sesi.
 
-Dari pola itu, durasi tiga jam paling masuk akal untuk bukber. Sesi bisa dijeda saat adzan dan shalat maghrib sesuai rundown yang kamu kirim, lalu dibuka lagi setelah peserta selesai shalat.
+Dari pola itu, durasi tiga jam paling masuk akal untuk bukber. Sesi bisa dijeda saat adzan dan shalat maghrib sesuai rundown yang kamu kirim, lalu dibuka lagi setelah peserta selesai shalat. Jeda ini masuk ke durasi sewa. Kalau jedanya panjang, misalnya shalat maghrib digabung tausiyah, ambil tambahan break time Rp 150.000 per jam supaya jam sewa tidak terpotong, dan informasikan sebelum hari H.
 
 | Paket | Durasi | Harga |
 |---|---|---|

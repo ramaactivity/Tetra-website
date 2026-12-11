@@ -18,6 +18,16 @@ import halalBihalalKantor from "./halal-bihalal-kantor.ts";
 import photoboothLebaran from "./photobooth-lebaran.ts";
 import minglePhotobooth from "./mingle-photobooth.ts";
 import minglePhotoboothVsPhotobooth from "./mingle-photobooth-vs-photobooth.ts";
+import hargaPhotoboothWedding from "./harga-photobooth-wedding.ts";
+import photoboothWisuda from "./photobooth-wisuda.ts";
+import photoboothAcaraKantor from "./photobooth-acara-kantor.ts";
+import photoboothUlangTahunAnak from "./photobooth-ulang-tahun-anak.ts";
+import photoboothSweetSeventeen from "./photobooth-sweet-seventeen.ts";
+import sewa360VideoBooth from "./sewa-360-video-booth.ts";
+import magazineBoxPhotobooth from "./magazine-box-photobooth.ts";
+import ukuranFramePhotobooth from "./ukuran-frame-photobooth.ts";
+import photoboothUnlimited from "./photobooth-unlimited.ts";
+import photoboothLamaran from "./photobooth-lamaran.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -41,4 +51,14 @@ export const semuaArtikel: Artikel[] = [
   photoboothLebaran,
   minglePhotobooth,
   minglePhotoboothVsPhotobooth,
+  hargaPhotoboothWedding,
+  photoboothWisuda,
+  photoboothAcaraKantor,
+  photoboothUlangTahunAnak,
+  photoboothSweetSeventeen,
+  sewa360VideoBooth,
+  magazineBoxPhotobooth,
+  ukuranFramePhotobooth,
+  photoboothUnlimited,
+  photoboothLamaran,
 ];
