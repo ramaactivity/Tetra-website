@@ -7,9 +7,11 @@ import { IgIcon, TiktokIcon } from "./SocialIcons";
 import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
 
 // Two marquee rows (top scrolls right→left, bottom left→right). Each row uses
-// the full set (row B reversed so the rows differ); items are repeated inside
-// each group so a group is always wider than the viewport → the rows never run
-// out and leave empty space.
+// the full set (row B reversed so the rows differ). One group of ~26 photos is
+// ~5,000px wide — already wider than any screen — so each group holds the set
+// once; the second (aria-hidden) group is what makes the loop seamless.
+// (Until 11 Dec 2026 the set was doubled inside each group too: 208 <img> on the
+// homepage instead of 104, for no visible difference.)
 const ROW_A = GALLERY;
 const ROW_B = [...GALLERY].reverse();
 
@@ -18,16 +20,14 @@ export default function Gallery() {
   const { openAt, portal } = useLightbox(GALLERY);
 
   const renderRow = (items: typeof GALLERY, reverse: boolean) => {
-    // Repeat the set inside each group so one group spans well past the viewport.
-    const groupItems = [...items, ...items];
     return (
       <div className={`gmarq${reverse ? " rev" : ""}`}>
         <div className="gmarq-track">
           {[0, 1].map((dup) => (
             <div className="gmarq-group" key={dup} aria-hidden={dup === 1 || undefined}>
-              {groupItems.map((g, k) => (
+              {items.map((g, k) => (
                 <button
-                  className={k < items.length ? "gitem" : "gitem dup"}
+                  className="gitem"
                   key={`${dup}-${k}`}
                   type="button"
                   tabIndex={dup === 1 ? -1 : 0}

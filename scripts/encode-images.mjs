@@ -21,9 +21,11 @@ for (const f of files) {
   const src = join(dir, f);
   const base = f.replace(/\.jpg$/i, "");
   jpg += statSync(src).size;
-  // q82 WebP / q62 AVIF — visually lossless for these photos at these sizes.
-  await sharp(src).webp({ quality: 82, effort: 5 }).toFile(join(dir, base + ".webp"));
-  await sharp(src).avif({ quality: 62, effort: 4 }).toFile(join(dir, base + ".avif"));
+  // q76 WebP / q50 AVIF (effort 6). Side-by-side at 2x zoom (11 Dec 2026) showed
+  // q50 indistinguishable from the old q62 while ~35-55% smaller; q42 started to
+  // soften faces. Sources are already-lossy JPGs, so higher q only keeps artefacts.
+  await sharp(src).webp({ quality: 76, effort: 5 }).toFile(join(dir, base + ".webp"));
+  await sharp(src).avif({ quality: 50, effort: 6 }).toFile(join(dir, base + ".avif"));
   webp += statSync(join(dir, base + ".webp")).size;
   avif += statSync(join(dir, base + ".avif")).size;
 }

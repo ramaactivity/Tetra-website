@@ -9,7 +9,6 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { gsap } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { PicThumb } from "@/components/Pic";
 
@@ -28,6 +27,16 @@ const isReduced = () =>
   typeof document !== "undefined" &&
   document.documentElement.classList.contains("reduced");
 
+// GSAP (~44 KB gz) is loaded lazily and only off phones: html.reduced never
+// animates here, so phones show/hide photos with plain styles instead. `still()`
+// also covers a desktop click that lands before the chunk arrives.
+let G: typeof import("gsap").gsap | null = null;
+const loadGsap = () =>
+  import("@/lib/gsap").then((m) => {
+    G = m.gsap;
+  });
+const still = () => isReduced() || !G;
+
 const pad2 = (n: number) => `0${n}`.slice(-2);
 
 export function useLightbox(items: LightboxItem[], opts: Options = {}) {
@@ -42,6 +51,7 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
+    if (!isReduced()) loadGsap();
   }, []);
 
   const viewerRef = useRef<HTMLDivElement>(null);
@@ -89,10 +99,10 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
       back.alt = list[target].title || "";
       back.classList.remove("zoomed");
       back.style.transformOrigin = "center center";
-      gsap.set(back, { x: d * dist, opacity: 0, scale: 0.96, zIndex: 3 });
-      gsap.set(front, { zIndex: 2 });
-      gsap.to(front, { x: -d * dist * 0.6, opacity: 0, scale: 0.97, duration: 0.62, ease: "power3.inOut" });
-      gsap.to(back, {
+      G!.set(back, { x: d * dist, opacity: 0, scale: 0.96, zIndex: 3 });
+      G!.set(front, { zIndex: 2 });
+      G!.to(front, { x: -d * dist * 0.6, opacity: 0, scale: 0.97, duration: 0.62, ease: "power3.inOut" });
+      G!.to(back, {
         x: 0,
         opacity: 1,
         scale: 1,
@@ -123,15 +133,19 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
         a.src = list[i].src;
         a.alt = list[i].title || "";
       }
-      if (b) gsap.set(b, { opacity: 0 });
-      if (isReduced()) {
-        if (a) gsap.set(a, { opacity: 1, scale: 1, x: 0, y: 0 });
+      if (b) b.style.opacity = "0";
+      if (still()) {
+        if (a) {
+          a.style.opacity = "1";
+          a.style.transform = "none";
+        }
+        if (viewerRef.current) viewerRef.current.style.opacity = "1";
         return;
       }
       requestAnimationFrame(() => {
-        if (viewerRef.current) gsap.to(viewerRef.current, { opacity: 1, duration: 0.5 });
+        if (viewerRef.current) G!.to(viewerRef.current, { opacity: 1, duration: 0.5 });
         if (a)
-          gsap.fromTo(
+          G!.fromTo(
             a,
             { scale: 0.86, opacity: 0, y: 26, x: 0 },
             { scale: 1, opacity: 1, y: 0, x: 0, duration: 0.85, ease: "expo.out" }
@@ -146,13 +160,14 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
     getLenis()?.start();
     document.body.style.overflow = "";
     document.body.classList.remove("lb-open");
-    if (isReduced() || !viewerRef.current) {
+    if (still() || !viewerRef.current) {
+      if (viewerRef.current) viewerRef.current.style.opacity = "";
       setOpenIdx(null);
       return;
     }
     const v = activeImg();
-    if (v) gsap.to(v, { scale: 0.9, opacity: 0, duration: 0.45, ease: "power2.in" });
-    gsap.to(viewerRef.current, { opacity: 0, duration: 0.45, onComplete: () => setOpenIdx(null) });
+    if (v) G!.to(v, { scale: 0.9, opacity: 0, duration: 0.45, ease: "power2.in" });
+    G!.to(viewerRef.current, { opacity: 0, duration: 0.45, onComplete: () => setOpenIdx(null) });
   }, [resetZoom, activeImg]);
 
   const go = useCallback(
@@ -163,7 +178,7 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
         const len = itemsRef.current.length;
         const ni = (i + d + len) % len;
         resetZoom();
-        if (isReduced()) return ni;
+        if (still()) return ni;
         animateSlide(ni, d);
         return ni;
       });
@@ -178,7 +193,7 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
         if (i === null || i === target) return i;
         const d = target > i ? 1 : -1;
         resetZoom();
-        if (isReduced()) return target;
+        if (still()) return target;
         animateSlide(target, d);
         return target;
       });
@@ -187,17 +202,17 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
   );
 
   const toggleZoom = () => {
-    if (isReduced()) return;
+    if (still()) return;
     const v = activeImg();
     if (!v) return;
     zoomed.current = !zoomed.current;
     if (zoomed.current) {
       v.classList.add("zoomed");
-      gsap.to(v, { scale: 1.9, duration: 0.55, ease: "expo.out" });
+      G!.to(v, { scale: 1.9, duration: 0.55, ease: "expo.out" });
     } else {
       v.classList.remove("zoomed");
       v.style.transformOrigin = "center center";
-      gsap.to(v, { scale: 1, duration: 0.45, ease: "power3.out" });
+      G!.to(v, { scale: 1, duration: 0.45, ease: "power3.out" });
     }
   };
 

@@ -9,8 +9,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { GALLERY, galleryAlt, type GalleryItem } from "@/lib/gallery";
+import { GALLERY, galleryAlt, type GalleryCategory, type GalleryItem } from "@/lib/gallery";
 import { useLightbox } from "@/components/lightbox/useLightbox";
 import Pic from "@/components/Pic";
 
@@ -48,6 +47,15 @@ const TAPE_PHRASES = [
   "Kenangan Yang Abadi",
   "Tetra",
   "Setiap Cerita Berharga",
+];
+
+// Phone grid filter (≤768px). Corporate also holds activations & festivals.
+const CATS: { key: GalleryCategory | "all"; label: string }[] = [
+  { key: "all", label: "Semua" },
+  { key: "wed", label: "Wedding" },
+  { key: "corp", label: "Corporate" },
+  { key: "bday", label: "Ulang Tahun" },
+  { key: "grad", label: "Wisuda" },
 ];
 
 type Entry = { kind: "photo"; item: GalleryItem } | { kind: "text"; tile: TextTile };
@@ -129,6 +137,11 @@ export default function GaleriBoard() {
 
   useEffect(() => {
     if (isReduced()) return;
+    // GSAP loads lazily: phones (html.reduced) get the static grid and never fetch it.
+    let dead = false;
+    let teardown: (() => void) | undefined;
+    import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
+    if (dead) return;
     const tracks = trackRefs.current.slice(0, laneEntries.length).filter(Boolean) as HTMLDivElement[];
     const stream = streamRef.current;
     const sticky = stickyRef.current;
@@ -200,11 +213,17 @@ export default function GaleriBoard() {
     gsap.ticker.add(tick);
     ScrollTrigger.refresh();
 
-    return () => {
+    teardown = () => {
       gsap.ticker.remove(tick);
       ro.disconnect();
       io.disconnect();
       st?.kill();
+    };
+    });
+
+    return () => {
+      dead = true;
+      teardown?.();
     };
   }, [laneEntries]);
 
@@ -238,18 +257,23 @@ export default function GaleriBoard() {
     leaveTimer.current = setTimeout(() => (hovering.current = false), 70);
   };
 
+  // Phone grid filter. The lightbox follows the filtered set, so swiping stays inside
+  // the chosen category (like an album). Desktop never filters → shown === GALLERY.
+  const [cat, setCat] = useState<GalleryCategory | "all">("all");
+  const shown = useMemo(() => (cat === "all" ? GALLERY : GALLERY.filter((g) => g.cat === cat)), [cat]);
+
   /* ---- lightbox (detail view, photos only) — shared hook ---- */
-  const { openAt, portal } = useLightbox(GALLERY, {
+  const { openAt, portal } = useLightbox(shown, {
     // don't leave the stream stuck "slowed" after opening a photo
     onOpen: () => {
       hovering.current = false;
     },
   });
 
-  // Stream order differs from GALLERY order, so map the clicked item → its index.
+  // Stream order differs from the lightbox order, so map the clicked item → its index.
   const openItem = useCallback(
-    (g: GalleryItem) => openAt(GALLERY.findIndex((x) => x.src === g.src)),
-    [openAt]
+    (g: GalleryItem) => openAt(shown.findIndex((x) => x.src === g.src)),
+    [openAt, shown]
   );
 
   const tapeGroup = (
@@ -302,7 +326,7 @@ export default function GaleriBoard() {
                           onMouseLeave={leaveCard}
                           onClick={() => openItem(e.item)}
                         >
-                          <Pic src={e.item.src} alt={galleryAlt(e.item)} draggable={false} />
+                          <Pic src={e.item.src} alt={galleryAlt(e.item)} loading="lazy" draggable={false} />
                           <span className="gx-cap">
                             <b>{e.item.title}</b>
                             <i>{e.item.sub}</i>
@@ -349,6 +373,34 @@ export default function GaleriBoard() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* HP (≤768px): grid foto kotak 3 kolom ala aplikasi Galeri bawaan — pita "arus" di
+          atas disembunyikan di HP (mobile.css), tap foto membuka lightbox layar penuh. */}
+      <div className="gx-grid-wrap">
+        <div className="gx-chips" role="group" aria-label="Saring galeri menurut acara">
+          {CATS.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              className="pl-chip"
+              aria-pressed={cat === c.key}
+              onClick={() => setCat(c.key)}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p className="gx-count">{shown.length} foto</p>
+        <ul className="gx-grid">
+          {shown.map((g) => (
+            <li key={g.src}>
+              <button type="button" aria-label={`Lihat ${g.title} — ${g.sub}`} onClick={() => openItem(g)}>
+                <Pic src={g.src} alt={galleryAlt(g)} loading="lazy" draggable={false} />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {portal}

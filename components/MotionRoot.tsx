@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import type Lenis from "lenis";
 import { setLenis } from "@/lib/lenis";
 
 /* ---- helpers (ported from reference, typed) -------------------------------- */
@@ -62,6 +61,20 @@ function splitChars(el: HTMLElement): HTMLElement[] {
 
 /* ---------------------------------------------------------------------------- */
 
+// GSAP + Lenis (~55 KB gz) are fetched only when motion will run: phones
+// (html.reduced, set by layout.tsx FLAGS before any script) never download them.
+// Until 11 Dec 2026 they were static imports and every phone paid for motion it
+// never runs. The fetch starts when this module evaluates — not in the effect —
+// because the hero copy stays hidden until the intro plays, so waiting for
+// hydration delayed LCP by seconds on non-touch small screens (Lighthouse mobile).
+let libs: Promise<[typeof import("@/lib/gsap"), typeof import("lenis")]> | null = null;
+const motionLibs = () => {
+  if (!libs && !document.documentElement.classList.contains("reduced"))
+    libs = Promise.all([import("@/lib/gsap"), import("lenis")]);
+  return libs;
+};
+if (typeof window !== "undefined") motionLibs();
+
 export default function MotionRoot() {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -72,6 +85,11 @@ export default function MotionRoot() {
 
     // Reduced motion: CSS already reveals content + hides the loader. Do nothing.
     if (reduced) return;
+
+    let dead = false;
+    let teardown: (() => void) | undefined;
+    motionLibs()!.then(([{ gsap, ScrollTrigger }, { default: LenisCtor }]) => {
+    if (dead) return;
 
     const cleanups: Array<() => void> = [];
     const restores: Array<{ el: HTMLElement; html: string }> = [];
@@ -84,7 +102,7 @@ export default function MotionRoot() {
          automatically (no scrollerProxy is set), so all scrubs/pins still work. */
       let lenis: Lenis | null = null;
       if (!touch) {
-        lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, touchMultiplier: 1.5 });
+        lenis = new LenisCtor({ lerp: 0.09, wheelMultiplier: 0.95, touchMultiplier: 1.5 });
         lenisRef.current = lenis;
         setLenis(lenis);
         lenis.on("scroll", ScrollTrigger.update);
@@ -880,12 +898,18 @@ export default function MotionRoot() {
       }
     });
 
-    return () => {
+    teardown = () => {
       ctx.revert();
       cleanups.forEach((fn) => fn());
       restores.forEach(({ el, html }) => {
         el.innerHTML = html;
       });
+    };
+    });
+
+    return () => {
+      dead = true;
+      teardown?.();
     };
   }, []);
 

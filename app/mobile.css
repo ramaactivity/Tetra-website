@@ -1135,8 +1135,7 @@ footer details.col > summary::-webkit-details-marker {
   }
 
   /* ---- Kilas Momen (beranda): satu baris foto yang digeser, tanpa duplikat pita berjalan ---- */
-  .gmarq.rev,
-  .gitem.dup {
+  .gmarq.rev {
     display: none;
   }
   .gmarq {
@@ -1240,5 +1239,75 @@ footer details.col > summary::-webkit-details-marker {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+}
+
+/* Galeri (HP): grid kotak 3 kolom rapat ala aplikasi Galeri/Photos bawaan, bukan pita "arus"
+   setinggi layar. Chip saring menempel di bawah header (50px) seperti chip pricelist. */
+@media (max-width: 768px) {
+  .gx-stream {
+    display: none;
+  }
+  .gx-grid-wrap {
+    display: block;
+    padding-bottom: 8px;
+  }
+  .gx-chips {
+    position: sticky;
+    top: 49px;
+    z-index: 150;
+    display: flex;
+    gap: 8px;
+    padding: 6px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(21, 18, 14, 0.86);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .gx-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .gx-chips .pl-chip[aria-pressed="true"] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #1a150e;
+  }
+  .gx-count {
+    margin: 0;
+    padding: 12px 16px 8px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink2);
+  }
+  .gx-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .gx-grid button {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: var(--paper2);
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gx-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gx-grid button:active img {
+    opacity: 0.7;
   }
 }
