@@ -2,9 +2,9 @@ import type { Artikel } from "../../lib/artikel/types.ts";
 
 const artikel: Artikel = {
   slug: "photobooth-murah-bogor",
-  judul: "Photobooth Murah di Bogor: Harga Paket 2026 dan Cara Hemat",
+  judul: "Photobooth Murah di Bogor: Harga Paket per Durasi dan Cara Hemat",
   ringkasan:
-    "Berapa harga photobooth murah di Bogor? Rincian paket 2026 per durasi, beda unlimited dan kuota, biaya tersembunyi, dan cara hemat tanpa korbankan tamu.",
+    "Berapa harga photobooth murah di Bogor? Rincian paket per durasi, beda unlimited dan kuota, biaya tersembunyi, dan cara hemat tanpa korbankan tamu.",
   jawaban:
     "Photobooth murah di Bogor untuk acara dengan cetak unlimited mulai Rp 2.000.000 untuk dua jam di Tetra, sudah termasuk dua crew, frame custom, softfile via QR code, dan transport gratis ke seluruh Kota dan Kabupaten Bogor. Kalau tidak butuh cetakan fisik, Photo Stage Only mulai Rp 1.500.000. Cara paling hemat adalah memilih durasi sesuai jam ramai tamu, bukan sepanjang acara.",
   kategori: "Perencanaan",
@@ -14,9 +14,9 @@ const artikel: Artikel = {
   sampulAlt:
     "Cetakan photobooth acara Employee Day berisi dua foto rombongan karyawan berkaus putih dengan latar tirai merah dan frame langit biru",
   terkait: ["/harga-sewa-photobooth", "/sewa-photobooth/bogor", "/photobooth/wedding"],
-  isi: `Mencari photobooth murah di Bogor biasanya berakhir dengan membandingkan banyak angka "mulai dari" yang ternyata tidak bisa dibandingkan satu sama lain. Ada yang menghitung per jam, ada yang membatasi jumlah cetakan, ada yang menambahkan biaya transport begitu venue-nya di luar kota. Artikel ini merinci harga photobooth di Bogor untuk tahun 2026, menjelaskan apa yang membuat sebuah paket benar-benar murah untuk acaramu, dan memberi cara menghemat anggaran tanpa membuat tamu antre atau pulang tanpa cetakan.
+  isi: `Mencari photobooth murah di Bogor biasanya berakhir dengan membandingkan banyak angka "mulai dari" yang ternyata tidak bisa dibandingkan satu sama lain. Ada yang menghitung per jam, ada yang membatasi jumlah cetakan, ada yang menambahkan biaya transport begitu venue-nya di luar kota. Artikel ini merinci harga photobooth di Bogor per paket dan durasi, menjelaskan apa yang membuat sebuah paket benar-benar murah untuk acaramu, dan memberi cara menghemat anggaran tanpa membuat tamu antre atau pulang tanpa cetakan.
 
-## Berapa harga sewa photobooth di Bogor tahun 2026?
+## Berapa harga sewa photobooth di Bogor?
 
 Harga sewa photobooth untuk acara di Bogor umumnya ditentukan oleh tiga hal: durasi, jenis cetakan, dan jenis booth. Di Tetra, paket Unlimited Photobooth dengan cetak sepuasnya selama durasi sewa dihitung seperti ini:
 

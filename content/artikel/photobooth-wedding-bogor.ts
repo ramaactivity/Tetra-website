@@ -54,7 +54,7 @@ Untuk venue apa pun, photobooth classic butuh area sekitar 3 × 4 meter, satu me
 
 **Villa dan resort di Puncak atau Cisarua.** Udara lebih dingin dan kabut bisa turun cepat, jadi area indoor atau semi-outdoor tetap disarankan. Kabari lokasi venue lebih awal supaya tim berangkat lebih pagi dan booth siap sebelum acara. Info area ini ada di halaman [photobooth Puncak dan Cisarua](/sewa-photobooth/puncak-cisarua).
 
-Beberapa venue pernikahan yang kami datangi dalam tiga bulan terakhir antara lain Azzana Essence Bogor Hotel, Gedung Wijaya Kusuma di Cisarua, Braja Mustika, dan ballroom Metropolitan Mall Cileungsi. Kondisi tiap venue berbeda, jadi kirimkan nama venue saat bertanya supaya penempatan booth bisa dibahas sejak awal.
+Beberapa venue pernikahan yang pernah kami datangi antara lain Azzana Essence Bogor Hotel, Gedung Wijaya Kusuma di Cisarua, Braja Mustika, dan ballroom Metropolitan Mall Cileungsi. Kondisi tiap venue berbeda, jadi kirimkan nama venue saat bertanya supaya penempatan booth bisa dibahas sejak awal.
 
 Ukuran area untuk setiap jenis booth, termasuk 360° Spin dan Magazine Box, dibahas di artikel [ukuran area photobooth](/artikel/ukuran-area-photobooth).
 
