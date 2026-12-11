@@ -28,6 +28,16 @@ import magazineBoxPhotobooth from "./magazine-box-photobooth.ts";
 import ukuranFramePhotobooth from "./ukuran-frame-photobooth.ts";
 import photoboothUnlimited from "./photobooth-unlimited.ts";
 import photoboothLamaran from "./photobooth-lamaran.ts";
+import sewaPhotoboothJabodetabek from "./sewa-photobooth-jabodetabek.ts";
+import venuePernikahanBogor from "./venue-pernikahan-bogor.ts";
+import gatheringCiapus from "./gathering-ciapus.ts";
+import venueGatheringCiawi from "./venue-gathering-ciawi.ts";
+import gatheringKantorPuncak from "./gathering-kantor-puncak.ts";
+import photoboothAcaraKantorJakarta from "./photobooth-acara-kantor-jakarta.ts";
+import sewaPhotoboothCikarang from "./sewa-photobooth-cikarang.ts";
+import sewaPhotoboothSukabumi from "./sewa-photobooth-sukabumi.ts";
+import photoboothNikahanDiRumah from "./photobooth-nikahan-di-rumah.ts";
+import photoboothOutdoor from "./photobooth-outdoor.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -61,4 +71,14 @@ export const semuaArtikel: Artikel[] = [
   ukuranFramePhotobooth,
   photoboothUnlimited,
   photoboothLamaran,
+  sewaPhotoboothJabodetabek,
+  venuePernikahanBogor,
+  gatheringCiapus,
+  venueGatheringCiawi,
+  gatheringKantorPuncak,
+  photoboothAcaraKantorJakarta,
+  sewaPhotoboothCikarang,
+  sewaPhotoboothSukabumi,
+  photoboothNikahanDiRumah,
+  photoboothOutdoor,
 ];

@@ -84,6 +84,16 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | ukuran-frame-photobooth | ukuran frame photobooth |
 | Jum 11 Des 2026 | photobooth-unlimited | photobooth unlimited |
 | Jum 11 Des 2026 | photobooth-lamaran | photobooth lamaran |
+| Jum 11 Des 2026 | sewa-photobooth-jabodetabek | sewa photobooth jabodetabek (hub area) |
+| Jum 11 Des 2026 | venue-pernikahan-bogor | venue pernikahan bogor |
+| Jum 11 Des 2026 | gathering-ciapus | gathering ciapus |
+| Jum 11 Des 2026 | venue-gathering-ciawi | venue gathering ciawi |
+| Jum 11 Des 2026 | gathering-kantor-puncak | gathering kantor di puncak |
+| Jum 11 Des 2026 | photobooth-acara-kantor-jakarta | photobooth event kantor jakarta |
+| Jum 11 Des 2026 | sewa-photobooth-cikarang | sewa photobooth cikarang |
+| Jum 11 Des 2026 | sewa-photobooth-sukabumi | sewa photobooth sukabumi |
+| Jum 11 Des 2026 | photobooth-nikahan-di-rumah | photobooth nikahan di rumah |
+| Jum 11 Des 2026 | photobooth-outdoor | photobooth outdoor |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
@@ -95,6 +105,8 @@ URL presigned 1 hari, jadi file disalin ke `public/images/a-*` (jpg/webp/avif + 
 `strip` adalah layout cetak 4R yang diputar 90° (dua salinan per kertas) — putar balik & potong sebelum dipakai.
 
 **Seri musiman & Mingle (11 Des 2026).** Sembilan artikel evergreen (tanpa tahun, tanpa "bulan ini") untuk klaster Sentul, Natal/tahun baru kantor, Ramadan–Lebaran, dan Mingle. Musim Ramadan/Syawal ditulis "bergeser ±11 hari tiap tahun Masehi" supaya aman dibaca kapan pun. Angka asli dari Ops (sesi, jam tersibuk, cetakan per sesi) disebut per jenis acara + kota, tanpa nama klien. Sampul: strip asli rombongan tamu muda (bukan foto sendirian, bukan wajah pengantin tanpa izin). Pengantin Sa'adah & Muhammed (Al-Mansuriah Hall) **tidak mengizinkan wajah mereka dipakai**; tamunya boleh.
+
+**Seri lokal Jabodetabek & venue (11 Des 2026).** Sepuluh artikel GEO dari riset SERP lokal (Google.co.id lewat Chrome, bukan WebSearch yang berbasis AS): hub Jabodetabek, Sukabumi/Cicurug (di luar Jabodetabek → transport disebut di penawaran awal), Cikarang, event kantor Jakarta, gathering Puncak/Ciawi/Ciapus, venue pernikahan Bogor, nikahan di rumah, outdoor. Angka dari snapshot Ops 11 Des (183 acara, 163 sudah lewat; artikel lama masih memakai snapshot 85 acara). Nama hotel & venue publik boleh disebut; nama perusahaan klien dan gedung kantor yang membuka identitas klien **tidak**. Rumah Ciremai = venue sewaan bergaya rumah Belanda, bukan rumah keluarga.
 
 ## Menambah artikel
 
