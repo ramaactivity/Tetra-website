@@ -14,6 +14,7 @@ Durasi: 3 jam
 Lokasi: Sentul, Bogor
 Jumlah tamu: 200 - 300
 Paket: Unlimited 3 Jam
+Tambahan: Photomagnet, Keychain
 Nama: Rizky
 Catatan: Tolong siapkan properti bertema rustic`;
 
@@ -27,6 +28,7 @@ assert.equal(
     lokasi: "Sentul, Bogor",
     tamu: "200 - 300",
     paket: "Unlimited 3 Jam",
+    tambahan: "Photomagnet, Keychain",
     nama: "Rizky",
     catatan: "Tolong siapkan properti bertema rustic",
   }),

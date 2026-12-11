@@ -22,6 +22,8 @@ export type WaDetail = {
   /** Halaman asal, mis. "Beranda", "Harga", "Wedding", "Area Bogor". */
   halaman: string;
   paket?: string;
+  /** Add-on yang dicentang, sudah digabung koma, mis. "Photomagnet, Keychain". */
+  tambahan?: string;
   acara?: string;
   /** Sudah diformat, mis. "Sabtu, 28 November 2026". */
   tanggal?: string;
@@ -58,6 +60,7 @@ const WA_LABELS: [keyof Omit<WaDetail, "halaman">, string][] = [
   ["lokasi", "Lokasi"],
   ["tamu", "Jumlah tamu"],
   ["paket", "Paket"],
+  ["tambahan", "Tambahan"],
   ["nama", "Nama"],
   ["catatan", "Catatan"],
 ];

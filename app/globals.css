@@ -5598,6 +5598,23 @@ html.cursor-on .wa-sheet .wa-time {
 .wa-plain:hover {
   color: var(--gold);
 }
+.wa-copy {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+.wa-dp {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink2);
+}
 /* CTA besar di blok kontak (menggantikan style inline lama) */
 .wa-cta-lg {
   font-size: 13px;

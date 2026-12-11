@@ -183,6 +183,13 @@ parser bot. Pesan tidak boleh memuat `&`, `#`, `+`, `%`, atau emoji: browser
 dalam aplikasi Instagram/TikTok men-decode ulang link `wa.me` sehingga `&`
 memotong pesan. Dijaga oleh `npm run check`.
 
+Sejak 11 Des 2026 ada baris opsional `Tambahan: …` (add-on yang dicentang di
+form, setelah `Paket`). Parser bot sudah generik (label tak dikenal diabaikan),
+jadi baris ini aman; kalau bot perlu membacanya, tambahkan ke `LABEL_WEB`.
+Form juga punya tombol "Salin pesannya" (cadangan kalau WhatsApp tidak terbuka
+dari browser dalam aplikasi) dan kalimat DP + pelunasan dari `lib/facts.ts`
+tepat di atas tombol kirim.
+
 
 ---
 

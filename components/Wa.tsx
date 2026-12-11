@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import { catatWa } from "@/lib/kunjungan";
 import { halamanDariPath, waLink, waMessage, type WaDetail } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
+import { DP_MIN, PELUNASAN } from "@/lib/facts";
 
 // Semua jalan menuju WhatsApp lewat satu pintu:
 //  - <WaProvider> memegang mini-form dan dipasang sekali di root layout;
@@ -43,6 +44,19 @@ const ACARA = [
 ];
 
 const TAMU = ["Kurang dari 100", "100 - 200", "200 - 300", "Lebih dari 300"];
+
+/** Add-on yang paling sering ditanyakan, tanpa harga (admin yang menawarkan). Namanya
+ *  mengikuti lib/pricelist.ts (ADDITIONAL, Keychain Photobooth Station, extend) dan
+ *  lib/facts.ts (backdrop luxury); data itu sengaja tidak diimpor karena form ini
+ *  dimuat di setiap halaman. Masuk pesan WA sebagai baris "Tambahan". */
+const TAMBAHAN = [
+  "Tambah jam",
+  "Photomagnet",
+  "Guest book foto",
+  "Keychain",
+  "Backdrop luxury",
+  "Custom sleeve",
+];
 
 const PAKET = [
   "Belum tahu, minta rekomendasi",
@@ -310,6 +324,7 @@ type Form = {
   lokasi: string;
   tamu: string;
   paket: string;
+  tambahan: string[];
   nama: string;
   catatan: string;
 };
@@ -325,6 +340,7 @@ const KOSONG: Form = {
   lokasi: "",
   tamu: "",
   paket: "",
+  tambahan: [],
   nama: "",
   catatan: "",
 };
@@ -405,6 +421,7 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
       lokasi: form.lokasi,
       tamu: form.tamu,
       paket: form.paket || prefill.paket || "",
+      tambahan: form.tambahan.join(", "),
       nama: form.nama,
       catatan: form.catatan,
     };
@@ -414,8 +431,31 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
     setForm((f) => ({ ...f, [key]: value }));
 
   const terisi = Object.entries(form).filter(
-    ([k, v]) => k !== "tanggalPasti" && v
+    ([k, v]) => k !== "tanggalPasti" && (Array.isArray(v) ? v.length > 0 : v)
   ).length;
+
+  // Cadangan kalau WhatsApp tidak terbuka dari browser dalam-aplikasi (IG/TikTok):
+  // pengunjung menyalin pesannya lalu menempel sendiri di chat.
+  const [tersalin, setTersalin] = useState(false);
+  const salin = async () => {
+    const teks = waMessage(detail);
+    try {
+      await navigator.clipboard.writeText(teks);
+    } catch {
+      // Clipboard API sering diblokir di in-app browser → jalur lama lewat textarea.
+      const ta = document.createElement("textarea");
+      ta.value = teks;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setTersalin(true);
+    setTimeout(() => setTersalin(false), 2500);
+  };
 
   return (
     <WaCtx.Provider value={open}>
@@ -589,6 +629,33 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="wa-field">
+                <span className="wa-label" id="wa-tambahan-label">
+                  Tambahan <span className="wa-opt">(opsional, boleh lebih dari satu)</span>
+                </span>
+                <div className="wa-chips" role="group" aria-labelledby="wa-tambahan-label">
+                  {TAMBAHAN.map((t) => {
+                    const on = form.tambahan.includes(t);
+                    return (
+                      <button
+                        key={t}
+                        type="button"
+                        className={`wa-chip${on ? " on" : ""}`}
+                        aria-pressed={on}
+                        onClick={() =>
+                          set(
+                            "tambahan",
+                            on ? form.tambahan.filter((x) => x !== t) : [...form.tambahan, t]
+                          )
+                        }
+                      >
+                        {t}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="wa-field">
                 <label className="wa-label" htmlFor="wa-nama">
                   Nama kamu
                 </label>
@@ -621,6 +688,9 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="wa-foot">
+            <p className="wa-dp">
+              Tanggal terkunci setelah DP minimal {DP_MIN}. {PELUNASAN}.
+            </p>
             <a
               className="btn fill wa-go"
               href={waLink(waMessage(detail))}
@@ -640,6 +710,9 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
             >
               Chat langsung tanpa isi
             </a>
+            <button type="button" className="wa-plain wa-copy" onClick={salin} aria-live="polite">
+              {tersalin ? "Pesan tersalin, tempel di chat WhatsApp" : "WhatsApp tidak terbuka? Salin pesannya"}
+            </button>
           </div>
         </div>
       </dialog>
