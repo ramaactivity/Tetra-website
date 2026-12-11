@@ -1,7 +1,6 @@
 import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
-import { hargaMulai } from "@/lib/pricelist";
 import PrintStack from "./hero/PrintStack";
 
 export default function Hero() {
@@ -13,11 +12,11 @@ export default function Hero() {
       </div>
       <div className="wrap">
         <div className="hero-copy">
-          {/* H1 = baris kata kunci + harga (yang dibaca Google & AI); kalimat puitis di
-              bawahnya tetap judul visual, tapi berupa <p> (keputusan Rama 11 Des 2026). */}
+          {/* H1 = baris kata kunci (yang dibaca Google & AI); kalimat puitis di bawahnya
+              tetap judul visual, tapi berupa <p>. Harga "mulai Rp2 juta" sengaja tidak
+              tampil di hero (Rama 11 Des 2026: kurang suka) — cukup di judul tab/Google. */}
           <h1 className="eyebrow" id="he">
-            Sewa Photobooth Bogor &amp; Jabodetabek{" "}
-            <span className="he-price">Mulai {hargaMulai()}</span>
+            Sewa Photobooth Bogor &amp; Jabodetabek
           </h1>
           <p className="hero-title" id="h1">
             {/* br-m forces the same 3-line break on mobile as desktop wraps to

@@ -829,11 +829,6 @@ header.solid {
 .amb-off *::after {
   animation-play-state: paused !important;
 }
-.hero .eyebrow .he-price {
-  display: block;
-  margin-top: 8px;
-  color: var(--gold2);
-}
 .hero .eyebrow {
   font-size: clamp(11px, 1.4vh, 13px);
   letter-spacing: 0.42em;
