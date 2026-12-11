@@ -55,7 +55,7 @@ export const AREAS: Area[] = [
       },
       {
         h: "Paling cepat sampai",
-        p: "Karena berangkat dari Bogor, tim kami tiba lebih awal dan booth siap sekitar satu jam sebelum tamu pertama datang.",
+        p: "Karena berangkat dari Bogor, tim kami bisa datang lebih awal: paling lambat satu jam sebelum acara, jadi booth sudah siap sebelum tamu pertama datang.",
       },
       {
         h: "Terbiasa segala acara",
@@ -92,7 +92,7 @@ export const AREAS: Area[] = [
     lead: "Dari ballroom hotel sampai lantai kantor, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
     story: [
       "Untuk acara di Jakarta, Tetra paling sering dipanggil ke corporate event, brand activation, dan wedding. Instansi dan brand yang pernah merayakan bersama kami bisa kamu lihat di halaman utama; sebagian besar acaranya berlangsung di ibu kota.",
-      "Kami tiba sekitar satu jam sebelum acara, membawa semua kebutuhan sendiri, dan tamu bisa langsung membawa pulang cetakan sekitar 10 detik setelah berpose. Softfile-nya terkirim ke HP lewat QR, siap diunggah sebelum acara selesai.",
+      "Kami tiba paling lambat satu jam sebelum acara, membawa semua kebutuhan sendiri, dan tamu bisa langsung membawa pulang cetakan sekitar 10 detik setelah berpose. Softfile-nya terkirim ke HP lewat QR, siap diunggah sebelum acara selesai.",
     ],
     points: [
       {
@@ -124,7 +124,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Berapa lama sebelum acara tim datang?",
-        a: "Sekitar satu jam sebelum acara dimulai booth sudah berdiri dan diuji. Untuk gedung dengan antrean loading dock, kami berangkat lebih awal lagi.",
+        a: "Tim kami datang paling lambat satu jam sebelum acara dan setup alat sekitar 30 menit, jadi booth sudah berdiri dan diuji sebelum tamu datang. Untuk gedung dengan antrean loading dock, kami berangkat lebih awal lagi.",
       },
     ],
   },
@@ -230,7 +230,7 @@ export const AREAS: Area[] = [
     lead: "Kota Bekasi, kabupaten, sampai kawasan Cikarang: semua kami layani dengan paket yang sama lengkapnya dan transport yang sama gratisnya.",
     story: [
       "Di Bekasi, panggilan kami berimbang antara acara keluarga dan acara kantor: pernikahan di gedung serbaguna, ulang tahun di rumah, sampai gathering dan family day perusahaan kawasan industri Cikarang.",
-      "Booth berdiri sekitar satu jam sebelum acara, tamu tinggal berpose, dan cetakan keluar sekitar 10 detik dengan lapisan pelindung yang tahan air dan tidak mudah pudar. Semua softfile terkumpul rapi di galeri digital yang bisa dibagikan lewat QR.",
+      "Booth sudah berdiri sebelum acara dimulai, tamu tinggal berpose, dan cetakan keluar sekitar 10 detik dengan lapisan pelindung yang tahan air dan tidak mudah pudar. Semua softfile terkumpul rapi di galeri digital yang bisa dibagikan lewat QR.",
     ],
     points: [
       {

@@ -55,7 +55,7 @@ export const EVENTS: EventKind[] = [
       },
       {
         h: "Aman untuk rundown padat",
-        p: "Booth siap sekitar satu jam sebelum tamu pertama masuk, dan dua crew kami menjaga alurnya supaya tidak bertabrakan dengan sesi foto keluarga.",
+        p: "Tim kami datang paling lambat satu jam sebelum acara dan setup sekitar 30 menit, jadi booth sudah siap sebelum tamu pertama masuk dan tidak bertabrakan dengan sesi foto keluarga.",
       },
       {
         h: "Softfile untuk tamu jauh",
@@ -70,7 +70,7 @@ export const EVENTS: EventKind[] = [
       },
       {
         q: "Berapa lama durasi yang pas untuk resepsi?",
-        a: "Sebagian besar resepsi terlayani baik dengan paket tiga sampai empat jam. Kalau akad dan resepsi digabung dalam satu hari, ambil durasi lebih panjang atau tambahkan jam extend di hari-H.",
+        a: "Resepsi umumnya mulai jam 10–11 dan gedung tutup jam 14–15, jadi dua jam biasanya sudah cukup dan tiga jam paling ideal. Kalau acaranya sampai sore atau akad dan resepsi digabung dalam satu hari, ambil empat sampai lima jam atau tambahkan jam extend di hari-H.",
       },
       {
         q: "Apakah photobooth mengganggu dekorasi pelaminan?",
@@ -155,7 +155,7 @@ export const EVENTS: EventKind[] = [
       },
       {
         h: "Softfile untuk seluruh angkatan",
-        p: "Setiap siswa bisa mengunduh file digitalnya lewat QR code, dan panitia menerima seluruh dokumentasi dalam flashdisk setelah acara.",
+        p: "Setiap siswa bisa mengunduh file digitalnya lewat QR code, dan panitia menerima link galeri foto berisi seluruh dokumentasi di hari yang sama.",
       },
       {
         h: "Terbiasa di aula sekolah",
@@ -201,7 +201,7 @@ export const EVENTS: EventKind[] = [
       },
       {
         h: "Dokumentasi lengkap untuk laporan",
-        p: "Seluruh file diserahkan dalam flashdisk, siap dipakai panitia untuk laporan kegiatan maupun konten media sosial perusahaan.",
+        p: "Seluruh file ada di galeri foto yang bisa diunduh sekaligus atau disimpan ke Google Drive, siap dipakai panitia untuk laporan kegiatan maupun konten media sosial perusahaan.",
       },
       {
         h: "Administrasi yang rapi",

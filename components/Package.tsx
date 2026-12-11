@@ -8,7 +8,7 @@ const INCLUDES = [
   { t: "2 kru profesional", s: "Standby lebih awal untuk setup & mendampingi tamu sepanjang acara." },
   { t: "Kamera & lighting studio", s: "Peralatan andal standar profesional, hasil konsisten jernih." },
   { t: "Properti & background", s: "Props seru + free background basic polos kalau kamu belum sediakan." },
-  { t: "File digital lengkap", s: "QR download di tempat + semua file di flashdisk kayu eksklusif." },
+  { t: "File digital lengkap", s: "QR download di tempat + semua file di galeri foto, bisa disimpan ke Google Drive." },
   { t: "Transport gratis", s: "Tanpa biaya perjalanan untuk seluruh area Jabodetabek." },
 ];
 

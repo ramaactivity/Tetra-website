@@ -6,6 +6,7 @@ import {
   TRANSPORT_MAGAZINE_EXCLUDED,
   VENUE_SENTENCE,
   CREW_SENTENCE,
+  GALERI_SENTENCE,
   DP_MIN,
   PELUNASAN,
   TANPA_CETAK,
@@ -50,6 +51,7 @@ Fakta ringkas:
 - ${TRANSPORT_SENTENCE} Pengecualian Magazine Box: ${TRANSPORT_MAGAZINE_EXCLUDED.toLowerCase()}.
 - ${VENUE_SENTENCE}
 - ${CREW_SENTENCE}.
+- ${GALERI_SENTENCE}.
 - Booking dengan DP minimal ${DP_MIN}. ${PELUNASAN}.
 - ${PAJAK_NOTE}
 - Photobox (bilik swafoto di mal, bayar per sesi) berbeda dengan photobooth

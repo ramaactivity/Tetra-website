@@ -83,7 +83,7 @@ export const PACKAGES: Pkg[] = [
       "Desain frame foto custom sesuai acara",
       "Akses softfile real-time via QR code",
       BACKDROP_INCLUDE_TEXT,
-      "Flashdisk kayu berisi seluruh file dokumentasi",
+      "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
       TRANSPORT_FREE,
     ],
     extras: [
@@ -139,7 +139,7 @@ export const PACKAGES: Pkg[] = [
       "Desain frame foto custom sesuai acara",
       "Akses softfile real-time via QR code",
       BACKDROP_INCLUDE_TEXT,
-      "Flashdisk kayu berisi seluruh file dokumentasi",
+      "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
     ],
     extras: [
       {

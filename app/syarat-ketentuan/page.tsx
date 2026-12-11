@@ -88,7 +88,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
     h: "7. Hasil foto dan masa simpan",
     p: [
       "Hasil foto dapat diunduh tamu secara langsung melalui QR code yang tersedia di lokasi. Halaman unduh untuk tamu aktif selama 30 (tiga puluh) hari sejak acara.",
-      "Galeri lengkap untuk klien dapat diakses selama 90 (sembilan puluh) hari sejak acara. Pada paket tertentu, seluruh berkas dokumentasi juga diserahkan dalam bentuk flashdisk.",
+      "Galeri lengkap untuk klien dapat diakses selama 90 (sembilan puluh) hari sejak acara dan dapat diunduh sekaligus atau disimpan ke Google Drive milik klien.",
       "Kami menyarankan klien mengunduh dan menyimpan salinan berkas sebelum masa simpan berakhir. Setelah masa simpan lewat, berkas dapat dihapus dari penyimpanan kami.",
     ],
   },

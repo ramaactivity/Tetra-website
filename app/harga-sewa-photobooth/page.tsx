@@ -228,7 +228,7 @@ export default function HargaPage() {
             Empat hal yang sering jadi biaya tambahan di tempat lain, di sini gratis:
             desain frame custom sesuai tema acaramu, properti, backdrop basic, dan
             transport untuk seluruh Jabodetabek. Softfile realtime lewat QR code serta
-            flashdisk berisi seluruh dokumentasi juga sudah termasuk.
+            galeri foto berisi seluruh file acara juga sudah termasuk.
           </p>
           <p className="lead area-p" data-rv>
             {BACKDROP_INCLUDE_TEXT}. {BACKDROP_LUXURY_NOTE} Dari pihakmu cukup area

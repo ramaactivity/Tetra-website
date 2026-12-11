@@ -40,6 +40,10 @@ export const DP_MIN = "Rp 500.000";
 export const PELUNASAN =
   "Pelunasan dilakukan paling lambat H-1 sebelum acara";
 
+/** Semua file acara lewat galeri foto (flashdisk kayu tidak lagi disediakan sejak 10 Des 2026). */
+export const GALERI_SENTENCE =
+  "Link galeri foto berisi semua file acara dikirim di hari H setelah acara selesai, aktif 90 hari, dan bisa diunduh sekaligus atau disimpan ke Google Drive";
+
 export const CREW_SENTENCE =
   "Dua crew datang paling lambat 1 jam sebelum acara, setup alat sekitar 30 menit";
 

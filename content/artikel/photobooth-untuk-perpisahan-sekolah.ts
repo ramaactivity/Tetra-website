@@ -47,7 +47,7 @@ Frame cetakan didesain tanpa biaya tambahan dan disetujui panitia sebelum hari H
 - Nama angkatan atau tahun ajaran, misalnya "Angkatan 2027".
 - Tema atau tagline perpisahan yang dipilih panitia.
 
-Format cetaknya bisa 2R photostrip, 4R, atau polaroid-style. Photostrip 2R pas untuk foto bersama teman, sedangkan 4R lebih lega untuk foto keluarga dengan orang tua. Setiap siswa juga bisa mengunduh softfile lewat QR code, dan panitia menerima seluruh file dokumentasi dalam flashdisk setelah acara.
+Format cetaknya bisa 2R photostrip, 4R, atau polaroid-style. Photostrip 2R pas untuk foto bersama teman, sedangkan 4R lebih lega untuk foto keluarga dengan orang tua. Setiap siswa juga bisa mengunduh softfile lewat QR code, dan panitia menerima link galeri foto berisi seluruh file dokumentasi di hari yang sama.
 
 ## Berapa biaya sewa photobooth untuk perpisahan sekolah?
 
