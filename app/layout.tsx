@@ -3,6 +3,7 @@ import { hargaMulai } from "@/lib/pricelist";
 import { Marcellus, Outfit } from "next/font/google";
 import "./globals.css";
 import "./mobile.css";
+import "./terang.css";
 import Loader from "@/components/Loader";
 import MotionRoot from "@/components/MotionRoot";
 import { Kunjungan } from "@/components/Kunjungan";
@@ -90,7 +91,7 @@ export const viewport: Viewport = {
 // and iOS Safari can still report the 980px default viewport to matchMedia here,
 // which let desktop motion run on Rama's iPhone (content held back, Format pin
 // overlapping). screen.width is the device size regardless of viewport/orientation.
-const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');var t=matchMedia('(pointer: coarse)').matches;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(t&&Math.min(screen.width,screen.height)<=768)||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(t)d.classList.add('touch');if(location.pathname!=='/')sessionStorage.setItem('tetra_intro','1');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
+const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('tetra_tema')==='terang'){d.classList.add('terang');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#f5efe4');}var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');var t=matchMedia('(pointer: coarse)').matches;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(t&&Math.min(screen.width,screen.height)<=768)||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(t)d.classList.add('touch');if(location.pathname!=='/')sessionStorage.setItem('tetra_intro','1');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -98,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${marcellus.variable} ${outfit.variable}`}>
+    <html lang="id" className={`${marcellus.variable} ${outfit.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: FLAGS }} />
         <div className="scrollprog" id="scrollprog" aria-hidden />

@@ -612,6 +612,56 @@ header.solid {
   border-color: var(--gold);
   transform: translateY(-2px);
 }
+/* saklar tema (components/ThemeToggle) — bentuk sama dengan ikon sosmed; ikon
+   dipilih CSS dari html.terang supaya semua tombol selalu sinkron */
+.tema-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  opacity: 0.82;
+  cursor: pointer;
+  transition: 0.35s;
+}
+.tema-btn:hover {
+  opacity: 1;
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.tema-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+.tema-btn .tema-moon,
+html.terang .tema-btn .tema-sun {
+  display: none;
+}
+html.terang .tema-btn .tema-moon {
+  display: block;
+}
+.menu-tema {
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 0;
+}
+.menu-tema svg {
+  width: 21px;
+  height: 21px;
+}
+@media (max-width: 768px) {
+  header .hdr-tema {
+    display: none;
+  }
+}
 /* header variant sits between the nav links and the Chat Admin button */
 .hdr-socials {
   gap: 10px;

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { WaButton } from "./Wa";
 import { SocialLinks } from "./SocialIcons";
+import ThemeToggle from "./ThemeToggle";
 import { catatWa } from "@/lib/kunjungan";
 import { BOOKING_URL } from "@/lib/site";
 
@@ -62,6 +63,7 @@ export default function Header() {
             )
           )}
           <SocialLinks className="hdr-socials" />
+          <ThemeToggle className="hdr-tema" />
           <WaButton label="Chat Admin" asal="header" />
           {/* HP saja (CSS): buka menu-sheet milik MenuHp (dirender sekali di layout). */}
           <button

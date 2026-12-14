@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "./ThemeToggle";
 
 // Menu HP: bottom sheet yang dibuka tombol ☰ di header (Header.tsx, lewat id "menu-hp").
 // Bottom navbar dibuang 14 Des 2026 (Rama): tidak lazim untuk situs web (Jakob's Law) — header
@@ -49,6 +50,7 @@ export default function MenuHp({ children }: { children: React.ReactNode }) {
           <div className="menu-grip" aria-hidden />
           <div className="menu-head">
             <span>Menu</span>
+            <ThemeToggle className="menu-tema" />
             <button type="button" className="menu-x" onClick={tutup} aria-label="Tutup menu">
               <Ikon d={<path d="M6 6l12 12M18 6 6 18" />} />
             </button>
