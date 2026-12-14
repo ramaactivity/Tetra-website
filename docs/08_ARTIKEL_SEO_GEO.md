@@ -115,6 +115,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | seserahan-pernikahan | seserahan pernikahan apa saja (+ wajib dalam islam, beda mahar, berapa kotak, dari siapa, untuk pria, lamaran vs nikah, hidden seserahan, sederhana) + list seserahan xlsx |
 | Sel 15 Des 2026 | family-gathering | family gathering (+ adalah/artinya, contoh acara, rundown 1 hari & 2H1M, games indoor/outdoor, tema, anggaran; hub ke artikel gathering lokal) + template family gathering xlsx |
 | Sel 15 Des 2026 | ucapan-pernikahan | ucapan pernikahan (+ doa sesuai sunnah barakallahu laka/lakuma, samawa, sahabat, saudara, rekan kerja, kristen, inggris, sunda, lucu, amplop & kado) + kartu ucapan PDF (sumber scripts/kartu-ucapan-pernikahan.html) |
+| Sel 15 Des 2026 | undangan-pernikahan | undangan pernikahan (+ contoh islami QS Ar-Rum 21, umum/sederhana, kristen Matius 19:6, sunda, inggris, kata-kata lewat WA, turut mengundang, kapan disebar, berapa dicetak, ukuran A5/A6/DL, cetak vs digital) + template Word (sumber scripts/buat-template-undangan-docx.py) |
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |

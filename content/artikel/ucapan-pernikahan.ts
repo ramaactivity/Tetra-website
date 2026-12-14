@@ -152,7 +152,7 @@ Di Tetra, guest book photo isi 25 lembar tersedia sebagai tambahan Rp 200.000 un
 1. **Kartu berisi ucapan.** Delapan ucapan yang diringkas dari artikel ini, termasuk doa sesuai sunnah, bahasa Inggris, dan bahasa Sunda, dengan baris kosong untuk nama pengirim.
 2. **Kartu kosong.** Untuk ucapanmu sendiri.
 
-Cetak di kertas tebal, potong mengikuti garis putus-putus, lalu selipkan di kado atau tempel di amplop. Kalau masih menyiapkan pernikahan sendiri, daftar hal yang perlu diurus ada di [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), dan barang bawaan pihak pria dibahas di artikel [seserahan pernikahan](/artikel/seserahan-pernikahan).`,
+Cetak di kertas tebal, potong mengikuti garis putus-putus, lalu selipkan di kado atau tempel di amplop. Kalau masih menyiapkan pernikahan sendiri, daftar hal yang perlu diurus ada di [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), contoh teks undangan dan kata-kata mengundang lewat WA ada di artikel [undangan pernikahan](/artikel/undangan-pernikahan), dan barang bawaan pihak pria dibahas di artikel [seserahan pernikahan](/artikel/seserahan-pernikahan).`,
   faq: [
     {
       q: "Apa ucapan pernikahan yang sesuai sunnah?",
