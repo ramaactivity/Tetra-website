@@ -35,4 +35,4 @@ Warm near-black surfaces; white prints pop against them.
 - Interaction states (enhancement layer): subtle hover lift on buttons, gold `:focus-visible` ring for keyboard a11y, gallery hover (image scale + caption), nav underline grow.
 
 ## Components
-Buttons (gold-fill primary / outline secondary), filter pills (active = gold fill), print cards (`.hg`/`.pcard`/`.cell`), badges, the scroll-drawn gold ribbon, custom cursor follower ("Lihat" over gallery).
+Buttons (gold-fill primary / outline secondary), filter pills (active = gold fill), print cards (`.hg`/`.pcard`/`.cell`), badges, the scroll-drawn gold ribbon. Native mouse cursor (custom follower removed 14 Dec 2026 at owner request).

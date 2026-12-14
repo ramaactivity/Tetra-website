@@ -231,7 +231,6 @@ export default function MotionRoot() {
       dividerReveal();
       pauseOffscreen();
       if (!touch) {
-        cursor();
         magnetic();
         heroTilt();
       }
@@ -618,59 +617,6 @@ export default function MotionRoot() {
         cleanups.push(() => io.disconnect());
       }
 
-      /* ===== cursor (precise dot + lagging ring) ===== */
-      function cursor() {
-        const dot = document.getElementById("curDot");
-        const ring = document.getElementById("curRing");
-        if (!dot || !ring) return;
-        document.documentElement.classList.add("cursor-on", "cur-on");
-        const dx = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3" });
-        const dy = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3" });
-        const rx = gsap.quickTo(ring, "x", { duration: 0.5, ease: "power3" });
-        const ry = gsap.quickTo(ring, "y", { duration: 0.5, ease: "power3" });
-        const move = (e: MouseEvent) => {
-          dx(e.clientX);
-          dy(e.clientY);
-          rx(e.clientX);
-          ry(e.clientY);
-        };
-        window.addEventListener("mousemove", move);
-        cleanups.push(() => {
-          window.removeEventListener("mousemove", move);
-          document.documentElement.classList.remove("cursor-on", "cur-on");
-        });
-        const hot = document.querySelectorAll<HTMLElement>('a,button,[role="button"],.qrow .q');
-        const hEnter = () => ring.classList.add("hot");
-        const hLeave = () => ring.classList.remove("hot");
-        const cells = document.querySelectorAll<HTMLElement>(".cell, .gitem, .gx-card");
-        const cEnter = () => {
-          ring.classList.add("label");
-          ring.textContent = "Lihat";
-        };
-        const cLeave = () => {
-          ring.classList.remove("label");
-          ring.textContent = "";
-        };
-        hot.forEach((el) => {
-          el.addEventListener("mouseenter", hEnter);
-          el.addEventListener("mouseleave", hLeave);
-        });
-        cells.forEach((el) => {
-          el.addEventListener("mouseenter", cEnter);
-          el.addEventListener("mouseleave", cLeave);
-        });
-        cleanups.push(() => {
-          hot.forEach((el) => {
-            el.removeEventListener("mouseenter", hEnter);
-            el.removeEventListener("mouseleave", hLeave);
-          });
-          cells.forEach((el) => {
-            el.removeEventListener("mouseenter", cEnter);
-            el.removeEventListener("mouseleave", cLeave);
-          });
-        });
-      }
-
       /* ===== magnetic buttons / nav / filter tabs ===== */
       function magnetic() {
         const els = document.querySelectorAll<HTMLElement>(
@@ -892,10 +838,5 @@ export default function MotionRoot() {
     };
   }, []);
 
-  return (
-    <>
-      <div className="cur-ring" id="curRing" aria-hidden />
-      <div className="cur-dot" id="curDot" aria-hidden />
-    </>
-  );
+  return null;
 }
