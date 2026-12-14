@@ -148,12 +148,37 @@ export function ArtikelIndex() {
 
 // ─── Detail artikel ───────────────────────────────────────────────────────────
 
+/** Baris "Bacaan terkait" di halaman area & acara: artikel yang menyebut halaman
+ *  itu di `terkait`, terbaru dulu. Menutup jalur tautan halaman layanan → artikel
+ *  (sebelumnya artikel hanya ditaut dari /artikel dan sesama artikel). */
+export function BacaanTerkait({ path, max = 6 }: { path: string; max?: number }) {
+  const list = artikelTayang().filter((p) => p.terkait.includes(path)).slice(0, max);
+  if (!list.length) return null;
+  return (
+    <div className="bacaan-terkait" data-rv>
+      <div className="eyebrow">Bacaan terkait</div>
+      <ul className="artikel-lain">
+        {list.map((x) => (
+          <li key={x.slug}>
+            <a href={pathArtikel(x.slug)}>
+              <span className="artikel-kartu-meta">{x.kategori}</span>
+              <span className="artikel-kartu-judul">{x.judul}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function artikelMetadata(slug: string): Metadata {
   const p = artikelBySlug(slug);
   if (!p) return { title: "Artikel tidak ditemukan" };
   const url = pathArtikel(p.slug);
   return {
-    title: p.judul,
+    // Judul artikel sudah panjang; akhiran "— Tetra Photobooth" bikin terpotong
+    // di Google (>65 karakter), jadi dipakai hanya kalau masih muat.
+    title: p.judul.length + 19 > 65 ? { absolute: p.judul } : p.judul,
     description: p.ringkasan,
     alternates: { canonical: url },
     openGraph: {

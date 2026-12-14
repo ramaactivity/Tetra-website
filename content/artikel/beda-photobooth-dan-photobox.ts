@@ -2,7 +2,7 @@ import type { Artikel } from "../../lib/artikel/types.ts";
 
 const artikel: Artikel = {
   slug: "beda-photobooth-dan-photobox",
-  judul: "Beda Photobooth dan Photobox: Mana yang Cocok untuk Acaramu?",
+  judul: "Beda Photobooth dan Photobox: 5 Perbedaan dan Mana yang Cocok",
   ringkasan:
     "Photobooth dan photobox sering dianggap sama. Ini bedanya dari cara kerja, biaya, hasil cetak, dan kapan sebaiknya menyewa photobooth untuk acara.",
   jawaban:
@@ -10,6 +10,7 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "photobooth dan photobox",
   terbit: "2026-12-04",
+  diperbarui: "2026-12-14",
   sampul: "/images/a-kebaya.jpg",
   sampulAlt: "Empat tamu berkebaya merah muda berpose bersama di photobooth Tetra dengan latar tirai ungu dan bunga",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/sewa-photobooth/bogor"],

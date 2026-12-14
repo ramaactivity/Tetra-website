@@ -5979,6 +5979,9 @@ html.cursor-on .wa-sheet .wa-time {
 .artikel-cta .area-others {
   margin-top: 22px;
 }
+.bacaan-terkait {
+  margin-top: clamp(30px, 5vh, 46px);
+}
 .artikel-lain {
   list-style: none;
   margin: 18px 0 0;

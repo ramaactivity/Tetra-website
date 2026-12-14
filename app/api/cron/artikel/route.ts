@@ -18,6 +18,9 @@ export async function GET(req: Request) {
   revalidatePath("/artikel/[slug]", "page");
   revalidatePath("/sitemap.xml");
   revalidatePath("/llms.txt");
+  // Halaman area & acara memuat "Bacaan terkait" (components/Artikel.tsx).
+  revalidatePath("/sewa-photobooth/[area]", "page");
+  revalidatePath("/photobooth/[acara]", "page");
   const hari = hariIniWib();
   const paths = artikelTayang(hari)
     .filter((p) => p.terbit === hari)

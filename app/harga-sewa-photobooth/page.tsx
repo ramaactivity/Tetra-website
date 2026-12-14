@@ -5,7 +5,7 @@ import Divider from "@/components/Divider";
 import { AREAS } from "@/lib/areas";
 
 const CITIES = AREAS.filter((a) => !a.parent);
-import { PACKAGES, fromPrice, fmtIDR } from "@/lib/pricelist";
+import { PACKAGES, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
 import { WaButton } from "@/components/Wa";
 import PkgOffer from "@/components/pricelist/PkgOffer";
 import Testimonials from "@/components/Testimonials";
@@ -32,12 +32,15 @@ import {
 // memakai komponen yang sama dengan /pricelist (varian ringkas).
 // Angka diturunkan dari PACKAGES supaya tidak pernah beda dengan pricelist.
 
-const TITLE = "Harga Sewa Photobooth Bogor & Jabodetabek 2026";
-const DESCRIPTION =
-  "Harga sewa photobooth di Bogor & Jabodetabek mulai Rp 1.500.000. Rincian harga per paket, apa saja yang sudah termasuk, dan hal yang mempengaruhi biaya.";
+const MIN = priceRange().min;
+// Tanpa tahun (cepat basi) dan tanpa akhiran merek: judul penuh sudah 58 karakter.
+// "Jabodetabek" ikut di judul karena kueri "harga sewa photobooth" datang dari
+// seluruh Jabodetabek, bukan Bogor saja.
+const TITLE = `Harga Sewa Photobooth Bogor & Jabodetabek Mulai Rp${String(MIN / 1_000_000).replace(".", ",")} Juta`;
+const DESCRIPTION = `Harga sewa photobooth di Bogor & Jabodetabek mulai ${fmtIDR(MIN)}. Rincian harga per paket dan durasi, apa saja yang sudah termasuk, dan hal yang mempengaruhi biaya.`;
 
 export const metadata: Metadata = {
-  title: "Harga Sewa Photobooth Bogor Mulai 1,5 Juta",
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/harga-sewa-photobooth" },
   openGraph: {
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "/harga-sewa-photobooth",
     siteName: "Tetra Photobooth",
-    title: `${TITLE} — Tetra Photobooth`,
+    title: TITLE,
     description: DESCRIPTION,
   },
 };

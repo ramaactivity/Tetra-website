@@ -8,6 +8,7 @@ import { EVENTS, getEvent } from "@/lib/events";
 import { GALLERY } from "@/lib/gallery";
 import { AREAS } from "@/lib/areas";
 import { WaButton } from "@/components/Wa";
+import { BacaanTerkait } from "@/components/Artikel";
 import { BUSINESS_REF } from "@/lib/facts";
 import { PACKAGES, fmtIDR } from "@/lib/pricelist";
 
@@ -227,6 +228,7 @@ export default async function EventPage({ params }: Props) {
               </div>
             ))}
           </div>
+          <BacaanTerkait path={`/photobooth/${ev.slug}`} />
           <p className="area-others" data-rv>
             Lihat juga photobooth untuk{" "}
             {others.map((o, i) => (

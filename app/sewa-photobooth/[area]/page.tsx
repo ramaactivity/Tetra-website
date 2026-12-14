@@ -6,7 +6,9 @@ import Divider from "@/components/Divider";
 import Pic from "@/components/Pic";
 import { AREAS, getArea } from "@/lib/areas";
 import { WaButton } from "@/components/Wa";
+import { BacaanTerkait } from "@/components/Artikel";
 import { BUSINESS_REF } from "@/lib/facts";
+import { hargaMulai } from "@/lib/pricelist";
 
 // Halaman area layanan — SEO lokal per kota. Statis penuh.
 export const dynamicParams = false;
@@ -21,8 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { area: slug } = await params;
   const area = getArea(slug);
   if (!area) return {};
+  // Harga di judul = pemikat klik di hasil Google (sama dengan judul beranda).
+  const title = `${area.title} Mulai ${hargaMulai().replace("juta", "Juta")}`;
   return {
-    title: area.title,
+    title,
     description: area.description,
     alternates: { canonical: `/sewa-photobooth/${area.slug}` },
     openGraph: {
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "id_ID",
       url: `/sewa-photobooth/${area.slug}`,
       siteName: "Tetra Photobooth",
-      title: `${area.title} — Tetra Photobooth`,
+      title: `${title} — Tetra Photobooth`,
       description: area.description,
     },
   };
@@ -177,6 +181,7 @@ export default async function AreaPage({ params }: Props) {
               ))}
             </p>
           )}
+          <BacaanTerkait path={`/sewa-photobooth/${area.slug}`} />
           <p className="area-others" data-rv>
             Kami juga melayani{" "}
             {others.map((o, i) => (

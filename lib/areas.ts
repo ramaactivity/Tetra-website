@@ -6,6 +6,7 @@
 // butuh listrik ±500 W + area ±3×4 m.
 
 import { AREA_CLASSIC, LISTRIK_CLASSIC } from "./facts";
+import { PACKAGES, fromPrice, fmtIDR } from "./pricelist";
 
 export interface AreaFaq {
   q: string;
@@ -87,17 +88,17 @@ export const AREAS: Area[] = [
     name: "Jakarta",
     title: "Sewa Photobooth Jakarta",
     description:
-      "Sewa photobooth di Jakarta dengan transport gratis: cetak instan unlimited, frame custom, dan kru berpengalaman untuk wedding, corporate event, dan brand activation.",
+      "Sewa photobooth di Jakarta Selatan, Pusat, Barat, Timur, dan Utara tanpa biaya transport: cetak instan unlimited, frame custom, dan kru untuk wedding dan acara kantor.",
     h1Tail: "Jakarta",
     lead: "Dari ballroom hotel sampai lantai kantor, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
     story: [
-      "Untuk acara di Jakarta, Tetra paling sering dipanggil ke corporate event, brand activation, dan wedding. Instansi dan brand yang pernah merayakan bersama kami bisa kamu lihat di halaman utama; sebagian besar acaranya berlangsung di ibu kota.",
+      "Dari 163 acara yang sudah kami layani, 11 berlangsung di Jakarta, terbanyak setelah Bogor. Yang paling sering memanggil kami adalah corporate event, brand activation, dan wedding, di ballroom hotel, aula kantor, dan gedung pertemuan dari Jakarta Selatan sampai Jakarta Utara.",
       "Kami tiba paling lambat satu jam sebelum acara, membawa semua kebutuhan sendiri, dan tamu bisa langsung membawa pulang cetakan sekitar 10 detik setelah berpose. Softfile-nya terkirim ke HP lewat QR, siap diunggah sebelum acara selesai.",
     ],
     points: [
       {
         h: "Transport gratis se-DKI",
-        p: "Dari Jakarta Pusat sampai Kepulauan Seribu bagian kota, tidak ada biaya perjalanan tambahan.",
+        p: "Jakarta Selatan, Pusat, Barat, Timur, maupun Utara, semua tanpa biaya perjalanan tambahan. Yang kamu bayar hanya paketnya.",
       },
       {
         h: "Terbiasa protokol gedung",
@@ -116,7 +117,11 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Apakah ada biaya transport untuk Jakarta?",
-        a: "Tidak ada. Seluruh wilayah DKI Jakarta termasuk area transport gratis kami, sama seperti kota Jabodetabek lainnya.",
+        a: "Tidak ada. Kelima wilayah kota Jakarta termasuk area transport gratis kami, sama seperti kota Jabodetabek lainnya.",
+      },
+      {
+        q: "Berapa harga sewa photobooth di Jakarta?",
+        a: `Sama dengan harga di Bogor, karena transport ke Jakarta gratis: Unlimited Photobooth mulai ${fmtIDR(fromPrice(PACKAGES.find((p) => p.id === "unlimited")!))} untuk 2 jam. Rincian semua paket ada di halaman harga sewa photobooth.`,
       },
       {
         q: "Bisa handle acara kantor dan brand activation?",
