@@ -6576,6 +6576,13 @@ html.wa-open {
 .artikel-prose h2:first-child {
   margin-top: 0;
 }
+/* Doa berbahasa Arab di artikel: font situs tidak punya huruf Arab. */
+.artikel-prose .arab {
+  font-family: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+  font-size: 1.6em;
+  line-height: 1.9;
+  text-align: right;
+}
 .artikel-prose h2 + * {
   margin-top: 0.7em;
 }

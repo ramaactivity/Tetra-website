@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  Sumber PDF gratis artikel /artikel/ucapan-pernikahan → public/unduh/kartu-ucapan-pernikahan-tetra.pdf
+  Render ulang (Chrome, butuh internet untuk Google Fonts):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --virtual-time-budget=8000 --print-to-pdf=public/unduh/kartu-ucapan-pernikahan-tetra.pdf \
+      "file://$PWD/scripts/kartu-ucapan-pernikahan.html"
+  Teks ucapan = salinan dari artikel; ubah keduanya bersamaan.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kartu Ucapan Pernikahan · Tetra Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Marcellus&family=Outfit:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #1c1916; --muted: #7a7065; --gold: #b8945a; --paper: #fbf8f2; --cut: #cfc6b8; }
+  body { font-family: "Outfit", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 296.5mm; overflow: hidden; break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); page-break-after: always; }
+  .sheet:last-child { page-break-after: auto; }
+  .card { position: relative; border: 0.3mm dashed var(--cut); margin: -0.15mm; background: var(--paper); padding: 6mm; }
+  .inner { height: 100%; border: 0.25mm solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 2.5mm; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; }
+  .label { font-size: 6.5pt; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .text { font-family: "Marcellus", serif; font-size: 12.5pt; line-height: 1.38; margin-top: 3.2mm; text-wrap: pretty; }
+  .arab { font-family: "Amiri", serif; font-size: 15pt; direction: rtl; text-align: right; line-height: 1.5; margin-top: 2.5mm; }
+  .latin { font-size: 7.6pt; font-style: italic; color: var(--muted); line-height: 1.4; margin-top: 1.2mm; }
+  .small { font-size: 10.5pt; margin-top: 2mm; }
+  .arti { font-size: 7.4pt; color: var(--muted); margin-top: 1.6mm; line-height: 1.4; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; }
+  .dari { font-size: 8pt; color: var(--muted); flex: 1; display: flex; align-items: flex-end; gap: 2mm; }
+  .dari span.line { flex: 1; border-bottom: 0.25mm solid var(--cut); height: 3.5mm; }
+  .brand { font-size: 5.5pt; letter-spacing: 0.12em; color: var(--gold); white-space: nowrap; }
+  .lines { margin-top: 4mm; display: grid; gap: 6.2mm; }
+  .lines span { border-bottom: 0.25mm solid var(--cut); height: 1px; }
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <div class="card"><div class="inner">
+    <div class="label">Doa untuk pengantin</div>
+    <div class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+    <div class="latin">Baarakallaahu lakumaa wa baaraka 'alaikumaa wa jama'a bainakumaa fii khair.</div>
+    <div class="arti">Semoga Allah memberkahi kalian berdua dan mengumpulkan kalian dalam kebaikan. (HR. Abu Dawud & At-Tirmidzi)</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat menempuh hidup baru</div>
+    <div class="text">Semoga rumah tangga kalian penuh berkah dan bahagia sampai tua.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk sahabatku</div>
+    <div class="text">Dari teman cerita sampai hari ini melihatmu di pelaminan. Selamat menikah, bahagia selalu dengan orang yang tepat.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat atas pernikahan Anda</div>
+    <div class="text">Semoga rumah tangga Anda senantiasa bahagia dan penuh berkah.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat datang di keluarga</div>
+    <div class="text">Semoga pernikahan ini menyatukan dua keluarga besar dalam kebaikan.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Happy wedding</div>
+    <div class="text">Two hearts, one home. Congratulations to the newlyweds!</div>
+    <div class="arti">Dua hati, satu rumah. Selamat untuk pengantin baru!</div>
+    <div class="foot"><div class="dari">From <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Wilujeng nikah</div>
+    <div class="text">Mugia janten kulawarga anu sakinah, mawaddah, warahmah.</div>
+    <div class="arti">Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</div>
+    <div class="foot"><div class="dari">Ti <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat menempuh hidup baru</div>
+    <div class="text">Kiranya kasih Tuhan menyertai dan menuntun rumah tangga kalian.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+</section>
+
+<section class="sheet">
+  <!-- 8 kartu kosong -->
+  <div class="card"><div class="inner"><div class="label">Untuk kedua mempelai</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Untuk kedua mempelai</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Untuk kedua mempelai</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Untuk kedua mempelai</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Selamat menempuh hidup baru</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Selamat menempuh hidup baru</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Happy wedding</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">From <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+  <div class="card"><div class="inner"><div class="label">Happy wedding</div><div class="lines"><span></span><span></span><span></span><span></span></div><div class="foot"><div class="dari">From <span class="line"></span></div><div class="brand">tetraphoto.com</div></div></div></div>
+</section>
+
+</body>
+</html>
