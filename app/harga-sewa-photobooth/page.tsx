@@ -8,6 +8,7 @@ const CITIES = AREAS.filter((a) => !a.parent);
 import { PACKAGES, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
 import { WaButton } from "@/components/Wa";
 import PkgOffer from "@/components/pricelist/PkgOffer";
+import Pic from "@/components/Pic";
 import Testimonials from "@/components/Testimonials";
 import {
   BUSINESS_REF,
@@ -202,14 +203,37 @@ export default function HargaPage() {
             berkisar {fmtIDR(LOW)} sampai {fmtIDR(HIGH)}, tergantung paket dan durasi.
             Layanan tambahan dan backdrop luxury kami rinci lewat WhatsApp.
           </p>
-          <div className="area-grid harga-list">
+          {/* Kartu paket berfoto — pola kartu kemarinphotobooth.site/paket-harga
+              (pilihan Rama 14 Des 2026). Foto = ilustrasi alat asli Tetra
+              (Canon 60D, Godox SK400II, DNP RX1HS) dibuat di Magnific. */}
+          <div className="hpk-grid">
             {PACKAGES.map((p) => (
-              <div className="area-point" data-rv key={p.id}>
-                {p.id === "unlimited" && <span className="harga-badge">Rekomendasi kami</span>}
-                <h3>{p.name}</h3>
-                <p>{p.blurb}</p>
-                <PkgOffer pkg={p} compact asal="harga-paket" />
-              </div>
+              <article
+                className={`hpk${p.id === "unlimited" ? " hpk--top" : ""}`}
+                data-rv
+                key={p.id}
+              >
+                <Pic
+                  src={`/images/p-${p.id}.jpg`}
+                  alt={`Ilustrasi peralatan paket ${p.name}`}
+                  className="hpk-photo"
+                  loading="lazy"
+                />
+                <div className="hpk-body">
+                  <div className="hpk-meta">
+                    <span className="hpk-tag">{p.tag}</span>
+                    {p.id === "unlimited" && <span className="harga-badge">Rekomendasi kami</span>}
+                  </div>
+                  <h3>{p.name}</h3>
+                  <p className="hpk-blurb">{p.blurb}</p>
+                  <ul className="hpk-list">
+                    {p.includes.slice(0, 4).map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                  <PkgOffer pkg={p} compact asal="harga-paket" />
+                </div>
+              </article>
             ))}
           </div>
         </div>
