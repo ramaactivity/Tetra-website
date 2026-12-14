@@ -1,3 +1,5 @@
+import { ACARA_TERLAKSANA } from "@/lib/facts";
+import { GBP_COUNT, GBP_RATING } from "@/lib/reviews";
 import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
@@ -43,12 +45,15 @@ export default function Hero() {
           <div className="trust" id="ht">
             <span className="stars">★★★★★</span>
             <span>
-              <b>Dipercaya ratusan acara</b>
+              <b>
+                {GBP_RATING} dari {GBP_COUNT} ulasan Google · {ACARA_TERLAKSANA} acara
+              </b>
             </span>
-            <span className="dot" />
+            {/* nbsp sebelum titik: kalau baris patah, "·" ikut kata sebelumnya */}
             <span className="ev">
-              Weddings &amp; Private Party · Birthday · Corporate Events · Social
-              Gatherings · Event · Concerts &amp; Festivals · Graduation
+              {["Pernikahan", "Ulang Tahun", "Acara Kantor", "Wisuda", "Gathering", "Konser & Festival"].join(
+                "\u00a0· "
+              )}
             </span>
           </div>
         </div>

@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { AREA_CLASSIC, LISTRIK_CLASSIC, MEJA_KURSI, TRANSPORT_SENTENCE } from "@/lib/facts";
-import { priceRange, fmtIDR } from "@/lib/pricelist";
+import { PACKAGES, fromPrice, priceRange, fmtIDR } from "@/lib/pricelist";
 
 const { min, max, minLabel, maxLabel } = priceRange();
+// Sama dengan judul beranda (hargaMulai): photobooth cetak unlimited.
+const unlimited = fromPrice(PACKAGES.find((p) => p.id === "unlimited")!);
 
 const ITEMS = [
   {
     q: "Berapa harganya?",
-    a: `Mulai ${fmtIDR(min)} sampai ${fmtIDR(max)}, tergantung paket dan durasi. Paling hemat ${minLabel}, paling lengkap ${maxLabel}. Rincian per paket ada di halaman Harga, atau chat admin untuk penawaran sesuai acaramu.`,
+    a: `Photobooth cetak unlimited mulai ${fmtIDR(unlimited)} untuk 2 jam. Seluruh paket berkisar ${fmtIDR(min)} sampai ${fmtIDR(max)}: paling hemat ${minLabel} (tanpa cetak), paling lengkap ${maxLabel}. Rincian per paket ada di halaman Harga, atau chat admin untuk penawaran sesuai acaramu.`,
   },
   {
     q: "Area jangkauannya mana aja?",

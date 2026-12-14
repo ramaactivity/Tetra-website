@@ -209,9 +209,8 @@ export default function WhyTetra() {
               Bukan sekadar <span className="it">cetak foto</span>.
             </h2>
             <p className="lead why-lead" data-rv>
-              Kami menghadirkan experience yang memorable: cepat, personal, dan
-              didesain untuk memastikan setiap tamu pulang membawa cerita terbaik
-              mereka.
+              Cetaknya cepat, frame-nya dibuat khusus untuk acaramu, dan kru kami
+              menemani tamu dari pose pertama sampai cetakan ada di tangan.
             </p>
             <div className="why-prog" data-rv aria-hidden>
               <span id="whyProgFill" />

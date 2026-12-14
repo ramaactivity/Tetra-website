@@ -21,12 +21,12 @@ Placeholders are flagged `[PLACEHOLDER]`.
 - Sub: `Mengubah experience acaramu menjadi suvenir cetak instan. Memori nyata yang beneran disimpan para tamu.`
 - CTA primary: `Cek Jadwal & Harga`
 - CTA secondary: `Lihat Galeri`
-- Trust: `★★★★★  Dipercaya ratusan acara · Wedding · Corporate · Ulang Tahun · Wisuda`
+- Trust: `★★★★★  5,0 dari 26 ulasan Google · 160+ acara · Pernikahan · Ulang Tahun · Acara Kantor · Wisuda · Gathering · Konser & Festival` (angka dari lib/reviews.ts & lib/facts.ts, revisi 14 Des 2026)
 - Background word: `kenangan.`
 - Scroll cue: `Scroll`
 
 ## Trusted-by
-- Label: `Dipercaya brand & keluarga di ratusan acara`
+- Label: `Dipercaya brand & keluarga se-Jabodetabek`
 - Names (placeholder text, swap with real flat-white logo images): `SeaBank` · `Pertamina` · `Indocement` · `Danantara` · `Kemenag DKI` · `Implora`
 
 ## Manifesto
@@ -52,7 +52,7 @@ Placeholders are flagged `[PLACEHOLDER]`.
 ## Kenapa Tetra (dek 6 kartu, deal-in)
 - Eyebrow: `Kenapa Tetra`
 - H2: `Bukan sekadar *cetak foto*.`
-- Sub: `Kami menghadirkan experience yang memorable: cepat, personal, dan didesain untuk memastikan setiap tamu pulang membawa cerita terbaik mereka.`
+- Sub: `Cetaknya cepat, frame-nya dibuat khusus untuk acaramu, dan kru kami menemani tamu dari pose pertama sampai cetakan ada di tangan.`
 - Kartu (no · tag · judul · deskripsi · ilustrasi) — judul & deskripsi diusahakan 1 baris:
   1. Kualitas · `Hasil premium sekelas studio` / `Kamera & lighting profesional. Hasil tajam, terang, semua auto good-looking.`
   2. Kecepatan · `Cetak instan tanpa antrian` / `Hanya 10 detik pakai printer DNP RX1HS. Hasil jernih, awet & warna tahan lama.`
@@ -119,7 +119,7 @@ now lives in the Kenapa Tetra card "Realtime download softfile" + the Paket
 
 ## FAQ
 - Heading: `Pertanyaan` / `Yang sering *ditanya*.`
-- Q: `Berapa harganya?` → A: `Tergantung paket, durasi, dan format. Chat admin kami, pricelist lengkap langsung kami kirim sesuai kebutuhan acaramu.`
+- Q: `Berapa harganya?` → A: diturunkan dari lib/pricelist.ts di components/Faq.tsx: photobooth cetak unlimited mulai (harga Unlimited 2 jam), lalu rentang seluruh paket.
 - Q: `Area jangkauannya mana aja?` → A: `Berbasis di Bogor, melayani seluruh area Jabodetabek. Untuk lokasi lebih jauh, ada biaya transport yang kami infokan di awal.`
 - Q: `Frame-nya bisa custom?` → A: `Selalu. Tiap acara, frame-nya kami desain ulang sesuai tema: wedding, korporat, sampai aktivasi brand.`
 - Q: `Butuh apa aja dari kami?` → A: `Cukup colokan listrik dan ruang sekitar 2×2 meter. Sisanya booth, properti, operator, kami yang bawa.`

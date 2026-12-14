@@ -893,12 +893,6 @@ header.solid {
   color: var(--gold);
   letter-spacing: 2px;
 }
-.hero .trust .dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--line);
-}
 .hero .trust b {
   color: var(--ink);
   font-weight: 400;

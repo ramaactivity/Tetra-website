@@ -9,6 +9,10 @@
 // (~/tetra-wa-bot/docs/FAQ-KLIEN.md) — perbarui keduanya bersamaan.
 // PDF pricelist di /public dibuat di Canva dan diperbarui manual oleh owner.
 
+/** Jumlah acara terlaksana, dibulatkan ke bawah (Tetra Ops 11 Des 2026: 163
+ *  terlaksana). Dipakai hero & llms.txt; naikkan kalau sudah lewat 200. */
+export const ACARA_TERLAKSANA = "160+";
+
 /** Paket yang transportnya gratis se-Jabodetabek. */
 export const TRANSPORT_FREE = "Free transport seluruh area Jabodetabek";
 
