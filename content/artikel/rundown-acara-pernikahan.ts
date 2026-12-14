@@ -84,7 +84,7 @@ Rundown hanya berjalan kalau setiap segmen punya penanggung jawab yang jelas:
 | Foto dan video | Dokumentasi akad, pelaminan, foto keluarga | Sebelum rias selesai |
 | Penerima tamu | Menjaga [buku tamu](/artikel/buku-tamu-pernikahan), amplop, dan souvenir | Sebelum pintu resepsi dibuka |
 
-Satu orang harus menjadi pemegang jam yang berwenang memotong segmen yang molor. Tanpa peran ini, setiap keterlambatan kecil menumpuk sampai resepsi.
+Jam datang dan lama persiapan tiap vendor sebaiknya ditanyakan sebelum DP; daftar pertanyaannya ada di artikel [vendor pernikahan](/artikel/vendor-pernikahan). Satu orang harus menjadi pemegang jam yang berwenang memotong segmen yang molor. Tanpa peran ini, setiap keterlambatan kecil menumpuk sampai resepsi.
 
 ## Kapan photobooth dibuka dalam rundown pernikahan?
 

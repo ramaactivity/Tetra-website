@@ -66,7 +66,7 @@ Urusan KUA diatur dalam [PMA Nomor 30 Tahun 2024 tentang Pencatatan Pernikahan](
 | Souvenir | H-6 bulan | Produksi custom butuh waktu |
 | Undangan | H-3 bulan | Menunggu daftar tamu final |
 
-Untuk tanggal yang ramai, seperti akhir pekan setelah Lebaran atau akhir tahun, majukan semua jadwal booking. Photobooth biasanya dikunci dengan DP; di Tetra, tanggal dikunci dengan DP minimal Rp 500.000 dan pelunasan paling lambat H-1. Saat memesan, sampaikan jam resepsi supaya durasi booth menutup waktu kedatangan tamu; Unlimited Photobooth tiga jam Rp 2.500.000 sudah termasuk desain frame yang bisa diselaraskan dengan tema undangan. Contoh paketnya ada di halaman [photobooth wedding](/photobooth/wedding), dan perbandingan biayanya di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding).
+Daftar lengkap vendor dan pertanyaan yang perlu diajukan sebelum membayar DP ada di artikel [vendor pernikahan](/artikel/vendor-pernikahan). Untuk tanggal yang ramai, seperti akhir pekan setelah Lebaran atau akhir tahun, majukan semua jadwal booking. Photobooth biasanya dikunci dengan DP; di Tetra, tanggal dikunci dengan DP minimal Rp 500.000 dan pelunasan paling lambat H-1. Saat memesan, sampaikan jam resepsi supaya durasi booth menutup waktu kedatangan tamu; Unlimited Photobooth tiga jam Rp 2.500.000 sudah termasuk desain frame yang bisa diselaraskan dengan tema undangan. Contoh paketnya ada di halaman [photobooth wedding](/photobooth/wedding), dan perbandingan biayanya di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding).
 
 ## Bagaimana mengatur anggaran dalam checklist?
 

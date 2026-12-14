@@ -442,10 +442,119 @@ def buat_sunda():
     return wb
 
 
+# ---------------------------------------------------------------- pembanding vendor
+KATEGORI_VENDOR = ["Venue", "Katering", "Dekorasi", "Busana & MUA", "Foto & video", "MC & hiburan",
+                   "Photobooth", "Undangan", "Souvenir", "Wedding organizer"]
+TANYA_UMUM = [
+    ("Tanggal dan jam saya masih kosong? Dikunci dengan apa?", "Tanggal baru aman setelah DP diterima dan dicatat di invoice"),
+    ("Apa saja yang termasuk di harga ini, tertulis?", "Dua penawaran baru bisa dibandingkan kalau isinya sama"),
+    ("Biaya apa yang bisa muncul di luar harga paket?", "Transport, overtime, charge venue, listrik, makan crew"),
+    ("Berapa DP dan kapan pelunasan?", "Catat jatuh temponya; pelunasan sering menumpuk di minggu terakhir"),
+    ("Bagaimana aturan pembatalan dan jadwal ulang?", "Yang tidak tertulis sulit ditagih kalau acara bergeser"),
+    ("Siapa yang datang di hari H, dan siapa penggantinya kalau berhalangan?", "Penawaran sering memakai nama pemilik, hari H dikerjakan tim"),
+    ("Jam berapa datang, berapa lama persiapan, dan apa yang dibutuhkan dari venue?", "Perlu masuk rundown dan dicocokkan dengan jam buka venue"),
+    ("Kapan hasil atau barang diterima, dalam bentuk apa?", "Foto, video, cetakan, dan file punya waktu tunggu berbeda"),
+    ("Boleh lihat hasil dari acara terbaru, bukan hanya foto pilihan di media sosial?", "Portofolio lama tidak menunjukkan kualitas tim sekarang"),
+]
+TANYA_PER_VENDOR = [
+    ("Venue", "Kapasitas duduk dan berdiri, jam pakai termasuk loading dekorasi, charge vendor luar, daya listrik, parkir, rencana hujan untuk area terbuka"),
+    ("Katering", "Jadwal tes rasa, hitungan porsi dan cadangan, jumlah pramusaji, alat saji, makan keluarga dan vendor, sisa makanan dibawa pulang atau tidak"),
+    ("Dekorasi", "Ukuran pelaminan, bunga asli atau artificial, apa yang termasuk (pintu masuk, meja penerima tamu), jam pasang dan bongkar"),
+    ("Busana & MUA", "Tes makeup, jumlah orang yang dirias, berapa kali ganti busana, touch up sampai jam berapa, biaya tambahan per orang"),
+    ("Foto & video", "Jumlah fotografer, jumlah foto yang diedit, durasi video, kapan selesai, file mentah diberikan atau tidak, album"),
+    ("MC & hiburan", "Bahasa yang dipakai, rapat teknis, daftar lagu, durasi tampil, kebutuhan panggung dan sound"),
+    ("Photobooth", "Cetak terbatas atau tanpa batas, durasi, desain frame, luas area dan daya listrik, file digital dikirim kapan, transport"),
+    ("Undangan & souvenir", "Minimal pesan, lama produksi, revisi desain, ongkos kirim, cadangan jumlah"),
+    ("Wedding organizer", "Berapa kali rapat, jumlah crew hari H, apakah memegang rundown dan pembayaran vendor, vendor wajib dari WO atau bebas"),
+]
+ISI_KONTRAK = [
+    "Nama pemesan, tanggal, jam mulai dan selesai acara",
+    "Alamat venue",
+    "Rincian layanan dan barang yang diterima",
+    "Total harga, DP, sisa, dan tanggal pelunasan",
+    "Biaya tambahan: transport, overtime, dan lainnya",
+    "Aturan pembatalan dan pengembalian dana",
+    "Aturan jadwal ulang",
+    "Kapan hasil diterima dan dalam bentuk apa",
+    "Nama dan nomor kontak penanggung jawab hari H",
+    "Rekening tujuan atas nama usaha atau pemilik yang tercantum di invoice",
+]
+
+
+def buat_pembanding():
+    wb = Workbook()
+    b = wb.active
+    b.title = "Bandingkan penawaran"
+    judul(b, "Pembanding Penawaran Vendor Pernikahan",
+          "Isi sel kuning dari penawaran tertulis. Total sebenarnya = harga paket + transport + biaya lain. Pilih Ya untuk vendor yang diambil.")
+    header(b, 4, ["Kategori", "Nama vendor", "Harga paket", "Transport", "Biaya lain", "Total sebenarnya",
+                  "DP", "Aturan batal & jadwal ulang", "Catatan", "Dipilih"],
+           [20, 24, 15, 13, 13, 17, 13, 30, 28, 10])
+    for kat in KATEGORI_VENDOR:
+        for _ in range(3):
+            r = b.max_row + 1
+            b.append([kat, None, None, None, None, f'=IF(COUNT(C{r}:E{r})=0,"",SUM(C{r}:E{r}))', None, None, None, None])
+            for col in "BCDEGHI":
+                b[f"{col}{r}"].fill = INPUT_FILL
+            for col in "CDEFG":
+                b[f"{col}{r}"].number_format = RP
+            for cell in b[r]:
+                cell.border = GARIS
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+    akhir = b.max_row
+    dropdown(b, f"J5:J{akhir}", ["Ya", "Tidak"])
+    b.conditional_formatting.add(f"A5:J{akhir}", FormulaRule(formula=['$J5="Ya"'], font=Font(bold=True, color="1F6F43")))
+
+    s = wb.create_sheet("Ringkasan")
+    judul(s, "Ringkasan Vendor Terpilih", "Diisi otomatis dari tab Bandingkan penawaran.")
+    header(s, 4, ["Kategori", "Penawaran masuk", "Total terpilih", "DP terpilih", "Cek"], [22, 16, 18, 16, 26])
+    s.freeze_panes = None
+    rk, rj = f"'Bandingkan penawaran'!$A$5:$A${akhir}", f"'Bandingkan penawaran'!$J$5:$J${akhir}"
+    for i, kat in enumerate(KATEGORI_VENDOR, start=5):
+        s.append([kat,
+                  f"=SUMPRODUCT(({rk}=A{i})*(LEN('Bandingkan penawaran'!$B$5:$B${akhir})>0))",
+                  f"=SUMIFS('Bandingkan penawaran'!$F$5:$F${akhir},{rk},A{i},{rj},\"Ya\")",
+                  f"=SUMIFS('Bandingkan penawaran'!$G$5:$G${akhir},{rk},A{i},{rj},\"Ya\")",
+                  f'=IF(COUNTIFS({rk},A{i},{rj},"Ya")>1,"Lebih dari satu dipilih",IF(COUNTIFS({rk},A{i},{rj},"Ya")=0,"Belum dipilih","OK"))'])
+        s[f"C{i}"].number_format = s[f"D{i}"].number_format = RP
+    t = s.max_row + 1
+    s.append(["TOTAL", None, f"=SUM(C5:C{t-1})", f"=SUM(D5:D{t-1})", None])
+    s[f"C{t}"].number_format = s[f"D{t}"].number_format = RP
+    for cell in s[t]:
+        cell.font = Font(bold=True)
+    s.conditional_formatting.add(f"E5:E{t-1}", FormulaRule(formula=['$E5="Lebih dari satu dipilih"'], font=Font(color="B42318", bold=True)))
+    s[f"A{t+2}"] = KAKI + "vendor-pernikahan"
+    s[f"A{t+2}"].font = Font(color="7A7065")
+
+    q = wb.create_sheet("Pertanyaan sebelum DP")
+    judul(q, "Tanyakan ke Semua Vendor Sebelum DP", "Minta jawabannya tertulis di penawaran, invoice, atau chat yang bisa disimpan.")
+    header(q, 4, ["Pertanyaan", "Kenapa penting"], [62, 60])
+    for row in TANYA_UMUM:
+        q.append(list(row))
+    p = wb.create_sheet("Per vendor")
+    judul(p, "Pertanyaan Khusus per Vendor", "Tambahan untuk pertanyaan umum di tab sebelumnya.")
+    header(p, 4, ["Vendor", "Yang ditanyakan"], [22, 100])
+    k = wb.create_sheet("Isi kontrak")
+    judul(k, "Yang Harus Tertulis di Kontrak atau Invoice", "Centang per vendor sebelum membayar DP.")
+    header(k, 4, ["Hal"] + KATEGORI_VENDOR, [52] + [12] * len(KATEGORI_VENDOR))
+    for hal in ISI_KONTRAK:
+        k.append([hal] + ["Belum"] * len(KATEGORI_VENDOR))
+    dropdown(k, f"B5:{k.cell(row=4, column=len(KATEGORI_VENDOR) + 1).column_letter}{k.max_row}", ["Belum", "Ada", "Tidak perlu"])
+    for row in TANYA_PER_VENDOR:
+        p.append(list(row))
+    for ws in (q, p, k):
+        for r in ws.iter_rows(min_row=5):
+            for cell in r:
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+                cell.border = GARIS
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
     buat_rundown().save(OUT / "template-rundown-acara-pernikahan-tetra.xlsx")
     buat_kalkulator().save(OUT / "kalkulator-anggaran-pernikahan-tetra.xlsx")
     buat_sunda().save(OUT / "template-rundown-adat-sunda-tetra.xlsx")
+    buat_pembanding().save(OUT / "template-pembanding-vendor-pernikahan-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

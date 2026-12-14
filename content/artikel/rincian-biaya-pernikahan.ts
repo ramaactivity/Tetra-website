@@ -95,7 +95,7 @@ Kalau anggaran souvenir sedang dipangkas, hitungan cetak foto sebagai souvenir d
 Mulai dari pos yang dikali jumlah undangan, karena satu undangan yang dicoret mengurangi katering, souvenir, dan undangan sekaligus:
 
 1. Kurangi jumlah undangan sebelum menawar harga vendor.
-2. Pilih paket venue yang sudah termasuk katering dan dekorasi, lalu bandingkan dengan membeli terpisah.
+2. Pilih paket venue yang sudah termasuk katering dan dekorasi, lalu bandingkan dengan membeli terpisah. Bandingkan total sebenarnya, termasuk transport dan biaya tambahan; caranya ada di artikel [vendor pernikahan](/artikel/vendor-pernikahan).
 3. Pertimbangkan hari kerja atau bulan sepi, karena harga venue sering lebih rendah.
 4. Ganti undangan cetak dengan undangan digital untuk tamu yang dekat.
 5. Hitung souvenir per undangan, bukan per orang.
