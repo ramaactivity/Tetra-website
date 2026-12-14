@@ -9,6 +9,7 @@
  */
 import { readFileSync } from "node:fs";
 import { semuaArtikel } from "../content/artikel/index.ts";
+import { FAKTA_LUAR } from "../content/artikel/fakta-luar.ts";
 import { KATEGORI_ARTIKEL, type Artikel } from "../lib/artikel/types.ts";
 
 // lib/areas.ts & lib/events.ts mengimpor modul tanpa ekstensi .ts, jadi tidak
@@ -26,6 +27,7 @@ const sumberAngka = baca("pricelist.ts") + baca("facts.ts");
 const ANGKA_SAH = new Set([
   ...[...sumberAngka.matchAll(/price: (\d+)/g)].map((m) => Number(m[1])),
   ...[...sumberAngka.matchAll(/Rp\s?([\d.]+)/g)].map((m) => Number(m[1].replace(/\./g, ""))),
+  ...FAKTA_LUAR.map((f) => f.nominal),
 ]);
 
 // Brand: tanpa hype, tanpa nama pesaing, tanpa klise AI.
@@ -88,7 +90,7 @@ function cek(p: Artikel) {
   // angka rupiah: harus persis salah satu nominal resmi
   for (const m of teks.matchAll(/Rp\s?([\d.]+)/g)) {
     const n = Number(m[1].replace(/\.$/, "").replace(/\./g, ""));
-    if (!ANGKA_SAH.has(n)) err.push(`nominal "${m[0]}" tidak ada di lib/pricelist.ts atau lib/facts.ts`);
+    if (!ANGKA_SAH.has(n)) err.push(`nominal "${m[0]}" tidak ada di lib/pricelist.ts, lib/facts.ts, atau content/artikel/fakta-luar.ts`);
   }
   if (/\b\d+\s?(rb|ribu|jt|juta)\b/i.test(teks)) err.push('tulis nominal lengkap "Rp 1.500.000", bukan "1,5 juta"/"500rb"');
 
@@ -108,6 +110,9 @@ function cek(p: Artikel) {
       if (!t) err.push(`tautan ke artikel tidak ada: ${href}`);
       else if (t.terbit > p.terbit) err.push(`tautan ke ${href} yang baru tayang ${t.terbit} (artikel ini ${p.terbit}) → 404`);
       else keArtikel++;
+    } else if (href.startsWith("/unduh/")) {
+      try { readFileSync(new URL(`../public${href}`, import.meta.url)); }
+      catch { err.push(`file unduhan tidak ada di public: ${href}`); }
     } else if (!VALID.has(href)) err.push(`tautan internal tidak dikenal: ${href}`);
     else if (LANDING.includes(href)) keLanding++;
   }

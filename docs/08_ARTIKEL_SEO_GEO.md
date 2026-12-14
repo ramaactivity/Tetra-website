@@ -102,6 +102,8 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | photobooth-acara-motor | photobooth motor (+ 360 photobooth motor) |
 | Sen 14 Des 2026 | photobooth-acara-mobil | photo booth komunitas mobil (+ showroom; "photobooth mobil" = photobox di dalam mobil, bukan layanan Tetra) |
 | Sen 14 Des 2026 | photobooth-sepeda-jalan-sehat | photobooth jalan sehat (+ desain photo booth jalan sehat, fun bike, sepeda santai; semua kata kunci sepeda kosong di autocomplete) |
+| Sen 14 Des 2026 | rundown-acara-pernikahan | rundown acara pernikahan (+ akad/resepsi jam berapa; template /unduh) |
+| Sen 14 Des 2026 | checklist-persiapan-pernikahan | checklist persiapan pernikahan (+ timeline, apa saja; template /unduh) |
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |
