@@ -50,6 +50,8 @@ function cek(p: Artikel) {
   const izin = [...p.isi.matchAll(/<!--\s*cek-izinkan:\s*([^>]+?)\s*-->/g)].map((m) => m[1].toLowerCase());
   const teks = [p.judul, p.ringkasan, p.jawaban, p.isi.replace(/<!--[\s\S]*?-->/g, ""), ...p.faq.flatMap((f) => [f.q, f.a])].join("\n");
 
+  // marked menganggap baris yang diawali <!-- sebagai blok HTML: Markdown di sisa paragrafnya tampil mentah.
+  if (/(^|\n)<!--[^\n]*?-->[^\n]*\S/.test(p.isi)) err.push("komentar <!-- --> di awal paragraf: taruh di baris sendiri lalu baris kosong");
   if (!/^[a-z0-9-]+$/.test(p.slug)) err.push("slug hanya huruf kecil, angka, tanda hubung");
   if (p.judul.length > 70) err.push(`judul ${p.judul.length} karakter (maks 70)`);
   if (p.ringkasan.length > 160 || p.ringkasan.length < 90) err.push(`ringkasan ${p.ringkasan.length} karakter (90–160)`);

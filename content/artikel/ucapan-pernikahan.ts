@@ -15,7 +15,9 @@ const artikel: Artikel = {
     "Cetakan photobooth pernikahan berisi enam tamu perempuan berhijab dan berbaju pink berpose ceria di depan tirai hijau toska",
   sampulStrip: "/images/a-rombongan-ungu-strip.jpg",
   terkait: ["/photobooth/wedding", "/harga-sewa-photobooth"],
-  isi: `<!-- cek-izinkan: semoga -->Menulis ucapan pernikahan sering lebih sulit dari kelihatannya: terlalu pendek terasa basa-basi, terlalu panjang tidak muat di kartu kado. Artikel ini berisi ucapan siap salin yang dikelompokkan menurut penerimanya, doa pengantin sesuai sunnah lengkap dengan arab latin dan artinya, ucapan bahasa Inggris dan Sunda, serta contoh tulisan di amplop. Di bagian akhir ada [kartu ucapan pernikahan](/unduh/kartu-ucapan-pernikahan-tetra.pdf) dalam format PDF yang bisa dicetak gratis.
+  isi: `<!-- cek-izinkan: semoga -->
+
+Menulis ucapan pernikahan sering lebih sulit dari kelihatannya: terlalu pendek terasa basa-basi, terlalu panjang tidak muat di kartu kado. Artikel ini berisi ucapan siap salin yang dikelompokkan menurut penerimanya, doa pengantin sesuai sunnah lengkap dengan arab latin dan artinya, ucapan bahasa Inggris dan Sunda, serta contoh tulisan di amplop. Di bagian akhir ada [kartu ucapan pernikahan](/unduh/kartu-ucapan-pernikahan-tetra.pdf) dalam format PDF yang bisa dicetak gratis.
 
 ## Bagaimana menulis ucapan pernikahan yang baik?
 
