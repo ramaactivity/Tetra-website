@@ -28,7 +28,7 @@ export default function AppNav() {
     <MenuHp>
       <div className="menu-group">
         <Baris href="/pricelist">Pricelist lengkap</Baris>
-        <Baris href="/harga-sewa-photobooth">Harga sewa ringkas</Baris>
+        <Baris href="/harga-sewa-photobooth">Paket &amp; harga</Baris>
         <Baris href="/galeri">Galeri</Baris>
         <Baris href="/artikel">Artikel &amp; panduan</Baris>
         <Baris href="/#format">Format cetak</Baris>

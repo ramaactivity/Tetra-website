@@ -278,7 +278,7 @@ export default function MotionRoot() {
           // `lite` visitors (data-saver / 2G) skip the cinematic intro entirely.
           if (document.documentElement.classList.contains("lite")) return true;
           // Intro hanya di beranda (Rama 14 Des 2026).
-          if (location.pathname !== "/") return true;
+          if (location.pathname !== "/" || location.hash) return true;
           return sessionStorage.getItem("tetra_intro") === "1";
         } catch {
           return false;

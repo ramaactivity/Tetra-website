@@ -81,6 +81,8 @@ export const viewport: Viewport = {
 // slow link (2G) — they skip the cinematic intro and get content immediately.
 // The intro plays on the homepage only (Rama 14 Des 2026): other pages get
 // `seen-intro` so visitors landing from search read immediately.
+// Landing on any other page also marks the session as seen, so clicking a nav
+// link like /#format later never plays the intro; a #section link never does either.
 // Phones (coarse pointer, ≤768px) are flagged `reduced` too: Rama asked for no
 // motion on HP so the site feels lighter — they get the static reduced-motion
 // layout (no loader, no scroll reveals, no marquees). Keep in sync with the
@@ -89,7 +91,7 @@ export const viewport: Viewport = {
 // and iOS Safari can still report the 980px default viewport to matchMedia here,
 // which let desktop motion run on Rama's iPhone (content held back, Format pin
 // overlapping). screen.width is the device size regardless of viewport/orientation.
-const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');var t=matchMedia('(pointer: coarse)').matches;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(t&&Math.min(screen.width,screen.height)<=768)||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(t)d.classList.add('touch');if(location.pathname!=='/'||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
+const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');var t=matchMedia('(pointer: coarse)').matches;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(t&&Math.min(screen.width,screen.height)<=768)||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(t)d.classList.add('touch');if(location.pathname!=='/')sessionStorage.setItem('tetra_intro','1');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
