@@ -10,8 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "photobooth untuk natal",
   terbit: "2026-12-04",
-  sampul: "/images/a-kantor.jpg",
-  sampulAlt: "Tujuh karyawan berkemeja kotak-kotak berpose di photobooth Tetra dengan latar balon hitam dan emas",
+  sampul: "/images/g-corp1.jpg",
+  sampulAlt:
+    "Cetakan 4R malam penghargaan perusahaan: barisan karyawan berkemeja kotak-kotak berdiri bersama di depan latar perak, frame hitam-emas",
+  sampulStrip: "/images/g-corp-framas.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/corporate-event", "/photobooth/360-spin-booth"],
   isi: `Akhir tahun selalu penuh acara kumpul: perayaan Natal keluarga besar, ibadah dan perayaan di gereja, Christmas party kantor, sampai acara Natal sekolah. Semuanya punya satu kebutuhan yang sama, yaitu tempat berfoto yang membuat tamu mau berkumpul dan pulang membawa kenang-kenangan. Artikel ini membahas cara menyiapkan photobooth untuk Natal, dari warna backdrop sampai durasi sewa, supaya hasilnya cocok dengan suasana acaramu.
 

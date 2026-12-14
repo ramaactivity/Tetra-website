@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Sekolah & Wisuda",
   keyword: "photobooth reuni",
   terbit: "2026-12-14",
-  sampul: "/images/g-strip1.jpg",
+  sampul: "/images/g-wed3.jpg",
   sampulAlt:
-    "Photostrip 2R reuni berjudul Koempoel Jadoel: lima perempuan berkerudung dan berkacamata hitam berpose di empat foto dengan papan tulisan ABG, frame hijau-kuning bergaya retro",
+    "Cetakan 4R bergaya film negatif dari sebuah pesta: rombongan teman muda berdesakan dan tertawa dalam dua foto",
+  sampulStrip: "/images/g-strip1.jpg",
   terkait: ["/photobooth/ulang-tahun", "/photobooth/mingle", "/harga-sewa-photobooth"],
   isi: `Photobooth reuni dipakai untuk reuni SMA atau angkatan, temu alumni kampus, dan kumpul komunitas seperti klub hobi, majelis, atau komunitas gereja. Kebutuhannya mirip: orang yang lama tidak bertemu ingin berfoto per geng atau per kelas, lalu membawa pulang cetakannya. Artikel ini membantu panitia memilih paket, menghitung biaya, dan menyiapkan frame yang membuat alumni mau antre.
 

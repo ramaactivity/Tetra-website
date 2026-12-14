@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "venue gathering ciawi",
   terbit: "2026-12-11",
-  sampul: "/images/a-konferensi-ciawi.jpg",
+  sampul: "/images/g-corp-cimb-1up.jpg",
   sampulAlt:
-    "Dua lembar photostrip konferensi penjualan di Ciawi: rombongan besar karyawan berseragam krem berpose bersama tiga kali di depan latar biru bertuliskan conference",
+    "Cetakan 4R outing kantor bertema petualangan: rombongan karyawan berkaos oranye berpose heboh dengan kacamata dan papan tulisan, frame bergaya gim",
+  sampulStrip: "/images/a-konferensi-ciawi-strip.jpg",
   terkait: ["/sewa-photobooth/ciawi", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Jalur selatan Bogor dari exit tol Ciawi ke arah Gadog, Caringin, Cigombong, dan Lido adalah salah satu kawasan gathering paling sibuk di sekitar Jakarta. Resortnya besar, udaranya sejuk, dan aksesnya tidak harus melewati jalur Puncak. Artikel ini merangkum venue gathering di kawasan ini yang pernah kami layani, berapa cetakan yang keluar, dan apa yang perlu diperhatikan panitia.
 

@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Sekolah & Wisuda",
   keyword: "photobooth wisuda",
   terbit: "2026-12-11",
-  sampul: "/images/g-grad2.jpg",
+  sampul: "/images/g-grad1.jpg",
   sampulAlt:
-    "Cetakan photobooth acara madrasah: rombongan guru berhijab berseragam batik oranye berpose di depan backdrop merah bertuliskan Hebat",
+    "Cetakan 4R tasyakuran angkatan sekolah dasar: siswa bertoga bersama keluarganya memegang papan ucapan, frame putih berhias daun hijau",
+  sampulStrip: "/images/g-strip2.jpg",
   terkait: ["/photobooth/wisuda", "/harga-sewa-photobooth", "/photobooth/360-spin-booth"],
   isi: `Wisuda adalah salah satu acara dengan pola antrean photobooth paling khas. Selama prosesi berlangsung, booth hampir sepi. Begitu nama terakhir dipanggil, ratusan siswa, orang tua, dan guru bergerak bersamaan mencari tempat berfoto. Artikel ini membahas cara menyiapkan photobooth wisuda supaya semua keluarga pulang membawa cetakan, dari pilihan durasi dan format sampai letak booth dan desain frame almamater.
 

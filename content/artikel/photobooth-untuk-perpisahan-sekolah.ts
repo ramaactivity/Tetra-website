@@ -12,6 +12,7 @@ const artikel: Artikel = {
   terbit: "2026-12-11",
   sampul: "/images/g-grad2.jpg",
   sampulAlt: "Cetakan 4R photobooth Tetra dari wisuda MTs Umdatur",
+  sampulStrip: "/images/g-corp7.jpg",
   terkait: ["/photobooth/wisuda", "/harga-sewa-photobooth", "/sewa-photobooth/bogor"],
   isi: `Perpisahan sekolah adalah salah satu acara yang paling padat untuk photobooth. Dalam satu jam setelah prosesi, ratusan siswa, orang tua, dan guru ingin berfoto bersama, sering kali berkali-kali dengan kelompok yang berbeda. Panduan ini ditulis untuk panitia, OSIS, atau komite sekolah yang sedang menyusun anggaran dan susunan acara perpisahan, supaya photobooth yang disewa benar-benar sanggup melayani seluruh angkatan.
 

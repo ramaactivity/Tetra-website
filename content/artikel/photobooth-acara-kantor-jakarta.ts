@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tim-kaos-putih.jpg",
   sampulAlt:
     "Cetakan photobooth acara kantor: sepuluh karyawan pria muda berkaos putih dan bertopi berpose santai dua kali di depan backdrop tirai merah",
+  sampulStrip: "/images/g-corp-msc.jpg",
   terkait: ["/sewa-photobooth/jakarta", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Event kantor di Jakarta punya ritme yang berbeda dari acara di daerah. Banyak yang diadakan di gedung perkantoran atau ballroom hotel di pusat kota, di hari kerja, dengan aturan vendor yang ketat. Photobooth yang bagus bisa jadi titik paling ramai di acara, tapi hanya kalau urusan izin dan loading beres sebelum hari H. Artikel ini membahas apa yang perlu disiapkan, berdasarkan event kantor yang kami layani di Jakarta.
 

@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tamu-ballroom.jpg",
   sampulAlt:
     "Cetakan photobooth resepsi di ballroom Kabupaten Bogor: empat pose rombongan tamu muda berkebaya krem dan merah marun bercanda di depan backdrop tirai putih dan hijau",
+  sampulStrip: "/images/g-wed-iqbal-indi.jpg",
   terkait: ["/photobooth/wedding", "/sewa-photobooth/bogor", "/harga-sewa-photobooth"],
   isi: `Daftar venue pernikahan di Bogor mudah ditemukan, tapi hampir semuanya ditulis dari sudut pandang tamu atau penulis wisata. Artikel ini berbeda: kami merangkum venue yang paling sering kami datangi sebagai vendor photobooth, dari catatan acara kami sejak 2024, lalu menjelaskan apa artinya untuk persiapan resepsimu. Kami tidak menilai harga sewa gedung atau kapasitasnya, karena itu wewenang pengelola venue. Yang kami ceritakan adalah pola yang terlihat dari sisi vendor.
 

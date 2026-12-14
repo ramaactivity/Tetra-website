@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "photobooth brand activation",
   terbit: "2026-12-14",
-  sampul: "/images/g-corp8.jpg",
+  sampul: "/images/a-brand-frame.jpg",
   sampulAlt:
-    "Photostrip 2R kampanye sebuah bank: rombongan anak muda berkaos oranye berpose dalam tiga foto, frame bertema lapangan sepak bola dengan nama dan periode kampanye serta QR code",
+    "Cetakan 4R photobooth acara brand minuman di Bogor: rombongan peserta di depan set promosi hijau, frame merah bermotif kota dengan logo dan nama acara",
+  sampulStrip: "/images/g-corp8.jpg",
   terkait: ["/photobooth/corporate-event", "/photobooth/360-spin-booth", "/photobooth/magazine-box"],
   isi: `Photobooth brand activation adalah booth foto yang disewa brand untuk mengajak orang berinteraksi langsung dengan kampanyenya: di atrium mal, acara kampus, pameran, peluncuran produk, atau kampanye internal perusahaan. Pengunjung berfoto tanpa bayar, membawa pulang cetakan dengan logo dan pesan kampanye, lalu sebagian mengunggahnya ke media sosial. Artikel ini untuk tim marketing, brand, atau event organizer yang sedang menyusun aktivasi dan ingin tahu format yang cocok, biayanya, dan apa saja yang perlu disiapkan.
 

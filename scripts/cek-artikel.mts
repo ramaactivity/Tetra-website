@@ -56,11 +56,15 @@ function cek(p: Artikel) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.terbit) || Number.isNaN(Date.parse(p.terbit))) err.push(`terbit "${p.terbit}" bukan YYYY-MM-DD`);
   if (!KATEGORI_ARTIKEL.includes(p.kategori)) err.push(`kategori "${p.kategori}" tidak dikenal`);
   if (!p.sampulAlt.trim()) err.push("sampulAlt kosong");
-  try {
-    readFileSync(new URL(`../public${p.sampul}`, import.meta.url));
-  } catch {
-    err.push(`sampul tidak ada di public: ${p.sampul}`);
+  // Sampul = cetakan 4R + strip 2R (Rama 14 Des 2026: jangan cuma satu foto).
+  for (const [k, f] of [["sampul", p.sampul], ["sampulStrip", p.sampulStrip]] as const) {
+    try {
+      readFileSync(new URL(`../public${f}`, import.meta.url));
+    } catch {
+      err.push(`${k} tidak ada di public: ${f}`);
+    }
   }
+  if (p.sampulStrip === p.sampul) err.push("sampulStrip harus foto lain (strip 2R), bukan sampul yang sama");
 
   const ki = kata(p.isi);
   if (ki < 800) err.push(`isi ${ki} kata (min 800)`);

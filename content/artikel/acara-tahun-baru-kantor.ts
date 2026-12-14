@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "acara tahun baru kantor",
   terbit: "2026-12-11",
-  sampul: "/images/a-outing-properti.jpg",
+  sampul: "/images/g-corp4.jpg",
   sampulAlt:
-    "Cetakan photostrip acara kantor: rombongan karyawan muda berdesakan di depan backdrop merah dengan kacamata hitam, topi, dan papan tulisan lucu",
+    "Cetakan 4R malam penghargaan perusahaan: dua foto rombongan karyawan memegang papan tulisan di depan latar putih, frame biru muda",
+  sampulStrip: "/images/g-corp6.jpg",
   terkait: ["/photobooth/corporate-event", "/photobooth/360-spin-booth", "/harga-sewa-photobooth"],
   isi: `Acara tahun baru kantor adalah kesempatan untuk menutup satu tahun kerja dan membuka tahun berikutnya dengan semangat yang sama. Panitia biasanya bingung di tiga hal: konsep apa yang dipakai, bagaimana menyusun rundownnya, dan hiburan apa yang membuat peserta betah sampai akhir. Artikel ini menjawab ketiganya, lalu membahas cara menyiapkan photobooth berdasarkan pola yang kami lihat di acara perusahaan yang kami layani.
 

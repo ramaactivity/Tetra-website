@@ -10,8 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "berapa jam sewa photobooth",
   terbit: "2026-12-04",
-  sampul: "/images/a-rombongan.jpg",
-  sampulAlt: "Rombongan besar tamu pernikahan berfoto bersama dalam satu jepretan di photobooth Tetra",
+  sampul: "/images/a-bipo-ceria.jpg",
+  sampulAlt:
+    "Cetakan 4R gathering kantor bertema Wet and Wild: rombongan karyawan muda berkacamata hitam dan memegang papan tulisan dalam dua foto, frame biru bermotif ombak",
+  sampulStrip: "/images/g-corp-cimb-strip.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wisuda", "/photobooth/wedding"],
   isi: `Pertanyaan berapa jam sewa photobooth muncul di hampir setiap percakapan dengan calon klien, dan jawabannya jarang sama dengan durasi acara. Resepsi tiga jam belum tentu butuh photobooth tiga jam, sementara wisuda dua jam bisa saja kekurangan waktu kalau semua siswa berfoto di menit yang sama. Artikel ini membantu kamu menghitungnya dari dua hal yang sudah kamu ketahui: jumlah tamu dan susunan acara.
 

@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tamu-sage.jpg",
   sampulAlt:
     "Photostrip empat pose: tiga tamu resepsi berbaju sage menggendong seorang balita, di depan backdrop putih berhias daun hijau",
+  sampulStrip: "/images/a-cisarua-pink-strip.jpg",
   terkait: ["/photobooth/wedding", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Acara di taman, halaman villa, atau resort di kaki gunung makin sering diminta, terutama di Bogor, Puncak, dan Ciawi. Pertanyaan yang hampir selalu ikut: bisakah photobooth dipasang di luar ruangan? Bisa, dengan beberapa syarat yang perlu disiapkan sejak awal. Artikel ini membahas syarat itu satu per satu, berdasarkan ketentuan resmi kami dan acara yang kami layani di venue bernuansa alam.
 

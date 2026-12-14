@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-employee-putih.jpg",
   sampulAlt:
     "Cetakan photobooth employee day di Tamansari, Bogor: belasan karyawan muda berkaos putih dan bertopi berpose ceria berdesakan di depan backdrop tirai merah",
+  sampulStrip: "/images/g-corp-cimb-outing.jpg",
   terkait: ["/photobooth/corporate-event", "/sewa-photobooth/bogor", "/harga-sewa-photobooth"],
   isi: `Ciapus dan kawasan Tamansari di selatan Kota Bogor sering dipilih kantor untuk gathering, outing, dan acara instansi. Jaraknya dekat dari kota, udaranya sejuk di kaki Gunung Salak, dan resortnya punya ballroom sekaligus area luar ruang yang luas. Artikel ini merangkum pola gathering di Ciapus berdasarkan acara yang kami layani di kawasan ini, contoh rundown, dan cara menyiapkan photobooth supaya ramai sampai acara selesai.
 

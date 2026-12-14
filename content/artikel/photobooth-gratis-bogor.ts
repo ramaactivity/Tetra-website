@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-brand-frame.jpg",
   sampulAlt:
     "Cetakan 4R photobooth acara brand minuman di Bogor: rombongan peserta di depan set promosi hijau dengan frame merah bermotif kota",
+  sampulStrip: "/images/g-strip3.jpg",
   terkait: ["/photobooth/corporate-event", "/photobooth/360-spin-booth", "/sewa-photobooth/bogor"],
   isi: `Setiap beberapa minggu, unggahan "free photobooth di Bogor" ramai dibagikan: di pembukaan toko, di atrium mal, di festival kuliner, atau di acara kampus. Banyak orang mencarinya untuk ikut berfoto, dan tidak sedikit pula pemilik usaha yang bertanya bagaimana cara mengadakan photobooth gratis untuk pengunjungnya sendiri. Artikel ini menjawab keduanya: dari mana photobooth gratis berasal, bagaimana menemukannya, dan bagaimana menyiapkannya kalau kamu penyelenggaranya.
 

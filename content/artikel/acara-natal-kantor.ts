@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "acara natal kantor",
   terbit: "2026-12-11",
-  sampul: "/images/a-natal-kantor.jpg",
+  sampul: "/images/g-corp3.jpg",
   sampulAlt:
-    "Cetakan photobooth perayaan Natal perusahaan: rombongan karyawan berbusana biru dan merah berpose dengan kacamata dan properti, frame biru kehijauan gelap berhias ornamen emas",
+    "Cetakan 4R malam perpisahan kantor: rombongan karyawan berbaju putih berpose dengan papan tulisan dalam dua foto, frame biru bergambar kota",
+  sampulStrip: "/images/a-natal-kantor-strip.jpg",
   terkait: ["/photobooth/corporate-event", "/harga-sewa-photobooth", "/photobooth/360-spin-booth"],
   isi: `Setiap akhir tahun, banyak perusahaan mengadakan perayaan Natal untuk karyawan Kristiani dan keluarganya, di aula kantor, restoran, atau ballroom hotel. Panitianya biasanya tim kecil yang bekerja di sela pekerjaan rutin, jadi rundown yang jelas sangat membantu. Artikel ini membahas susunan acara Natal kantor, ide kegiatan, dan cara memasukkan photobooth supaya semua tamu pulang membawa foto. Contoh dan angkanya diambil dari perayaan Natal perusahaan yang kami layani.
 

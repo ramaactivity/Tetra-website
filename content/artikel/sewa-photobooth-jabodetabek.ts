@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-keluarga-depok.jpg",
   sampulAlt:
     "Photostrip resepsi di Depok: satu keluarga dengan dua anak laki-laki berpose di depan backdrop putih bertirai hijau dan rangkaian bunga",
+  sampulStrip: "/images/g-wed-naad-sultan.jpg",
   terkait: ["/harga-sewa-photobooth", "/sewa-photobooth/jakarta", "/sewa-photobooth/bogor"],
   isi: `Jabodetabek adalah satu wilayah besar dengan lalu lintas dan karakter venue yang sangat berbeda: gedung pernikahan di kota Bogor, ballroom hotel di Jakarta, villa di Puncak, sampai convention center di kawasan industri Cikarang. Artikel ini merangkum cara kerja sewa photobooth di seluruh wilayah itu: area mana yang termasuk layanan tanpa biaya transport, ke mana saja acara kami tersebar, dan apa yang perlu disiapkan sebelum booking.
 

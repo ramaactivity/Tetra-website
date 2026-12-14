@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "photobooth acara kantor",
   terbit: "2026-12-11",
-  sampul: "/images/a-outing-topi.jpg",
+  sampul: "/images/a-bipo-kantor.jpg",
   sampulAlt:
-    "Cetakan photostrip outing kantor: rombongan besar karyawan muda bertopi koboi dan berkacamata hitam berdesakan sambil memegang papan tulisan lucu",
+    "Cetakan 4R gathering kantor: rombongan karyawan muda berpose santai dalam dua foto, frame biru bermotif ombak, dayung, dan perahu karet",
+  sampulStrip: "/images/a-outing-topi-strip.jpg",
   terkait: ["/photobooth/corporate-event", "/harga-sewa-photobooth", "/photobooth/360-spin-booth"],
   isi: `Photobooth acara kantor dipakai di banyak jenis acara: gathering, rapat kerja, awarding, ulang tahun perusahaan, peluncuran produk, sampai perayaan hari besar. Kebutuhannya mirip, tapi tidak sama. Artikel ini membantu tim HR, GA, atau panitia memilih paket, durasi, dan format cetak yang pas untuk tiap jenis acara, berdasarkan 24 acara perusahaan, gathering, dan event dalam catatan kami.
 

@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-gathering-ciawi.jpg",
   sampulAlt:
     "Cetakan photobooth gathering perusahaan di Ciawi berisi dua foto lima peserta berpose dengan frame biru bertema arung jeram",
+  sampulStrip: "/images/g-corp-cimb-strip.jpg",
   terkait: ["/sewa-photobooth/bogor", "/harga-sewa-photobooth", "/photobooth/corporate-event"],
   isi: `Di Bogor ada puluhan vendor photobooth, dari usaha rumahan sampai tim yang melayani acara perusahaan. Daftar vendor di direktori pernikahan atau media sosial membantu menemukan nama, tapi tidak menjawab pertanyaan yang paling penting: vendor mana yang benar-benar cocok untuk acaramu. Berikut sembilan hal yang perlu dicek sebelum memilih vendor photobooth di Bogor, beserta pertanyaan yang bisa langsung kamu kirim lewat WhatsApp.
 

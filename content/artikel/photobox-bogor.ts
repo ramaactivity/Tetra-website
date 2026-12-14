@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-wedding-hijau.jpg",
   sampulAlt:
     "Cetakan photobooth dua pose berisi dua tamu berhijab di depan tirai hijau, dengan bingkai hijau bergambar hati dan QR code",
+  sampulStrip: "/images/g-bday4.jpg",
   terkait: ["/sewa-photobooth/bogor", "/harga-sewa-photobooth", "/photobooth/ulang-tahun"],
   isi: `Photobox di Bogor sedang ramai. Pencarian "photobox bogor" paling banyak mengarah ke mal di tengah kota seperti BTM, Bogor Square, dan Ekalokasari, ke kawasan Suryakencana, serta ke kafe yang memasang bilik foto sebagai daya tarik. Artikel ini menjawab pertanyaan yang paling sering dicari: berapa harganya, bagaimana menemukan photobox terdekat yang masih buka, dan kapan lebih masuk akal menyewa photobox atau photobooth untuk acaramu sendiri.
 ## Berapa harga photobox di mall Bogor?

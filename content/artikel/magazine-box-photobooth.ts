@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-lamaran-tamu.jpg",
   sampulAlt:
     "Cetakan photobooth dua pose: dua tamu muda berhijab berpose dengan tanda peace di depan backdrop tirai hijau tua dan bunga putih",
+  sampulStrip: "/images/g-wed7.jpg",
   terkait: ["/photobooth/magazine-box", "/harga-sewa-photobooth", "/photobooth/wedding"],
   isi: `Magazine box adalah spot foto yang langsung dikenali semua umur: bingkai berbentuk sampul majalah, lengkap dengan nama dan tanggal acara. Tamu cukup masuk ke dalamnya, dan setiap foto terlihat seperti cover edisi khusus. Artikel ini membahas dua cara menyewa magazine box photobooth, apa yang perlu disiapkan venue, aturan sticker custom, dan acara yang paling cocok memakainya.
 

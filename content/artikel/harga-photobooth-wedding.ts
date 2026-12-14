@@ -14,6 +14,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tamu-pink.jpg",
   sampulAlt:
     "Cetakan photobooth pernikahan: lima tamu muda berhijab dan berkebaya dusty pink berpose ceria berdekatan di depan backdrop tirai hijau toska, dengan nama pengantin dan QR code di frame",
+  sampulStrip: "/images/g-wed-dinda-rafi.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/photobooth/360-spin-booth"],
   isi: `Saat menyusun anggaran pernikahan, harga photobooth wedding biasanya dicari setelah gedung, katering, dan dekorasi sudah jelas. Masalahnya, angka yang beredar sering hanya harga paling bawah tanpa keterangan durasi dan isinya. Di artikel ini kami jabarkan harga tiap paket Tetra untuk pernikahan, apa saja yang sudah termasuk, biaya yang bisa muncul di luar paket, dan cara memilih durasi supaya kamu tidak membayar jam yang tidak terpakai.
 

@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tamu-krem-pink.jpg",
   sampulAlt:
     "Cetakan photobooth polaroid-style dari resepsi di rumah antik bergaya Belanda di Bogor: lima tamu perempuan berhijab dan berbaju putih tersenyum berdekatan di depan tirai hijau toska",
+  sampulStrip: "/images/g-wed6.jpg",
   terkait: ["/photobooth/wedding", "/photobooth/mingle", "/harga-sewa-photobooth"],
   isi: `Nikahan di rumah punya suasana yang sulit didapat di gedung: keluarga besar berkumpul lebih lama, tetangga ikut membantu, dan acaranya terasa hangat. Photobooth juga bisa hadir di acara seperti ini, asal ruang dan listriknya disiapkan dengan benar. Artikel ini membahas apa yang perlu disiapkan, di mana booth diletakkan, dan berapa jam yang pas, berdasarkan resepsi rumah dan villa yang kami layani.
 

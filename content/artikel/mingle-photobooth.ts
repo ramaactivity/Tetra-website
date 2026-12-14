@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-mingle-cetak.jpg",
   sampulAlt:
     "Contoh cetakan 4R empat pose dari acara pernikahan: pasangan muda berkemeja batik dan bergaun putih berpose ceria; format cetak 4R yang sama dipakai di meja cetak Mingle",
+  sampulStrip: "/images/g-wed-rifki-lia.jpg",
   terkait: ["/photobooth/mingle", "/harga-sewa-photobooth", "/photobooth/wedding"],
   isi: `Mingle photobooth mulai banyak ditawarkan untuk pernikahan dan acara perusahaan, tapi namanya masih membingungkan banyak orang. Apakah ini fotografer biasa? Apakah ada cetakannya? Apa bedanya dengan photobooth yang sudah dikenal? Artikel ini menjelaskan apa itu mingle photobooth, cara kerjanya dari kamera sampai cetakan, harga per durasi, dan acara yang paling cocok memakainya.
 

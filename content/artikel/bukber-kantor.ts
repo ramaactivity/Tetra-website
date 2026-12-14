@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "bukber kantor",
   terbit: "2026-12-11",
-  sampul: "/images/a-rekan-kantor.jpg",
+  sampul: "/images/g-corp5.jpg",
   sampulAlt:
-    "Cetakan photobooth acara perusahaan: rombongan rekan kerja muda berkemeja putih, sebagian berhijab, berpose ceria di depan frame biru",
+    "Cetakan 4R acara internal perusahaan: tiga foto rombongan karyawan berpose ceria, frame hijau-biru bergambar gedung kantor",
+  sampulStrip: "/images/a-rekan-kantor-strip.jpg",
   terkait: ["/photobooth/corporate-event", "/harga-sewa-photobooth", "/photobooth/mingle"],
   isi: `Buka bersama atau bukber kantor adalah acara yang hampir selalu ada di bulan Ramadan. Bentuknya bisa sederhana di kantin kantor, bisa juga besar di ballroom hotel dengan ratusan karyawan. Tantangannya sama: semua kegiatan harus pas dengan waktu maghrib, yang tidak bisa digeser. Panduan bukber kantor ini berisi contoh rundown, ide acara, pilihan venue, dan cara menyiapkan dokumentasi serta photobooth.
 

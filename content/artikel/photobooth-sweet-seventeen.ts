@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/g-bday1.jpg",
   sampulAlt:
     "Cetakan photobooth pesta sweet seventeen: rombongan remaja perempuan berpose ceria dan berdesakan di depan backdrop batu dengan frame bertuliskan nama yang berulang tahun",
+  sampulStrip: "/images/g-bday4.jpg",
   terkait: ["/photobooth/ulang-tahun", "/photobooth/360-spin-booth", "/harga-sewa-photobooth"],
   isi: `Sweet seventeen adalah pesta ulang tahun yang tamunya didominasi teman sebaya: remaja yang senang berfoto bersama, berganti pose, dan mengunggah hasilnya malam itu juga. Karena itu photobooth sweet seventeen perlu dirancang untuk dua keinginan sekaligus, yaitu foto yang dibawa pulang dan konten untuk media sosial. Artikel ini membahas pilihan booth, konsep frame, dress code, durasi, dan cara membuat tamu betah di depan kamera.
 

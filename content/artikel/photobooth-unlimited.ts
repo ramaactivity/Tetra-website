@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "photobooth unlimited",
   terbit: "2026-12-11",
-  sampul: "/images/a-rombongan-ungu.jpg",
+  sampul: "/images/g-wed-riky-ita.jpg",
   sampulAlt:
-    "Dua lembar 2R photostrip berisi empat pose rombongan keluarga berbusana lilac dan hitam di depan backdrop tirai ungu, salah satunya menggendong bayi",
+    "Cetakan 4R pernikahan di Jakarta: rombongan tamu muda berpose ramai dalam dua foto, frame krem dengan bunga tulip merah",
+  sampulStrip: "/images/a-rombongan-ungu-strip.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/photobooth/ulang-tahun"],
   isi: `Kata unlimited muncul di hampir semua penawaran photobooth, tapi artinya sering berbeda antara vendor. Ada yang membatasi jumlah sesi, ada yang membatasi lembar per tamu. Artikel ini menjelaskan apa arti photobooth unlimited di paket kami, apa saja isinya, dan berapa cetakan yang benar-benar keluar di acara nyata, supaya kamu bisa membandingkan penawaran dengan angka.
 

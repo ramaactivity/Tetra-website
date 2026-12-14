@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-batik-trio.jpg",
   sampulAlt:
     "Cetakan photobooth dua pose: tiga pria muda berbatik dan berbaju koko berpose santai di depan backdrop tirai hijau tua dengan rangkaian bunga putih",
+  sampulStrip: "/images/g-corp-msc.jpg",
   terkait: ["/photobooth/360-spin-booth", "/harga-sewa-photobooth", "/photobooth/ulang-tahun"],
   isi: `360 video booth adalah salah satu format yang paling sering diminta untuk pesta remaja, after party pernikahan, dan aktivasi brand. Hasilnya bukan foto cetak, melainkan klip video pendek yang siap diunggah tamu malam itu juga. Artikel ini menjelaskan cara kerjanya, apa yang perlu disiapkan venue, berapa biaya sewanya, dan kapan format ini lebih tepat daripada photobooth cetak.
 

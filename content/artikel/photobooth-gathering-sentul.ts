@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "photobooth gathering sentul",
   terbit: "2026-12-11",
-  sampul: "/images/a-outing-alam.jpg",
+  sampul: "/images/g-corp-bipo2.jpg",
   sampulAlt:
-    "Cetakan photostrip photobooth outing kantor bertema alam: rombongan karyawan muda berkacamata hitam berpose kompak di depan backdrop merah",
+    "Cetakan 4R gathering kantor bertema Wet and Wild: dua foto rombongan besar karyawan muda, frame biru bermotif ombak",
+  sampulStrip: "/images/a-outing-alam-strip.jpg",
   terkait: ["/sewa-photobooth/sentul", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Sentul adalah salah satu tujuan favorit perusahaan di Jabodetabek untuk family gathering, outing, dan employee day. Jaraknya dekat dari Jakarta lewat tol Jagorawi, venuenya beragam dari resort dengan halaman rumput sampai ballroom hotel, dan udaranya lebih sejuk. Photobooth gathering di Sentul hampir selalu ada di daftar panitia, karena cetakannya jadi oleh-oleh peserta dan fotonya jadi bahan laporan kegiatan. Artikel ini merangkum hal yang perlu diputuskan sebelum memesan, berdasarkan catatan sesi foto dari acara gathering yang kami layani.
 

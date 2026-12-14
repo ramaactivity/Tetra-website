@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "mingle photobooth vs photobooth",
   terbit: "2026-12-11",
-  sampul: "/images/a-cetak-4r.jpg",
+  sampul: "/images/g-wed-rizka-iqbal.jpg",
   sampulAlt:
-    "Cetakan photostrip photobooth pernikahan: rombongan perempuan muda berbusana pink senada berpose kompak di depan backdrop ungu berhias bunga",
+    "Cetakan 4R pernikahan: empat tamu perempuan berpose rapat di depan tirai hijau toska, frame krem dengan nama pengantin",
+  sampulStrip: "/images/a-cetak-4r-strip.jpg",
   terkait: ["/photobooth/mingle", "/harga-sewa-photobooth", "/photobooth/wedding"],
   isi: `Setelah mingle photobooth mulai dikenal, pertanyaan yang sering muncul adalah mingle photobooth vs photobooth biasa: mana yang lebih cocok untuk acaraku? Jawabannya bergantung pada tamu dan venuemu. Artikel ini membandingkan keduanya dari cara kerja, hasil, harga, dan kebutuhan venue, lalu memberi cara memilih yang sederhana.
 

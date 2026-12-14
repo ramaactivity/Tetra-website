@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "halal bihalal kantor",
   terbit: "2026-12-11",
-  sampul: "/images/a-kebaya-putih.jpg",
+  sampul: "/images/g-corp2.jpg",
   sampulAlt:
-    "Cetakan photostrip empat pose: tiga perempuan muda berkebaya putih dan busana hitam berhijab berpose kompak di depan backdrop hijau berhias daun",
+    "Cetakan 4R rapat kerja wilayah sebuah instansi: rombongan pegawai berkerudung memegang papan tulisan dalam dua foto, frame biru-putih",
+  sampulStrip: "/images/a-kebaya-putih-strip.jpg",
   terkait: ["/photobooth/corporate-event", "/harga-sewa-photobooth", "/photobooth/mingle"],
   isi: `Setelah Lebaran, hampir semua kantor mengadakan halal bihalal: acara saling memaafkan yang sekaligus menjadi hari pertama tim berkumpul lagi setelah libur panjang. Acaranya bisa singkat di aula kantor atau lebih besar di gedung pertemuan. Panduan halal bihalal kantor ini membahas waktu pelaksanaan, susunan acara, dress code, menu, dan cara membuat foto bersama yang rapi untuk semua divisi.
 

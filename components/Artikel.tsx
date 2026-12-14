@@ -266,7 +266,12 @@ export function ArtikelDetail({ slug }: { slug: string }) {
               <p>{p.jawaban}</p>
             </div>
             <div className="artikel-sampul">
-              <Pic src={p.sampul} alt={p.sampulAlt} />
+              <span className="artikel-print artikel-print--strip" aria-hidden>
+                <Pic src={p.sampulStrip} alt="" className="" />
+              </span>
+              <span className="artikel-print artikel-print--main">
+                <Pic src={p.sampul} alt={p.sampulAlt} />
+              </span>
             </div>
           </div>
         </section>

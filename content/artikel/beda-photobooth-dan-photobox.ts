@@ -11,8 +11,10 @@ const artikel: Artikel = {
   keyword: "photobooth dan photobox",
   terbit: "2026-12-04",
   diperbarui: "2026-12-14",
-  sampul: "/images/a-kebaya.jpg",
-  sampulAlt: "Empat tamu berkebaya merah muda berpose bersama di photobooth Tetra dengan latar tirai ungu dan bunga",
+  sampul: "/images/g-wed-anne-arif.jpg",
+  sampulAlt:
+    "Cetakan 4R pernikahan berisi empat foto rombongan tamu dalam satu lembar mendatar, frame putih dengan tulisan terima kasih",
+  sampulStrip: "/images/a-msc-strip-b.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/sewa-photobooth/bogor"],
   isi: `Kata photobooth dan photobox sering dipakai bergantian, dan wajar kalau banyak orang mengira keduanya sama. Bentuknya memang mirip: ada kamera, ada lampu, lalu keluar cetakan foto. Tapi kalau kamu sedang menyiapkan pernikahan, ulang tahun, wisuda, atau acara kantor, perbedaan photobooth dan photobox menentukan siapa yang mengurus alatnya, berapa biayanya, dan seberapa banyak tamu yang benar-benar ikut berfoto. Artikel ini menjelaskan bedanya dari sudut orang yang sedang memilih untuk acara, bukan untuk jalan-jalan di mal.
 

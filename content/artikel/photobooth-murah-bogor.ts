@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-employee-day.jpg",
   sampulAlt:
     "Cetakan photobooth acara Employee Day berisi dua foto rombongan karyawan berkaus putih dengan latar tirai merah dan frame langit biru",
+  sampulStrip: "/images/a-msc-strip-a.jpg",
   terkait: ["/harga-sewa-photobooth", "/sewa-photobooth/bogor", "/photobooth/wedding"],
   isi: `Mencari photobooth murah di Bogor biasanya berakhir dengan membandingkan banyak angka "mulai dari" yang ternyata tidak bisa dibandingkan satu sama lain. Ada yang menghitung per jam, ada yang membatasi jumlah cetakan, ada yang menambahkan biaya transport begitu venue-nya di luar kota. Artikel ini merinci harga photobooth di Bogor per paket dan durasi, menjelaskan apa yang membuat sebuah paket benar-benar murah untuk acaramu, dan memberi cara menghemat anggaran tanpa membuat tamu antre atau pulang tanpa cetakan.
 

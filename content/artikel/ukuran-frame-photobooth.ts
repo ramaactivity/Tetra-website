@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "ukuran frame photobooth",
   terbit: "2026-12-11",
-  sampul: "/images/a-strip-2r.jpg",
+  sampul: "/images/g-wed5.jpg",
   sampulAlt:
-    "Dua lembar 2R photostrip berdampingan, masing-masing empat pose remaja berkebaya putih dan anak berkacamata di depan backdrop rumput hijau, dengan nama pengantin dan QR code di bagian bawah",
+    "Cetakan 4R pernikahan: pengantin berpose dalam dua foto di depan tirai hijau dan bunga putih, nama pengantin di bagian bawah",
+  sampulStrip: "/images/a-strip-2r-strip.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/photobooth/corporate-event"],
   isi: `Ukuran frame menentukan berapa pose yang muat, berapa orang yang bisa masuk satu foto, dan bagaimana hasil cetak terlihat saat dibawa pulang. Artikel ini merangkum ukuran frame photobooth untuk tiga format cetak yang kami sediakan, lengkap dengan angka piksel untuk desainer, jumlah pose, dan format yang paling sering dipilih klien untuk tiap jenis acara.
 

@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "sewa photobooth sukabumi",
   terbit: "2026-12-11",
-  sampul: "/images/a-rombongan-hitam.jpg",
+  sampul: "/images/g-wed-febi-rifki.jpg",
   sampulAlt:
-    "Dua lembar 2R photostrip pernikahan di Cisarua: rombongan tamu muda berbusana hitam berpose kompak empat kali di depan backdrop tirai ungu dan bunga",
+    "Cetakan 4R pernikahan: rombongan tamu perempuan berkerudung pastel berpose dalam dua foto di depan latar emas lembut",
+  sampulStrip: "/images/a-rombongan-hitam-strip.jpg",
   terkait: ["/sewa-photobooth/ciawi", "/harga-sewa-photobooth", "/photobooth/wedding"],
   isi: `Kalau kamu mencari photobooth di Sukabumi, hasil pencarian kebanyakan berisi studio photobox yang kamu datangi sendiri. Studio seperti itu cocok untuk foto bersama teman, tapi berbeda dengan sewa photobooth untuk acara, yaitu booth yang dibawa ke venue, dijaga crew, dan mencetak foto unlimited untuk semua tamu. Artikel ini menjelaskan cara menyewa photobooth untuk acara di Sukabumi dan Cicurug: area yang kami layani, cara transport dihitung, dan apa yang perlu disiapkan di venue.
 

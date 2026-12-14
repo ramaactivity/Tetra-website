@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-wedding-cisarua.jpg",
   sampulAlt:
     "Cetakan photobooth pernikahan di Cisarua: empat tamu berpose di depan dekorasi bunga dan tirai biru muda, dengan nama pengantin dan QR code",
+  sampulStrip: "/images/g-wed-dinda-rafi.jpg",
   terkait: ["/photobooth/wedding", "/sewa-photobooth/bogor", "/harga-sewa-photobooth"],
   isi: `Photobooth wedding di Bogor punya tantangan yang jarang dibahas di daftar vendor: cuaca kota hujan, venue yang tersebar dari tengah kota sampai lereng Puncak, dan resepsi gedung yang waktunya padat. Artikel ini membahas apa yang perlu kamu putuskan sebelum memesan photobooth untuk pernikahan di Bogor, mulai dari paket dan durasi, persiapan venue, sampai seperti apa hasil cetak yang dibawa pulang tamu.
 

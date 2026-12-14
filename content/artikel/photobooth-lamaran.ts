@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-tamu-biru.jpg",
   sampulAlt:
     "Cetakan photobooth pernikahan: empat tamu perempuan, tiga berhijab dan satu anak bergaun putih, tersenyum di depan backdrop tirai biru dengan rangkaian bunga",
+  sampulStrip: "/images/g-wed-iqbal-indi.jpg",
   terkait: ["/photobooth/wedding", "/photobooth/mingle", "/harga-sewa-photobooth"],
   isi: `Lamaran adalah acara keluarga yang lebih kecil dan lebih personal daripada resepsi. Tamunya keluarga dua pihak, acaranya sering di rumah, dan sebagian besar waktu dihabiskan duduk mengikuti rangkaian acara. Karena itu photobooth lamaran perlu dipilih berbeda dari photobooth resepsi. Artikel ini membahas pilihan paket, durasi, persiapan ruang, dan cara membuat keluarga besar ikut berfoto.
 

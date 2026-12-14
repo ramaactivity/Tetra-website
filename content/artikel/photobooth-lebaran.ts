@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-seragam-satin.jpg",
   sampulAlt:
     "Cetakan photobooth empat pose: dua perempuan muda berhijab dengan busana satin krem senada berpose ceria di depan tirai putih dan hijau",
+  sampulStrip: "/images/g-wed-naad-sultan.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/corporate-event", "/photobooth/360-spin-booth"],
   isi: `Lebaran adalah hari ketika keluarga besar berkumpul dengan pakaian paling rapi, sering kali dengan warna seragam. Wajar kalau foto menjadi bagian penting dari open house, silaturahmi, dan halal bihalal. Photobooth Lebaran membuat setiap rombongan keluarga bisa berfoto rapi tanpa harus menunggu satu orang memotret yang lain, lalu langsung membawa pulang cetakannya. Artikel ini membahas ide backdrop, frame, properti, dan cara menyiapkan photobooth untuk open house di rumah, kantor, maupun komunitas.
 

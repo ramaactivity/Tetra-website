@@ -32,6 +32,8 @@ export type Artikel = {
   /** File di public, mis. "/images/g-wed1.jpg". */
   sampul: string;
   sampulAlt: string;
+  /** Strip 2R yang diselipkan di belakang sampul (sampul = cetakan 4R). Dekoratif, tanpa alt. */
+  sampulStrip: string;
   /** Isi dalam Markdown. Subjudul H2 sebaiknya berbentuk pertanyaan. */
   isi: string;
   faq: { q: string; a: string }[];

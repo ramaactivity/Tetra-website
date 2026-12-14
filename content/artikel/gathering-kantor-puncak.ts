@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "gathering kantor di puncak",
   terbit: "2026-12-11",
-  sampul: "/images/a-cisarua-pink.jpg",
+  sampul: "/images/a-bipo-rombongan.jpg",
   sampulAlt:
-    "Dua lembar 2R photostrip acara di Cisarua: enam tamu muda berbaju pink seragam berpose kompak empat kali di depan backdrop tirai ungu dengan bunga",
+    "Cetakan 4R gathering kantor bertema Wet and Wild: rombongan besar karyawan muda berdesakan dalam dua foto, frame biru bermotif ombak dan dayung",
+  sampulStrip: "/images/a-konferensi-strip.jpg",
   terkait: ["/sewa-photobooth/puncak-cisarua", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Puncak masih jadi tujuan gathering kantor yang paling sering dipilih perusahaan di Jakarta dan sekitarnya. Pilihan hotel dan villa banyak, udaranya sejuk, dan acara menginap terasa berbeda dari rapat di kantor. Tantangannya ada di perjalanan dan jadwal. Artikel ini membahas cara menyusun gathering di Puncak dan Cisarua, contoh rundown dua hari, dan cara menempatkan photobooth supaya ramai, berdasarkan acara yang kami layani di kawasan ini.
 

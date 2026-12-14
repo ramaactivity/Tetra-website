@@ -13,6 +13,7 @@ const artikel: Artikel = {
   sampul: "/images/a-anak-kacamata.jpg",
   sampulAlt:
     "Cetakan photobooth polaroid: rombongan anak-anak berbaju pink dan batik berpose dengan kacamata lucu di depan backdrop tirai biru dan bunga",
+  sampulStrip: "/images/g-bday3.jpg",
   terkait: ["/photobooth/ulang-tahun", "/harga-sewa-photobooth", "/photobooth/360-spin-booth"],
   isi: `Anak-anak hampir selalu jadi tamu paling bersemangat di depan photobooth. Mereka mencoba semua properti, berganti pose setiap jepretan, dan kembali lagi bersama teman yang berbeda. Photobooth ulang tahun anak juga membantu orang tua, karena cetakannya bisa langsung dibawa pulang sebagai kenang-kenangan untuk tamu kecil. Artikel ini membahas durasi, format, properti, ide tema, dan persiapan tempat, berdasarkan pesta ulang tahun yang kami layani.
 

@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "outing kantor sentul",
   terbit: "2026-12-11",
-  sampul: "/images/a-konferensi.jpg",
+  sampul: "/images/g-corp-bipo1.jpg",
   sampulAlt:
-    "Cetakan photobooth konferensi perusahaan: sekelompok karyawan muda berkemeja putih berpose ceria di depan frame biru bertema kota",
+    "Cetakan 4R gathering kantor bertema Wet and Wild: rombongan karyawan memegang papan tulisan lucu dalam dua foto, frame biru bermotif ombak",
+  sampulStrip: "/images/a-outing-properti-strip.jpg",
   terkait: ["/sewa-photobooth/sentul", "/photobooth/corporate-event", "/photobooth/360-spin-booth"],
   isi: `Sentul sering jadi pilihan pertama ketika kantor di Jakarta, Depok, atau Bogor merencanakan outing. Aksesnya mudah lewat tol Jagorawi, pilihan venuenya banyak, dan suasananya cukup berbeda dari kantor tanpa harus menempuh perjalanan jauh. Panduan outing kantor Sentul ini berisi contoh rundown sehari, pilihan venue, ide kegiatan, dan cara menyiapkan dokumentasi supaya acara rapi dari pagi sampai pulang.
 

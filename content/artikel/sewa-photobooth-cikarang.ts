@@ -10,9 +10,10 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "sewa photobooth cikarang",
   terbit: "2026-12-11",
-  sampul: "/images/a-natal-bekasi.jpg",
+  sampul: "/images/g-corp-astra.jpg",
   sampulAlt:
-    "Dua lembar photostrip perayaan Natal perusahaan di Bekasi: belasan karyawan berbaju merah dan biru memegang properti lucu, berpose tiga kali di depan backdrop silver",
+    "Cetakan 4R employee day perusahaan: rombongan karyawan berkaos putih berpose ceria dalam dua foto, frame bertema langit dan bukit hijau",
+  sampulStrip: "/images/a-natal-bekasi-strip.jpg",
   terkait: ["/sewa-photobooth/bekasi", "/photobooth/corporate-event", "/harga-sewa-photobooth"],
   isi: `Cikarang adalah salah satu pusat industri terbesar di sekitar Jakarta, dengan ribuan perusahaan di kawasan seperti Jababeka, EJIP, Delta Silicon, dan MM2100. Artinya, acara karyawan di sini sering berskala besar: family day, gathering akhir tahun, perayaan hari besar, sampai acara ulang tahun perusahaan. Artikel ini membahas cara menyewa photobooth untuk acara di Cikarang dan Bekasi, berdasarkan acara yang kami layani di kawasan ini.
 
