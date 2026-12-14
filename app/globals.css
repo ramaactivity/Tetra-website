@@ -2986,10 +2986,25 @@ html.js:not(.reduced) .why-deck .rcard:nth-child(6) {
 
 /* cta */
 .cta {
-  padding: 11vh 0 12vh;
+  padding: 6vh 0 12vh;
   text-align: center;
   overflow: hidden;
 }
+/* Gentle float for [data-float] prints. Uses the individual `translate`
+   property so it never fights the cards' own transform (centering + rotation).
+   Desktop only: touch & reduced-motion stay still. */
+@keyframes tetra-float {
+  to {
+    translate: 0 10px;
+  }
+}
+html:not(.touch):not(.reduced) [data-float] {
+  animation: tetra-float 3.4s ease-in-out infinite alternate;
+}
+html:not(.touch):not(.reduced) [data-float]:nth-child(2) { animation-duration: 3.8s; animation-delay: -0.8s; }
+html:not(.touch):not(.reduced) [data-float]:nth-child(3) { animation-duration: 4.2s; animation-delay: -1.6s; }
+html:not(.touch):not(.reduced) [data-float]:nth-child(4) { animation-duration: 4.6s; animation-delay: -2.4s; }
+html:not(.touch):not(.reduced) [data-float]:nth-child(5) { animation-duration: 5s; animation-delay: -3.2s; }
 /* Five scattered prints (mixed orientations, like the hero stack). Positioned
    by % so the pile scales; each card is centred on its point then rotated. */
 .cfan {

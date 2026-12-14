@@ -161,25 +161,10 @@ export default function MotionRoot() {
         }
       );
 
-      /* ---- floating CTA cards (paused by ScrollTrigger while off-screen) ----
-         Skipped on touch: the cards read fine static and the continuous yoyo
-         tweens are needless main-thread work on mobile. */
-      if (!touch) document.querySelectorAll<HTMLElement>("[data-float]").forEach((f, i) => {
-        const tw = gsap.to(f, {
-          y: "+=10",
-          duration: 3.2 + i * 0.4,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: i * 0.2,
-        });
-        ScrollTrigger.create({
-          trigger: f,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => (self.isActive ? tw.play() : tw.pause()),
-        });
-      });
+      /* floating cards ([data-float]) = CSS animation on the `translate`
+         property (globals.css). The old GSAP y-tween baked the cards'
+         translate(-50%,-50%) into pixels before lazy images had a height, so on
+         long pages the CTA prints dropped ~140px onto the headline (14 Des 2026). */
 
       /* ---- why widget: custom-frame cycle ---- */
       const cfrm = document.getElementById("cfrm");
