@@ -33,6 +33,17 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Photobooth online butuh kamera; hanya halaman ini yang dibuka.
+        // Entri belakangan menimpa header yang sama dari entri di atas.
+        source: "/photobooth-online",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(), geolocation=(), interest-cohort=()",
+          },
+        ],
+      },
+      {
         source: PDF_URL,
         headers: [
           {
