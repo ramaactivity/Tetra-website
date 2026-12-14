@@ -7,7 +7,7 @@
    order. The few higher-specificity desktop rules we override are mirrored with
    the same selector prefix (e.g. html.js:not(.reduced) .why, #o2r .half img).
 
-   Goals: tighter rhythm, proportionate cards/photos, lighter paints, no ribbon.
+   Goals: tighter rhythm, proportionate cards/photos, lighter paints.
    Desktop visuals are deliberately untouched.
    ========================================================================== */
 
@@ -41,11 +41,6 @@ picture.rsp {
   /* ---- design tokens: lighter shadow (cheaper paint + less bulky cards) ---- */
   :root {
     --sh: 0 14px 30px -18px rgba(0, 0, 0, 0.6), 0 4px 10px -8px rgba(0, 0, 0, 0.42);
-  }
-
-  /* ---- ribbon: removed on mobile (JS also skips drawing it) -------------- */
-  #ribbon {
-    display: none !important;
   }
 
   /* ---- reliability: show scroll-reveal content immediately on mobile -------

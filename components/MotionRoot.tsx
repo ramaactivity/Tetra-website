@@ -228,10 +228,6 @@ export default function MotionRoot() {
         });
       });
 
-      /* ---- gold ribbon (desktop only — its per-frame SVG geometry reads are
-         the heaviest scroll cost; removed on mobile, hidden via mobile.css) ---- */
-      if (!touch) ribbon();
-
       /* ---- advanced interaction & atmosphere layer ---- */
       scrollProgress();
       dividerReveal();
@@ -406,7 +402,7 @@ export default function MotionRoot() {
         ScrollTrigger.refresh();
       }
 
-      /* ---- refresh after fonts/images settle (pin + ribbon geometry) ---- */
+      /* ---- refresh after fonts/images settle (pin geometry) ---- */
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
       }
@@ -715,116 +711,6 @@ export default function MotionRoot() {
               scrollTrigger: { trigger: d, start: "top 92%" },
             }
           );
-        });
-      }
-
-      /* ===== ribbon ===== */
-      function ribbon() {
-        const svg = document.getElementById("ribbon");
-        const glow = document.getElementById("ribbonGlow");
-        const core = document.getElementById("ribbonCore") as unknown as SVGPathElement | null;
-        const head = document.getElementById("ribbonHead");
-        if (!svg || !glow || !core || !head) return;
-        let len = 0;
-        // Waypoints MUST be listed in vertical (document) order so the spline
-        // never backtracks. Mirrors the section order in app/page.tsx.
-        // `sides` (fraction of viewport width) is tuned so the ribbon threads the
-        // EMPTY side of each section — never over the reading copy. Where a
-        // section's content side is an opaque card (.why deck, #paket manifest,
-        // .testi cards), routing the ribbon onto it is safe: the card occludes it
-        // and only the gutters show. Sections whose text sits on a transparent
-        // background (.fmt copy = right, #paket copy = left, etc.) get the side
-        // OPPOSITE the text so glyphs stay clean and readable.
-        const sel = ["#top", ".manifesto", "#galeri", ".why", ".fmt", "#paket", "#cara", ".testi", "#kontak"];
-        //              #top  manif  galeri  why   fmt   paket  cara  testi  kontak
-        const sides = [0.5,  0.86,  0.15,   0.85, 0.15, 0.85,  0.85, 0.5,   0.78];
-
-        const build = () => {
-          const W = window.innerWidth;
-          const H = document.documentElement.scrollHeight;
-          svg.setAttribute("width", String(W));
-          svg.setAttribute("height", String(H));
-          svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-          const pts: Array<[number, number]> = [[W * 0.5, -40]];
-          sel.forEach((s, i) => {
-            const el = document.querySelector<HTMLElement>(s);
-            if (!el) return;
-            const y = el.offsetTop + el.offsetHeight * 0.5;
-            const x = W * sides[i % sides.length];
-            pts.push([x, y]);
-          });
-          pts.push([W * 0.5, H + 40]);
-          let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-          for (let i = 0; i < pts.length - 1; i++) {
-            const p0 = pts[i - 1] || pts[i];
-            const p1 = pts[i];
-            const p2 = pts[i + 1];
-            const p3 = pts[i + 2] || p2;
-            const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-            const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-            const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-            const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-            d += `C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-          }
-          glow.setAttribute("d", d);
-          core.setAttribute("d", d);
-          len = core.getTotalLength();
-          core.style.strokeDasharray = String(len);
-          glow.style.strokeDasharray = String(len);
-        };
-        // Find the path length whose point sits at document-Y = targetY. The
-        // spline is monotonic in Y (waypoints are in vertical order), so a binary
-        // search converges fast. This decouples the draw from global scroll
-        // fraction — which the pinned sections (.fmt/.why) distort — so the head
-        // always leads just ahead of the viewport instead of lagging far behind.
-        const lengthAtY = (targetY: number) => {
-          let lo = 0;
-          let hi = len;
-          for (let i = 0; i < 18; i++) {
-            const mid = (lo + hi) / 2;
-            if (core.getPointAtLength(mid).y < targetY) lo = mid;
-            else hi = mid;
-          }
-          return lo;
-        };
-        const draw = () => {
-          if (len <= 0) return;
-          const vh = window.innerHeight;
-          const s = window.scrollY;
-          // Draw down to ~90% of the viewport so the weave is visible through the
-          // content being read; the head leads the scroll instead of trailing it.
-          const targetY = s + vh * 0.9;
-          const drawn = Math.max(0, Math.min(len, lengthAtY(targetY)));
-          const off = len - drawn;
-          core.style.strokeDashoffset = String(off);
-          glow.style.strokeDashoffset = String(off);
-          const pt = core.getPointAtLength(drawn);
-          head.setAttribute("cx", String(pt.x));
-          head.setAttribute("cy", String(pt.y));
-        };
-        build();
-        draw();
-        window.addEventListener("scroll", draw, { passive: true });
-        const onRefresh = () => {
-          build();
-          draw();
-        };
-        ScrollTrigger.addEventListener("refresh", onRefresh);
-        let rt: ReturnType<typeof setTimeout>;
-        const onResize = () => {
-          clearTimeout(rt);
-          rt = setTimeout(() => {
-            build();
-            draw();
-            ScrollTrigger.refresh();
-          }, 220);
-        };
-        window.addEventListener("resize", onResize);
-        cleanups.push(() => {
-          ScrollTrigger.removeEventListener("refresh", onRefresh);
-          window.removeEventListener("scroll", draw);
-          window.removeEventListener("resize", onResize);
-          clearTimeout(rt);
         });
       }
     });

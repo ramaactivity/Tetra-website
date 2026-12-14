@@ -4,7 +4,6 @@ import { Marcellus, Outfit } from "next/font/google";
 import "./globals.css";
 import "./mobile.css";
 import Loader from "@/components/Loader";
-import Ribbon from "@/components/Ribbon";
 import MotionRoot from "@/components/MotionRoot";
 import { Kunjungan } from "@/components/Kunjungan";
 import AppNav from "@/components/AppNav";
@@ -103,7 +102,6 @@ export default function RootLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: FLAGS }} />
         <div className="scrollprog" id="scrollprog" aria-hidden />
-        <Ribbon />
         <Loader />
         <WaProvider>
           {children}

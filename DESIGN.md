@@ -9,7 +9,7 @@ Warm near-black surfaces; white prints pop against them.
 - `--gold #C8A96A` primary accent (CTAs) · `--gold2 #E2C88C` lighter gold (gradients/highlights)
 - `--line rgba(255,255,255,.12)` hairline borders
 - Strategy: **Committed** dark + gold accent; tinted neutrals (never pure #000/#fff). Italic emphasis words render in solid gold (never gradient text).
-- Widget accents: Wedding `#9C7733` · Corporate `#5B7186` · Ulang Tahun `#C77BA0` · Wisuda `#6E9A6B`. Ribbon stroke toward `#D8BC7E`.
+- Widget accents: Wedding `#9C7733` · Corporate `#5B7186` · Ulang Tahun `#C77BA0` · Wisuda `#6E9A6B`.
 
 ## Typography (locked)
 - Display/headlines: **Marcellus** (serif, 400). Emphasis = synthetic italic + gold (`.it`).
@@ -35,4 +35,4 @@ Warm near-black surfaces; white prints pop against them.
 - Interaction states (enhancement layer): subtle hover lift on buttons, gold `:focus-visible` ring for keyboard a11y, gallery hover (image scale + caption), nav underline grow.
 
 ## Components
-Buttons (gold-fill primary / outline secondary), filter pills (active = gold fill), print cards (`.hg`/`.pcard`/`.cell`), badges, the scroll-drawn gold ribbon. Native mouse cursor (custom follower removed 14 Dec 2026 at owner request).
+Buttons (gold-fill primary / outline secondary), filter pills (active = gold fill), print cards (`.hg`/`.pcard`/`.cell`), badges. Gold scroll ribbon removed 14 Dec 2026 at owner request. Native mouse cursor (custom follower removed 14 Dec 2026 at owner request).

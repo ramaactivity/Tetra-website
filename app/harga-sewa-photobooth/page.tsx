@@ -20,6 +20,7 @@ import {
   DURASI_PANJANG_NOTE,
   BACKDROP_INCLUDE_TEXT,
   KENANGAN_SENTENCE,
+  TRANSPORT_MAGAZINE_EXCLUDED,
   POUCH_SENTENCE,
   BACKDROP_LUXURY_NOTE,
   DP_MIN,
@@ -238,6 +239,32 @@ export default function HargaPage() {
           </div>
         </div>
       </section>
+      {/* Banner besar 1 (pola kemarinphotobooth, Rama 14 Des 2026): fasilitas asli
+          wedding Unlimited dari lib/facts, bukan promo karangan. Foto = cetakan
+          acara pernikahan asli. */}
+      <section className="hbn-sec">
+        <div className="wrap">
+          <div className="hbn" data-rv>
+            <div className="hbn-text">
+              <span className="hbn-chip">Khusus pernikahan</span>
+              <h2>
+                Bawa pulang <span className="it">kenang-kenangan</span> dari hari kalian.
+              </h2>
+              <p>{KENANGAN_SENTENCE}. Sudah termasuk di harga paket, tanpa biaya tambahan.</p>
+              <WaButton
+                label="Tanya Paket Pernikahan"
+                asal="harga-banner-wedding"
+                acara="Wedding"
+                paket="Unlimited Photobooth"
+              />
+            </div>
+            <div className="hbn-art" aria-hidden="true">
+              <Pic src="/images/a-wedding-cisarua.jpg" alt="" className="hbn-print hbn-print--a" loading="lazy" />
+              <Pic src="/images/a-wedding-hijau.jpg" alt="" className="hbn-print hbn-print--b" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
       <Testimonials />
 
       <Divider />
@@ -286,6 +313,33 @@ export default function HargaPage() {
       </section>
 
       <Divider />
+
+      {/* Banner besar 2: area layanan + transport gratis (fakta dari lib/facts). */}
+      <section className="hbn-sec">
+        <div className="wrap">
+          <div className="hbn hbn--area" data-rv>
+            <div className="hbn-text">
+              <span className="hbn-chip">Area layanan</span>
+              <h2>
+                Gratis transport se-<span className="it">Jabodetabek</span>.
+              </h2>
+              <p className="hbn-sub">Tanpa biaya perjalanan tambahan.</p>
+              <p>{TRANSPORT_SENTENCE}</p>
+              <p className="hbn-note">Magazine Box: {TRANSPORT_MAGAZINE_EXCLUDED.toLowerCase()}.</p>
+            </div>
+            <ul className="hbn-areas">
+              {CITIES.map((a) => (
+                <li key={a.slug}>
+                  <a href={`/sewa-photobooth/${a.slug}`}>
+                    <span>{a.name}</span>
+                    <span className="hbn-ok">Gratis transport</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section className="area-faqsec">
         <div className="wrap">
