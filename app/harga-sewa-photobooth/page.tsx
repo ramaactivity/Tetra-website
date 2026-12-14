@@ -226,9 +226,6 @@ export default function HargaPage() {
           </p>
           <div className="area-cta" data-rv>
             <WaButton label="Cek Jadwal & Harga" asal="harga" />
-            <a className="btn" href="/pricelist">
-              Minta Pricelist Lengkap
-            </a>
           </div>
         </div>
       </section>

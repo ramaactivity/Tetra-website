@@ -27,7 +27,7 @@ export default function AppNav() {
   return (
     <MenuHp>
       <div className="menu-group">
-        <Baris href="/pricelist">Pricelist lengkap</Baris>
+        {/* /pricelist sengaja tidak di menu: halaman privat yang dikirim admin lewat WA (Rama 14 Des 2026). */}
         <Baris href="/harga-sewa-photobooth">Paket &amp; harga</Baris>
         <Baris href="/galeri">Galeri</Baris>
         <Baris href="/artikel">Artikel &amp; panduan</Baris>
