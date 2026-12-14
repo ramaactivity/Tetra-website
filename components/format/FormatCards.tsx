@@ -33,6 +33,7 @@ const FORMAT_HP = [
 export default function FormatCards({ id }: { id: string }) {
   return (
     <>
+      <SwipeDots target={id} count={FORMAT_HP.length} labels={FORMAT_HP.map((f) => f.nm)} />
       <ul className="fmt-cards" id={id}>
         {FORMAT_HP.map((f) => (
           <li key={f.nm}>
@@ -46,7 +47,6 @@ export default function FormatCards({ id }: { id: string }) {
           </li>
         ))}
       </ul>
-      <SwipeDots target={id} count={FORMAT_HP.length} />
     </>
   );
 }
