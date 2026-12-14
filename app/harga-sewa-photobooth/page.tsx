@@ -6,7 +6,7 @@ import Divider from "@/components/Divider";
 import { AREAS } from "@/lib/areas";
 
 const CITIES = AREAS.filter((a) => !a.parent);
-import { PACKAGES, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
+import { PACKAGES, ADDITIONAL, KEYCHAIN, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
 import { WaButton } from "@/components/Wa";
 import PkgOffer from "@/components/pricelist/PkgOffer";
 import Pic from "@/components/Pic";
@@ -79,6 +79,26 @@ const TAGLINE: Record<string, string> = {
 
 // "Yang sudah termasuk" dalam bentuk tabel berkelompok. Teks pendek, fakta
 // panjangnya tetap dari lib/facts.
+// Add-on berfoto (pola kemarinphotobooth, Rama 14 Des 2026). Harga diambil dari
+// ADDITIONAL lewat label supaya tidak pernah beda dengan /pricelist; label yang
+// hilang membuat build gagal, bukan harga kosong. Foto = ilustrasi Magnific dari
+// produk asli (keychain: akrilik + tali kulit pastel, foto Rama). Keychain
+// Rp10.000/pcs = KEYCHAIN.priceLabel "10K / pcs".
+// `tambahan` = nilai chip TAMBAHAN di mini-form WA (components/Wa.tsx).
+const addonPrice = (label: string) => {
+  const t = ADDITIONAL.find((a) => a.label === label);
+  if (!t) throw new Error(`Add-on tidak ada di ADDITIONAL: ${label}`);
+  return fmtIDR(t.price);
+};
+const ADDONS: { id: string; name: string; desc: string; price: string; unit?: string; tambahan?: string }[] = [
+  { id: "keychain", name: "Keychain Station", desc: "Gantungan akrilik dengan tali kulit, dibuat di acara.", price: fmtIDR(10000), unit: `/ pcs · ${KEYCHAIN.minNote.toLowerCase()}`, tambahan: "Keychain" },
+  { id: "photomagnet", name: "Photomagnet", desc: "50 cetak foto magnet.", price: addonPrice("Photomagnet 50 cetak"), tambahan: "Photomagnet" },
+  { id: "guestbook", name: "Guest book foto", desc: "25 lembar, tamu tempel foto dan tulis ucapan.", price: addonPrice("Guest book photo 25 lembar"), tambahan: "Guest book foto" },
+  { id: "album", name: "Album photostrip", desc: "20 halaman untuk menyimpan cetakan.", price: addonPrice("Album photostripe 20 halaman") },
+  { id: "sleeve", name: "Custom sleeve", desc: "1.000 lembar sleeve dengan desain acaramu.", price: addonPrice("Custom sleeve 1000 lembar"), tambahan: "Custom sleeve" },
+  { id: "flashdisk", name: "Flashdisk + box", desc: "Semua file acara dalam flashdisk dan box custom.", price: addonPrice("Flashdisk + Box Custom"), tambahan: "Flashdisk" },
+];
+
 const INCLUDED: { h: string; gold?: boolean; rows: [string, string][] }[] = [
   {
     h: "Hasil foto",
@@ -329,6 +349,43 @@ export default function HargaPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          <div className="hadd">
+            <h3 className="hcmp-title" data-rv>
+              Tambahan <span className="it">untuk acaramu</span>.
+            </h3>
+            <div className="hadd-grid">
+              {ADDONS.map((a) => (
+                <article className="hadd-card" data-rv key={a.id}>
+                  <Pic
+                    src={`/images/ad-${a.id}.jpg`}
+                    alt={`Ilustrasi ${a.name}`}
+                    className="hpk-photo"
+                    loading="lazy"
+                  />
+                  <div className="hadd-body">
+                    <h4>{a.name}</h4>
+                    <p>{a.desc}</p>
+                    <p className="hadd-price">
+                      {a.price}
+                      {a.unit && <span> {a.unit}</span>}
+                    </p>
+                    <WaButton
+                      label="Tambahkan"
+                      className="hadd-cta"
+                      asal={`harga-addon-${a.id}`}
+                      tambahan={a.tambahan}
+                      ariaLabel={`Tanya ${a.name} lewat WhatsApp`}
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="hadd-more">
+              Juga tersedia: voucher photobooth 100 pcs {addonPrice("Voucher photobooth 100 pcs")} · break time{" "}
+              {addonPrice("Break time / 1 jam")}/jam.
+            </p>
           </div>
         </div>
       </section>

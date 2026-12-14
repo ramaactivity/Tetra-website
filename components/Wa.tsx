@@ -365,6 +365,7 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
       acaraLain: p.acara && !ACARA.includes(p.acara) ? p.acara : "",
       lokasi: p.lokasi ?? "",
       paket: p.paket && PAKET.includes(p.paket) ? p.paket : "",
+      tambahan: (p.tambahan ?? "").split(", ").filter((t) => TAMBAHAN.includes(t)),
     });
     dialogRef.current?.showModal();
   }, []);
