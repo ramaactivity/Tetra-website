@@ -261,6 +261,18 @@ export default function GaleriBoard() {
   // the chosen category (like an album). Desktop never filters → shown === GALLERY.
   const [cat, setCat] = useState<GalleryCategory | "all">("all");
   const shown = useMemo(() => (cat === "all" ? GALLERY : GALLERY.filter((g) => g.cat === cat)), [cat]);
+  // Two columns of whole prints (never cropped): each print goes to the shorter column,
+  // measured in column-widths (1/ar = print height, +0.22 ≈ caption), so columns stay even.
+  const cols = useMemo(() => {
+    const out: GalleryItem[][] = [[], []];
+    const h = [0, 0];
+    shown.forEach((g) => {
+      const c = h[0] <= h[1] ? 0 : 1;
+      out[c].push(g);
+      h[c] += 1 / g.ar + 0.22;
+    });
+    return out;
+  }, [shown]);
 
   /* ---- lightbox (detail view, photos only) — shared hook ---- */
   const { openAt, portal } = useLightbox(shown, {
@@ -375,8 +387,9 @@ export default function GaleriBoard() {
         </div>
       </div>
 
-      {/* HP (≤768px): grid foto kotak 3 kolom ala aplikasi Galeri bawaan — pita "arus" di
-          atas disembunyikan di HP (mobile.css), tap foto membuka lightbox layar penuh. */}
+      {/* HP (≤768px): dinding cetakan 2 kolom — tiap cetakan tampil utuh (bingkai custom ikut
+          terlihat) dengan label acara di bawahnya. Pita "arus" di atas disembunyikan di HP
+          (mobile.css); tap cetakan membuka lightbox layar penuh. */}
       <div className="gx-grid-wrap">
         <div className="gx-chips" role="group" aria-label="Saring galeri menurut acara">
           {CATS.map((c) => (
@@ -392,15 +405,25 @@ export default function GaleriBoard() {
           ))}
         </div>
         <p className="gx-count">{shown.length} foto</p>
-        <ul className="gx-grid">
-          {shown.map((g) => (
-            <li key={g.src}>
-              <button type="button" aria-label={`Lihat ${g.title} — ${g.sub}`} onClick={() => openItem(g)}>
-                <Pic src={g.src} alt={galleryAlt(g)} loading="lazy" draggable={false} />
-              </button>
-            </li>
+        <div className="gx-grid">
+          {cols.map((col, ci) => (
+            <ul key={ci}>
+              {col.map((g) => (
+                <li key={g.src}>
+                  <button type="button" aria-label={`Lihat ${g.title} — ${g.sub}`} onClick={() => openItem(g)}>
+                    <span className="gx-print" style={{ aspectRatio: g.ar }}>
+                      <Pic src={g.src} alt={galleryAlt(g)} loading="lazy" draggable={false} />
+                    </span>
+                    <span className="gx-label">
+                      <b>{g.title}</b>
+                      <i>{g.sub}</i>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
 
       {portal}
