@@ -78,6 +78,9 @@ Ukur ulang dengan skrip yang sama (`hp.mjs`, tinggi halaman + jumlah target keci
 Nilai Rama setelah tahap 1: 4,5/10. Tahap 2 dikerjakan setelahnya.
 
 - ✅ Tahap 1: tab bar, menu sheet, header logo saja, papan logo, footer akordeon (bea483e).
+- 🔁 14 Des 2026 (Rama): **tab bar bawah dibuang** — tidak lazim untuk situs web (Jakob + Hick). HP kini pakai
+  header standar: logo kiri, "Chat Admin" emas + tombol ☰ kanan; ☰ membuka menu sheet yang sama
+  (components/MenuHp.tsx, id `menu-hp`). Poin 1–2 di atas tidak berlaku lagi.
 - ✅ Akar masalah ditemukan: sejak HP ber-flag `reduced` (33f0141), carousel HP ikut mati dan jatuh ke
   tumpukan desktop. Pola geser kini lepas dari animasi (91a4704):
   - Kenapa Tetra dan Format cetak (beranda + /galeri) jadi kartu geser dengan titik penanda (`SwipeDots`).

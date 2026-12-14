@@ -3,9 +3,9 @@ import { EVENTS } from "@/lib/events";
 import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
 import { BookingLink } from "./BookingLink";
 import { IgIcon, TiktokIcon } from "./SocialIcons";
-import TabBar from "./TabBar";
+import MenuHp from "./MenuHp";
 
-// Isi menu HP (bottom sheet dari tab "Menu"). Dirender di server supaya EVENTS/AREAS tidak ikut ke
+// Isi menu HP (bottom sheet dari tombol ☰ di header). Dirender di server supaya EVENTS/AREAS tidak ikut ke
 // bundle browser. Daftar berbaris dengan panah, seperti halaman pengaturan aplikasi di HP.
 
 const panah = (
@@ -25,7 +25,7 @@ function Baris({ href, children, luar }: { href: string; children: React.ReactNo
 
 export default function AppNav() {
   return (
-    <TabBar>
+    <MenuHp>
       <div className="menu-group">
         <Baris href="/pricelist">Pricelist lengkap</Baris>
         <Baris href="/harga-sewa-photobooth">Harga sewa ringkas</Baris>
@@ -64,6 +64,6 @@ export default function AppNav() {
           TikTok
         </a>
       </div>
-    </TabBar>
+    </MenuHp>
   );
 }

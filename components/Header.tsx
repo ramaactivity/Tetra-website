@@ -62,6 +62,23 @@ export default function Header() {
           )}
           <SocialLinks className="hdr-socials" />
           <WaButton label="Chat Admin" asal="header" />
+          {/* HP saja (CSS): buka menu-sheet milik MenuHp (dirender sekali di layout). */}
+          <button
+            type="button"
+            className="hdr-menu"
+            aria-label="Buka menu"
+            aria-haspopup="dialog"
+            aria-controls="menu-hp"
+            onClick={() => {
+              const d = document.getElementById("menu-hp") as HTMLDialogElement | null;
+              d?.showModal();
+              d?.focus(); // fokus ke sheet, bukan tombol ✕ (bingkai fokus emas di sudut)
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden focusable="false" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M4.5 7h15M4.5 12h15M4.5 17h15" />
+            </svg>
+          </button>
         </nav>
       </div>
     </header>

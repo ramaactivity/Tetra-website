@@ -691,13 +691,13 @@ picture.rsp {
 
 /* ============================================================================
    KERANGKA APLIKASI HP (docs/09_AUDIT_MOBILE.md, tahap 1)
-   Tab bar bawah + menu bottom sheet + header logo saja + papan logo klien +
+   Header (logo + Chat + ☰) + menu bottom sheet + papan logo klien +
    footer akordeon. Pola aplikasi HP yang sudah dikenal (Jakob's Law). HP tanpa
    animasi: umpan balik sentuh berupa perubahan instan, bukan transisi.
    ========================================================================== */
 
 /* Semua lebar: elemen khusus HP disembunyikan, footer desktop tetap terbuka. */
-.tabbar,
+.hdr-menu,
 .trust-grid {
   display: none;
 }
@@ -712,99 +712,42 @@ footer details.col > summary::-webkit-details-marker {
 @media (max-width: 768px) {
   /* ruang untuk dock bawah (64px + jarak 10px), supaya baris terakhir footer
      tidak tertutup */
-  :root {
-    --tabbar-space: calc(74px + env(safe-area-inset-bottom));
-  }
-  body {
-    padding-bottom: var(--tabbar-space);
-  }
-
-  /* ---- header: logo saja. Chat pindah ke tab bar, sosmed ke menu. ---- */
-  header .hdr-socials,
-  header nav .btn {
+  /* ---- header HP: logo kiri, Chat Admin + ☰ kanan (pola situs web yang lazim; bottom navbar
+     dibuang 14 Des 2026 — Rama, Jakob + Hick). Sosmed pindah ke menu. Tinggi tetap 50px
+     (lihat .pl-chips-wrap): tombol 44px dengan margin negatif. ---- */
+  header .hdr-socials {
     display: none;
+  }
+  header nav {
+    gap: 4px;
+  }
+  header nav .btn.fill {
+    min-height: 40px;
+    margin: -6px 0;
+    padding: 0 16px;
+  }
+  .hdr-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px -8px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hdr-menu svg {
+    width: 24px;
+    height: 24px;
+  }
+  .hdr-menu:active {
+    color: var(--gold2);
   }
   header,
   header.solid {
     padding: 11px 0;
-  }
-
-  /* ---- tab bar: dock pil melayang (gaya toolbar Safari iOS 26), 14 Des 2026 ----
-     Chat = pil emas lebar di tengah (aksi utama, target jempol terbesar);
-     tab aktif = sorotan pil lembut. Tanpa transisi (HP nol animasi). */
-  .tabbar {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr;
-    align-items: center;
-    gap: 2px;
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
-    z-index: 190;
-    height: 64px;
-    padding: 6px;
-    border-radius: 100px;
-    background: rgba(30, 25, 18, 0.9);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
-    backdrop-filter: blur(18px) saturate(1.4);
-    border: 1px solid rgba(226, 200, 140, 0.16);
-    box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-  .tabbar .tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    height: 52px;
-    min-width: 0;
-    border-radius: 100px;
-    font-family: var(--sans);
-    font-size: 10.5px;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: var(--ink2);
-    background: none;
-    border: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tabbar .tab svg {
-    width: 22px;
-    height: 22px;
-  }
-  .tabbar .tab[aria-current="page"] {
-    color: var(--gold2);
-    background: rgba(200, 169, 106, 0.14);
-  }
-  .tabbar .tab:active {
-    transform: scale(0.94);
-    background: rgba(239, 231, 218, 0.08);
-  }
-  .tabbar .tab-chat {
-    flex-direction: row;
-    gap: 7px;
-    height: 48px;
-    margin: 0 2px;
-    background: var(--gold);
-    color: var(--paper);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    box-shadow: 0 6px 16px -6px rgba(200, 169, 106, 0.55);
-  }
-  .tabbar .tab-chat:active {
-    background: var(--gold2);
-  }
-  .tab-chat-dot {
-    display: grid;
-    place-items: center;
-    line-height: 0;
-  }
-  .tabbar .tab-chat-dot svg {
-    width: 22px;
-    height: 22px;
   }
 
   /* ---- hero: lapisan 3D (perspective/preserve-3d) hanya untuk tilt kursor di
@@ -830,6 +773,9 @@ footer details.col > summary::-webkit-details-marker {
     border-radius: 20px 20px 0 0;
     background: var(--paper2);
     color: var(--ink);
+  }
+  .menu-sheet:focus {
+    outline: none;
   }
   .menu-sheet::backdrop {
     background: rgba(8, 6, 4, 0.62);
@@ -1020,11 +966,11 @@ footer details.col > summary::-webkit-details-marker {
   }
 }
 
-/* Hero HP: satu layar DI ATAS tab bar (bukan 100svh penuh yang tertutup tab bar), teks isi ≥14 px,
+/* Hero HP: satu layar penuh, teks isi ≥14 px,
    tombol ≥44 px. */
 @media (max-width: 768px) {
   .hero {
-    min-height: calc(100svh - var(--tabbar-space));
+    min-height: 100svh;
     padding: 78px 0 20px;
   }
   .hero .sub {
