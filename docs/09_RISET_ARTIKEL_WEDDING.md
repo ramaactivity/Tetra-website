@@ -30,7 +30,7 @@ pencarian berbasis AS (Chrome extension tidak tersambung), jadi posisi = perkira
 | 2 | Checklist persiapan pernikahan (+ timeline, "apa saja") + **template Google Sheets/Excel gratis** | Gabungan 3 keyword satu niat; file berbahasa Indonesia tanpa gate belum ada | Satu baris vendor + kapan booking |
 | 3 | Souvenir pernikahan unik & bermanfaat | Volume sangat besar; tidak ada harga per tamu / rumus jumlah | H2 "cetak foto sebagai souvenir": 3 jam Rp 2.500.000 ÷ ±200 orang ≈ Rp 12.500/orang, jujur bahwa hanya tamu yang mampir yang dapat |
 | 4 | Hiburan pernikahan (+ "selain dangdut", "apa saja") | Halaman 1 lemah (2015, opini); tak ada harga lokal | "Hiburan yang jalan sendiri" sejajar musik |
-| 5 | Buku tamu pernikahan unik / digital | Pesaing 2015–2019; tidak memisahkan fungsi data vs kenangan | Guest book photo (add-on Rp 200.000/20 lembar); lebih kuat setelah Snapbook tayang di website |
+| 5 | Buku tamu pernikahan unik / digital | Pesaing 2015–2019; tidak memisahkan fungsi data vs kenangan | Guest book photo (add-on Rp 200.000/25 lembar); lebih kuat setelah Snapbook tayang di website |
 | 6 | Rincian biaya pernikahan 2026 Bogor/Jabodetabek (+ 50 juta, sederhana) | Volume besar; harga 2016–2024 tanpa sumber | Satu baris "hiburan & dokumentasi tamu" |
 | 7 | Susunan acara pernikahan adat Sunda (hari H dengan jam) | Semua pesaing hanya penjelasan prosesi; relevan Bogor | Baris di tabel rundown |
 | 8 | Vendor pernikahan apa saja + kapan booking | Spoke dari #2 | Satu baris tabel |

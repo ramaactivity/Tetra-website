@@ -93,7 +93,7 @@ const addonPrice = (label: string) => {
 const ADDONS: { id: string; name: string; desc: string; price: string; unit?: string; tambahan?: string }[] = [
   { id: "keychain", name: "Keychain Station", desc: "Gantungan akrilik dengan tali kulit, dibuat di acara.", price: fmtIDR(KEYCHAIN.price), unit: `/ pcs · ${KEYCHAIN.minNote.toLowerCase()}`, tambahan: "Keychain" },
   { id: "photomagnet", name: "Photomagnet", desc: "50 cetak foto magnet.", price: addonPrice("Photomagnet 50 cetak"), tambahan: "Photomagnet" },
-  { id: "guestbook", name: "Guest book foto", desc: "20 lembar, tamu tempel foto dan tulis ucapan.", price: addonPrice("Guest book photo 20 lembar"), tambahan: "Guest book foto" },
+  { id: "guestbook", name: "Guest book foto", desc: "25 lembar, tamu tempel foto dan tulis ucapan.", price: addonPrice("Guest book photo 25 lembar"), tambahan: "Guest book foto" },
   { id: "album", name: "Album photostrip", desc: "20 halaman untuk menyimpan cetakan.", price: addonPrice("Album photostripe 20 halaman") },
   { id: "sleeve", name: "Custom sleeve", desc: "1.000 lembar sleeve dengan desain acaramu.", price: addonPrice("Custom sleeve 1000 lembar"), tambahan: "Custom sleeve" },
   { id: "flashdisk", name: "Flashdisk + box", desc: "Semua file acara dalam flashdisk dan box custom.", price: addonPrice("Flashdisk + Box Custom"), tambahan: "Flashdisk" },

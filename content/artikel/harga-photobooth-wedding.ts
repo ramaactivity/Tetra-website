@@ -76,7 +76,7 @@ Biaya di luar paket hanya muncul kalau kamu memilihnya atau kalau acaramu di lua
 - **Break time**: Rp 150.000 per jam, berguna kalau ada jeda panjang seperti sesi doa atau prosesi adat.
 - **Backdrop luxury atau tema khusus**: bisa diadakan dengan biaya tambahan sesuai permintaan. Kamu juga boleh memakai dekorasi acaramu sendiri sebagai latar.
 - **Keychain Photobooth Station**: dihitung per pcs dengan minimal 100 pcs, untuk tamu yang ingin membawa pulang gantungan kunci berisi fotonya.
-- **Tambahan cetak**: Guest book photo 20 lembar Rp 200.000, Album photostripe 20 halaman Rp 100.000, Photomagnet 50 cetak Rp 650.000, dan Custom sleeve 1000 lembar Rp 1.500.000.
+- **Tambahan cetak**: Guest book photo 25 lembar Rp 200.000, Album photostripe 20 halaman Rp 100.000, Photomagnet 50 cetak Rp 650.000, dan Custom sleeve 1000 lembar Rp 1.500.000.
 - **Flashdisk + Box Custom**: Rp 150.000, berisi seluruh file foto acara, untuk kamu yang ingin salinan fisik selain galeri.
 - **Transport di luar Jabodetabek**: ada biayanya, dan nominalnya kami sebutkan di penawaran awal, bukan di akhir.
 - **Pajak**: harga belum termasuk pajak. Tetra adalah usaha perorangan non-PKP, jadi kami tidak memungut PPN. Kalau pajak perlu dicantumkan di invoice, harga di-gross up 2,5% dan selisihnya ditanggung klien.

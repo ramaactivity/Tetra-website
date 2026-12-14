@@ -447,7 +447,7 @@ export const LAYOUTS: Layout[] = [
 
 export const ADDITIONAL: Tier[] = [
   { label: "Voucher photobooth 100 pcs", price: 35000 },
-  { label: "Guest book photo 20 lembar", price: 200000 },
+  { label: "Guest book photo 25 lembar", price: 200000 },
   { label: "Photomagnet 50 cetak", price: 650000 },
   { label: "Break time / 1 jam", price: 150000 },
   { label: "Album photostripe 20 halaman", price: 100000 },
