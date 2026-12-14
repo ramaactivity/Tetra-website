@@ -49,7 +49,7 @@ Wedding planner membantu sejak perencanaan: konsep, anggaran, dan memilih vendor
 | WO saja, vendor dipilih sendiri | Bebas memilih vendor, hari H tetap ada koordinator | Tanyakan apakah WO menarik biaya untuk vendor dari luar daftarnya |
 | Semua vendor satuan, dipegang keluarga | Paling hemat dan paling fleksibel | Satu orang keluarga harus memegang rundown dan kontak semua vendor |
 
-Untuk pernikahan di bawah seratus tamu, banyak keluarga memilih vendor satuan dan menunjuk satu koordinator dari keluarga. Untuk resepsi gedung dengan ratusan tamu, koordinator hari H, entah WO atau orang yang ditunjuk, hampir selalu dibutuhkan karena terlalu banyak vendor datang di jam yang berdekatan.
+Untuk pernikahan di bawah seratus tamu, seperti [intimate wedding](/artikel/intimate-wedding), banyak keluarga memilih vendor satuan dan menunjuk satu koordinator dari keluarga. Untuk resepsi gedung dengan ratusan tamu, koordinator hari H, entah WO atau orang yang ditunjuk, hampir selalu dibutuhkan karena terlalu banyak vendor datang di jam yang berdekatan.
 
 ## Apa yang harus ditanyakan ke vendor sebelum bayar DP?
 

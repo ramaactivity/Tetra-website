@@ -550,6 +550,91 @@ def buat_pembanding():
     return wb
 
 
+# ---------------------------------------------------------------- intimate wedding
+RUNDOWN_INTIMATE = [
+    ("Rias pengantin dan keluarga inti", 120, "MUA", "Ruang rias"),
+    ("Keluarga dan tamu tiba", 30, "Koordinator keluarga", "Pintu masuk"),
+    ("Pembukaan dan pembacaan ayat suci", 10, "MC", "Area akad"),
+    ("Akad nikah dan doa", 30, "Penghulu", "Area akad"),
+    ("Penyerahan mahar dan sungkeman", 15, "MC", "Area akad"),
+    ("Foto keluarga inti", 20, "Fotografer", "Area akad"),
+    ("Tamu duduk, sambutan keluarga", 15, "MC", "Area makan"),
+    ("Makan bersama, photobooth mulai", 60, "Katering", "Area makan"),
+    ("Pengantin menyapa tiap meja", 30, "MC", "Area makan"),
+    ("Ucapan dari sahabat dan keluarga", 20, "MC", "Area makan"),
+    ("Foto bersama semua tamu", 15, "Fotografer", "Area akad"),
+    ("Penutupan", 10, "MC", "Area makan"),
+]
+# (pos, cara hitung, per orang?, contoh harga atau None)
+POS_INTIMATE = [
+    ("Venue", "Sewa tempat, atau minimum belanja restoran", False, None),
+    ("Katering", "Harga per orang × orang diundang", True, None),
+    ("Dekorasi", "Penawaran vendor dekorasi", False, None),
+    ("Busana & MUA", "Rias dan busana pengantin serta orang tua", False, None),
+    ("Foto & video", "Paket dokumentasi", False, None),
+    ("Photobooth", "Contoh: Unlimited Photobooth 2 jam Tetra", False, 2000000),
+    ("Souvenir", "Harga per buah × orang diundang", True, None),
+    ("Undangan", "Isi 0 kalau undangan digital", False, None),
+    ("Administrasi nikah", "Gratis di KUA jam kerja; Rp600.000 di luar KUA atau di luar jam kerja", False, 600000),
+    ("Lain-lain", "Transport keluarga, cincin, dan biaya kecil lain", False, None),
+]
+GRUP_TAMU = ["Keluarga inti", "Keluarga besar", "Sahabat", "Rekan kerja", "Tetangga"]
+
+
+def buat_intimate():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Hitung biaya"
+    judul(ws, "Intimate Wedding: Tamu, Biaya per Orang, dan Kapasitas",
+          "Isi kapasitas venue dan harga di sel kuning. Jumlah tamu diambil otomatis dari tab Daftar tamu.")
+    dt, n = "'Daftar tamu'!", 200
+    baris = [
+        ("Kapasitas venue (orang)", None, "#,##0"),
+        ("Orang diundang", f"=SUM({dt}$D$5:$D${4 + n})", "#,##0"),
+        ("Sudah konfirmasi hadir", f'=SUMIF({dt}$E$5:$E${4 + n},"Hadir",{dt}$D$5:$D${4 + n})', "#,##0"),
+        ("Cek kapasitas", '=IF(OR(B4="",B5=0),"Isi kapasitas dan daftar tamu",IF(B5>B4,"Melebihi kapasitas venue","Muat di venue"))', None),
+    ]
+    for i, (label, nilai, fmt) in enumerate(baris, start=4):
+        ws[f"A{i}"], ws[f"B{i}"] = label, nilai
+        ws[f"A{i}"].font = Font(bold=True)
+        if fmt:
+            ws[f"B{i}"].number_format = fmt
+    ws["B4"].fill = INPUT_FILL
+    ws.conditional_formatting.add("B7", FormulaRule(formula=['$B$7="Melebihi kapasitas venue"'], font=Font(color="B42318", bold=True)))
+    h = 9
+    for i, (k, w) in enumerate(zip(["Pos", "Cara menghitung", "Harga", "Biaya"], [30, 56, 16, 16]), start=1):
+        c = ws.cell(row=h, column=i, value=k)
+        c.font, c.fill = HEAD, HEAD_FILL
+        ws.column_dimensions[c.column_letter].width = w
+    for j, (pos, cara, per_orang, contoh) in enumerate(POS_INTIMATE, start=h + 1):
+        ws.append([pos, cara, contoh, f"=C{j}*$B$5" if per_orang else f"=C{j}"])
+        ws[f"C{j}"].fill = INPUT_FILL
+        ws[f"C{j}"].number_format = ws[f"D{j}"].number_format = RP
+        for cell in ws[j]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    t = ws.max_row + 1
+    ws.append(["TOTAL", "", None, f"=SUM(D{h + 1}:D{t - 1})"])
+    ws.append(["Biaya per orang", "Total dibagi orang diundang", None, f'=IF($B$5=0,"",D{t}/$B$5)'])
+    for r in (t, t + 1):
+        ws[f"A{r}"].font = ws[f"D{r}"].font = Font(bold=True)
+        ws[f"D{r}"].number_format = RP
+    ws[f"A{t + 3}"] = KAKI + "intimate-wedding"
+    ws[f"A{t + 3}"].font = Font(color="7A7065")
+
+    d = wb.create_sheet("Daftar tamu")
+    judul(d, "Daftar Tamu", "Satu baris per undangan. Isi jumlah orang yang datang dari undangan itu (pasangan = 2).")
+    header(d, 4, ["Nama", "Pihak", "Kelompok", "Jumlah orang", "Konfirmasi", "Catatan"], [28, 16, 18, 14, 16, 30])
+    for r in range(5, 5 + n):
+        d.append(["", "", "", None, "Belum", ""])
+    dropdown(d, f"B5:B{4 + n}", ["Pihak pria", "Pihak wanita", "Bersama"])
+    dropdown(d, f"C5:C{4 + n}", GRUP_TAMU)
+    dropdown(d, f"E5:E{4 + n}", ["Belum", "Hadir", "Tidak hadir"])
+
+    sheet_rundown(wb, "Rundown intimate", time(7, 0), RUNDOWN_INTIMATE, slug="intimate-wedding")
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -557,4 +642,5 @@ if __name__ == "__main__":
     buat_kalkulator().save(OUT / "kalkulator-anggaran-pernikahan-tetra.xlsx")
     buat_sunda().save(OUT / "template-rundown-adat-sunda-tetra.xlsx")
     buat_pembanding().save(OUT / "template-pembanding-vendor-pernikahan-tetra.xlsx")
+    buat_intimate().save(OUT / "template-intimate-wedding-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

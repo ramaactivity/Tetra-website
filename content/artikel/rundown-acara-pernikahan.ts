@@ -66,7 +66,7 @@ Di rumah, hal yang paling sering terlupa adalah parkir tamu dan listrik. Tenda, 
 
 ## Bagaimana rundown intimate wedding dan resepsi di hari berbeda?
 
-Intimate wedding dengan tamu di bawah seratus orang biasanya tidak memakai sesi salaman panjang. Polanya: akad, lalu makan bersama di meja, sambutan singkat dari keluarga, dan sesi foto. Seluruh acara bisa selesai dalam tiga sampai empat jam sejak tamu datang.
+Intimate wedding dengan tamu di bawah seratus orang biasanya tidak memakai sesi salaman panjang. Polanya: akad, lalu makan bersama di meja, sambutan singkat dari keluarga, dan sesi foto. Seluruh acara bisa selesai dalam tiga sampai empat jam sejak tamu datang; contoh berjamnya ada di artikel [intimate wedding](/artikel/intimate-wedding).
 
 Kalau resepsi dipisah ke hari lain, akad cukup dihadiri keluarga inti dengan rundown dua sampai tiga jam, sedangkan rundown resepsi berdiri sendiri seperti contoh resepsi di atas. Pola ini sering dipilih supaya pengantin tidak kelelahan dan busana akad bisa berbeda konsep dari busana resepsi.
 
