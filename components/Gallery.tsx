@@ -1,11 +1,12 @@
 "use client";
 
-import { GALLERY, galleryAlt } from "@/lib/gallery";
+import { GALLERY_ALL as GALLERY, galleryAlt } from "@/lib/gallery";
 import { useLightbox } from "./lightbox/useLightbox";
 import Pic from "./Pic";
 import { IgIcon, TiktokIcon } from "./SocialIcons";
 import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
 
+// Same curated set as /galeri (sharp prints only, see GALLERY_ALL).
 // Two marquee rows (top scrolls right→left, bottom left→right). Each row uses
 // the full set (row B reversed so the rows differ). One group of ~26 photos is
 // ~5,000px wide — already wider than any screen — so each group holds the set
@@ -32,7 +33,7 @@ export default function Gallery() {
                   type="button"
                   tabIndex={dup === 1 ? -1 : 0}
                   aria-label={`Lihat ${g.title} — ${g.sub}`}
-                  onClick={() => openAt(g.i)}
+                  onClick={() => openAt(GALLERY.indexOf(g))}
                 >
                   <Pic src={g.src} alt={galleryAlt(g)} loading="lazy" />
                   <span className="gitem-cap">

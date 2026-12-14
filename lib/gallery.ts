@@ -46,8 +46,8 @@ export const GALLERY: GalleryItem[] = [
 
 // Cetakan acara Okt–Des 2026 dari Tetra Ops (R2 Booth, resolusi asli 1200×1800, tajam saat
 // diperbesar). Dipilih: rombongan yang seru & rapi, tanpa foto sendirian, tanpa acara
-// yang menolak izin (lihat memori foto-sampul-aturan). Hanya dipakai di /galeri; beranda
-// tetap memakai GALLERY supaya marquee-nya tidak bertambah berat.
+// yang menolak izin (lihat memori foto-sampul-aturan). Dipakai di /galeri dan beranda
+// lewat GALLERY_ALL.
 const GALLERY_MORE: GalleryItem[] = [
   { i: 26, src: "/images/g-corp-bipo1.jpg", ar: 0.667, title: "BIPO Wet & Wild", sub: "Gathering · 4R", cat: "corp" },
   { i: 27, src: "/images/g-wed-riky-ita.jpg", ar: 0.667, title: "Riky & Ita", sub: "Wedding · 4R", cat: "wed" },
