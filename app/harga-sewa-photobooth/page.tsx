@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqList from "@/components/FaqList";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
@@ -18,10 +19,9 @@ import {
   LISTRIK_CLASSIC,
   PAJAK_NOTE,
   DURASI_PANJANG_NOTE,
-  BACKDROP_INCLUDE_TEXT,
-  KENANGAN_SENTENCE,
-  TRANSPORT_MAGAZINE_EXCLUDED,
-  POUCH_SENTENCE,
+  BACKDROP_BASIC,
+  POUCH,
+  KENANGAN_SHORT,
   BACKDROP_LUXURY_NOTE,
   DP_MIN,
   PELUNASAN,
@@ -33,6 +33,59 @@ import {
 // Sejak 11 Des 2026 (keputusan Rama) tiap paket punya pilihan durasi → harga,
 // memakai komponen yang sama dengan /pricelist (varian ringkas).
 // Angka diturunkan dari PACKAGES supaya tidak pernah beda dengan pricelist.
+
+// Satu baris per kartu (Rama 14 Des 2026: "terlalu penuh teks" dibanding
+// kemarinphotobooth). Blurb panjang tetap di /pricelist.
+const TAGLINE: Record<string, string> = {
+  unlimited: "Cetak sepuasnya selama acara.",
+  spin360: "Video berputar 360° untuk 2–4 orang.",
+  "magazine-plus": "Spot foto editorial plus cetak instan.",
+  "magazine-only": "Spot foto editorial, tanpa crew.",
+  photostage: "Foto rombongan di pelaminan, simpan lewat QR.",
+  "photostage-plus": "Foto rombongan di pelaminan plus cetak instan.",
+  mingle: "Fotografer keliling, cetak di meja.",
+  "mingle-file": "Fotografer keliling, file lewat QR.",
+};
+
+// "Yang sudah termasuk" dalam bentuk tabel berkelompok. Teks pendek, fakta
+// panjangnya tetap dari lib/facts.
+const INCLUDED: { h: string; gold?: boolean; rows: [string, string][] }[] = [
+  {
+    h: "Hasil foto",
+    rows: [
+      ["Cetak unlimited", "2R, 4R, atau polaroid-style"],
+      ["Softfile realtime", "Lewat QR code, langsung di HP tamu"],
+      ["Galeri foto", "Semua file acara, aktif 90 hari"],
+    ],
+  },
+  {
+    h: "Tim & peralatan",
+    rows: [
+      ["Dua crew", "Menemani tamu sepanjang acara"],
+      ["Alat profesional", "Kamera, printer, dan lighting"],
+      ["Properti", "Props seru untuk berpose"],
+    ],
+  },
+  {
+    h: "Biasanya berbayar, di sini gratis",
+    gold: true,
+    rows: [
+      ["Desain frame", "Sesuai tema acaramu"],
+      ["Backdrop basic", "Enam pilihan warna"],
+      ["Transport", "Seluruh Jabodetabek"],
+      ["Pouch", POUCH.replace(/^Pouch untuk /, "Untuk ")],
+    ],
+  },
+];
+// Warna perkiraan untuk contoh di layar (bukan foto kain aslinya).
+const BACKDROP_HEX: Record<(typeof BACKDROP_BASIC)[number], string> = {
+  Putih: "#f3efe7",
+  Merah: "#8f1d24",
+  Silver: "#b8bbbf",
+  Gold: "#c8a96a",
+  "Hijau Emerald": "#1d5c45",
+  Biru: "#27467a",
+};
 
 const MIN = priceRange().min;
 // Tanpa tahun (cepat basi) dan tanpa akhiran merek: judul penuh sudah 58 karakter.
@@ -90,24 +143,6 @@ const FAQ = [
   },
 ];
 
-const AFFECTS = [
-  {
-    h: "Jenis paket",
-    p: "Unlimited Photobooth, 360° Spin, Magazine Box, dan Photo Stage punya perangkat dan crew yang berbeda, jadi titik awal harganya juga berbeda.",
-  },
-  {
-    h: "Durasi sewa",
-    p: "Paket dihitung per jam, mulai 2 jam sampai 8 jam. Makin panjang durasinya, makin murah biaya per jamnya.",
-  },
-  {
-    h: "Lokasi acara",
-    p: TRANSPORT_SENTENCE,
-  },
-  {
-    h: "Layanan tambahan",
-    p: "Backdrop luxury, keychain station, flashdisk + box custom, jam extend, atau instalasi tambahan dihitung terpisah dan sepenuhnya opsional.",
-  },
-];
 
 // Rentang tarif sebenarnya. Dipakai di teks halaman DAN di AggregateOffer,
 // supaya markup tidak pernah mengklaim angka yang tidak terlihat pengunjung.
@@ -178,10 +213,8 @@ export default function HargaPage() {
             &amp; Jabodetabek.
           </h1>
           <p className="gx-lead" data-rv>
-            Mulai Rp 1.500.000. Paket cetak memberi lembaran tanpa batas selama durasi
-            sewa, dan semua paket sudah termasuk frame yang didesain ulang sesuai tema
-            acaramu, crew profesional, softfile realtime, serta transport gratis
-            se-Jabodetabek. Tidak ada biaya cetak per lembar, tidak ada biaya kejutan.
+            Mulai {fmtIDR(MIN)}. Frame custom, crew, softfile, dan transport
+            se-Jabodetabek sudah termasuk.
           </p>
           <div className="area-cta" data-rv>
             <WaButton label="Cek Jadwal & Harga" asal="harga" />
@@ -200,9 +233,7 @@ export default function HargaPage() {
             Harga sewa photobooth per <span className="it">paket</span>.
           </h2>
           <p className="lead area-p" data-rv>
-            Pilih durasi di tiap paket untuk melihat harganya. Keseluruhan tarif kami
-            berkisar {fmtIDR(LOW)} sampai {fmtIDR(HIGH)}, tergantung paket dan durasi.
-            Layanan tambahan dan backdrop luxury kami rinci lewat WhatsApp.
+            {fmtIDR(LOW)} sampai {fmtIDR(HIGH)}. Pilih durasi untuk melihat harganya.
           </p>
           {/* Kartu paket berfoto — pola kartu kemarinphotobooth.site/paket-harga
               (pilihan Rama 14 Des 2026). Foto = ilustrasi alat asli Tetra
@@ -226,9 +257,9 @@ export default function HargaPage() {
                     {p.id === "unlimited" && <span className="harga-badge">Rekomendasi kami</span>}
                   </div>
                   <h3>{p.name}</h3>
-                  <p className="hpk-blurb">{p.blurb}</p>
+                  <p className="hpk-blurb">{TAGLINE[p.id] ?? p.blurb}</p>
                   <ul className="hpk-list">
-                    {p.includes.slice(0, 4).map((i) => (
+                    {p.includes.slice(0, 3).map((i) => (
                       <li key={i}>{i}</li>
                     ))}
                   </ul>
@@ -250,7 +281,7 @@ export default function HargaPage() {
               <h2>
                 Bawa pulang <span className="it">kenang-kenangan</span> dari hari kalian.
               </h2>
-              <p>{KENANGAN_SENTENCE}. Sudah termasuk di harga paket, tanpa biaya tambahan.</p>
+              <p>{KENANGAN_SHORT}, sudah termasuk di paket Unlimited Photobooth.</p>
               <WaButton
                 label="Tanya Paket Pernikahan"
                 asal="harga-banner-wedding"
@@ -269,48 +300,64 @@ export default function HargaPage() {
 
       <Divider />
 
-      <section className="area-story">
+      {/* Dulu tiga paragraf panjang (Rama 14 Des 2026: "bingung bacanya, bikin
+          tabel atau ilustrasi"). Sekarang dikelompokkan (hukum Miller): tabel per
+          kelompok + contoh warna backdrop + kebutuhan dari klien. Fakta dari lib/facts. */}
+      <section className="area-story hinc-sec">
         <div className="wrap">
           <h2 className="sec-title" data-rv>
             Yang sudah <span className="it">termasuk</span> di harganya.
           </h2>
-          <p className="lead area-p" data-rv>
-            Pada paket cetak: foto unlimited selama durasi sewa dalam format 2R
-            photostrip, 4R, atau polaroid-style, dan ketiganya bisa portrait maupun
-            landscape. Peralatan profesional lengkap: kamera, printer, dan lighting. Dua
-            crew yang menemani tamu sepanjang acara, properti, serta backdrop pilihan.
-          </p>
-          <p className="lead area-p" data-rv>
-            Empat hal yang sering jadi biaya tambahan di tempat lain, di sini gratis:
-            desain frame custom sesuai tema acaramu, properti, backdrop basic, dan
-            transport untuk seluruh Jabodetabek. Softfile realtime lewat QR code serta
-            galeri foto berisi seluruh file acara juga sudah termasuk. {POUCH_SENTENCE}. {KENANGAN_SENTENCE}.
-          </p>
-          <p className="lead area-p" data-rv>
-            {BACKDROP_INCLUDE_TEXT}. {BACKDROP_LUXURY_NOTE} Dari pihakmu cukup area
-            sekitar {AREA_CLASSIC}, {MEJA_KURSI}, dan sumber listrik {LISTRIK_CLASSIC}{" "}
-            di dekat booth.
-          </p>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section className="area-points">
-        <div className="wrap">
-          <h2 className="sec-title" data-rv>
-            Yang mempengaruhi harga sewa <span className="it">photobooth</span>.
-          </h2>
-          <div className="area-grid">
-            {AFFECTS.map((a) => (
-              <div className="area-point" data-rv key={a.h}>
-                <h3>{a.h}</h3>
-                <p>{a.p}</p>
+          <div className="hinc-grid">
+            {INCLUDED.map((g) => (
+              <div className={`hinc${g.gold ? " hinc--gold" : ""}`} data-rv key={g.h}>
+                <h3>{g.h}</h3>
+                <dl>
+                  {g.rows.map(([t, d]) => (
+                    <div key={t}>
+                      <dt>{t}</dt>
+                      <dd>{d}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
           </div>
+
+          <div className="hinc-extra">
+            <div className="hinc-bd" data-rv>
+              <h3>Backdrop basic, pilih satu warna</h3>
+              <ul className="hinc-sw">
+                {BACKDROP_BASIC.map((c) => (
+                  <li key={c}>
+                    <span className="hinc-dot" style={{ background: BACKDROP_HEX[c] }} aria-hidden />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p>{BACKDROP_LUXURY_NOTE}</p>
+            </div>
+            <div className="hinc-need" data-rv>
+              <h3>Dari pihakmu cukup</h3>
+              <ul>
+                <li>
+                  <b>{AREA_CLASSIC.replace(" meter", " m")}</b>
+                  <span>area untuk booth</span>
+                </li>
+                <li>
+                  <b>{MEJA_KURSI.replace(" dan ", " + ")}</b>
+                  <span>untuk meja cetak</span>
+                </li>
+                <li>
+                  <b>{LISTRIK_CLASSIC}</b>
+                  <span>listrik di dekat booth</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
+
 
       <Divider />
 
@@ -324,8 +371,8 @@ export default function HargaPage() {
                 Gratis transport se-<span className="it">Jabodetabek</span>.
               </h2>
               <p className="hbn-sub">Tanpa biaya perjalanan tambahan.</p>
-              <p>{TRANSPORT_SENTENCE}</p>
-              <p className="hbn-note">Magazine Box: {TRANSPORT_MAGAZINE_EXCLUDED.toLowerCase()}.</p>
+              <p>Di luar Jabodetabek, biayanya kami sebutkan di penawaran awal.</p>
+              <p className="hbn-note">Kecuali Magazine Box.</p>
             </div>
             <ul className="hbn-areas">
               {CITIES.map((a) => (
@@ -346,23 +393,7 @@ export default function HargaPage() {
           <h2 className="sec-title" data-rv>
             Pertanyaan soal harga sewa <span className="it">photobooth</span>.
           </h2>
-          <div className="area-faq">
-            {FAQ.map((f) => (
-              <div className="area-qa" data-rv key={f.q}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
-          <p className="area-others" data-rv>
-            Lihat harga per kota:{" "}
-            {CITIES.map((a, i) => (
-              <span key={a.slug}>
-                <a href={`/sewa-photobooth/${a.slug}`}>sewa photobooth {a.name}</a>
-                {i < CITIES.length - 2 ? ", " : i === CITIES.length - 2 ? ", dan " : "."}
-              </span>
-            ))}
-          </p>
+          <FaqList items={FAQ} />
         </div>
       </section>
 

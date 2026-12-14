@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqList from "@/components/FaqList";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
@@ -292,14 +293,7 @@ export function ArtikelDetail({ slug }: { slug: string }) {
 
               <section id="tanya-jawab" className="artikel-faq">
                 <h2>Tanya jawab</h2>
-                <div className="area-faq">
-                  {p.faq.map((f) => (
-                    <div className="area-qa" key={f.q}>
-                      <h3>{f.q}</h3>
-                      <p>{f.a}</p>
-                    </div>
-                  ))}
-                </div>
+                <FaqList items={p.faq} rv={false} />
               </section>
 
               <div className="artikel-cta">

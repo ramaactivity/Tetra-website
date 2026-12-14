@@ -59,12 +59,16 @@ export const FLASHDISK_SENTENCE =
  *  Tulis "pengantin", bukan "klien" (Rama 14 Des 2026): "klien" terbaca seolah semua tamu dapat. */
 export const KENANGAN_WEDDING =
   "Khusus acara pernikahan: kenang-kenangan keychain foto dan photo magnet untuk pengantin";
+/** Versi pendek untuk banner/kartu. */
+export const KENANGAN_SHORT = "Keychain foto dan photo magnet untuk pengantin";
 export const KENANGAN_SENTENCE =
   "Khusus acara pernikahan dengan paket Unlimited Photobooth, pengantin menerima kenang-kenangan berupa keychain foto dan photo magnet";
 
 /** Pouch untuk klien di SEMUA acara dan paket (Rama 14 Des 2026). */
-export const POUCH = "Pouch untuk klien";
-export const POUCH_SENTENCE = "Setiap acara sudah termasuk pouch untuk klien";
+/** Penerima ditulis "pengantin atau tuan rumah acara", bukan "klien" (Rama 14 Des 2026):
+ *  jelas bukan untuk tamu, dan tetap benar untuk acara non-pernikahan. */
+export const POUCH = "Pouch untuk pengantin atau tuan rumah acara";
+export const POUCH_SENTENCE = "Setiap acara sudah termasuk pouch untuk pengantin atau tuan rumah acara";
 
 export const CREW_SENTENCE =
   "Dua crew datang paling lambat 1 jam sebelum acara, setup alat sekitar 30 menit";

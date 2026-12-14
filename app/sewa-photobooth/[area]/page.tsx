@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqList from "@/components/FaqList";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
@@ -162,14 +163,7 @@ export default async function AreaPage({ params }: Props) {
             Pertanyaan soal sewa photobooth{" "}
             <span className="it">{area.name}</span>.
           </h2>
-          <div className="area-faq">
-            {area.faq.map((f) => (
-              <div className="area-qa" data-rv key={f.q}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={area.faq} />
           {subs.length > 0 && (
             <p className="area-others" data-rv>
               Termasuk area{" "}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqList from "@/components/FaqList";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
@@ -220,14 +221,7 @@ export default async function EventPage({ params }: Props) {
             Pertanyaan soal sewa photobooth{" "}
             <span className="it">{ev.name}</span>.
           </h2>
-          <div className="area-faq">
-            {ev.faq.map((f) => (
-              <div className="area-qa" data-rv key={f.q}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={ev.faq} />
           <BacaanTerkait path={`/photobooth/${ev.slug}`} />
           <p className="area-others" data-rv>
             Lihat juga photobooth untuk{" "}
