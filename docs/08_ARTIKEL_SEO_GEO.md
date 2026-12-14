@@ -94,6 +94,8 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | sewa-photobooth-sukabumi | sewa photobooth sukabumi |
 | Jum 11 Des 2026 | photobooth-nikahan-di-rumah | photobooth nikahan di rumah |
 | Jum 11 Des 2026 | photobooth-outdoor | photobooth outdoor |
+| Sen 14 Des 2026 | photobooth-brand-activation | photobooth brand activation |
+| Sen 14 Des 2026 | photobooth-reuni | photobooth reuni (+ acara komunitas) |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
@@ -107,6 +109,14 @@ URL presigned 1 hari, jadi file disalin ke `public/images/a-*` (jpg/webp/avif + 
 **Seri musiman & Mingle (11 Des 2026).** Sembilan artikel evergreen (tanpa tahun, tanpa "bulan ini") untuk klaster Sentul, Natal/tahun baru kantor, Ramadan–Lebaran, dan Mingle. Musim Ramadan/Syawal ditulis "bergeser ±11 hari tiap tahun Masehi" supaya aman dibaca kapan pun. Angka asli dari Ops (sesi, jam tersibuk, cetakan per sesi) disebut per jenis acara + kota, tanpa nama klien. Sampul: strip asli rombongan tamu muda (bukan foto sendirian, bukan wajah pengantin tanpa izin). Pengantin Sa'adah & Muhammed (Al-Mansuriah Hall) **tidak mengizinkan wajah mereka dipakai**; tamunya boleh.
 
 **Seri lokal Jabodetabek & venue (11 Des 2026).** Sepuluh artikel GEO dari riset SERP lokal (Google.co.id lewat Chrome, bukan WebSearch yang berbasis AS): hub Jabodetabek, Sukabumi/Cicurug (di luar Jabodetabek → transport disebut di penawaran awal), Cikarang, event kantor Jakarta, gathering Puncak/Ciawi/Ciapus, venue pernikahan Bogor, nikahan di rumah, outdoor. Angka dari snapshot Ops 11 Des (183 acara, 163 sudah lewat; artikel lama masih memakai snapshot 85 acara). Nama hotel & venue publik boleh disebut; nama perusahaan klien dan gedung kantor yang membuka identitas klien **tidak**. Rumah Ciremai = venue sewaan bergaya rumah Belanda, bukan rumah keluarga.
+
+**Brand activation & reuni/komunitas (14 Des 2026).** Jawaban atas halaman `photobooth-brand-activation` dan
+`photobooth-community` milik kemarinphotobooth.site (landing tipis ±700 kata, isinya kartu paket yang sama). Autocomplete
+Google: "photobooth brand activation" ada tapi kecil (nilai per klien besar → layak satu artikel); "photobooth komunitas"
+nol, sedangkan "photobooth reuni" punya banyak turunan (reuni sekolah, reuni SMA, backdrop/properti) → klaster komunitas
+ditangkap lewat artikel reuni. Bukti asli: kampanye bank 6 jam 2R (sampul g-corp8), malam campus ambassador brand
+kosmetik (g-strip3), reuni "Koempoel Jadoel" 2 jam 2R di restoran Bogor (sampul g-strip1). Nama klien tidak ditulis di
+teks. Belum digarap: "photobooth event lari / fun run" (ada di autocomplete, Tetra belum punya acara lari).
 
 ## Menambah artikel
 

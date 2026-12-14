@@ -38,6 +38,8 @@ import sewaPhotoboothCikarang from "./sewa-photobooth-cikarang.ts";
 import sewaPhotoboothSukabumi from "./sewa-photobooth-sukabumi.ts";
 import photoboothNikahanDiRumah from "./photobooth-nikahan-di-rumah.ts";
 import photoboothOutdoor from "./photobooth-outdoor.ts";
+import photoboothBrandActivation from "./photobooth-brand-activation.ts";
+import photoboothReuni from "./photobooth-reuni.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -81,4 +83,6 @@ export const semuaArtikel: Artikel[] = [
   sewaPhotoboothSukabumi,
   photoboothNikahanDiRumah,
   photoboothOutdoor,
+  photoboothBrandActivation,
+  photoboothReuni,
 ];
