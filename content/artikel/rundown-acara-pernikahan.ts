@@ -35,7 +35,7 @@ Pola paling umum adalah akad pagi lalu resepsi siang di gedung atau ballroom. Co
 | 12.15–14.15 | Makan dan salaman tamu, hiburan | 120 menit |
 | 14.15–14.45 | Foto bersama keluarga besar, penutupan | 30 menit |
 
-Jeda satu jam antara akad dan resepsi bukan waktu kosong. Pengantin perlu ganti busana dan touch up, keluarga perlu makan, dan dekorasi pelaminan sering dirapikan ulang. Kalau jeda dipangkas menjadi 30 menit, segmen inilah yang paling sering membuat resepsi terlambat dibuka.
+Jeda satu jam antara akad dan resepsi bukan waktu kosong. Pengantin perlu ganti busana dan touch up, keluarga perlu makan, dan dekorasi pelaminan sering dirapikan ulang. Kalau jeda dipangkas menjadi 30 menit, segmen inilah yang paling sering membuat resepsi terlambat dibuka. Kalau keluarga memakai upacara adat Sunda setelah akad, tambahkan sekitar satu jam sebelum foto keluarga; rundown lengkapnya ada di [susunan acara pernikahan adat Sunda](/artikel/susunan-acara-pernikahan-adat-sunda).
 
 ## Akad nikah sebaiknya jam berapa?
 

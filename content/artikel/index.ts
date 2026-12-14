@@ -52,6 +52,7 @@ import souvenirPernikahanUnik from "./souvenir-pernikahan-unik.ts";
 import hiburanPernikahan from "./hiburan-pernikahan.ts";
 import bukuTamuPernikahan from "./buku-tamu-pernikahan.ts";
 import rincianBiayaPernikahan from "./rincian-biaya-pernikahan.ts";
+import susunanAcaraPernikahanAdatSunda from "./susunan-acara-pernikahan-adat-sunda.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -113,6 +114,7 @@ export const semuaArtikel: Artikel[] = [
   hiburanPernikahan,
   bukuTamuPernikahan,
   rincianBiayaPernikahan,
+  susunanAcaraPernikahanAdatSunda,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

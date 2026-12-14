@@ -38,7 +38,7 @@ Ada dua kelompok hiburan dengan peran yang berbeda. **Hiburan panggung** menjadi
 Pilihan selain dangdut yang paling sering dipakai:
 
 - **Akustik.** Gitar, keyboard, dan satu atau dua penyanyi. Volume mudah diatur, cocok untuk gedung kecil dan rumah, dan lagu bisa disesuaikan dengan permintaan keluarga. Kurang menghidupkan suasana untuk tamu yang ingin berjoget.
-- **Seni tradisional.** Di Bogor dan Jawa Barat, degung atau kecapi suling sering mengiringi prosesi adat Sunda, dan jaipong bisa tampil sebagai pertunjukan singkat. Cocok untuk keluarga yang memegang adat, tetapi repertoarnya terbatas untuk tamu muda.
+- **Seni tradisional.** Di Bogor dan Jawa Barat, degung atau kecapi suling sering mengiringi [prosesi adat Sunda](/artikel/susunan-acara-pernikahan-adat-sunda), dan jaipong bisa tampil sebagai pertunjukan singkat. Cocok untuk keluarga yang memegang adat, tetapi repertoarnya terbatas untuk tamu muda.
 - **DJ.** Hemat ruang dan cocok untuk resepsi malam dengan tamu muda. Kurang cocok untuk resepsi siang dengan banyak sesepuh.
 - **Band lengkap.** Paling meriah untuk ballroom, tetapi butuh panggung, daya listrik, dan waktu cek suara paling besar.
 

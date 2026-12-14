@@ -82,7 +82,7 @@ Dua minggu sebelumnya, lunasi vendor sesuai jatuh tempo, konfirmasi jumlah porsi
 
 ## Apa catatan khusus untuk pernikahan di Bogor dan Jabodetabek?
 
-Musim hujan di Bogor dan sekitarnya membuat venue outdoor perlu tenda dan rencana cadangan beratap. Hitung juga waktu tempuh rombongan dan tamu di jam yang sama pada hari biasa, terutama untuk venue di jalur Puncak, karena keterlambatan rombongan pengantin pria adalah penyebab umum akad mundur. Pilihan tempat acara di Bogor dibahas di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor), dan pernikahan di rumah di artikel [photobooth nikahan di rumah](/artikel/photobooth-nikahan-di-rumah).`,
+Musim hujan di Bogor dan sekitarnya membuat venue outdoor perlu tenda dan rencana cadangan beratap. Hitung juga waktu tempuh rombongan dan tamu di jam yang sama pada hari biasa, terutama untuk venue di jalur Puncak, karena keterlambatan rombongan pengantin pria adalah penyebab umum akad mundur. Keluarga yang memakai adat Sunda perlu menjadwalkan seserahan, siraman, dan ngeuyeuk seureuh sejak jauh hari; urutannya ada di [susunan acara pernikahan adat Sunda](/artikel/susunan-acara-pernikahan-adat-sunda). Pilihan tempat acara di Bogor dibahas di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor), dan pernikahan di rumah di artikel [photobooth nikahan di rumah](/artikel/photobooth-nikahan-di-rumah).`,
   faq: [
     {
       q: "Berapa bulan sebelum menikah harus mulai persiapan?",

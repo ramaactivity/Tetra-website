@@ -108,6 +108,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | hiburan-pernikahan | hiburan pernikahan (+ selain dangdut, islami) |
 | Sen 14 Des 2026 | buku-tamu-pernikahan | buku tamu pernikahan (+ isi berapa lembar, digital QR, unik) |
 | Sen 14 Des 2026 | rincian-biaya-pernikahan | rincian biaya pernikahan (+ 2026, 50 juta, KUA, ditanggung siapa) + kalkulator xlsx |
+| Sen 14 Des 2026 | susunan-acara-pernikahan-adat-sunda | susunan acara pernikahan adat sunda (+ mc, prosesi, huap lingkung, mapag panganten) + template rundown adat Sunda xlsx |
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |

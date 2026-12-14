@@ -209,7 +209,7 @@ RUNDOWN_RUMAH = [
 ]
 
 
-def sheet_rundown(wb, nama, mulai, baris, pertama=False):
+def sheet_rundown(wb, nama, mulai, baris, pertama=False, slug="rundown-acara-pernikahan"):
     ws = wb.active if pertama else wb.create_sheet(nama)
     ws.title = nama
     judul(ws, f"Rundown Hari H · {nama}", "Ubah jam mulai di sel kuning dan durasi per segmen; jam lainnya menyesuaikan.")
@@ -228,7 +228,7 @@ def sheet_rundown(wb, nama, mulai, baris, pertama=False):
         for cell in ws[r]:
             cell.border = GARIS
             cell.alignment = Alignment(vertical="top", wrap_text=True)
-    ws.cell(row=7 + len(baris), column=1, value=KAKI + "rundown-acara-pernikahan").font = Font(color="7A7065")
+    ws.cell(row=7 + len(baris), column=1, value=KAKI + slug).font = Font(color="7A7065")
 
 
 def buat_rundown():
@@ -354,9 +354,98 @@ def buat_kalkulator():
     return wb
 
 
+# ---------------------------------------------------------------- adat Sunda
+# Urutan upacara sesudah akad mengikuti Popbela (Agu 2026); sumber lain menukar beberapa
+# urutan (lihat artikel susunan-acara-pernikahan-adat-sunda). Durasi = perkiraan.
+RUNDOWN_SUNDA = [
+    ("Rias pengantin dan keluarga inti", 120, "MUA", "Ruang rias"),
+    ("Keluarga dan tamu akad tiba", 30, "Koordinator keluarga", "Area akad"),
+    ("Mapag panganten: rombongan pria disambut Lengser, payung, dan tari", 20, "Lengser / MC", "Pintu masuk"),
+    ("Ngabageakeun: ibu pengantin wanita mengalungkan melati", 5, "MC", "Pintu masuk"),
+    ("Pembukaan dan pembacaan ayat suci", 15, "MC", "Area akad"),
+    ("Akad nikah (ijab kabul) dan doa", 30, "Penghulu", "Area akad"),
+    ("Penyerahan mahar dan sungkeman", 20, "MC", "Area akad"),
+    ("Sawer panganten", 20, "Juru sawer", "Area adat"),
+    ("Meuleum harupat", 5, "Juru sawer", "Area adat"),
+    ("Muka panto (buka pintu, berbalas pantun)", 10, "Juru sawer", "Area adat"),
+    ("Nincak endog", 10, "Juru sawer", "Area adat"),
+    ("Huap lingkung", 10, "Juru sawer", "Area adat"),
+    ("Ngaleupaskeun japati", 5, "Juru sawer", "Area adat"),
+    ("Pabetot bakakak hayam", 5, "Juru sawer", "Area adat"),
+    ("Foto keluarga", 30, "Fotografer", "Pelaminan"),
+    ("Jeda: makan keluarga, ganti busana, touch up", 60, "MUA", "Ruang rias"),
+    ("Pintu resepsi dibuka, tamu datang, photobooth mulai", 15, "Penerima tamu", "Lobi"),
+    ("Kirab pengantin masuk diiringi tari atau degung", 15, "MC", "Ballroom"),
+    ("Sambutan keluarga dan doa", 15, "MC", "Panggung"),
+    ("Makan dan salaman tamu, degung atau musik, photobooth berjalan", 120, "MC", "Ballroom"),
+    ("Foto bersama keluarga besar dan sahabat", 15, "Fotografer", "Pelaminan"),
+    ("Penutupan", 15, "MC", "Panggung"),
+]
+PRA_SUNDA = [
+    ("Neundeun omong", "Beberapa bulan sebelum", "Keluarga pria berkunjung menyampaikan niat"),
+    ("Narosan (lamaran)", "Beberapa bulan sebelum", "Lamaran resmi; bahas tanggal, tempat, biaya"),
+    ("Seserahan (nyandakeun)", "7 sampai 1 hari sebelum", "Keluarga pria menyerahkan seserahan"),
+    ("Pengajian", "Beberapa hari sebelum", "Doa bersama keluarga"),
+    ("Ngecagkeun aisan", "Sehari sebelum atau pagi siraman", "Lambang orang tua melepas tanggung jawab"),
+    ("Ngaras", "Sebelum siraman", "Pengantin membasuh kaki orang tua"),
+    ("Siraman (ngibakan)", "1 sampai 3 hari sebelum", "Mandi air kembang tujuh rupa"),
+    ("Ngerik", "Setelah siraman", "Merapikan rambut halus pengantin wanita"),
+    ("Ngeuyeuk seureuh", "Malam sebelum akad", "Restu orang tua di depan keluarga"),
+]
+PERLENGKAPAN_SUNDA = [
+    ("Sawer", "Beras, koin, permen, kunyit; payung; wadah sawer"),
+    ("Meuleum harupat", "Batang harupat (lidi enau) dan pemantik"),
+    ("Muka panto", "Pintu atau penyekat yang bisa diketuk"),
+    ("Nincak endog", "Telur ayam, papan atau golodog, kendi berisi air, handuk kecil"),
+    ("Huap lingkung", "Nasi kuning dan lauk di piring kecil"),
+    ("Ngaleupaskeun japati", "Sepasang burung merpati dalam sangkar"),
+    ("Pabetot bakakak hayam", "Satu ayam bakar utuh (bakakak)"),
+    ("Ngabageakeun", "Kalung melati untuk pengantin pria"),
+    ("Mapag panganten", "Lengser, penari, payung, umbul-umbul (dari sanggar)"),
+]
+MC_SUNDA = [
+    ("Mapag panganten", "Umumkan kedatangan rombongan pengantin pria; minta keluarga wanita bersiap di pintu."),
+    ("Akad nikah", "Persilakan penghulu memimpin; minta tamu tenang dan HP dalam mode senyap."),
+    ("Sungkeman", "Undang orang tua kedua pihak duduk; beri waktu tanpa musik keras."),
+    ("Upacara adat", "Serahkan acara ke juru sawer; umumkan nama tiap upacara supaya tamu bisa mengikuti."),
+    ("Foto keluarga", "Panggil keluarga per kelompok sesuai daftar dari koordinator."),
+    ("Resepsi dibuka", "Sambut tamu; sebut lokasi photobooth dan meja hidangan."),
+    ("Penutupan", "Ucapkan terima kasih atas nama dua keluarga; ingatkan barang bawaan."),
+]
+
+
+def buat_sunda():
+    wb = Workbook()
+    sheet_rundown(wb, "Hari H adat Sunda", time(6, 0), RUNDOWN_SUNDA, pertama=True,
+                  slug="susunan-acara-pernikahan-adat-sunda")
+    pra = wb.create_sheet("Sebelum hari H")
+    judul(pra, "Prosesi Sebelum Hari H", "Waktu umumnya berbeda antar keluarga; sesuaikan dengan sesepuh atau pemandu adat.")
+    header(pra, 4, ["Prosesi", "Kapan (umumnya)", "Isi", "Tanggal", "Status"], [24, 26, 46, 14, 11])
+    for pros, kapan, isi in PRA_SUNDA:
+        pra.append([pros, kapan, isi, None, "Belum"])
+        pra[f"D{pra.max_row}"].number_format = "d mmm yyyy"
+    dropdown(pra, "E5:E40", ["Belum", "Proses", "Selesai", "Dilewati"])
+    alat = wb.create_sheet("Perlengkapan adat")
+    judul(alat, "Perlengkapan Upacara Adat", "Tanyakan ke sanggar atau juru sawer: mana yang mereka bawa, mana yang disiapkan keluarga.")
+    header(alat, 4, ["Upacara", "Perlengkapan", "Disiapkan oleh", "Status"], [24, 56, 20, 11])
+    for up, isi in PERLENGKAPAN_SUNDA:
+        alat.append([up, isi, "", "Belum"])
+    dropdown(alat, "C5:C40", ["Keluarga", "Sanggar / juru sawer", "WO", "Katering"])
+    dropdown(alat, "D5:D40", ["Belum", "Siap"])
+    mc = wb.create_sheet("Panduan MC")
+    judul(mc, "Panduan Panggilan MC", "Isi naskah lengkap bersama MC; MC adat biasanya membawakan bagian upacara dalam bahasa Sunda.")
+    header(mc, 4, ["Bagian", "Yang diumumkan MC"], [22, 90])
+    for bag, isi in MC_SUNDA:
+        mc.append([bag, isi])
+        for cell in mc[mc.max_row]:
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
     buat_rundown().save(OUT / "template-rundown-acara-pernikahan-tetra.xlsx")
     buat_kalkulator().save(OUT / "kalkulator-anggaran-pernikahan-tetra.xlsx")
+    buat_sunda().save(OUT / "template-rundown-adat-sunda-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
