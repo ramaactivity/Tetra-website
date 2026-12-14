@@ -99,6 +99,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | photobooth-event-olahraga | photobooth event olahraga (hub) |
 | Sen 14 Des 2026 | photobooth-padel | photobooth padel |
 | Sen 14 Des 2026 | photobooth-turnamen-futsal-voli-basket | photobooth turnamen futsal (+ voli, basket) |
+| Sen 14 Des 2026 | photobooth-acara-motor | photobooth motor (+ 360 photobooth motor) |
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |

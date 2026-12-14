@@ -15,7 +15,7 @@ const artikel: Artikel = {
     "Cetakan 4R bergaya film negatif dari sebuah pesta: rombongan teman muda berdesakan dan tertawa dalam dua foto",
   sampulStrip: "/images/g-strip1.jpg",
   terkait: ["/photobooth/ulang-tahun", "/photobooth/mingle", "/harga-sewa-photobooth"],
-  isi: `Photobooth reuni dipakai untuk reuni SMA atau angkatan, temu alumni kampus, dan kumpul komunitas seperti klub hobi, majelis, atau komunitas gereja. Kebutuhannya mirip: orang yang lama tidak bertemu ingin berfoto per geng atau per kelas, lalu membawa pulang cetakannya. Artikel ini membantu panitia memilih paket, menghitung biaya, dan menyiapkan frame yang membuat alumni mau antre.
+  isi: `Photobooth reuni dipakai untuk reuni SMA atau angkatan, temu alumni kampus, dan kumpul komunitas seperti klub hobi, majelis, atau komunitas gereja. Kebutuhannya mirip: orang yang lama tidak bertemu ingin berfoto per geng atau per kelas, lalu membawa pulang cetakannya. Untuk klub motor, ada panduan tersendiri di artikel [photobooth acara motor](/artikel/photobooth-acara-motor). Artikel ini membantu panitia memilih paket, menghitung biaya, dan menyiapkan frame yang membuat alumni mau antre.
 
 Salah satu reuni yang kami layani berlangsung di sebuah restoran di Bogor dengan paket dua jam dan photostrip 2R. Frame-nya bertema jadul dengan warna hijau-kuning, nama acara di bagian atas, satu kalimat tentang kenangan di bagian bawah, dan QR code untuk mengambil softfile.
 
