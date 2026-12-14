@@ -15,6 +15,8 @@ import {
   BUSINESS_REF,
   TRANSPORT_SENTENCE,
   AREA_CLASSIC,
+  AREA_SPIN,
+  MINGLE_POLAROID,
   MEJA_KURSI,
   LISTRIK_CLASSIC,
   PAJAK_NOTE,
@@ -40,6 +42,26 @@ const FIRST = ["unlimited", "mingle", "spin360"];
 const CARD_ORDER = [
   ...FIRST.map((id) => PACKAGES.find((p) => p.id === id)!),
   ...PACKAGES.filter((p) => !FIRST.includes(p.id)),
+];
+
+// Tabel perbandingan (pola kemarinphotobooth, Rama 14 Des 2026): empat cara
+// kerja yang paling beda. Harga & durasi diturunkan dari PACKAGES; sisanya
+// fakta pendek dari includes paket & lib/facts.
+const CMP_IDS = ["unlimited", "mingle", "spin360", "photostage"] as const;
+const CMP = CMP_IDS.map((id) => PACKAGES.find((p) => p.id === id)!);
+const jam = (p: (typeof PACKAGES)[number]) => {
+  const h = p.tiers.filter((t) => !/extend/i.test(t.label)).map((t) => parseInt(t.label, 10));
+  return `${Math.min(...h)}–${Math.max(...h)} jam`;
+};
+const CMP_ROWS: [string, string[]][] = [
+  ["Mulai dari", CMP.map((p) => `${fmtIDR(fromPrice(p))} / ${parseInt(p.tiers[0].label, 10)} jam`)],
+  ["Durasi", CMP.map(jam)],
+  ["Cara kerja", ["Tamu datang ke booth", "Fotografer menghampiri tamu", "Tamu naik platform putar", "Foto rombongan di pelaminan"]],
+  ["Hasil", ["Cetak unlimited + softfile", "Cetak unlimited + softfile", "Video 360° + softfile", "Softfile per rombongan"]],
+  ["Format cetak", ["2R, 4R, polaroid-style", `2R atau 4R (polaroid +${MINGLE_POLAROID.replace("Rp ", "Rp")})`, "—", "Tanpa cetak"]],
+  ["Lighting", ["Lampu studio + payung", "Flash di kamera", "Lighting profesional", "Lighting profesional"]],
+  ["Butuh area", [AREA_CLASSIC.replace(" meter", " m"), "1 meja cetak", AREA_SPIN.replace(" meter", " m"), "Di pelaminan"]],
+  ["Bonus pernikahan", ["Keychain foto + photo magnet", "—", "—", "—"]],
 ];
 
 // Satu baris per kartu (Rama 14 Des 2026: "terlalu penuh teks" dibanding
@@ -272,6 +294,41 @@ export default function HargaPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="hcmp" data-rv>
+            <h3 className="hcmp-title">
+              Bandingkan <span className="it">paket</span>.
+            </h3>
+            <p className="hcmp-hint" aria-hidden>Geser untuk melihat semua →</p>
+            <div className="hcmp-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="sr-only">Detail</span>
+                    </th>
+                    {CMP.map((p) => (
+                      <th scope="col" key={p.id} className={p.id === "unlimited" ? "on" : undefined}>
+                        {p.name.replace(" Photobooth", "").replace(" Video Booth", "").replace(" Only", "")}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {CMP_ROWS.map(([label, vals]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {vals.map((v, i) => (
+                        <td key={CMP[i].id} className={CMP[i].id === "unlimited" ? "on" : undefined}>
+                          {v}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
