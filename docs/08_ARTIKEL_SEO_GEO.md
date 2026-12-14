@@ -98,6 +98,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | photobooth-reuni | photobooth reuni (+ acara komunitas) |
 | Sen 14 Des 2026 | photobooth-event-olahraga | photobooth event olahraga (hub) |
 | Sen 14 Des 2026 | photobooth-padel | photobooth padel |
+| Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |
 
@@ -120,13 +121,14 @@ Google: "photobooth brand activation" ada tapi kecil (nilai per klien besar → 
 nol, sedangkan "photobooth reuni" punya banyak turunan (reuni sekolah, reuni SMA, backdrop/properti) → klaster komunitas
 ditangkap lewat artikel reuni. Bukti asli: kampanye bank 6 jam 2R (sampul g-corp8), malam campus ambassador brand
 kosmetik (g-strip3), reuni "Koempoel Jadoel" 2 jam 2R di restoran Bogor (sampul g-strip1). Nama klien tidak ditulis di
-teks. Belum digarap: "photobooth event lari / fun run" (ada di autocomplete, Tetra belum punya acara lari).
+teks.
 
 **Seri olahraga (14 Des 2026, Rama).** Hub `photobooth-event-olahraga` + padel, Hyrox/gym, yoga/pilates. Autocomplete:
 "photobooth event lari / backdrop photobooth event lari / photobooth fun run / photobooth running event", "photobooth
 padel", "photobooth hyrox", "yoga photobooth", "photobooth turnamen futsal/voli". Marathon, HM, dan FM sengaja digabung ke
-SATU artikel event lari (niat pencari sama = penyelenggara lomba; dipecah jadi kanibal). Artikel event lari DITAHAN: Rama
-menyebut "Puncak Runners" sebagai acara lari Tetra, datanya belum ketemu di Drive arsip/tracker/Ops. Tetra belum punya
+SATU artikel event lari (niat pencari sama = penyelenggara lomba; dipecah jadi kanibal). Artikel `photobooth-event-lari` tayang
+14 Des tanpa contoh acara (Rama: "tulis aja tanpa data Puncak Runners"); kalau data Puncak Runners ketemu, tambahkan
+sebagai contoh nyata + `diperbarui`. Tetra belum punya
 catatan acara olahraga lain → artikel ini tidak mengklaim pengalaman, hanya fakta layanan. Mingle File Only = SATU
 fotografer (bukan dua crew); Magazine Box Only = indoor saja, tanpa crew, tanpa cetak.
 

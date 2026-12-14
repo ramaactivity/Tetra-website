@@ -31,6 +31,7 @@ Pilih format dari bentuk timnya. Tim kecil dan pasangan cocok dengan video berpu
 |---|---|---|
 | Turnamen futsal, voli, sepak bola | Unlimited Photobooth 4R untuk foto satu tim | Artikel ini |
 | Sports day sekolah atau kantor | Unlimited Photobooth 3–4 jam | Artikel ini |
+| Fun run, 10K, half marathon, marathon | Unlimited Photobooth di race village | [Photobooth event lari](/artikel/photobooth-event-lari) |
 | Turnamen padel | 360° Spin untuk pasangan main | [Photobooth padel](/artikel/photobooth-padel) |
 | Simulasi Hyrox, event gym | 360° Spin di dekat area finis | [Photobooth Hyrox & gym](/artikel/photobooth-hyrox-gym) |
 | Kelas yoga dan pilates | Mingle atau photobooth cetak, dibuka setelah kelas | [Photobooth yoga & pilates](/artikel/photobooth-yoga-pilates) |
