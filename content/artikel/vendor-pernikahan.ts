@@ -81,7 +81,7 @@ Selain sembilan pertanyaan umum, setiap jenis vendor punya hal yang sering terle
 | Undangan dan souvenir | Minimal pesan, lama produksi, revisi desain, ongkos kirim |
 | Wedding organizer | Jumlah rapat, jumlah crew hari H, vendor wajib dari WO atau bebas |
 
-Daftar lengkap pertanyaan per vendor ada di tab "Per vendor" pada template. Cara menghitung biaya tiap pos, terutama katering dari jumlah undangan, dibahas di artikel [rincian biaya pernikahan](/artikel/rincian-biaya-pernikahan).
+Daftar lengkap pertanyaan per vendor ada di tab "Per vendor" pada template. Cara menghitung biaya tiap pos, terutama katering dari jumlah undangan, dibahas di artikel [rincian biaya pernikahan](/artikel/rincian-biaya-pernikahan), dan jumlah porsi yang perlu dipesan ada di artikel [cara menghitung porsi katering](/artikel/cara-menghitung-porsi-katering-pernikahan).
 
 ## Apa saja yang harus tertulis di kontrak vendor pernikahan?
 

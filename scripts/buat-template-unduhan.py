@@ -635,6 +635,105 @@ def buat_intimate():
     return wb
 
 
+# ---------------------------------------------------------------- porsi katering
+# (label, nilai contoh, format). Contoh = 500 undangan; asumsi bisa diubah pembaca.
+INPUT_PORSI = [
+    ("Undangan yang disebar", 500, "#,##0"),
+    ("Orang per undangan", 2, "0.0"),
+    ("Perkiraan yang hadir", 0.9, "0%"),
+    ("Keluarga, panitia, dan vendor yang ikut makan", 60, "#,##0"),
+    ("Cadangan porsi", 0.05, "0%"),
+    ("Bagian porsi prasmanan", 0.6, "0%"),
+    ("Gubukan yang dicicipi tiap tamu", 3, "0"),
+    ("Harga prasmanan per porsi", None, RP),
+]
+GUBUKAN_CONTOH = ["Bakso", "Siomay", "Kambing guling", "Dimsum", "Es puter"]
+TANYA_KATERING = [
+    "Berapa minimal order, dan apakah porsi bisa ditambah atau dikurangi sampai H-berapa?",
+    "Porsi gubukan dihitung per porsi atau per paket, dan berapa porsi isi satu paket?",
+    "Apakah ada porsi cadangan gratis, atau semua cadangan dihitung penuh?",
+    "Makan crew vendor (MUA, foto, dekorasi, photobooth) ikut paket atau dipesan terpisah?",
+    "Berapa pramusaji yang dikirim, dan apakah prasmanan diisi ulang sampai acara selesai?",
+    "Jam berapa makanan siap, dan berapa lama makanan dijaga tetap hangat?",
+    "Apakah peralatan makan, meja, dan dekor stand gubukan sudah termasuk?",
+    "Kapan tes rasa, dan menu apa yang boleh ditukar setelah tes rasa?",
+    "Apa yang terjadi pada makanan sisa: boleh dibawa pulang keluarga atau tidak?",
+    "Biaya tambahan apa saja: pajak, service, transport, atau overtime?",
+]
+
+
+def buat_porsi():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Hitung porsi"
+    judul(ws, "Kalkulator Porsi Katering Pernikahan",
+          "Ubah sel kuning sesuai acaramu. Angka contoh = 500 undangan; semua hasil menghitung sendiri.")
+    ws.column_dimensions["A"].width = 46
+    ws.column_dimensions["B"].width = 18
+    ws.column_dimensions["C"].width = 58
+    for i, (label, nilai, fmt) in enumerate(INPUT_PORSI, start=4):
+        ws[f"A{i}"], ws[f"B{i}"] = label, nilai
+        ws[f"A{i}"].font = Font(bold=True)
+        ws[f"B{i}"].fill, ws[f"B{i}"].number_format = INPUT_FILL, fmt
+    ws["C5"] = "Pasangan suami istri = 2. Undangan keluarga dengan anak bisa 3."
+    ws["C6"] = "Sumber berbeda pakai 80 sampai 100 persen. Pilih yang paling cocok dengan keluargamu."
+    ws["C8"] = "Untuk tamu tak terduga. Lima sampai sepuluh persen sudah umum."
+    ws["C9"] = "Sisanya untuk gubukan. Rasio 60:40 paling sering dipakai."
+    ws["C10"] = "Tamu jarang mencicipi semua gubukan. Tiga adalah asumsi yang umum."
+    for c in ("C5", "C6", "C8", "C9", "C10"):
+        ws[c].font = Font(italic=True, color="7A7065")
+        ws[c].alignment = Alignment(wrap_text=True, vertical="top")
+    g = "'Daftar gubukan'!"
+    hasil = [
+        ("Tamu diperkirakan hadir", "=ROUND(B4*B5*B6,0)", "#,##0"),
+        ("Total orang makan", "=B14+B7", "#,##0"),
+        ("Total porsi dengan cadangan", "=ROUNDUP(B15*(1+B8),0)", "#,##0"),
+        ("Porsi prasmanan", "=ROUNDUP(B16*B9,0)", "#,##0"),
+        ("Jumlah gubukan", f'=COUNTA({g}$A$5:$A$14)', "0"),
+        ("Porsi per gubukan", '=IF(B18=0,"",ROUNDUP((B16-B17)*B10/B18,0))', "#,##0"),
+        ("Biaya prasmanan", "=B17*B11", RP),
+        ("Biaya gubukan", f"=SUM({g}$D$5:$D$14)", RP),
+        ("TOTAL KATERING", "=B20+B21", RP),
+        ("Biaya per undangan", '=IF(B4=0,"",B22/B4)', RP),
+    ]
+    ws["A13"] = "Hasil"
+    ws["A13"].font = Font(bold=True, size=13, color=EMAS)
+    for i, (label, rumus, fmt) in enumerate(hasil, start=14):
+        ws[f"A{i}"], ws[f"B{i}"] = label, rumus
+        ws[f"A{i}"].font = ws[f"B{i}"].font = Font(bold=label.isupper() or i in (16, 17, 19))
+        ws[f"B{i}"].number_format = fmt
+        for col in "AB":
+            ws[f"{col}{i}"].border = GARIS
+    ws["C19"] = "Tiap gubukan menyiapkan porsi ini. Isi nama gubukan di tab Daftar gubukan."
+    ws["C19"].font = Font(italic=True, color="7A7065")
+    ws["A26"] = KAKI + "cara-menghitung-porsi-katering-pernikahan"
+    ws["A26"].font = Font(color="7A7065")
+
+    d = wb.create_sheet("Daftar gubukan")
+    judul(d, "Daftar Gubukan", "Isi nama dan harga per porsi. Porsi tiap gubukan diambil dari tab Hitung porsi.")
+    header(d, 4, ["Gubukan", "Porsi", "Harga per porsi", "Biaya"], [28, 12, 18, 18])
+    for r in range(5, 15):
+        nama = GUBUKAN_CONTOH[r - 5] if r - 5 < len(GUBUKAN_CONTOH) else ""
+        d.append([nama, f"=IF(A{r}=\"\",\"\",'Hitung porsi'!$B$19)", None, f'=IF(OR(B{r}="",C{r}=""),0,B{r}*C{r})'])
+        d[f"A{r}"].fill = d[f"C{r}"].fill = INPUT_FILL
+        d[f"C{r}"].number_format = d[f"D{r}"].number_format = RP
+        d[f"B{r}"].number_format = "#,##0"
+        for cell in d[r]:
+            cell.border = GARIS
+
+    t = wb.create_sheet("Pertanyaan ke katering")
+    judul(t, "Pertanyaan Sebelum Tanda Tangan Katering", "Tandai jawabannya supaya tidak ada biaya kejutan.")
+    header(t, 4, ["Pertanyaan", "Status", "Jawaban katering"], [70, 14, 40])
+    for q in TANYA_KATERING:
+        t.append([q, "Belum", ""])
+        r = t.max_row
+        t[f"A{r}"].alignment = Alignment(wrap_text=True, vertical="top")
+        for cell in t[r]:
+            cell.border = GARIS
+    dropdown(t, f"B5:B{4 + len(TANYA_KATERING)}", ["Belum", "Sudah", "Perlu dicek"])
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -643,4 +742,5 @@ if __name__ == "__main__":
     buat_sunda().save(OUT / "template-rundown-adat-sunda-tetra.xlsx")
     buat_pembanding().save(OUT / "template-pembanding-vendor-pernikahan-tetra.xlsx")
     buat_intimate().save(OUT / "template-intimate-wedding-tetra.xlsx")
+    buat_porsi().save(OUT / "kalkulator-porsi-katering-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

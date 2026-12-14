@@ -53,7 +53,7 @@ Katering dan venue biasanya menjadi pos terbesar. Popbela pada Juli 2026 menyebu
 
 ## Bagaimana cara menghitung biaya katering pernikahan?
 
-Hitung porsi dari jumlah undangan, bukan dari jumlah nama di daftar. Satu undangan biasanya datang berdua, jadi rumus yang umum dipakai adalah undangan × 2 porsi × harga per porsi. Antara pada Juli 2024 memberi contoh paket mulai Rp 25.000 per porsi: 300 undangan × 2 × Rp 25.000 = Rp 15.000.000. Harga itu adalah harga 2024, jadi pakai rumusnya, lalu ganti harga per porsi dengan penawaran katering yang kamu terima.
+Hitung porsi dari jumlah undangan, bukan dari jumlah nama di daftar. Satu undangan biasanya datang berdua, jadi rumus yang umum dipakai adalah undangan × 2 porsi × harga per porsi. Antara pada Juli 2024 memberi contoh paket mulai Rp 25.000 per porsi: 300 undangan × 2 × Rp 25.000 = Rp 15.000.000. Harga itu adalah harga 2024, jadi pakai rumusnya, lalu ganti harga per porsi dengan penawaran katering yang kamu terima. Hitungan yang lebih rinci, termasuk tamu yang tidak hadir, crew vendor, dan porsi gubukan, ada di artikel [cara menghitung porsi katering](/artikel/cara-menghitung-porsi-katering-pernikahan).
 
 Rumus ini juga bisa dibalik untuk mencari batas jumlah undangan. Kalau anggaran katering sudah ditentukan, bagi anggaran itu dengan dua kali harga per porsi. Hasilnya adalah jumlah undangan maksimal yang masih masuk anggaran. Cara ini lebih jujur daripada menyusun daftar tamu dulu lalu kaget melihat tagihan katering.
 

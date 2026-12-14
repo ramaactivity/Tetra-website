@@ -59,7 +59,7 @@ Urusan KUA diatur dalam [PMA Nomor 30 Tahun 2024 tentang Pencatatan Pernikahan](
 | Vendor | Kapan dipesan | Alasan |
 |---|---|---|
 | Venue | H-12 bulan | Menentukan tanggal dan kapasitas tamu |
-| Katering | H-9 bulan | Perlu tes rasa dan hitungan porsi |
+| Katering | H-9 bulan | Perlu tes rasa dan [hitungan porsi](/artikel/cara-menghitung-porsi-katering-pernikahan) |
 | Dekorasi, MUA, busana | H-9 bulan | Vendor favorit cepat penuh di tanggal ramai |
 | Foto dan video | H-9 bulan | Jadwal fotografer terbatas per hari |
 | MC dan hiburan, termasuk photobooth | H-6 bulan | Setelah tanggal, venue, dan konsep terkunci |
