@@ -34,6 +34,14 @@ import {
 // memakai komponen yang sama dengan /pricelist (varian ringkas).
 // Angka diturunkan dari PACKAGES supaya tidak pernah beda dengan pricelist.
 
+// Urutan kartu (Rama 14 Des 2026): Unlimited, Mingle, 360° dulu = baris pertama
+// di desktop; paket lain menyusul dalam urutan PACKAGES.
+const FIRST = ["unlimited", "mingle", "spin360"];
+const CARD_ORDER = [
+  ...FIRST.map((id) => PACKAGES.find((p) => p.id === id)!),
+  ...PACKAGES.filter((p) => !FIRST.includes(p.id)),
+];
+
 // Satu baris per kartu (Rama 14 Des 2026: "terlalu penuh teks" dibanding
 // kemarinphotobooth). Blurb panjang tetap di /pricelist.
 const TAGLINE: Record<string, string> = {
@@ -239,7 +247,7 @@ export default function HargaPage() {
               (pilihan Rama 14 Des 2026). Foto = ilustrasi alat asli Tetra
               (Canon 60D, Godox SK400II, DNP RX1HS) dibuat di Magnific. */}
           <div className="hpk-grid">
-            {PACKAGES.map((p) => (
+            {CARD_ORDER.map((p) => (
               <article
                 className={`hpk${p.id === "unlimited" ? " hpk--top" : ""}`}
                 data-rv
