@@ -22,7 +22,8 @@ Warm near-black surfaces; white prints pop against them.
 - Safe-area: `section{scroll-margin-top:92px}`; hero top padding clears the header.
 
 ## Motion conventions
-- Smooth scroll: **Lenis** (lerp .055), ScrollTrigger reads from it.
+- Scroll: **native** (Lenis removed 14 Dec 2026: it made desktop feel heavy, 47→58 fps after removal). Pinned/sticky scrubs stay short (Format Cetak 1.6 screens, Kenapa Tetra 200vh); never pin a section for several screens.
+- Text on gold fills is `--paper` (≈8:1), never white (2.2:1).
 - Easing tokens (use these, never bounce/elastic):
   - `--ease-out-quart cubic-bezier(.25,1,.5,1)`
   - `--ease-out-quint cubic-bezier(.22,1,.36,1)`

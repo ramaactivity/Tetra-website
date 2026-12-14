@@ -12,7 +12,6 @@ import {
 import { usePathname } from "next/navigation";
 import { catatWa } from "@/lib/kunjungan";
 import { halamanDariPath, waLink, waMessage, type WaDetail } from "@/lib/site";
-import { getLenis } from "@/lib/lenis";
 import { DP_MIN, PELUNASAN } from "@/lib/facts";
 
 // Semua jalan menuju WhatsApp lewat satu pintu:
@@ -377,16 +376,12 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
   }, [tutup]);
 
   // Kunci scroll latar selama sheet terbuka.
-  // overflow:hidden saja tidak cukup — Lenis menggulir lewat scrollTo
-  // programatik, jadi ia harus benar-benar dihentikan. Pola yang sama dipakai
-  // lightbox galeri.
+  // html.wa-open mengunci gulir halaman di belakang dialog.
   useEffect(() => {
     const el = dialogRef.current;
     if (!el) return;
     const sync = () => {
       document.documentElement.classList.toggle("wa-open", el.open);
-      if (el.open) getLenis()?.stop();
-      else getLenis()?.start();
     };
     el.addEventListener("close", sync);
     const mo = new MutationObserver(sync);
@@ -395,7 +390,6 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
       el.removeEventListener("close", sync);
       mo.disconnect();
       document.documentElement.classList.remove("wa-open");
-      getLenis()?.start();
     };
   }, []);
 
@@ -463,9 +457,7 @@ export function WaProvider({ children }: { children: React.ReactNode }) {
     <WaCtx.Provider value={open}>
       {children}
       <dialog className="wa-sheet" ref={dialogRef} aria-labelledby="wa-sheet-judul">
-        {/* data-lenis-prevent: tanpa ini Lenis membajak wheel dan yang
-            bergulir justru halaman di belakang dialog. */}
-        <div className="wa-scroll" data-lenis-prevent>
+        <div className="wa-scroll">
           <form method="dialog" className="wa-close-form">
             <button className="wa-x" aria-label="Tutup" type="submit">
               <span aria-hidden>×</span>

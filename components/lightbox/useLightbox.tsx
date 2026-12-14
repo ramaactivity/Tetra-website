@@ -9,7 +9,6 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { getLenis } from "@/lib/lenis";
 import { PicThumb } from "@/components/Pic";
 
 // Shared fullscreen lightbox used by the homepage Gallery and the /galeri board.
@@ -123,7 +122,6 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
       if (i < 0 || !list[i]) return;
       opts.onOpen?.();
       setOpenIdx(i);
-      getLenis()?.stop();
       document.body.style.overflow = "hidden";
       document.body.classList.add("lb-open");
       activeIsA.current = true;
@@ -157,7 +155,6 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
 
   const close = useCallback(() => {
     resetZoom();
-    getLenis()?.start();
     document.body.style.overflow = "";
     document.body.classList.remove("lb-open");
     if (still() || !viewerRef.current) {

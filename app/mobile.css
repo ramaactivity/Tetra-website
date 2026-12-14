@@ -203,8 +203,8 @@ picture.rsp {
     gap: 10px;
   }
   .hero .eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 0.34em;
+    font-size: 11px;
+    letter-spacing: 0.24em;
   }
   .hero .hero-title {
     font-size: clamp(27px, 7.8vw, 38px);

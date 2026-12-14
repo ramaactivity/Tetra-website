@@ -73,7 +73,7 @@ a {
 }
 ::selection {
   background: var(--gold);
-  color: #fff;
+  color: var(--paper);
 }
 @media (max-width: 680px) {
   .wrap {
@@ -567,7 +567,8 @@ header nav a.lnk:hover::after {
 }
 .btn.fill {
   background: var(--gold);
-  color: #fff;
+  /* dark on gold ≈ 8:1; white was 2.2:1 (fails WCAG AA) — audit 14 Dec 2026 */
+  color: var(--paper);
   border-color: var(--gold);
 }
 .btn.fill:hover {
@@ -1334,7 +1335,7 @@ header.solid {
 }
 .oriBadge {
   white-space: nowrap;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold2);
@@ -1440,7 +1441,7 @@ header.solid {
 .fcap .badge {
   display: inline-block;
   margin-top: 18px;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold2);
@@ -1534,7 +1535,7 @@ header.solid {
   border-radius: 100px;
   border: 1px solid var(--line);
   color: var(--ink);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.9;
@@ -1679,7 +1680,7 @@ header.solid {
 .gtabs button.on,
 .gtabs button:hover {
   background: var(--gold);
-  color: #fff;
+  color: var(--paper);
   border-color: var(--gold);
 }
 .ggrid {
@@ -1840,7 +1841,7 @@ html.reduced .why-prog {
   font-size: 11px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #a4937c;
+  color: #7d6d55; /* 5:1 on the white card (was #a4937c, 3:1) */
 }
 .rc-figure {
   position: relative;
@@ -2204,7 +2205,7 @@ html.reduced .why-prog {
    non-pinning ScrollTrigger as the section scrolls past. */
 html.js:not(.reduced) .why {
   padding: 0;
-  height: 260vh;
+  height: 200vh;
 }
 html.js:not(.reduced) .wsticky {
   position: sticky;
@@ -2645,6 +2646,7 @@ html.js:not(.reduced) .why-deck .rcard:nth-child(6) {
 .qcmp .qtag.g {
   right: 9px;
   background: var(--gold);
+  color: var(--paper);
 }
 @media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
   .prn-out,
@@ -3990,7 +3992,7 @@ header nav a.lnk:hover .roll span {
 }
 .pl-offer-label {
   display: block;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
@@ -4021,7 +4023,7 @@ header nav a.lnk:hover .roll span {
 .pl-dur.on {
   background: var(--gold);
   border-color: var(--gold);
-  color: #fff;
+  color: var(--paper);
 }
 .pl-price {
   display: flex;
@@ -4084,7 +4086,7 @@ header nav a.lnk:hover .roll span {
   padding: 4px 11px;
   border-radius: 100px;
   border: 1px solid rgba(200, 169, 106, 0.5);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold2);
@@ -4118,7 +4120,7 @@ header nav a.lnk:hover .roll span {
 }
 .pl-tier:hover .pl-tier-price { color: var(--gold); }
 .pl-includes-title {
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
@@ -4337,7 +4339,7 @@ header nav a.lnk:hover .roll span {
 .pl-backdrops { margin-top: clamp(26px, 4vh, 48px); }
 .pl-backdrops-label {
   display: block;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
@@ -4800,7 +4802,7 @@ body:has(.gx-board) #ribbon {
 .gx-tape-group em {
   font-style: normal;
   font-family: var(--sans);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: rgba(226, 200, 140, 0.85);
@@ -4910,7 +4912,7 @@ body:has(.gx-board) #ribbon {
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -5342,7 +5344,7 @@ html.cursor-on .wa-sheet .wa-time {
 }
 .wa-label {
   display: block;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink2);

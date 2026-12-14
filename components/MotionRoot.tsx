@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type Lenis from "lenis";
-import { setLenis } from "@/lib/lenis";
+import { useEffect } from "react";
 
 /* ---- helpers (ported from reference, typed) -------------------------------- */
 
@@ -61,23 +59,21 @@ function splitChars(el: HTMLElement): HTMLElement[] {
 
 /* ---------------------------------------------------------------------------- */
 
-// GSAP + Lenis (~55 KB gz) are fetched only when motion will run: phones
+// GSAP is fetched only when motion will run: phones
 // (html.reduced, set by layout.tsx FLAGS before any script) never download them.
 // Until 11 Dec 2026 they were static imports and every phone paid for motion it
 // never runs. The fetch starts when this module evaluates — not in the effect —
 // because the hero copy stays hidden until the intro plays, so waiting for
 // hydration delayed LCP by seconds on non-touch small screens (Lighthouse mobile).
-let libs: Promise<[typeof import("@/lib/gsap"), typeof import("lenis")]> | null = null;
+let libs: Promise<typeof import("@/lib/gsap")> | null = null;
 const motionLibs = () => {
   if (!libs && !document.documentElement.classList.contains("reduced"))
-    libs = Promise.all([import("@/lib/gsap"), import("lenis")]);
+    libs = import("@/lib/gsap");
   return libs;
 };
 if (typeof window !== "undefined") motionLibs();
 
 export default function MotionRoot() {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
     // `reduced` is set before paint by layout.tsx FLAGS: OS reduced-motion OR a phone.
     const reduced = document.documentElement.classList.contains("reduced");
@@ -88,41 +84,22 @@ export default function MotionRoot() {
 
     let dead = false;
     let teardown: (() => void) | undefined;
-    motionLibs()!.then(([{ gsap, ScrollTrigger }, { default: LenisCtor }]) => {
+    motionLibs()!.then(({ gsap, ScrollTrigger }) => {
     if (dead) return;
 
     const cleanups: Array<() => void> = [];
     const restores: Array<{ el: HTMLElement; html: string }> = [];
 
     const ctx = gsap.context(() => {
-      /* ---- Lenis smooth scroll, wired to ScrollTrigger ----
-         Touch devices use NATIVE scroll instead: Lenis' lerp + touchMultiplier
-         fights the OS momentum and is the main source of mobile scroll stutter.
-         With no Lenis, ScrollTrigger falls back to the native window scroller
-         automatically (no scrollerProxy is set), so all scrubs/pins still work. */
-      let lenis: Lenis | null = null;
-      if (!touch) {
-        lenis = new LenisCtor({ lerp: 0.09, wheelMultiplier: 0.95, touchMultiplier: 1.5 });
-        lenisRef.current = lenis;
-        setLenis(lenis);
-        lenis.on("scroll", ScrollTrigger.update);
-        const ticker = (t: number) => lenis!.raf(t * 1000);
-        gsap.ticker.add(ticker);
-        gsap.ticker.lagSmoothing(0);
-        cleanups.push(() => {
-          gsap.ticker.remove(ticker);
-          lenis!.destroy();
-          lenisRef.current = null;
-          setLenis(null);
-        });
-      }
+      /* Native scroll everywhere (Lenis removed 14 Dec 2026): Lenis moved
+         scrolling onto the main thread, so any slow frame became visible
+         scroll stutter and the lerp made desktop feel heavy. */
 
       /* ---- nav smooth-scroll (offset clears the fixed header) ---- */
       const scrollTo = (sel: string) => {
         const e = document.querySelector(sel) as HTMLElement | null;
         if (!e) return;
-        if (lenis) lenis.scrollTo(e, { offset: -92 });
-        else window.scrollTo({ top: e.offsetTop - 92, behavior: "smooth" });
+        window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 92, behavior: "smooth" });
       };
       const navHandlers: Array<[HTMLElement, (ev: Event) => void]> = [];
       document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((a) => {
@@ -247,7 +224,7 @@ export default function MotionRoot() {
 
       /* ---- gold ribbon (desktop only — its per-frame SVG geometry reads are
          the heaviest scroll cost; removed on mobile, hidden via mobile.css) ---- */
-      if (!touch && lenis) ribbon(lenis);
+      if (!touch) ribbon();
 
       /* ---- advanced interaction & atmosphere layer ---- */
       scrollProgress();
@@ -557,13 +534,12 @@ export default function MotionRoot() {
           .to(perf, { opacity: 0, duration: 0.4 }, "tear")
           .to({}, { duration: 0.6 });
 
-        // Desktop keeps the long, luxurious 3400px scrub. Touch gets a much
-        // shorter pin so the three acts resolve within a couple of swipes
-        // instead of trapping the viewport for a slow drag.
+        // 1.6 screens on every device (desktop was 3400px ≈ 4.5 screens until
+        // 14 Dec 2026: the heading sat frozen so long the page felt stuck).
         ScrollTrigger.create({
           trigger: ".fmt",
           start: "top top",
-          end: () => "+=" + (touch ? window.innerHeight * 1.6 : 3400),
+          end: () => "+=" + window.innerHeight * 1.6,
           pin: "#fpin",
           scrub: 1,
           invalidateOnRefresh: true,
@@ -602,10 +578,10 @@ export default function MotionRoot() {
         }
 
         // No GSAP pin — the panel holds via CSS position:sticky. This scrub maps
-        // the deal-in to the sticky-hold range (section is 260vh, so the panel
-        // sticks for ~160vh). Mapping to innerHeight*1.6 finishes the deck just
+        // the deal-in to the sticky-hold range (section is 200vh, so the panel
+        // sticks for ~100vh). Mapping to innerHeight*1.0 finishes the deck just
         // before the section releases.
-        const holdPx = () => "+=" + window.innerHeight * 1.6;
+        const holdPx = () => "+=" + window.innerHeight;
         ScrollTrigger.create({
           trigger: ".why",
           start: "top top",
@@ -791,7 +767,7 @@ export default function MotionRoot() {
       }
 
       /* ===== ribbon ===== */
-      function ribbon(lenisInst: Lenis) {
+      function ribbon() {
         const svg = document.getElementById("ribbon");
         const glow = document.getElementById("ribbonGlow");
         const core = document.getElementById("ribbonCore") as unknown as SVGPathElement | null;
@@ -862,7 +838,7 @@ export default function MotionRoot() {
         const draw = () => {
           if (len <= 0) return;
           const vh = window.innerHeight;
-          const s = lenisInst ? lenisInst.scroll : window.scrollY;
+          const s = window.scrollY;
           // Draw down to ~90% of the viewport so the weave is visible through the
           // content being read; the head leads the scroll instead of trailing it.
           const targetY = s + vh * 0.9;
@@ -876,7 +852,7 @@ export default function MotionRoot() {
         };
         build();
         draw();
-        lenisInst.on("scroll", draw);
+        window.addEventListener("scroll", draw, { passive: true });
         const onRefresh = () => {
           build();
           draw();
@@ -894,6 +870,7 @@ export default function MotionRoot() {
         window.addEventListener("resize", onResize);
         cleanups.push(() => {
           ScrollTrigger.removeEventListener("refresh", onRefresh);
+          window.removeEventListener("scroll", draw);
           window.removeEventListener("resize", onResize);
           clearTimeout(rt);
         });
