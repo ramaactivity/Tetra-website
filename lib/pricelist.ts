@@ -363,6 +363,93 @@ export const KEYCHAIN = {
     "Experience seru membuat gantungan kunci. Booth khusus keychain, frame akrilik variatif, pilihan gantungan & aksesoris, didukung crew ramah dan profesional.",
 };
 
+/** Snapbook (Guest Cam), "buku tamu versi kekinian". Harga final ACC owner 8 Okt 2026
+ *  (Tetra Ops DR-042, rincian: TETRA BOOTH APP/handoff/REKAP-PRICING-GUEST-CAM-ADDON.md),
+ *  sama dengan booking.tetraphoto.com. Sengaja DI LUAR `PACKAGES`: bukan paket photobooth,
+ *  jadi tidak ikut rentang harga, tabel banding, dan JSON-LD paket. Bisa dijual sendiri atau
+ *  sebagai add-on. 20 jepretan per tamu = kata Rama (14 Des 2026). Diskon bundling belum berlaku. */
+const tamu = (n: number) => `${n} tamu`;
+export const SNAPBOOK_TAMBAHAN: Tier[] = [
+  { label: "Simpan album 1 tahun", price: 150000 },
+  { label: "Kartu QR tambahan / box", price: 60000 },
+];
+/** Cetak foto tamu: 1 tamu = 1 cetak. Bersama photobooth, ukuran ikut cetakan booth. */
+export const SNAPBOOK_CETAK: { ukuran: string; tiers: Tier[] }[] = [
+  { ukuran: "Strip 2R", tiers: [
+    { label: tamu(100), price: 400000 }, { label: tamu(200), price: 750000 },
+    { label: tamu(300), price: 1100000 }, { label: tamu(500), price: 1750000 },
+    { label: "tiap tambahan 100 tamu", price: 375000 },
+  ] },
+  { ukuran: "Polaroid", tiers: [
+    { label: tamu(100), price: 450000 }, { label: tamu(200), price: 850000 },
+    { label: tamu(300), price: 1250000 }, { label: tamu(500), price: 2000000 },
+    { label: "tiap tambahan 100 tamu", price: 425000 },
+  ] },
+  { ukuran: "4R", tiers: [
+    { label: tamu(100), price: 750000 }, { label: tamu(200), price: 1400000 },
+    { label: tamu(300), price: 2100000 }, { label: tamu(500), price: 3500000 },
+    { label: "tiap tambahan 100 tamu", price: 700000 },
+  ] },
+];
+/** Wajib untuk cetak Snapbook tanpa photobooth: 1 crew + laptop + printer, maks. 4 jam. */
+export const PRINT_STATION: Tier[] = [
+  { label: "Print Station area Bogor", price: 750000 },
+  { label: "Print Station luar Bogor", price: 1200000 },
+  { label: "Extend Print Station / jam", price: 150000 },
+];
+export const TV_LIVE: Tier = { label: "TV Live Gallery 55 inci", price: 1500000 };
+
+const baris = (t: Tier) => `${t.label}: ${fmtIDR(t.price)}`;
+
+export const SNAPBOOK: Pkg = {
+  id: "snapbook",
+  name: "Snapbook (Guest Cam)",
+  tag: "Buku tamu versi kekinian",
+  blurb:
+    "Tamu scan kartu QR di meja, lalu jepret sampai 20 foto dari HP, titip ucapan suara, dan bikin photo frame. Semua masuk satu album acara, tanpa install aplikasi.",
+  tiers: [
+    { label: tamu(100), price: 450000 },
+    { label: tamu(200), price: 600000 },
+    { label: tamu(300), price: 750000 },
+    { label: tamu(500), price: 950000 },
+    { label: "Tamu tak terbatas", price: 1200000 },
+  ],
+  includes: [
+    "Satu link & QR untuk semua tamu, dibuka dari browser HP",
+    "Sampai 20 foto per tamu, plus ucapan suara dan photo frame",
+    "Kartu QR seukuran kartu nama dan 3 papan meja, dicetak Tetra",
+    "Album gabungan dengan foto photobooth, disimpan 6 bulan",
+    "Bisa dipesan tanpa photobooth",
+  ],
+  extras: [
+    {
+      title: "Tambahan Snapbook",
+      items: [
+        ...SNAPBOOK_TAMBAHAN.map(baris),
+        "Kuota tamu penuh saat acara? Naik tier cukup bayar selisihnya.",
+        "Tamu dihitung per HP yang mengirim minimal 1 foto.",
+      ],
+    },
+    {
+      title: "Cetak foto tamu",
+      items: [
+        "1 tamu = 1 cetak. Bersama photobooth, ukuran ikut cetakan booth.",
+        ...SNAPBOOK_CETAK.map(
+          (c) => `${c.ukuran}: ${c.tiers.map((t) => `${t.label} ${fmtIDR(t.price)}`).join(", ")}`,
+        ),
+      ],
+    },
+    {
+      title: "Print Station & TV Live Gallery",
+      items: [
+        "Cetak tanpa photobooth wajib memakai Print Station (1 crew, laptop, printer, maks. 4 jam).",
+        ...PRINT_STATION.map(baris),
+        `${baris(TV_LIVE)}. Menampilkan foto booth dan Snapbook secara langsung. Tanpa photobooth, hanya bersama Print Station.`,
+      ],
+    },
+  ],
+};
+
 /** Real prints per package — the brand's hero asset (white prints glowing on
  *  the dark paper) instead of line-art. `main` is the framed print, `strip` a
  *  2R photostrip tucked behind it; `caption` is written on the print's bottom
@@ -534,6 +621,7 @@ export const PRICE_NAV: { id: string; label: string }[] = [
   { id: "magazine-plus", label: "Magazine" },
   { id: "photostage", label: "Photo Stage" },
   { id: "mingle", label: "Mingle" },
+  { id: "snapbook", label: "Snapbook" },
   { id: "tambahan", label: "Tambahan" },
   { id: "pilihan", label: "Format" },
   { id: "ketentuan", label: "Ketentuan" },

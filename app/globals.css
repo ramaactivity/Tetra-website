@@ -3899,6 +3899,33 @@ header nav a.lnk:hover .roll span {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Snapbook: real QR-card fronts (landscape, 720×458) fanned on the table. All
+   three share one grid cell; offsets come from transform so the float animation
+   (individual `translate`) stays free. */
+.pl-snap {
+  min-height: clamp(300px, 86vw, 420px);
+}
+.pl-snap-card {
+  grid-area: 1 / 1;
+  width: min(80%, 340px);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: var(--sh);
+}
+.pl-snap-card picture {
+  display: block;
+  aspect-ratio: 720 / 458;
+}
+.pl-snap-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pl-snap-card--1 { z-index: 1; transform: translate(-9%, -38%) rotate(-7deg); }
+.pl-snap-card--2 { z-index: 2; transform: translate(10%, -6%) rotate(4deg); }
+.pl-snap-card--3 { z-index: 3; transform: translate(-4%, 30%) rotate(-2deg); }
+
 .pl-print--strip {
   position: absolute;
   z-index: 1;
@@ -4144,6 +4171,38 @@ header nav a.lnk:hover .roll span {
 /* Add-on berfoto (halaman harga) */
 .hadd {
   margin-top: clamp(56px, 9vh, 96px);
+}
+/* Snapbook: kartu paket lebar (kartu QR asli di kiri, tarif di kanan) */
+.hsnap {
+  margin-top: 24px;
+}
+.hsnap-art {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(200, 169, 106, 0.09), transparent 70%), var(--paper);
+  overflow: hidden;
+  padding: 8px 18px;
+}
+.hsnap-art .pl-prints {
+  margin: 0;
+}
+.hsnap-note {
+  margin-top: 14px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+@media (min-width: 900px) {
+  .hsnap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(20px, 3vw, 40px);
+    padding: 12px;
+  }
+  .hsnap .hpk-body {
+    padding: 22px 18px 14px 0;
+  }
 }
 .hadd-grid {
   display: grid;

@@ -35,7 +35,7 @@ export default function PkgOffer({
       {durations.length > 1 && (
         <div className="pl-durs-block">
           <span className="pl-offer-label" id={`${pkg.id}-durasi`}>
-            Pilih durasi
+            {durations.some((t) => /jam/i.test(t.label)) ? "Pilih durasi" : "Pilih jumlah tamu"}
           </span>
           <div className="pl-durs" role="group" aria-labelledby={`${pkg.id}-durasi`}>
             {durations.map((t, i) => (

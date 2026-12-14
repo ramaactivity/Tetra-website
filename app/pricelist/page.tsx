@@ -8,6 +8,7 @@ import { WaButton } from "@/components/Wa";
 import { BookingLink } from "@/components/BookingLink";
 import {
   PACKAGES,
+  SNAPBOOK,
   KEYCHAIN,
   LAYOUTS,
   ADDITIONAL,
@@ -23,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "Pricelist 2026",
   description:
-    "Daftar harga & paket Tetra Photobooth 2026: Unlimited Photobooth, 360° Spin, Magazine Box, Photo Stage, Mingle Photobooth, dan layanan tambahan.",
+    "Daftar harga & paket Tetra Photobooth 2026: Unlimited Photobooth, 360° Spin, Magazine Box, Photo Stage, Mingle Photobooth, Snapbook, dan layanan tambahan.",
   robots: { index: false, follow: false },
 };
 
@@ -77,8 +78,8 @@ export default function PricelistPage() {
       <PriceNav />
 
       {/* ===== Priced packages (one screen each) ===== */}
-      {PACKAGES.map((pkg, i) => (
-        <PackageBlock key={pkg.id} pkg={pkg} index={i} total={PACKAGES.length} />
+      {[...PACKAGES, SNAPBOOK].map((pkg, i, all) => (
+        <PackageBlock key={pkg.id} pkg={pkg} index={i} total={all.length} />
       ))}
 
       {/* ===== Add-ons: keychain + extra services ===== */}

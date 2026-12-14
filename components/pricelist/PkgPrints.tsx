@@ -5,7 +5,31 @@ import Pic from "@/components/Pic";
 // photographs laid on the table — a white-framed print with a handwritten-style
 // caption on its bottom margin, a 2R strip tucked behind, viewfinder corner
 // ticks, and a giant ghost numeral bleeding off the section edge.
+// Snapbook: three real QR-card designs from the Tetra Booth app (Renda, Majalah,
+// Zamrud) fanned like printed cards on the table. Fronts only, because the
+// card backs still say "15 foto" while Rama's Snapbook gives 20.
+const SNAP_CARDS = ["zamrud", "majalah", "renda"];
+
 export default function PkgPrints({ id, num }: { id: string; num: string }) {
+  if (id === "snapbook")
+    return (
+      <figure className="pl-prints pl-snap" data-rv>
+        <span className="pl-prints-no" aria-hidden>
+          {num}
+        </span>
+        {SNAP_CARDS.map((c, i) => (
+          <span className={`pl-snap-card pl-snap-card--${i + 1}`} key={c} aria-hidden={i < 2} data-float>
+            <Pic
+              src={`/images/g-snap-${c}.jpg`}
+              alt={i < 2 ? "" : "Kartu QR Snapbook seukuran kartu nama untuk meja tamu, desain krem dengan pita marun"}
+              className=""
+              loading="lazy"
+            />
+          </span>
+        ))}
+      </figure>
+    );
+
   const p = PKG_PRINTS[id];
   if (!p) return null;
 

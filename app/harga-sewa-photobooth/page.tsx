@@ -6,7 +6,19 @@ import Divider from "@/components/Divider";
 import { AREAS } from "@/lib/areas";
 
 const CITIES = AREAS.filter((a) => !a.parent);
-import { PACKAGES, ADDITIONAL, KEYCHAIN, fromPrice, fmtIDR, priceRange } from "@/lib/pricelist";
+import {
+  PACKAGES,
+  ADDITIONAL,
+  KEYCHAIN,
+  SNAPBOOK,
+  SNAPBOOK_CETAK,
+  PRINT_STATION,
+  TV_LIVE,
+  fromPrice,
+  fmtIDR,
+  priceRange,
+} from "@/lib/pricelist";
+import PkgPrints from "@/components/pricelist/PkgPrints";
 import { WaButton } from "@/components/Wa";
 import PkgOffer from "@/components/pricelist/PkgOffer";
 import Pic from "@/components/Pic";
@@ -355,6 +367,32 @@ export default function HargaPage() {
             <h3 className="hcmp-title" data-rv>
               Tambahan <span className="it">untuk acaramu</span>.
             </h3>
+            {/* Snapbook (Guest Cam): bisa dipesan sendiri atau bersama paket, jadi
+                kartu lebar sendiri, bukan kartu add-on biasa. Visual = desain kartu QR
+                asli dari aplikasi Tetra Booth. */}
+            <article className="hpk hsnap" data-rv>
+              <div className="hsnap-art">
+                <PkgPrints id="snapbook" num="" />
+              </div>
+              <div className="hpk-body">
+                <div className="hpk-meta">
+                  <span className="hpk-tag">{SNAPBOOK.tag}</span>
+                </div>
+                <h3>{SNAPBOOK.name}</h3>
+                <p className="hpk-blurb">{SNAPBOOK.blurb}</p>
+                <ul className="hpk-list">
+                  {SNAPBOOK.includes.slice(2).map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+                <PkgOffer pkg={SNAPBOOK} compact asal="harga-snapbook" />
+                <p className="hsnap-note">
+                  Cetak foto tamu mulai {fmtIDR(Math.min(...SNAPBOOK_CETAK.map((c) => c.tiers[0].price)))} untuk
+                  100 tamu. Tanpa photobooth, cetak memakai Print Station mulai {fmtIDR(PRINT_STATION[0].price)}.
+                  {" "}{TV_LIVE.label} {fmtIDR(TV_LIVE.price)}.
+                </p>
+              </div>
+            </article>
             <div className="hadd-grid">
               {ADDONS.map((a) => (
                 <article className="hadd-card" data-rv key={a.id}>
