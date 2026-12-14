@@ -499,6 +499,18 @@ header nav a.lnk {
   opacity: 0.78;
   position: relative;
   padding: 4px 0;
+  white-space: nowrap;
+}
+/* Laptop kecil/tablet landscape (881–1180px): 6 menu + sosmed + Chat Admin tidak muat satu
+   baris (sempat patah dua baris). Rapatkan jarak dan sembunyikan ikon sosmed di sini;
+   sosmed tetap ada di footer dan menu HP. */
+@media (min-width: 881px) and (max-width: 1180px) {
+  header nav {
+    gap: 22px;
+  }
+  header .hdr-socials {
+    display: none;
+  }
 }
 header nav a.lnk::after {
   content: "";
@@ -6681,5 +6693,86 @@ html.wa-open {
   .artikel-tabel th,
   .artikel-tabel td {
     padding: 10px 12px;
+  }
+}
+
+/* =========================================================================
+   ARTIKEL DI BERANDA — setelah FAQ (components/ArtikelBeranda.tsx).
+   Memakai ulang kartu /artikel; satu artikel utama + daftar per kategori.
+   ========================================================================= */
+.home-artikel {
+  padding: 9vh 0;
+}
+.ha-lead {
+  margin-top: 18px;
+  max-width: 52ch;
+}
+.ha-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: clamp(32px, 6vh, 56px);
+}
+.ha-utama {
+  display: grid;
+  gap: 26px;
+}
+.ha-utama-img {
+  transform: rotate(-1.2deg);
+  padding: 8px 8px 22px;
+}
+.ha-utama-img img {
+  aspect-ratio: 3 / 2;
+}
+.ha-utama-judul {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.ha-daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.ha-daftar li {
+  border-bottom: 1px solid var(--line);
+}
+.ha-daftar a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 0;
+}
+.ha-lencana {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  padding: 5px 11px;
+}
+.ha-aksi {
+  margin-top: clamp(32px, 5vh, 48px);
+}
+@media (hover: hover) {
+  .ha-utama:hover .artikel-kartu-judul,
+  .ha-daftar a:hover .artikel-kartu-judul {
+    color: var(--gold2);
+  }
+  .ha-utama:hover .artikel-kartu-img {
+    transform: rotate(0deg) translateY(-3px);
+  }
+}
+@media (max-width: 860px) {
+  .home-artikel {
+    padding: 44px 0;
+  }
+  .ha-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ha-daftar a {
+    padding: 20px 0;
   }
 }

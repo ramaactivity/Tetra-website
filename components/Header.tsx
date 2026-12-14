@@ -7,12 +7,12 @@ import { catatWa } from "@/lib/kunjungan";
 import { BOOKING_URL } from "@/lib/site";
 
 const NAV = [
-  // Galeri & Paket are full pages (Paket → kartu paket berfoto, Rama 14 Des 2026);
-  // the rest stay smooth-scroll anchors.
+  // Galeri, Paket & Artikel are full pages (Paket → kartu paket berfoto, Rama 14 Des 2026);
+  // the rest stay smooth-scroll anchors. Format dicabut dari menu atas (Rama 14 Des 2026).
   { id: "/galeri", label: "Galeri", page: true },
-  { id: "#format", label: "Format" },
   { id: "/harga-sewa-photobooth", label: "Paket", page: true },
   { id: "#cara", label: "Cara Kerja" },
+  { id: "/artikel", label: "Artikel", page: true },
   { id: BOOKING_URL, label: "Booking Online", page: true },
 ];
 
