@@ -355,6 +355,7 @@ export const PACKAGES: Pkg[] = [
 /** Standalone experience add-on (priced per piece, not by duration). */
 export const KEYCHAIN = {
   name: "Keychain Photobooth Station",
+  price: 10000,
   priceLabel: "10K / pcs",
   /** Booth keychain hanya dibuka mulai 100 pcs. */
   minNote: "Minimal 100 pcs",
@@ -446,7 +447,7 @@ export const LAYOUTS: Layout[] = [
 
 export const ADDITIONAL: Tier[] = [
   { label: "Voucher photobooth 100 pcs", price: 35000 },
-  { label: "Guest book photo 25 lembar", price: 200000 },
+  { label: "Guest book photo 20 lembar", price: 200000 },
   { label: "Photomagnet 50 cetak", price: 650000 },
   { label: "Break time / 1 jam", price: 150000 },
   { label: "Album photostripe 20 halaman", price: 100000 },

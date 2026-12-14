@@ -52,7 +52,7 @@ Biaya dihitung per durasi, bukan per orang atau per cetakan. Pilihan yang paling
 
 Kalau biaya dibagi rata, Unlimited Photobooth tiga jam untuk reuni 100 alumni setara dua puluh lima ribu rupiah per orang, dan semua boleh mencetak sepuasnya selama durasi. Harga sudah termasuk desain frame custom, dua crew, galeri foto, dan transport gratis ke seluruh Jabodetabek.
 
-Tambahan yang sering cocok untuk reuni adalah guest book photo 25 lembar seharga Rp 200.000, tempat alumni menempelkan cetakan dan menulis pesan, atau album photostripe 20 halaman seharga Rp 100.000. Kalau panitia ingin semua file dalam bentuk fisik, ada add-on Flashdisk + Box Custom Rp 150.000. Daftar lengkap ada di halaman [harga sewa photobooth](/harga-sewa-photobooth).
+Tambahan yang sering cocok untuk reuni adalah guest book photo 20 lembar seharga Rp 200.000, tempat alumni menempelkan cetakan dan menulis pesan, atau album photostripe 20 halaman seharga Rp 100.000. Kalau panitia ingin semua file dalam bentuk fisik, ada add-on Flashdisk + Box Custom Rp 150.000. Daftar lengkap ada di halaman [harga sewa photobooth](/harga-sewa-photobooth).
 
 ## Frame seperti apa yang disukai alumni?
 
