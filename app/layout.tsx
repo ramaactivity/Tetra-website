@@ -85,7 +85,11 @@ export const viewport: Viewport = {
 // motion on HP so the site feels lighter — they get the static reduced-motion
 // layout (no loader, no scroll reveals, no marquees). Keep in sync with the
 // PHONE query in globals.css/mobile.css reduced-motion blocks.
-const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(matchMedia('(pointer: coarse)').matches)d.classList.add('touch');if(location.pathname!=='/'||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
+// Phone check also uses screen size (14 Des 2026): this runs before first layout,
+// and iOS Safari can still report the 980px default viewport to matchMedia here,
+// which let desktop motion run on Rama's iPhone (content held back, Format pin
+// overlapping). screen.width is the device size regardless of viewport/orientation.
+const FLAGS = `(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection;if((c&&(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||'')))||matchMedia('(prefers-reduced-data: reduce)').matches)d.classList.add('lite');var t=matchMedia('(pointer: coarse)').matches;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(t&&Math.min(screen.width,screen.height)<=768)||matchMedia('(pointer: coarse) and (max-width: 768px)').matches)d.classList.add('reduced');if(t)d.classList.add('touch');if(location.pathname!=='/'||sessionStorage.getItem('tetra_intro')==='1')d.classList.add('seen-intro');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
