@@ -112,6 +112,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | vendor-pernikahan | vendor pernikahan apa saja (+ artinya, beda WO/WP, pertanyaan sebelum DP, kontrak vendor) + template pembanding vendor xlsx |
 | Sen 14 Des 2026 | intimate-wedding | intimate wedding (+ berapa orang, semi intimate, intimate mingle, biaya per tamu, bogor, rundown) + template intimate wedding xlsx |
 | Sen 14 Des 2026 | cara-menghitung-porsi-katering-pernikahan | cara menghitung catering pernikahan (+ porsi 200/300/500 undangan, porsi gubukan, prasmanan 60:40, jumlah tamu ideal Jakpat) + kalkulator porsi katering xlsx |
+| Sen 14 Des 2026 | seserahan-pernikahan | seserahan pernikahan apa saja (+ wajib dalam islam, beda mahar, berapa kotak, dari siapa, untuk pria, lamaran vs nikah, hidden seserahan, sederhana) + list seserahan xlsx |
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |

@@ -63,7 +63,7 @@ Akad nikah di kantor KUA pada jam kerja tidak dipungut biaya. Kalau akad dilakuk
 
 ## Siapa yang menanggung biaya pernikahan?
 
-Satu hal yang diatur jelas adalah mahar. Menurut Kompilasi Hukum Islam, calon mempelai pria wajib membayar mahar kepada calon mempelai wanita, dengan jumlah dan bentuk yang disepakati kedua pihak. Selebihnya, termasuk resepsi, seserahan, dan siapa yang menjadi tuan rumah, bergantung pada kesepakatan keluarga dan adat masing-masing daerah.
+Satu hal yang diatur jelas adalah mahar. Menurut Kompilasi Hukum Islam, calon mempelai pria wajib membayar mahar kepada calon mempelai wanita, dengan jumlah dan bentuk yang disepakati kedua pihak. Selebihnya, termasuk resepsi, [seserahan](/artikel/seserahan-pernikahan), dan siapa yang menjadi tuan rumah, bergantung pada kesepakatan keluarga dan adat masing-masing daerah.
 
 Cara paling aman adalah menuliskan pembagian itu per pos sejak awal, bukan dalam bentuk persentase kasar. Di kalkulator Excel, setiap pos punya kolom ditanggung oleh, dan tab terpisah menjumlahkan total per pihak secara otomatis. Lembar itu bisa dibawa ke pertemuan keluarga, supaya pembicaraan uang berpegang pada angka yang sama.
 

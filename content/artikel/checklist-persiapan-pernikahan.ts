@@ -41,7 +41,7 @@ Venue dipesan pertama karena venue menentukan tanggal. Setelah tanggal terkunci,
 
 ## Apa yang dikerjakan di H-6 sampai H-3 bulan?
 
-Enam bulan sebelum akad, pesan MC dan hiburan, termasuk musik dan photobooth; pilihannya dibahas di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan). Pesan [souvenir pernikahan](/artikel/souvenir-pernikahan-unik) sekarang karena produksi custom butuh waktu, lalu pesan cincin dan susun daftar seserahan serta mahar. Cari tahu juga syarat pemeriksaan kesehatan pranikah yang berlaku di daerahmu.
+Enam bulan sebelum akad, pesan MC dan hiburan, termasuk musik dan photobooth; pilihannya dibahas di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan). Pesan [souvenir pernikahan](/artikel/souvenir-pernikahan-unik) sekarang karena produksi custom butuh waktu, lalu pesan cincin dan susun [daftar seserahan](/artikel/seserahan-pernikahan) serta mahar. Cari tahu juga syarat pemeriksaan kesehatan pranikah yang berlaku di daerahmu.
 
 Tiga bulan sebelum akad, mulai kumpulkan dokumen nikah. Desain undangan cetak atau digital bersama [buku tamu](/artikel/buku-tamu-pernikahan) yang senada, finalisasi daftar tamu, lakukan fitting busana pertama, dan rancang rundown kasar untuk akad dan resepsi. Contoh rundown jam per jam ada di artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan).
 

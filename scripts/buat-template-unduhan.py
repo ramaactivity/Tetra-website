@@ -734,6 +734,137 @@ def buat_porsi():
     return wb
 
 
+# ---------------------------------------------------------------- seserahan
+# (untuk, kategori, barang). Tanpa harga contoh: harga seserahan sangat bergantung merek, jadi diisi sendiri.
+SESERAHAN = [
+    ("Wanita", "Perlengkapan ibadah", "Mukena"),
+    ("Wanita", "Perlengkapan ibadah", "Sajadah"),
+    ("Wanita", "Perlengkapan ibadah", "Al-Qur'an"),
+    ("Wanita", "Perlengkapan ibadah", "Tasbih"),
+    ("Wanita", "Pakaian", "Gamis atau dress"),
+    ("Wanita", "Pakaian", "Kebaya atau baju pesta"),
+    ("Wanita", "Pakaian", "Baju kerja"),
+    ("Wanita", "Pakaian", "Piyama"),
+    ("Wanita", "Pakaian dalam", "Set pakaian dalam"),
+    ("Wanita", "Pakaian dalam", "Kaus kaki"),
+    ("Wanita", "Alat mandi", "Handuk"),
+    ("Wanita", "Alat mandi", "Sabun dan sampo"),
+    ("Wanita", "Alat mandi", "Sikat gigi dan pasta gigi"),
+    ("Wanita", "Skincare", "Pembersih wajah"),
+    ("Wanita", "Skincare", "Pelembap"),
+    ("Wanita", "Skincare", "Sunscreen"),
+    ("Wanita", "Skincare", "Serum atau toner"),
+    ("Wanita", "Skincare", "Body lotion"),
+    ("Wanita", "Makeup", "Bedak dan foundation"),
+    ("Wanita", "Makeup", "Lipstik"),
+    ("Wanita", "Makeup", "Pensil alis dan maskara"),
+    ("Wanita", "Tas dan sepatu", "Tas"),
+    ("Wanita", "Tas dan sepatu", "Sepatu"),
+    ("Wanita", "Tas dan sepatu", "Sandal"),
+    ("Wanita", "Perhiasan", "Kalung, gelang, atau anting"),
+    ("Wanita", "Parfum", "Parfum"),
+    ("Wanita", "Makanan", "Kue tradisional atau bolu"),
+    ("Wanita", "Buah", "Buah segar"),
+    ("Pria", "Perlengkapan ibadah", "Sarung, sajadah, atau peci"),
+    ("Pria", "Pakaian", "Kemeja, batik, atau baju koko"),
+    ("Pria", "Perawatan", "Parfum dan perlengkapan cukur"),
+    ("Pria", "Tas dan sepatu", "Sepatu, ikat pinggang, atau dompet"),
+    ("Pria", "Makanan", "Kue untuk keluarga pria"),
+]
+
+TANYA_SELERA = [
+    ("Ukuran baju (S/M/L atau lingkar dada)", "Pakaian"),
+    ("Model baju yang sering dipakai", "Pakaian"),
+    ("Ukuran pakaian dalam", "Pakaian dalam"),
+    ("Nomor sepatu dan sandal", "Tas dan sepatu"),
+    ("Tinggi hak yang nyaman", "Tas dan sepatu"),
+    ("Tas yang paling dibutuhkan (kerja, harian, pesta)", "Tas dan sepatu"),
+    ("Jenis kulit wajah (kering, berminyak, kombinasi, sensitif)", "Skincare"),
+    ("Merek skincare yang sudah cocok", "Skincare"),
+    ("Bahan yang membuat kulit iritasi", "Skincare"),
+    ("Shade foundation atau bedak yang dipakai sekarang", "Makeup"),
+    ("Warna lipstik favorit", "Makeup"),
+    ("Aroma parfum yang disukai", "Parfum"),
+    ("Ukuran cincin dan lingkar pergelangan", "Perhiasan"),
+    ("Kadar dan warna emas yang disukai", "Perhiasan"),
+    ("Warna mukena dan bahan yang nyaman", "Perlengkapan ibadah"),
+    ("Warna favorit untuk tema kotak", "Kotak"),
+    ("Alergi makanan di keluarga penerima", "Makanan"),
+    ("Barang yang sudah punya dan tidak perlu dibelikan", "Semua"),
+]
+
+
+def buat_seserahan():
+    wb = Workbook()
+    d = wb.active
+    d.title = "Daftar seserahan"
+    judul(d, "List Seserahan Pernikahan",
+          "Isi sel kuning. Hapus barang yang tidak dipakai, tambah barang lain di baris kosong. Total di kanan dihitung otomatis.")
+    header(d, 4, ["Untuk", "Kategori", "Barang", "Ukuran / merek / shade", "Anggaran", "Harga aktual", "Kotak ke-", "Status", "Catatan"],
+           [10, 20, 32, 26, 15, 15, 9, 11, 26])
+    for untuk, kat, barang in SESERAHAN:
+        d.append([untuk, kat, barang, None, None, None, None, "Belum", None])
+    akhir = d.max_row + 20
+    for r in range(5, akhir + 1):
+        for col in "DEFGI":
+            d[f"{col}{r}"].fill = INPUT_FILL
+        for col in "EF":
+            d[f"{col}{r}"].number_format = RP
+        for cell in d[r][:9]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    dropdown(d, f"A5:A{akhir}", ["Wanita", "Pria"])
+    dropdown(d, f"H5:H{akhir}", ["Belum", "Dibeli", "Dikemas"])
+    d.conditional_formatting.add(f"A5:I{akhir}", FormulaRule(formula=['$H5="Dikemas"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    d.conditional_formatting.add(f"A5:I{akhir}", FormulaRule(formula=['AND($E5<>"",$F5<>"",$F5>$E5)'], font=Font(color="B42318", bold=True)))
+    ringkas = [
+        ("Total anggaran", f"=SUM(E5:E{akhir})", RP),
+        ("Total belanja", f"=SUM(F5:F{akhir})", RP),
+        ("Sisa anggaran", "=L5-L6", RP),
+        ("Barang", f'=COUNTA(C5:C{akhir})', "0"),
+        ("Sudah dibeli / dikemas", f'=COUNTIF(H5:H{akhir},"Dibeli")+COUNTIF(H5:H{akhir},"Dikemas")', "0"),
+        ("Jumlah kotak", f'=SUMPRODUCT((G5:G{akhir}<>"")/COUNTIF(G5:G{akhir},G5:G{akhir}&""))', "0"),
+    ]
+    for i, (lbl, rumus, fmt) in enumerate(ringkas, start=5):
+        d[f"K{i}"], d[f"L{i}"] = lbl, rumus
+        d[f"K{i}"].font = Font(bold=True)
+        d[f"L{i}"].number_format = fmt
+    d.column_dimensions["K"].width = 24
+    d.column_dimensions["L"].width = 16
+    d["K12"] = "Harga aktual merah = melebihi anggaran barang itu."
+    d["K12"].font = Font(italic=True, color="7A7065")
+    d["K14"] = KAKI + "seserahan-pernikahan"
+    d["K14"].font = Font(color="7A7065")
+
+    u = wb.create_sheet("Ukuran & selera")
+    judul(u, "Tanyakan Sebelum Belanja", "Jawab bersama calon pengantin, atau tanyakan lewat keluarga kalau ingin tetap jadi kejutan.")
+    header(u, 4, ["Pertanyaan", "Untuk kotak", "Jawaban"], [52, 20, 40])
+    for q, kat in TANYA_SELERA:
+        r = u.max_row + 1
+        u.append([q, kat, None])
+        u[f"C{r}"].fill = INPUT_FILL
+        for cell in u[r]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+
+    k = wb.create_sheet("Kotak & pembawa")
+    judul(k, "Kotak dan Pembawa Seserahan",
+          "Jumlah barang dan anggaran per kotak diambil dari kolom Kotak ke- di tab Daftar seserahan. Urutan baris = urutan masuk rombongan.")
+    header(k, 4, ["Kotak ke-", "Isi utama", "Model kotak", "Pembawa", "Jumlah barang", "Anggaran", "Catatan"],
+           [9, 30, 16, 24, 13, 15, 28])
+    rg, re_ = f"'Daftar seserahan'!$G$5:$G${akhir}", f"'Daftar seserahan'!$E$5:$E${akhir}"
+    for n in range(1, 12):
+        r = k.max_row + 1
+        k.append([n, None, None, None, f"=COUNTIF({rg},A{r})", f"=SUMIF({rg},A{r},{re_})", None])
+        k[f"F{r}"].number_format = RP
+        for col in "BCDG":
+            k[f"{col}{r}"].fill = INPUT_FILL
+        for cell in k[r]:
+            cell.border = GARIS
+    dropdown(k, f"C5:C{k.max_row}", ["Terbuka (kaca/akrilik)", "Hidden (tertutup)", "Keranjang", "Lainnya"])
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -743,4 +874,5 @@ if __name__ == "__main__":
     buat_pembanding().save(OUT / "template-pembanding-vendor-pernikahan-tetra.xlsx")
     buat_intimate().save(OUT / "template-intimate-wedding-tetra.xlsx")
     buat_porsi().save(OUT / "kalkulator-porsi-katering-tetra.xlsx")
+    buat_seserahan().save(OUT / "list-seserahan-pernikahan-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

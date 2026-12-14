@@ -25,7 +25,7 @@ Prosesi pernikahan adat Sunda terbagi dua: rangkaian sebelum hari H yang dijalan
 |---|---|---|
 | Neundeun omong | Beberapa bulan sebelum | Keluarga pria berkunjung menyampaikan niat |
 | Narosan (lamaran) | Beberapa bulan sebelum | Lamaran resmi, membahas tanggal, tempat, dan biaya |
-| Seserahan | 7 sampai 1 hari sebelum | Keluarga pria menyerahkan seserahan |
+| Seserahan | 7 sampai 1 hari sebelum | Keluarga pria menyerahkan [seserahan](/artikel/seserahan-pernikahan) |
 | Pengajian | Beberapa hari sebelum | Doa bersama keluarga |
 | Ngecagkeun aisan dan ngaras | Sebelum siraman | Orang tua melepas tanggung jawab, pengantin membasuh kaki orang tua |
 | Siraman | 1 sampai 3 hari sebelum | Mandi air kembang tujuh rupa |
