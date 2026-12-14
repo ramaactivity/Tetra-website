@@ -19,6 +19,7 @@ import {
   DURASI_PANJANG_NOTE,
   BACKDROP_INCLUDE_TEXT,
   KENANGAN_SENTENCE,
+  POUCH_SENTENCE,
   BACKDROP_LUXURY_NOTE,
   DP_MIN,
   PELUNASAN,
@@ -229,7 +230,7 @@ export default function HargaPage() {
             Empat hal yang sering jadi biaya tambahan di tempat lain, di sini gratis:
             desain frame custom sesuai tema acaramu, properti, backdrop basic, dan
             transport untuk seluruh Jabodetabek. Softfile realtime lewat QR code serta
-            galeri foto berisi seluruh file acara juga sudah termasuk. {KENANGAN_SENTENCE}.
+            galeri foto berisi seluruh file acara juga sudah termasuk. {POUCH_SENTENCE}. {KENANGAN_SENTENCE}.
           </p>
           <p className="lead area-p" data-rv>
             {BACKDROP_INCLUDE_TEXT}. {BACKDROP_LUXURY_NOTE} Dari pihakmu cukup area

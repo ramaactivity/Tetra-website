@@ -46,7 +46,7 @@ import {
   DURASI_PANJANG_NOTE,
   FLASHDISK_ADDON,
   KENANGAN_WEDDING,
-  POUCH_WEDDING,
+  POUCH,
 } from "./facts";
 
 export type Tier = { label: string; price: number };
@@ -89,8 +89,8 @@ export const PACKAGES: Pkg[] = [
       BACKDROP_INCLUDE_TEXT,
       "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
       KENANGAN_WEDDING,
-      POUCH_WEDDING,
       TRANSPORT_FREE,
+      POUCH,
     ],
     extras: [
       {
@@ -123,6 +123,7 @@ export const PACKAGES: Pkg[] = [
       "Properti seru pilihan",
       "Sharing real-time via Airdrop atau QR code",
       TRANSPORT_FREE,
+      POUCH,
     ],
   },
   {
@@ -146,6 +147,7 @@ export const PACKAGES: Pkg[] = [
       "Akses softfile real-time via QR code",
       BACKDROP_INCLUDE_TEXT,
       "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
+      POUCH,
     ],
     extras: [
       {
@@ -176,6 +178,7 @@ export const PACKAGES: Pkg[] = [
       "Default sticker magazine",
       "Loading & dismantle sesuai ketentuan venue",
       "Tanpa crew standby",
+      POUCH,
     ],
     extras: [
       {
@@ -227,6 +230,7 @@ export const PACKAGES: Pkg[] = [
       "Lighting profesional",
       "Crew profesional & ramah untuk mengarahkan tamu",
       TRANSPORT_FREE,
+      POUCH,
     ],
     extras: [
       {
@@ -265,6 +269,7 @@ export const PACKAGES: Pkg[] = [
       "Lighting profesional",
       "Crew profesional & ramah untuk mengarahkan tamu",
       TRANSPORT_FREE,
+      POUCH,
     ],
     extras: [
       {
@@ -309,6 +314,7 @@ export const PACKAGES: Pkg[] = [
       "Akses softfile real-time via QR code",
       "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
       TRANSPORT_FREE,
+      POUCH,
     ],
     extras: [
       {
@@ -341,6 +347,7 @@ export const PACKAGES: Pkg[] = [
       "Softfile via QR code langsung setelah difoto",
       "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
       TRANSPORT_FREE,
+      POUCH,
     ],
   },
 ];

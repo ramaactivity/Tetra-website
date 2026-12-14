@@ -9,6 +9,7 @@ const INCLUDES = [
   { t: "Kamera & lighting studio", s: "Peralatan andal standar profesional, hasil konsisten jernih." },
   { t: "Properti & background", s: "Props seru + free background basic polos kalau kamu belum sediakan." },
   { t: "File digital lengkap", s: "QR download di tempat + semua file di galeri foto, bisa disimpan ke Google Drive." },
+  { t: "Pouch untuk klien", s: "Sudah termasuk di setiap acara, semua paket." },
   { t: "Transport gratis", s: "Tanpa biaya perjalanan untuk seluruh area Jabodetabek." },
 ];
 

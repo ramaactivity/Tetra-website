@@ -216,7 +216,8 @@ JSON-LD, serta metadata. Kalau sebuah angka berubah, ubah di sana saja.
 | Paket tanpa cetak fisik | 360° Spin Video Booth, Photo Stage Only, Magazine Box Only. |
 | Add-on | Photomagnet 50 cetak Rp 650.000. Nama yang benar **Custom Sleeve** 1.000 lembar (bukan "Costume"). Keychain Photobooth Station Rp 10.000/pcs, minimal 100 pcs. Flashdisk + Box Custom Rp 150.000 (berisi seluruh file foto acara). |
 | Flashdisk | Tidak termasuk paket untuk booking mulai 14 Des 2026 (Tetra Ops DR-105); hanya add-on. Jalur utama file = galeri foto 90 hari. |
-| Kenang-kenangan klien | Khusus acara pernikahan dengan paket Unlimited Photobooth: keychain foto dan photo magnet, lengkap dengan pouch. Jumlah diatur per event, jangan ditulis di situs. Beda dengan add-on keychain & photomagnet untuk tamu. |
+| Pouch klien | Sudah termasuk di semua acara dan paket (Rama 14 Des 2026). |
+| Kenang-kenangan klien | Khusus acara pernikahan dengan paket Unlimited Photobooth: keychain foto dan photo magnet. Jumlah diatur per event, jangan ditulis di situs. Beda dengan add-on keychain & photomagnet untuk tamu. |
 | Kapasitas foto (Classic) | Sampai 10 orang lebih sekali foto, tergantung luas area; disesuaikan lewat lensa. |
 
 Jangan menulis "semua paket cetak unlimited" — tiga paket di atas tidak

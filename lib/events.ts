@@ -12,6 +12,7 @@ import {
   MINGLE_POLAROID,
   TRANSPORT_FREE,
   KENANGAN_SENTENCE,
+  POUCH_SENTENCE,
   FLASHDISK_SENTENCE,
 } from "./facts";
 import { PACKAGES, fmtIDR, fromPrice } from "./pricelist";
@@ -97,7 +98,7 @@ export const EVENTS: EventKind[] = [
       },
       {
         q: "Apakah ada kenang-kenangan untuk pengantin?",
-        a: `Ada. ${KENANGAN_SENTENCE}. ${FLASHDISK_SENTENCE}.`,
+        a: `Ada. ${KENANGAN_SENTENCE}. ${POUCH_SENTENCE}. ${FLASHDISK_SENTENCE}.`,
       },
     ],
   },

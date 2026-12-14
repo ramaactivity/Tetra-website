@@ -58,9 +58,12 @@ export const FLASHDISK_SENTENCE =
  *  tidak ditulis. Jangan dicampur dengan add-on keychain & photomagnet berbayar untuk tamu. */
 export const KENANGAN_WEDDING =
   "Khusus acara pernikahan: kenang-kenangan keychain foto dan photo magnet untuk klien";
-export const POUCH_WEDDING = "Khusus acara pernikahan: pouch untuk klien";
 export const KENANGAN_SENTENCE =
-  "Khusus acara pernikahan dengan paket Unlimited Photobooth, klien menerima kenang-kenangan berupa keychain foto dan photo magnet, lengkap dengan pouch";
+  "Khusus acara pernikahan dengan paket Unlimited Photobooth, klien menerima kenang-kenangan berupa keychain foto dan photo magnet";
+
+/** Pouch untuk klien di SEMUA acara dan paket (Rama 14 Des 2026). */
+export const POUCH = "Pouch untuk klien";
+export const POUCH_SENTENCE = "Setiap acara sudah termasuk pouch untuk klien";
 
 export const CREW_SENTENCE =
   "Dua crew datang paling lambat 1 jam sebelum acara, setup alat sekitar 30 menit";
