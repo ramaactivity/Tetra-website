@@ -82,6 +82,7 @@ Rundown hanya berjalan kalau setiap segmen punya penanggung jawab yang jelas:
 | MUA | Rias pagi dan touch up saat jeda | Paling awal |
 | Katering | Makan keluarga saat jeda, hidangan resepsi | Sebelum resepsi dibuka |
 | Foto dan video | Dokumentasi akad, pelaminan, foto keluarga | Sebelum rias selesai |
+| Penerima tamu | Menjaga [buku tamu](/artikel/buku-tamu-pernikahan), amplop, dan souvenir | Sebelum pintu resepsi dibuka |
 
 Satu orang harus menjadi pemegang jam yang berwenang memotong segmen yang molor. Tanpa peran ini, setiap keterlambatan kecil menumpuk sampai resepsi.
 

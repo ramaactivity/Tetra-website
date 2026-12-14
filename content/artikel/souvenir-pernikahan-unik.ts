@@ -78,7 +78,7 @@ Urutan lengkap persiapan, termasuk kapan memesan vendor lain, ada di artikel [ch
 
 ## Bagaimana cara membagikan souvenir supaya tidak berantakan?
 
-Bagikan souvenir di meja penerima tamu saat tamu pulang, bukan saat datang. Tamu yang baru datang masih memegang kado atau amplop, dan souvenir yang dibagikan di awal sering tertinggal di kursi. Banyak keluarga memakai kupon: kupon diberikan saat tamu mengisi buku tamu, lalu ditukar dengan souvenir saat pulang, sehingga satu undangan menerima satu souvenir.
+Bagikan souvenir di meja penerima tamu saat tamu pulang, bukan saat datang. Tamu yang baru datang masih memegang kado atau amplop, dan souvenir yang dibagikan di awal sering tertinggal di kursi. Banyak keluarga memakai kupon: kupon diberikan saat tamu mengisi [buku tamu](/artikel/buku-tamu-pernikahan), lalu ditukar dengan souvenir saat pulang, sehingga satu undangan menerima satu souvenir.
 
 Tempatkan petugas souvenir di dekat pintu keluar, dan simpan cadangan di belakang meja, bukan dipajang semuanya. Kalau ada photobooth, cetakan tamu bisa dimasukkan ke sleeve atau dibawa bersama souvenir di pintu keluar. Posisi meja dan jam bagi souvenir bisa dimasukkan ke [rundown acara pernikahan](/artikel/rundown-acara-pernikahan).`,
   faq: [
