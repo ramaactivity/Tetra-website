@@ -9,7 +9,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { GALLERY, galleryAlt, type GalleryCategory, type GalleryItem } from "@/lib/gallery";
+import { GALLERY_ALL as GALLERY, galleryAlt, type GalleryCategory, type GalleryItem } from "@/lib/gallery";
 import { useLightbox } from "@/components/lightbox/useLightbox";
 import Pic from "@/components/Pic";
 

@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import GaleriBoard from "@/components/galeri/GaleriBoard";
 import GaleriFormat from "@/components/galeri/GaleriFormat";
-import { GALLERY, galleryAlt } from "@/lib/gallery";
+import { GALLERY_ALL as GALLERY, galleryAlt } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Galeri Photobooth Wedding, Corporate & Wisuda",

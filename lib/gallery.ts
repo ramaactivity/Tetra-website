@@ -44,6 +44,37 @@ export const GALLERY: GalleryItem[] = [
   { i: 25, src: "/images/g-corp5.jpg", ar: 0.666, title: "Surveyor Indonesia", sub: "Corporate · 4R", cat: "corp" },
 ];
 
+// Cetakan acara Okt–Des 2026 dari Tetra Ops (R2 Booth, resolusi asli 1200×1800, tajam saat
+// diperbesar). Dipilih: rombongan yang seru & rapi, tanpa foto sendirian, tanpa acara
+// yang menolak izin (lihat memori foto-sampul-aturan). Hanya dipakai di /galeri; beranda
+// tetap memakai GALLERY supaya marquee-nya tidak bertambah berat.
+const GALLERY_MORE: GalleryItem[] = [
+  { i: 26, src: "/images/g-corp-bipo1.jpg", ar: 0.667, title: "BIPO Wet & Wild", sub: "Gathering · 4R", cat: "corp" },
+  { i: 27, src: "/images/g-wed-riky-ita.jpg", ar: 0.667, title: "Riky & Ita", sub: "Wedding · 4R", cat: "wed" },
+  { i: 28, src: "/images/g-corp-cimb-outing.jpg", ar: 0.333, title: "CIMB Niaga Outing", sub: "Outing · 2R", cat: "corp" },
+  { i: 29, src: "/images/g-wed-filbert-yuliana.jpg", ar: 0.75, title: "Filbert & Yuliana", sub: "Wedding · Polaroid", cat: "wed" },
+  { i: 30, src: "/images/g-corp-astra.jpg", ar: 0.667, title: "Astra Daihatsu", sub: "Employee Day · 4R", cat: "corp" },
+  { i: 31, src: "/images/g-wed-naad-sultan.jpg", ar: 0.333, title: "Naad & Sultan", sub: "Wedding · 2R", cat: "wed" },
+  { i: 32, src: "/images/g-wed-aisy-bima.jpg", ar: 0.667, title: "Aisy & Bima", sub: "Wedding · 4R", cat: "wed" },
+  { i: 33, src: "/images/g-corp-msc.jpg", ar: 0.333, title: "MSC Sales Conference", sub: "Corporate · 2R", cat: "corp" },
+  { i: 34, src: "/images/g-wed-rizka-iqbal.jpg", ar: 0.75, title: "Rizka & Iqbal", sub: "Wedding · Polaroid", cat: "wed" },
+  { i: 35, src: "/images/g-corp-cimb-1up.jpg", ar: 1.5, title: "CIMB Niaga 1UP", sub: "Outing · 4R", cat: "corp" },
+  { i: 36, src: "/images/g-wed-shella-alfian.jpg", ar: 0.667, title: "Shella & Alfian", sub: "Wedding · 4R", cat: "wed" },
+  { i: 37, src: "/images/g-wed-dinda-rafi.jpg", ar: 0.333, title: "Dinda & Rafi", sub: "Wedding · 2R", cat: "wed" },
+  { i: 38, src: "/images/g-corp-bipo2.jpg", ar: 0.667, title: "BIPO Wet & Wild", sub: "Gathering · 4R", cat: "corp" },
+  { i: 39, src: "/images/g-wed-febi-rifki.jpg", ar: 0.667, title: "Febi & Rifki", sub: "Wedding · 4R", cat: "wed" },
+  { i: 40, src: "/images/g-corp-framas.jpg", ar: 0.333, title: "Framas Christmas", sub: "Natal · 2R", cat: "corp" },
+  { i: 41, src: "/images/g-wed-adel-alpi.jpg", ar: 0.75, title: "Adel & Alpi", sub: "Wedding · Polaroid", cat: "wed" },
+  { i: 42, src: "/images/g-wed-anne-arif.jpg", ar: 1.5, title: "Anne & Arif", sub: "Wedding · 4R", cat: "wed" },
+  { i: 43, src: "/images/g-corp-cimb-strip.jpg", ar: 0.333, title: "CIMB Niaga Outing", sub: "Outing · 2R", cat: "corp" },
+  { i: 44, src: "/images/g-wed-rifki-lia.jpg", ar: 0.333, title: "Rifki & Lia", sub: "Wedding · 2R", cat: "wed" },
+  { i: 45, src: "/images/g-wed-syifa-hilmi.jpg", ar: 0.667, title: "Syifa & Hilmi", sub: "Wedding · 4R", cat: "wed" },
+  { i: 46, src: "/images/g-wed-iqbal-indi.jpg", ar: 0.333, title: "Iqbal & Indi", sub: "Wedding · 2R", cat: "wed" },
+];
+
+/** Semua cetakan untuk /galeri: acara terbaru (resolusi tinggi) dulu, lalu set lama. */
+export const GALLERY_ALL: GalleryItem[] = [...GALLERY_MORE, ...GALLERY];
+
 /** Alt text untuk tiap foto galeri — dipakai di homepage dan /galeri. */
 export const galleryAlt = (g: GalleryItem): string =>
   `Hasil photobooth ${g.sub.replace(" · ", " format ")} — ${g.title}`;
