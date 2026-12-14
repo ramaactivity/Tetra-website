@@ -76,7 +76,12 @@ if (typeof window !== "undefined") motionLibs();
 export default function MotionRoot() {
   useEffect(() => {
     // `reduced` is set before paint by layout.tsx FLAGS: OS reduced-motion OR a phone.
-    const reduced = document.documentElement.classList.contains("reduced");
+    // Re-check the phone query now that layout is real: if FLAGS ever misses a phone
+    // (iOS reported 980px pre-layout, 14 Des 2026), desktop motion must still never run
+    // there — it hid the hero copy and stripped the print stack's translate/rotate.
+    const html = document.documentElement;
+    if (window.matchMedia("(pointer: coarse) and (max-width: 768px)").matches) html.classList.add("reduced");
+    const reduced = html.classList.contains("reduced");
     const touch = window.matchMedia("(pointer: coarse)").matches;
 
     // Reduced motion: CSS already reveals content + hides the loader. Do nothing.
