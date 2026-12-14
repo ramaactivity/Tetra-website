@@ -86,34 +86,63 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
   const slideDist = () =>
     Math.min(180, (typeof window !== "undefined" ? window.innerWidth : 1200) * 0.11);
 
-  const animateSlide = useCallback(
-    (target: number, d: number) => {
-      const list = itemsRef.current;
+  // Current index for the imperative nav (state updaters must stay pure: React may run
+  // them twice, which used to fire the slide twice and swap the wrong layer mid-tween).
+  const idxRef = useRef<number | null>(null);
+
+  // Warm the neighbours so the next slide can start the instant it is asked for.
+  const preloadAround = useCallback((i: number) => {
+    const list = itemsRef.current;
+    for (const j of [i + 1, i - 1]) {
+      const g = list[(j + list.length) % list.length];
+      if (!g) continue;
+      const im = new Image();
+      im.src = g.src;
+      im.decode?.().catch(() => {});
+    }
+  }, []);
+
+  // Load + decode the target on the hidden layer FIRST, then swap: sliding a photo that
+  // is still loading made it pop in late and change size mid-animation (prints differ
+  // in shape: strip, 4R, polaroid). Title and counter switch together with the photo.
+  const show = useCallback(
+    async (target: number, d: number) => {
+      const g = itemsRef.current[target];
       const front = activeImg();
       const back = backImg();
-      if (!front || !back || !list[target]) return;
+      if (!g || !front || !back) return;
       busy.current = true;
-      const dist = slideDist();
-      back.src = list[target].src;
-      back.alt = list[target].title || "";
+      resetZoom();
+      back.src = g.src;
+      back.alt = g.title || "";
       back.classList.remove("zoomed");
       back.style.transformOrigin = "center center";
+      await back.decode().catch(() => {});
+      if (idxRef.current === null) {
+        busy.current = false; // closed while loading
+        return;
+      }
+      idxRef.current = target;
+      setOpenIdx(target);
+      preloadAround(target);
+      const swap = () => {
+        activeIsA.current = !activeIsA.current;
+        busy.current = false;
+      };
+      if (still()) {
+        back.style.transform = "none";
+        back.style.opacity = "1";
+        front.style.opacity = "0";
+        swap();
+        return;
+      }
+      const dist = slideDist();
       G!.set(back, { x: d * dist, opacity: 0, scale: 0.96, zIndex: 3 });
       G!.set(front, { zIndex: 2 });
-      G!.to(front, { x: -d * dist * 0.6, opacity: 0, scale: 0.97, duration: 0.62, ease: "power3.inOut" });
-      G!.to(back, {
-        x: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.62,
-        ease: "power3.inOut",
-        onComplete: () => {
-          activeIsA.current = !activeIsA.current;
-          busy.current = false;
-        },
-      });
+      G!.to(front, { x: -d * dist * 0.6, opacity: 0, scale: 0.97, duration: 0.5, ease: "power3.inOut" });
+      G!.to(back, { x: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.inOut", onComplete: swap });
     },
-    [activeImg, backImg]
+    [activeImg, backImg, resetZoom, preloadAround]
   );
 
   const openAt = useCallback(
@@ -121,7 +150,9 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
       const list = itemsRef.current;
       if (i < 0 || !list[i]) return;
       opts.onOpen?.();
+      idxRef.current = i;
       setOpenIdx(i);
+      preloadAround(i);
       document.body.style.overflow = "hidden";
       document.body.classList.add("lb-open");
       activeIsA.current = true;
@@ -150,10 +181,11 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
           );
       });
     },
-    [opts]
+    [opts, preloadAround]
   );
 
   const close = useCallback(() => {
+    idxRef.current = null;
     resetZoom();
     document.body.style.overflow = "";
     document.body.classList.remove("lb-open");
@@ -169,33 +201,21 @@ export function useLightbox(items: LightboxItem[], opts: Options = {}) {
 
   const go = useCallback(
     (d: number) => {
-      if (busy.current) return;
-      setOpenIdx((i) => {
-        if (i === null) return i;
-        const len = itemsRef.current.length;
-        const ni = (i + d + len) % len;
-        resetZoom();
-        if (still()) return ni;
-        animateSlide(ni, d);
-        return ni;
-      });
+      const i = idxRef.current;
+      if (busy.current || i === null) return;
+      const len = itemsRef.current.length;
+      show((i + d + len) % len, d);
     },
-    [resetZoom, animateSlide]
+    [show]
   );
 
   const jump = useCallback(
     (target: number) => {
-      if (busy.current) return;
-      setOpenIdx((i) => {
-        if (i === null || i === target) return i;
-        const d = target > i ? 1 : -1;
-        resetZoom();
-        if (still()) return target;
-        animateSlide(target, d);
-        return target;
-      });
+      const i = idxRef.current;
+      if (busy.current || i === null || i === target) return;
+      show(target, target > i ? 1 : -1);
     },
-    [resetZoom, animateSlide]
+    [show]
   );
 
   const toggleZoom = () => {
