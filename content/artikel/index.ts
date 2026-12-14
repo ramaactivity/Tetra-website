@@ -43,6 +43,7 @@ import photoboothReuni from "./photobooth-reuni.ts";
 import photoboothEventOlahraga from "./photobooth-event-olahraga.ts";
 import photoboothEventLari from "./photobooth-event-lari.ts";
 import photoboothPadel from "./photobooth-padel.ts";
+import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
 
@@ -93,6 +94,7 @@ export const semuaArtikel: Artikel[] = [
   photoboothEventOlahraga,
   photoboothEventLari,
   photoboothPadel,
+  photoboothTurnamen,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

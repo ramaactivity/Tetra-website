@@ -29,7 +29,7 @@ Pilih format dari bentuk timnya. Tim kecil dan pasangan cocok dengan video berpu
 
 | Cabang atau acara | Rekomendasi | Panduan |
 |---|---|---|
-| Turnamen futsal, voli, sepak bola | Unlimited Photobooth 4R untuk foto satu tim | Artikel ini |
+| Turnamen futsal, voli, basket | Unlimited Photobooth 4R untuk foto satu tim | [Photobooth turnamen](/artikel/photobooth-turnamen-futsal-voli-basket) |
 | Sports day sekolah atau kantor | Unlimited Photobooth 3–4 jam | Artikel ini |
 | Fun run, 10K, half marathon, marathon | Unlimited Photobooth di race village | [Photobooth event lari](/artikel/photobooth-event-lari) |
 | Turnamen padel | 360° Spin untuk pasangan main | [Photobooth padel](/artikel/photobooth-padel) |
