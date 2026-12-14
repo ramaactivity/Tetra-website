@@ -392,7 +392,8 @@ export default function GaleriBoard() {
           (mobile.css); tap cetakan membuka lightbox layar penuh. */}
       <div className="gx-grid-wrap">
         <div className="gx-chips" role="group" aria-label="Saring galeri menurut acara">
-          {CATS.map((c) => (
+          {/* kategori tanpa foto (mis. Ulang Tahun saat ini) disembunyikan, muncul lagi otomatis */}
+          {CATS.filter((c) => c.key === "all" || list.some((g) => g.cat === c.key)).map((c) => (
             <button
               key={c.key}
               type="button"

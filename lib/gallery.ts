@@ -72,8 +72,11 @@ const GALLERY_MORE: GalleryItem[] = [
   { i: 46, src: "/images/g-wed-iqbal-indi.jpg", ar: 0.333, title: "Iqbal & Indi", sub: "Wedding · 2R", cat: "wed" },
 ];
 
-/** Semua cetakan untuk /galeri: acara terbaru (resolusi tinggi) dulu, lalu set lama. */
-export const GALLERY_ALL: GalleryItem[] = [...GALLERY_MORE, ...GALLERY];
+/** Cetakan untuk /galeri: acara terbaru (resolusi tinggi) dulu, lalu set lama yang masih tajam.
+ *  File lama maks 1000 px (sumber aslinya sudah hilang dari Booth). Yang potret, strip, dan
+ *  polaroid tampil ≥1,3× diperbesar di lightbox HP → pecah, jadi dibuang (Rama, 14 Des 2026).
+ *  Yang landscape (1000 px lebar) tampil ±1:1 di HP, tetap tajam, jadi dipertahankan. */
+export const GALLERY_ALL: GalleryItem[] = [...GALLERY_MORE, ...GALLERY.filter((g) => g.ar > 1)];
 
 /** Alt text untuk tiap foto galeri — dipakai di homepage dan /galeri. */
 export const galleryAlt = (g: GalleryItem): string =>
