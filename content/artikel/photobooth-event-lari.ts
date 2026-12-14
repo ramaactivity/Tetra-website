@@ -80,7 +80,7 @@ Lebih dari delapan jam, Unlimited Photobooth bisa ditambah Rp 500.000 per jam. P
 
 Kirim ke admin lewat WhatsApp: nama acara, tanggal, lokasi start dan finis, kategori jarak, jam start tiap kategori, perkiraan jumlah peserta, dan denah race village kalau sudah ada. Admin menyarankan format, durasi, dan jumlah titik booth, lalu mengirim penawaran. Draf frame dikirim untuk disetujui sebelum hari H.
 
-Tanggal dikunci dengan DP minimal Rp 500.000, dan pelunasan paling lambat H-1. Untuk fun run yang digelar kantor, lihat juga layanan [photobooth corporate event](/photobooth/corporate-event). Untuk cabang lain seperti padel, gym, atau yoga, lihat panduan [photobooth event olahraga](/artikel/photobooth-event-olahraga).`,
+Tanggal dikunci dengan DP minimal Rp 500.000, dan pelunasan paling lambat H-1. Untuk fun run yang digelar kantor, lihat juga layanan [photobooth corporate event](/photobooth/corporate-event). Untuk jalan sehat dan sepeda santai yang tidak mengejar waktu, lihat artikel [photobooth jalan sehat](/artikel/photobooth-sepeda-jalan-sehat). Untuk cabang lain seperti padel, gym, atau yoga, lihat panduan [photobooth event olahraga](/artikel/photobooth-event-olahraga).`,
   faq: [
     {
       q: "Kapan photobooth paling ramai di event lari?",
