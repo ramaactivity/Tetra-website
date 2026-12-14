@@ -96,7 +96,7 @@ now lives in the Kenapa Tetra card "Realtime download softfile" + the Paket
   - `Kamera & lighting studio` — `Peralatan andal standar profesional, hasil konsisten jernih.`
   - `Cetak fisik unlimited` — `Tiap foto langsung dicetak di tempat, lengkap dengan sleeve frame.`
   - `Properti & background` — `Props seru + free background basic polos kalau kamu belum sediakan.`
-  - `File digital lengkap` — `QR download di tempat + semua file di flashdisk kayu eksklusif.`
+  - `File digital lengkap` — `QR download di tempat + semua file di galeri foto, bisa disimpan ke Google Drive.`
   - `Transport gratis` — `Tanpa biaya perjalanan untuk seluruh area Jabodetabek.`
 - Urgency: `Booking sekarang sebelum penuh.`
 - Button: `Cek Jadwal & Harga` (price stays off-page → WhatsApp)
@@ -214,7 +214,9 @@ JSON-LD, serta metadata. Kalau sebuah angka berubah, ubah di sana saja.
 | Extend di hari H | Rp 500.000 per jam. |
 | Pajak | Belum termasuk pajak (usaha perorangan non-PKP). Kalau perlu dicantumkan: gross up 2,5%, ditanggung klien. |
 | Paket tanpa cetak fisik | 360° Spin Video Booth, Photo Stage Only, Magazine Box Only. |
-| Add-on | Photomagnet 50 cetak Rp 650.000. Nama yang benar **Custom Sleeve** 1.000 lembar (bukan "Costume"). Keychain Photobooth Station Rp 10.000/pcs, minimal 100 pcs. |
+| Add-on | Photomagnet 50 cetak Rp 650.000. Nama yang benar **Custom Sleeve** 1.000 lembar (bukan "Costume"). Keychain Photobooth Station Rp 10.000/pcs, minimal 100 pcs. Flashdisk + Box Custom Rp 150.000 (berisi seluruh file foto acara). |
+| Flashdisk | Tidak termasuk paket untuk booking mulai 14 Des 2026 (Tetra Ops DR-105); hanya add-on. Jalur utama file = galeri foto 90 hari. |
+| Kenang-kenangan klien | Khusus acara pernikahan dengan paket Unlimited Photobooth: keychain foto dan photo magnet, lengkap dengan pouch. Jumlah diatur per event, jangan ditulis di situs. Beda dengan add-on keychain & photomagnet untuk tamu. |
 | Kapasitas foto (Classic) | Sampai 10 orang lebih sekali foto, tergantung luas area; disesuaikan lewat lensa. |
 
 Jangan menulis "semua paket cetak unlimited" — tiga paket di atas tidak

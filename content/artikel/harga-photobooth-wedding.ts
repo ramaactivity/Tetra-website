@@ -10,6 +10,7 @@ const artikel: Artikel = {
   kategori: "Wedding",
   keyword: "harga photobooth wedding",
   terbit: "2026-12-11",
+  diperbarui: "2026-12-14",
   sampul: "/images/a-tamu-pink.jpg",
   sampulAlt:
     "Cetakan photobooth pernikahan: lima tamu muda berhijab dan berkebaya dusty pink berpose ceria berdekatan di depan backdrop tirai hijau toska, dengan nama pengantin dan QR code di frame",
@@ -43,6 +44,7 @@ Harga Unlimited Photobooth sudah mencakup semua kebutuhan dasar booth di resepsi
 - Softfile real-time lewat QR code, jadi tamu bisa mengunduh fotonya di tempat.
 - Backdrop basic pilihan: Putih, Merah, Silver, Gold, Hijau Emerald, dan Biru.
 - Galeri foto berisi seluruh file acara. Link-nya dikirim di hari H setelah acara selesai, aktif 90 hari, dan bisa diunduh sekaligus atau disimpan ke Google Drive.
+- Kenang-kenangan untuk klien berupa keychain foto dan photo magnet, lengkap dengan pouch.
 - Transport gratis ke seluruh Jabodetabek: Bogor, Jakarta, Depok, Tangerang, dan Bekasi.
 
 Khusus acara pernikahan, ada 15 menit sesi khusus pengantin. Sampaikan ke admin kapan sesi itu paling pas di susunan acaramu, misalnya sebelum tamu mulai ramai atau setelah sesi foto keluarga. Contoh cetakan dari resepsi lain bisa kamu lihat di [galeri](/galeri).
@@ -74,6 +76,7 @@ Biaya di luar paket hanya muncul kalau kamu memilihnya atau kalau acaramu di lua
 - **Backdrop luxury atau tema khusus**: bisa diadakan dengan biaya tambahan sesuai permintaan. Kamu juga boleh memakai dekorasi acaramu sendiri sebagai latar.
 - **Keychain Photobooth Station**: dihitung per pcs dengan minimal 100 pcs, untuk tamu yang ingin membawa pulang gantungan kunci berisi fotonya.
 - **Tambahan cetak**: Guest book photo 25 lembar Rp 200.000, Album photostripe 20 halaman Rp 100.000, Photomagnet 50 cetak Rp 650.000, dan Custom sleeve 1000 lembar Rp 1.500.000.
+- **Flashdisk + Box Custom**: Rp 150.000, berisi seluruh file foto acara, untuk kamu yang ingin salinan fisik selain galeri.
 - **Transport di luar Jabodetabek**: ada biayanya, dan nominalnya kami sebutkan di penawaran awal, bukan di akhir.
 - **Pajak**: harga belum termasuk pajak. Tetra adalah usaha perorangan non-PKP, jadi kami tidak memungut PPN. Kalau pajak perlu dicantumkan di invoice, harga di-gross up 2,5% dan selisihnya ditanggung klien.
 

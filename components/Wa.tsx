@@ -47,7 +47,7 @@ const TAMU = ["Kurang dari 100", "100 - 200", "200 - 300", "Lebih dari 300"];
 
 /** Add-on yang paling sering ditanyakan, tanpa harga (admin yang menawarkan). Namanya
  *  mengikuti lib/pricelist.ts (ADDITIONAL, Keychain Photobooth Station, extend) dan
- *  lib/facts.ts (backdrop luxury); data itu sengaja tidak diimpor karena form ini
+ *  lib/facts.ts (backdrop luxury, FLASHDISK_ADDON); data itu sengaja tidak diimpor karena form ini
  *  dimuat di setiap halaman. Masuk pesan WA sebagai baris "Tambahan". */
 const TAMBAHAN = [
   "Tambah jam",
@@ -56,6 +56,7 @@ const TAMBAHAN = [
   "Keychain",
   "Backdrop luxury",
   "Custom sleeve",
+  "Flashdisk",
 ];
 
 const PAKET = [

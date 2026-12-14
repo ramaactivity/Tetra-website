@@ -7,6 +7,8 @@ import {
   VENUE_SENTENCE,
   CREW_SENTENCE,
   GALERI_SENTENCE,
+  FLASHDISK_SENTENCE,
+  KENANGAN_SENTENCE,
   DP_MIN,
   PELUNASAN,
   TANPA_CETAK,
@@ -52,6 +54,8 @@ Fakta ringkas:
 - ${VENUE_SENTENCE}
 - ${CREW_SENTENCE}.
 - ${GALERI_SENTENCE}.
+- ${FLASHDISK_SENTENCE}.
+- ${KENANGAN_SENTENCE}.
 - Booking dengan DP minimal ${DP_MIN}. ${PELUNASAN}.
 - ${PAJAK_NOTE}
 - Photobox (bilik swafoto di mal, bayar per sesi) berbeda dengan photobooth

@@ -44,6 +44,9 @@ import {
   MINGLE_POLAROID,
   CREW_SENTENCE,
   DURASI_PANJANG_NOTE,
+  FLASHDISK_ADDON,
+  KENANGAN_WEDDING,
+  POUCH_WEDDING,
 } from "./facts";
 
 export type Tier = { label: string; price: number };
@@ -85,6 +88,8 @@ export const PACKAGES: Pkg[] = [
       "Akses softfile real-time via QR code",
       BACKDROP_INCLUDE_TEXT,
       "Galeri foto berisi seluruh file dokumentasi (aktif 90 hari)",
+      KENANGAN_WEDDING,
+      POUCH_WEDDING,
       TRANSPORT_FREE,
     ],
     extras: [
@@ -439,6 +444,7 @@ export const ADDITIONAL: Tier[] = [
   { label: "Break time / 1 jam", price: 150000 },
   { label: "Album photostripe 20 halaman", price: 100000 },
   { label: "Custom sleeve 1000 lembar", price: 1500000 },
+  FLASHDISK_ADDON,
 ];
 
 export type Backdrop = { name: string; css: string; dark?: boolean };

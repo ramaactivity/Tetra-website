@@ -18,6 +18,7 @@ import {
   PAJAK_NOTE,
   DURASI_PANJANG_NOTE,
   BACKDROP_INCLUDE_TEXT,
+  KENANGAN_SENTENCE,
   BACKDROP_LUXURY_NOTE,
   DP_MIN,
   PELUNASAN,
@@ -98,7 +99,7 @@ const AFFECTS = [
   },
   {
     h: "Layanan tambahan",
-    p: "Backdrop luxury, keychain station, jam extend, atau instalasi tambahan dihitung terpisah dan sepenuhnya opsional.",
+    p: "Backdrop luxury, keychain station, flashdisk + box custom, jam extend, atau instalasi tambahan dihitung terpisah dan sepenuhnya opsional.",
   },
 ];
 
@@ -228,11 +229,11 @@ export default function HargaPage() {
             Empat hal yang sering jadi biaya tambahan di tempat lain, di sini gratis:
             desain frame custom sesuai tema acaramu, properti, backdrop basic, dan
             transport untuk seluruh Jabodetabek. Softfile realtime lewat QR code serta
-            galeri foto berisi seluruh file acara juga sudah termasuk.
+            galeri foto berisi seluruh file acara juga sudah termasuk. {KENANGAN_SENTENCE}.
           </p>
           <p className="lead area-p" data-rv>
             {BACKDROP_INCLUDE_TEXT}. {BACKDROP_LUXURY_NOTE} Dari pihakmu cukup area
-            sekitar {AREA_CLASSIC}, {MEJA_KURSI}, dan sumber listrik {LISTRIK_CLASSIC}
+            sekitar {AREA_CLASSIC}, {MEJA_KURSI}, dan sumber listrik {LISTRIK_CLASSIC}{" "}
             di dekat booth.
           </p>
         </div>

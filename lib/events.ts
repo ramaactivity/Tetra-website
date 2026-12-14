@@ -5,7 +5,15 @@
 // ganti-nama, dan faktanya konsisten dengan homepage — basis Bogor, transport
 // gratis se-Jabodetabek, setup ±1 jam sebelum acara, butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC, AREA_MAGAZINE, LISTRIK_MAGAZINE, MINGLE_POLAROID, TRANSPORT_FREE } from "./facts";
+import {
+  AREA_CLASSIC,
+  AREA_MAGAZINE,
+  LISTRIK_MAGAZINE,
+  MINGLE_POLAROID,
+  TRANSPORT_FREE,
+  KENANGAN_SENTENCE,
+  FLASHDISK_SENTENCE,
+} from "./facts";
 import { PACKAGES, fmtIDR, fromPrice } from "./pricelist";
 
 import type { GalleryCategory } from "./gallery";
@@ -86,6 +94,10 @@ export const EVENTS: EventKind[] = [
       {
         q: "Bisa untuk akad, engagement, atau siraman?",
         a: "Bisa. Paket yang sama berlaku untuk seluruh rangkaian acara pernikahan, termasuk lamaran, siraman, dan unduh mantu.",
+      },
+      {
+        q: "Apakah ada kenang-kenangan untuk pengantin?",
+        a: `Ada. ${KENANGAN_SENTENCE}. ${FLASHDISK_SENTENCE}.`,
       },
     ],
   },

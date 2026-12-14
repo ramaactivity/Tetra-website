@@ -43,9 +43,24 @@ export const DP_MIN = "Rp 500.000";
 export const PELUNASAN =
   "Pelunasan dilakukan paling lambat H-1 sebelum acara";
 
-/** Semua file acara lewat galeri foto (flashdisk kayu tidak lagi disediakan sejak 10 Des 2026). */
+/** Semua file acara lewat galeri foto. Flashdisk tidak termasuk paket untuk booking mulai
+ *  14 Des 2026 (Tetra Ops DR-105, meluruskan 10 Des), tetapi tersedia sebagai add-on. */
 export const GALERI_SENTENCE =
   "Link galeri foto berisi semua file acara dikirim di hari H setelah acara selesai, aktif 90 hari, dan bisa diunduh sekaligus atau disimpan ke Google Drive";
+
+/** Add-on flashdisk (DR-105). Harga di `price` dan di kalimat harus sama. */
+export const FLASHDISK_ADDON = { label: "Flashdisk + Box Custom", price: 150000 };
+export const FLASHDISK_SENTENCE =
+  "Flashdisk tidak termasuk paket; tersedia add-on Flashdisk + Box Custom Rp 150.000 berisi seluruh file foto acara";
+
+/** Kenang-kenangan untuk klien (DR-105, Rama 14 Des 2026): HANYA acara pernikahan dengan
+ *  paket Unlimited Photobooth (Photobooth Classic). Jumlahnya diatur per event, jadi sengaja
+ *  tidak ditulis. Jangan dicampur dengan add-on keychain & photomagnet berbayar untuk tamu. */
+export const KENANGAN_WEDDING =
+  "Khusus acara pernikahan: kenang-kenangan keychain foto dan photo magnet untuk klien";
+export const POUCH_WEDDING = "Khusus acara pernikahan: pouch untuk klien";
+export const KENANGAN_SENTENCE =
+  "Khusus acara pernikahan dengan paket Unlimited Photobooth, klien menerima kenang-kenangan berupa keychain foto dan photo magnet, lengkap dengan pouch";
 
 export const CREW_SENTENCE =
   "Dua crew datang paling lambat 1 jam sebelum acara, setup alat sekitar 30 menit";
