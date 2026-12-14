@@ -122,19 +122,20 @@ export default function MotionRoot() {
         const w = splitWords(el);
         gsap.to(w, {
           y: 0,
-          duration: 0.9,
-          stagger: 0.04,
+          duration: 0.6,
+          stagger: 0.02,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 82%" },
+          scrollTrigger: { trigger: el, start: "top 95%" },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-rv]").forEach((el) => {
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.55,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 90%" },
+          // mulai begitu ujungnya masuk layar: dulu 90% + 0.9 s → konten kosong saat digulir (Rama 14 Des)
+          scrollTrigger: { trigger: el, start: "top bottom" },
         });
       });
 
@@ -247,18 +248,18 @@ export default function MotionRoot() {
       /* ---- hero entrance (runs after the loader) ---- */
       const runHero = () => {
         if (heroWords.length)
-          gsap.to(heroWords, { y: 0, duration: 1, stagger: 0.06, ease: "power4.out", delay: 0.1 });
-        gsap.to("#he", { opacity: 1, y: 0, duration: 0.9, delay: 0.15 });
-        gsap.to("#hs", { opacity: 1, y: 0, duration: 0.9, delay: 0.5 });
-        gsap.to("#hc", { opacity: 1, y: 0, duration: 0.9, delay: 0.62 });
-        gsap.to("#ht", { opacity: 1, y: 0, duration: 0.9, delay: 0.74 });
+          gsap.to(heroWords, { y: 0, duration: 0.7, stagger: 0.03, ease: "power4.out" });
+        // jeda antar baris dipadatkan (14 Des): semua tampil ±0.9 s, dulu ±1.7 s
+        gsap.to("#he", { opacity: 1, y: 0, duration: 0.6 });
+        gsap.to("#hs", { opacity: 1, y: 0, duration: 0.6, delay: 0.15 });
+        gsap.to("#hc", { opacity: 1, y: 0, duration: 0.6, delay: 0.22 });
+        gsap.to("#ht", { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
         gsap.from("#heroMedia .hgw", {
           opacity: 0,
-          y: 36,
-          duration: 1.1,
-          stagger: 0.12,
+          y: 24,
+          duration: 0.7,
+          stagger: 0.06,
           ease: "power3.out",
-          delay: 0.3,
         });
       };
 

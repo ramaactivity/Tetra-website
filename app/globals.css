@@ -120,7 +120,7 @@ section {
 }
 [data-rv] {
   opacity: 0;
-  transform: translateY(34px);
+  transform: translateY(20px);
 }
 body.rm [data-rv] {
   opacity: 1;
