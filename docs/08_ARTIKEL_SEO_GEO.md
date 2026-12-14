@@ -96,6 +96,10 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | photobooth-outdoor | photobooth outdoor |
 | Sen 14 Des 2026 | photobooth-brand-activation | photobooth brand activation |
 | Sen 14 Des 2026 | photobooth-reuni | photobooth reuni (+ acara komunitas) |
+| Sen 14 Des 2026 | photobooth-event-olahraga | photobooth event olahraga (hub) |
+| Sen 14 Des 2026 | photobooth-padel | photobooth padel |
+| Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
+| Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.
@@ -117,6 +121,18 @@ nol, sedangkan "photobooth reuni" punya banyak turunan (reuni sekolah, reuni SMA
 ditangkap lewat artikel reuni. Bukti asli: kampanye bank 6 jam 2R (sampul g-corp8), malam campus ambassador brand
 kosmetik (g-strip3), reuni "Koempoel Jadoel" 2 jam 2R di restoran Bogor (sampul g-strip1). Nama klien tidak ditulis di
 teks. Belum digarap: "photobooth event lari / fun run" (ada di autocomplete, Tetra belum punya acara lari).
+
+**Seri olahraga (14 Des 2026, Rama).** Hub `photobooth-event-olahraga` + padel, Hyrox/gym, yoga/pilates. Autocomplete:
+"photobooth event lari / backdrop photobooth event lari / photobooth fun run / photobooth running event", "photobooth
+padel", "photobooth hyrox", "yoga photobooth", "photobooth turnamen futsal/voli". Marathon, HM, dan FM sengaja digabung ke
+SATU artikel event lari (niat pencari sama = penyelenggara lomba; dipecah jadi kanibal). Artikel event lari DITAHAN: Rama
+menyebut "Puncak Runners" sebagai acara lari Tetra, datanya belum ketemu di Drive arsip/tracker/Ops. Tetra belum punya
+catatan acara olahraga lain → artikel ini tidak mengklaim pengalaman, hanya fakta layanan. Mingle File Only = SATU
+fotografer (bukan dua crew); Magazine Box Only = indoor saja, tanpa crew, tanpa cetak.
+
+**Sampul bertumpuk (14 Des 2026, Rama: "jangan cuma 1 foto, minimal 2R dan 4R").** Tiap artikel wajib `sampul` (cetakan 4R)
++ `sampulStrip` (strip 2R tunggal), dicek `cek-artikel`. Lembar 4R berisi dua strip kembar dipotong separuh jadi
+`a-*-strip.jpg`. Jangan pakai lembar dobel atau potongan satu foto sebagai `sampul`.
 
 ## Menambah artikel
 

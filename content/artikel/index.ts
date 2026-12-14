@@ -40,6 +40,10 @@ import photoboothNikahanDiRumah from "./photobooth-nikahan-di-rumah.ts";
 import photoboothOutdoor from "./photobooth-outdoor.ts";
 import photoboothBrandActivation from "./photobooth-brand-activation.ts";
 import photoboothReuni from "./photobooth-reuni.ts";
+import photoboothEventOlahraga from "./photobooth-event-olahraga.ts";
+import photoboothPadel from "./photobooth-padel.ts";
+import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
+import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -85,4 +89,8 @@ export const semuaArtikel: Artikel[] = [
   photoboothOutdoor,
   photoboothBrandActivation,
   photoboothReuni,
+  photoboothEventOlahraga,
+  photoboothPadel,
+  photoboothHyroxGym,
+  photoboothYogaPilates,
 ];
