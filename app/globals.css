@@ -2704,6 +2704,10 @@ html.js:not(.reduced) .why-deck .rcard:nth-child(6) {
 }
 .pkg-cta {
   margin-top: 28px;
+  /* jarak antar tombol (dulu nempel di HP — Rama 14 Des 2026), sama dengan .hero .cta */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
 }
 .pkg-list-label {
   font-size: 11px;

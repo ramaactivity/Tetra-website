@@ -222,10 +222,15 @@ picture.rsp {
      fan below can be larger */
   .hero .cta {
     margin-top: 8px;
+  }
+  /* baris dua tombol: berdampingan, lebar sama (Paket ikut pola hero — 14 Des 2026) */
+  .hero .cta,
+  .pkg-cta {
     gap: 10px;
     flex-wrap: nowrap;
   }
-  .hero .cta .btn {
+  .hero .cta .btn,
+  .pkg-cta .btn {
     flex: 1 1 0;
     justify-content: center;
     font-size: 10px;
@@ -976,7 +981,8 @@ footer details.col > summary::-webkit-details-marker {
   .hero .sub {
     font-size: 15px;
   }
-  .hero .cta .btn {
+  .hero .cta .btn,
+  .pkg-cta .btn {
     min-height: 46px;
     font-size: 11px;
   }
