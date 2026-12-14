@@ -865,6 +865,94 @@ def buat_seserahan():
     return wb
 
 
+# ---------------------------------------------------------------- family gathering
+# Sama dengan tabel di artikel family-gathering; tanpa harga contoh (diisi dari penawaran).
+FG_1HARI = [
+    ("Registrasi, pembagian kaos dan kelompok, sarapan", 60, "Panitia registrasi", "Meja registrasi"),
+    ("Pembukaan, doa, dan sambutan", 30, "MC", "Panggung"),
+    ("Ice breaking", 30, "MC", "Lapangan"),
+    ("Games kelompok dan lomba anak (area terpisah)", 120, "Koordinator games", "Lapangan"),
+    ("Ishoma: makan siang dan salat", 90, "Konsumsi", "Area makan"),
+    ("Hiburan dan kuis keluarga", 60, "MC", "Panggung"),
+    ("Doorprize dan pengumuman pemenang", 60, "MC", "Panggung"),
+    ("Foto bersama per divisi atau keluarga, penutupan", 30, "Fotografer", "Panggung"),
+]
+FG_HARI1 = [
+    ("Kumpul, absensi, berangkat, tiba di lokasi", 180, "Koordinator transport", "Titik kumpul"),
+    ("Pembukaan, makan siang, pembagian kamar", 120, "MC", "Area makan"),
+    ("Waktu bebas: kolam renang atau istirahat", 120, "Panitia", "Villa / hotel"),
+    ("Games kelompok dan lomba anak", 150, "Koordinator games", "Lapangan"),
+    ("Mandi, salat, persiapan makan malam", 90, "Panitia", "Kamar"),
+    ("Makan malam, BBQ, hiburan, doorprize", 180, "MC", "Area makan"),
+]
+FG_HARI2 = [
+    ("Senam pagi atau jalan santai, sarapan", 90, "Panitia", "Lapangan"),
+    ("Games antargenerasi atau outbound ringan", 120, "Koordinator games", "Lapangan"),
+    ("Pengumuman pemenang, foto bersama, penutupan", 90, "MC", "Panggung"),
+    ("Check-out dan pulang", 60, "Koordinator transport", "Lobi"),
+]
+FG_GAMES = [
+    ("Bakiak atau terompah panjang", "Outdoor, tim dewasa dan remaja", "Bakiak 3 sampai 5 orang"),
+    ("Estafet karet dengan sedotan", "Indoor dan outdoor, semua umur", "Karet gelang, sedotan"),
+    ("Pipa bocor", "Outdoor, tim campuran", "Pipa berlubang, ember, bola pingpong"),
+    ("Tarik tambang", "Outdoor, antardivisi atau antarkeluarga", "Tambang"),
+    ("Kuis keluarga", "Indoor, semua umur", "Daftar pertanyaan, bel"),
+    ("Tebak gaya", "Indoor, semua umur", "Kartu kata"),
+    ("Treasure hunt", "Venue luas, tim campuran", "Petunjuk dan hadiah"),
+    ("Estafet kelereng dengan sendok", "Anak-anak", "Kelereng, sendok"),
+    ("Lomba mewarnai", "Anak kecil, di tempat teduh", "Kertas gambar, krayon"),
+]
+FG_POS = ["Venue atau tiket masuk", "Transport (bus, tol, parkir)", "Konsumsi", "Kaos dan spanduk", "MC dan hiburan",
+          "Sound system", "Games dan hadiah lomba", "Doorprize", "Dokumentasi (foto, video)", "Photobooth",
+          "Penginapan (kalau menginap)", "P3K", "Dana cadangan"]
+
+
+def buat_family_gathering():
+    wb = Workbook()
+    slug = "family-gathering"
+    sheet_rundown(wb, "Rundown 1 hari", time(7, 30), FG_1HARI, pertama=True, slug=slug)
+    sheet_rundown(wb, "2H1M hari 1", time(8, 0), FG_HARI1, slug=slug)
+    sheet_rundown(wb, "2H1M hari 2", time(6, 0), FG_HARI2, slug=slug)
+
+    g = wb.create_sheet("Games")
+    judul(g, "Daftar Games Family Gathering", "Batasi tiap games 15 sampai 20 menit. Siapkan cadangan indoor kalau hujan.")
+    header(g, 4, ["Games", "Cocok untuk", "Alat", "Penanggung jawab", "Status alat", "Catatan"], [30, 34, 34, 20, 13, 28])
+    for row in FG_GAMES:
+        r = g.max_row + 1
+        g.append(list(row) + [None, "Belum", None])
+        for cell in g[r]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    dropdown(g, f"E5:E{g.max_row + 15}", ["Belum", "Dibeli", "Siap"])
+
+    a = wb.create_sheet("Anggaran")
+    judul(a, "Anggaran Family Gathering", "Isi jumlah peserta dan harga dari penawaran di sel kuning. Total dan biaya per peserta dihitung otomatis.")
+    for i, (lbl, v) in enumerate([("Peserta dewasa", None), ("Peserta anak", None), ("Total peserta", "=B4+B5")], start=4):
+        a[f"A{i}"], a[f"B{i}"] = lbl, v
+        a[f"A{i}"].font = Font(bold=True)
+    a["B4"].fill = a["B5"].fill = INPUT_FILL
+    h = 8
+    for i, (k, w) in enumerate(zip(["Pos", "Jumlah", "Harga satuan", "Total", "Catatan"], [32, 10, 16, 16, 34]), start=1):
+        c = a.cell(row=h, column=i, value=k)
+        c.font, c.fill = HEAD, HEAD_FILL
+        a.column_dimensions[c.column_letter].width = w
+    for j, pos in enumerate(FG_POS, start=h + 1):
+        a.append([pos, None, None, f'=IF(OR(B{j}="",C{j}=""),"",B{j}*C{j})', None])
+        a[f"B{j}"].fill = a[f"C{j}"].fill = INPUT_FILL
+        a[f"C{j}"].number_format = a[f"D{j}"].number_format = RP
+        for cell in a[j]:
+            cell.border = GARIS
+    t = a.max_row + 1
+    a.append(["TOTAL", None, None, f"=SUM(D{h + 1}:D{t - 1})", None])
+    a.append(["Biaya per peserta", None, None, f'=IF(N(B6)=0,"",D{t}/B6)', "Total dibagi total peserta"])
+    for r in (t, t + 1):
+        a[f"A{r}"].font = a[f"D{r}"].font = Font(bold=True)
+        a[f"D{r}"].number_format = RP
+    a[f"A{t + 3}"] = KAKI + slug
+    a[f"A{t + 3}"].font = Font(color="7A7065")
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -875,4 +963,5 @@ if __name__ == "__main__":
     buat_intimate().save(OUT / "template-intimate-wedding-tetra.xlsx")
     buat_porsi().save(OUT / "kalkulator-porsi-katering-tetra.xlsx")
     buat_seserahan().save(OUT / "list-seserahan-pernikahan-tetra.xlsx")
+    buat_family_gathering().save(OUT / "template-family-gathering-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

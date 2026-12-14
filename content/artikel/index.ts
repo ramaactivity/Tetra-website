@@ -57,6 +57,7 @@ import vendorPernikahan from "./vendor-pernikahan.ts";
 import intimateWedding from "./intimate-wedding.ts";
 import caraMenghitungPorsiKatering from "./cara-menghitung-porsi-katering-pernikahan.ts";
 import seserahanPernikahan from "./seserahan-pernikahan.ts";
+import familyGathering from "./family-gathering.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -123,6 +124,7 @@ export const semuaArtikel: Artikel[] = [
   intimateWedding,
   caraMenghitungPorsiKatering,
   seserahanPernikahan,
+  familyGathering,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];
