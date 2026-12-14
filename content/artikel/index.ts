@@ -48,6 +48,8 @@ import photoboothAcaraMobil from "./photobooth-acara-mobil.ts";
 import photoboothSepedaJalanSehat from "./photobooth-sepeda-jalan-sehat.ts";
 import rundownAcaraPernikahan from "./rundown-acara-pernikahan.ts";
 import checklistPersiapanPernikahan from "./checklist-persiapan-pernikahan.ts";
+import souvenirPernikahanUnik from "./souvenir-pernikahan-unik.ts";
+import hiburanPernikahan from "./hiburan-pernikahan.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -105,6 +107,8 @@ export const semuaArtikel: Artikel[] = [
   photoboothSepedaJalanSehat,
   rundownAcaraPernikahan,
   checklistPersiapanPernikahan,
+  souvenirPernikahanUnik,
+  hiburanPernikahan,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

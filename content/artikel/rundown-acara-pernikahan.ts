@@ -101,7 +101,7 @@ Lima penyebab yang paling sering:
 4. **Sambutan terlalu banyak.** Batasi satu sambutan per keluarga, masing-masing lima menit.
 5. **Vendor tidak menerima rundown final.** Kirim rundown yang sama ke semua vendor paling lambat H-7, dan cantumkan kontak koordinator.
 
-Rundown hanyalah satu bagian dari persiapan. Daftar tugas sejak dua belas bulan sebelum hari H ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), dan pilihan tempat acara di Bogor dibahas di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor).`,
+Pilihan musik dan hiburan lain untuk mengisi resepsi dibahas di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan). Rundown hanyalah satu bagian dari persiapan. Daftar tugas sejak dua belas bulan sebelum hari H ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), dan pilihan tempat acara di Bogor dibahas di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor).`,
   faq: [
     {
       q: "Berapa lama akad nikah berlangsung?",
