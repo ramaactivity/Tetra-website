@@ -55,11 +55,12 @@ export const FLASHDISK_SENTENCE =
 
 /** Kenang-kenangan untuk klien (DR-105, Rama 14 Des 2026): HANYA acara pernikahan dengan
  *  paket Unlimited Photobooth (Photobooth Classic). Jumlahnya diatur per event, jadi sengaja
- *  tidak ditulis. Jangan dicampur dengan add-on keychain & photomagnet berbayar untuk tamu. */
+ *  tidak ditulis. Jangan dicampur dengan add-on keychain & photomagnet berbayar untuk tamu.
+ *  Tulis "pengantin", bukan "klien" (Rama 14 Des 2026): "klien" terbaca seolah semua tamu dapat. */
 export const KENANGAN_WEDDING =
-  "Khusus acara pernikahan: kenang-kenangan keychain foto dan photo magnet untuk klien";
+  "Khusus acara pernikahan: kenang-kenangan keychain foto dan photo magnet untuk pengantin";
 export const KENANGAN_SENTENCE =
-  "Khusus acara pernikahan dengan paket Unlimited Photobooth, klien menerima kenang-kenangan berupa keychain foto dan photo magnet";
+  "Khusus acara pernikahan dengan paket Unlimited Photobooth, pengantin menerima kenang-kenangan berupa keychain foto dan photo magnet";
 
 /** Pouch untuk klien di SEMUA acara dan paket (Rama 14 Des 2026). */
 export const POUCH = "Pouch untuk klien";
