@@ -82,7 +82,7 @@ Properti yang paling sering dibawa anggota adalah helm, jaket atau rompi klub, d
 
 Kirim ke admin lewat WhatsApp: nama klub atau brand, jenis acara, tanggal, lokasi, rundown, dan perkiraan jumlah peserta. Admin menyarankan format, durasi, dan jumlah titik booth, lalu mengirim penawaran. Crew datang paling lambat satu jam sebelum jam booth dibuka dan setup alat sekitar 30 menit; untuk pelepasan touring pagi, sampaikan jam kumpul sejak awal.
 
-Tanggal dikunci dengan DP minimal Rp 500.000, dan pelunasan paling lambat H-1. Untuk launching yang digelar perusahaan, lihat juga layanan [photobooth corporate event](/photobooth/corporate-event). Untuk acara komunitas lain seperti lari, padel, atau turnamen, lihat panduan [photobooth event olahraga](/artikel/photobooth-event-olahraga).`,
+Tanggal dikunci dengan DP minimal Rp 500.000, dan pelunasan paling lambat H-1. Untuk launching yang digelar perusahaan, lihat juga layanan [photobooth corporate event](/photobooth/corporate-event). Untuk komunitas mobil dan showroom, lihat artikel [photobooth acara mobil](/artikel/photobooth-acara-mobil). Untuk acara komunitas lain seperti lari, padel, atau turnamen, lihat panduan [photobooth event olahraga](/artikel/photobooth-event-olahraga).`,
   faq: [
     {
       q: "Apakah motor bisa dinaikkan ke platform 360° photobooth?",
