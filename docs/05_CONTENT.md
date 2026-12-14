@@ -21,7 +21,7 @@ Placeholders are flagged `[PLACEHOLDER]`.
 - Sub: `Mengubah experience acaramu menjadi suvenir cetak instan. Memori nyata yang beneran disimpan para tamu.`
 - CTA primary: `Cek Jadwal & Harga`
 - CTA secondary: `Lihat Galeri`
-- Trust: `★★★★★  5,0 dari 26 ulasan Google · 160+ acara · Pernikahan · Ulang Tahun · Acara Kantor · Wisuda · Gathering · Konser & Festival` (angka dari lib/reviews.ts & lib/facts.ts, revisi 14 Des 2026)
+- Trust: `★★★★★  Bintang 5 di ulasan Google · Dipercaya ratusan acara · Pernikahan · Ulang Tahun · Acara Kantor · Wisuda · Gathering · Konser & Festival` (jumlah acara & jumlah ulasan sengaja tidak ditulis angka — Rama 14 Des 2026)
 - Background word: `kenangan.`
 - Scroll cue: `Scroll`
 

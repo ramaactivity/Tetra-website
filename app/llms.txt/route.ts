@@ -14,9 +14,7 @@ import {
   PELUNASAN,
   TANPA_CETAK,
   PAJAK_NOTE,
-  ACARA_TERLAKSANA,
 } from "@/lib/facts";
-import { GBP_COUNT, GBP_RATING } from "@/lib/reviews";
 import { LEGAL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
 import { artikelTayang, pathArtikel } from "@/lib/artikel";
 
@@ -52,7 +50,7 @@ dan aktivasi brand. Usaha perorangan milik ${LEGAL.owner}, NIB ${LEGAL.nib}
 
 Fakta ringkas:
 
-- ${ACARA_TERLAKSANA} acara terlaksana; rating Google ${GBP_RATING} dari ${GBP_COUNT} ulasan.
+- Sudah melayani ratusan acara; bintang 5 di ulasan Google.
 - Harga paket ${fmtIDR(min)} sampai ${fmtIDR(max)}, tergantung paket dan durasi.
 - ${TRANSPORT_SENTENCE} Pengecualian Magazine Box: ${TRANSPORT_MAGAZINE_EXCLUDED.toLowerCase()}.
 - ${VENUE_SENTENCE}

@@ -1,5 +1,3 @@
-import { ACARA_TERLAKSANA } from "@/lib/facts";
-import { GBP_COUNT, GBP_RATING } from "@/lib/reviews";
 import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
@@ -44,9 +42,11 @@ export default function Hero() {
           </div>
           <div className="trust" id="ht">
             <span className="stars">★★★★★</span>
-            <span>
+            {/* tiap frasa nowrap: di HP baris patah setelah "·", bintang tetap di sebelah teks */}
+            <span className="proof">
               <b>
-                {GBP_RATING} dari {GBP_COUNT} ulasan Google · {ACARA_TERLAKSANA} acara
+                <span>{"Bintang 5 di ulasan Google\u00a0·"}</span>{" "}
+                <span>Dipercaya ratusan acara</span>
               </b>
             </span>
             {/* nbsp sebelum titik: kalau baris patah, "·" ikut kata sebelumnya */}
