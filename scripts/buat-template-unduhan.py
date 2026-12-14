@@ -244,8 +244,119 @@ def buat_rundown():
     return wb
 
 
+# ---------------------------------------------------------------- kalkulator anggaran
+# (pos, cara hitung, rumus estimasi atau None = diisi sendiri). M = tab "Mulai di sini".
+M = "'Mulai di sini'!"
+POS_ANGGARAN = [
+    ("Venue", "Penawaran gedung, atau sewa tenda kalau di rumah", None),
+    ("Katering", "Undangan × porsi per undangan × harga per porsi", f"={M}$B$5*{M}$B$6*{M}$B$7"),
+    ("Dekorasi", "Penawaran vendor dekorasi (pelaminan, pintu masuk, meja)", None),
+    ("Busana & MUA", "Rias akad dan resepsi, busana pengantin dan orang tua", None),
+    ("Foto & video", "Paket dokumentasi akad dan resepsi", None),
+    ("MC & hiburan", "MC, musik, sound system", None),
+    ("Photobooth", "Contoh: Unlimited Photobooth 3 jam Tetra (cetak tanpa batas)", "=2500000"),
+    ("Undangan", "Undangan × harga per undangan (isi 0 kalau digital)", f"={M}$B$5*{M}$B$9"),
+    ("Souvenir", "Undangan + cadangan 10% × harga per buah", f"=ROUNDUP({M}$B$5*1.1,0)*{M}$B$8"),
+    ("Mahar & seserahan", "Kesepakatan keluarga", None),
+    ("Cincin", "Sepasang cincin nikah", None),
+    ("Administrasi nikah", "Gratis di KUA jam kerja; Rp600.000 di luar KUA atau di luar jam kerja", "=600000"),
+    ("Transport & akomodasi", "Keluarga dari luar kota, mobil pengantin", None),
+    ("Dana darurat", "Total anggaran × persen dana darurat", f"={M}$B$4*{M}$B$10"),
+]
+PIHAK = ["Pihak pria", "Pihak wanita", "Bersama", "Keluarga besar"]
+
+
+def buat_kalkulator():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    judul(ws, "Kalkulator Anggaran Pernikahan", "Isi sel kuning dengan angkamu sendiri; angka di bawah hanya contoh.")
+    masukan = [
+        ("Total anggaran", 80000000, RP),
+        ("Jumlah undangan", 300, "#,##0"),
+        ("Porsi per undangan", 2, "0.0"),
+        ("Harga katering per porsi", 35000, RP),
+        ("Harga souvenir per buah", 10000, RP),
+        ("Harga undangan cetak per buah", 5000, RP),
+        ("Dana darurat (% dari anggaran)", 0.1, "0%"),
+    ]
+    for i, (label, nilai, fmt) in enumerate(masukan, start=4):
+        ws[f"A{i}"], ws[f"B{i}"] = label, nilai
+        ws[f"A{i}"].font = Font(bold=True)
+        ws[f"B{i}"].fill, ws[f"B{i}"].number_format = INPUT_FILL, fmt
+    t = len(POS_ANGGARAN) + 2
+    ws["A12"], ws["B12"] = "Total estimasi", f"=Anggaran!C{t}"
+    ws["A13"], ws["B13"] = "Sisa anggaran", "=B4-B12"
+    ws["A14"], ws["B14"] = "Status", '=IF(B13<0,"Melebihi anggaran","Masih dalam anggaran")'
+    for r in (12, 13, 14):
+        ws[f"A{r}"].font = Font(bold=True)
+    ws["B12"].number_format = ws["B13"].number_format = RP
+    ws.conditional_formatting.add("B13:B14", FormulaRule(formula=["$B$13<0"], font=Font(color="B42318", bold=True)))
+    ws["A16"] = "Tab Anggaran: isi estimasi pos yang masih kosong, lalu biaya aktual setelah bayar. Pos berwarna merah melebihi estimasinya."
+    ws["A17"] = "Tab Ditanggung siapa: pilih pihak di kolom G tab Anggaran; total per pihak dihitung otomatis."
+    ws["A18"] = "Tab Cheat sheet: rumus cepat menghitung katering, souvenir, dana darurat, dan biaya KUA."
+    ws["A20"] = KAKI + "rincian-biaya-pernikahan"
+    ws["A20"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 34
+    ws.column_dimensions["B"].width = 22
+
+    a = wb.create_sheet("Anggaran")
+    header(a, 1, ["Pos", "Cara menghitung", "Estimasi", "Aktual", "Selisih", "% anggaran", "Ditanggung oleh", "Catatan"],
+           [22, 52, 16, 16, 15, 11, 16, 26])
+    for i, (pos, cara, rumus) in enumerate(POS_ANGGARAN, start=2):
+        a.append([pos, cara, rumus, None, f'=IF(D{i}="","",C{i}-D{i})', f"=IF({M}$B$4=0,0,C{i}/{M}$B$4)", "", ""])
+        if rumus is None:
+            a[f"C{i}"].fill = INPUT_FILL
+        a[f"D{i}"].fill = INPUT_FILL
+        for cell in a[i]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    a.append(["TOTAL", "", f"=SUM(C2:C{t-1})", f"=SUM(D2:D{t-1})", f"=C{t}-D{t}", f"=IF({M}$B$4=0,0,C{t}/{M}$B$4)", "", ""])
+    for row in a.iter_rows(min_row=2, max_row=t, min_col=3, max_col=5):
+        for cell in row:
+            cell.number_format = RP
+    for r in range(2, t + 1):
+        a[f"F{r}"].number_format = "0%"
+    for cell in a[t]:
+        cell.font = Font(bold=True)
+    a.conditional_formatting.add(f"A2:H{t-1}", FormulaRule(formula=['AND($D2<>"",$D2>$C2)'], font=Font(color="B42318", bold=True)))
+    a.conditional_formatting.add(f"C{t}", FormulaRule(formula=[f"$C${t}>{M}$B$4"], font=Font(color="B42318", bold=True)))
+    dropdown(a, f"G2:G{t-1}", PIHAK)
+
+    d = wb.create_sheet("Ditanggung siapa")
+    judul(d, "Pembagian Biaya per Pihak", "Diisi otomatis dari kolom Ditanggung oleh di tab Anggaran.")
+    header(d, 4, ["Pihak", "Estimasi", "Aktual"], [22, 18, 18])
+    d.freeze_panes = None
+    for i, p in enumerate(PIHAK + ["Belum ditentukan"], start=5):
+        kunci = '""' if p == "Belum ditentukan" else f'"{p}"'
+        d.append([p, f"=SUMIF(Anggaran!$G$2:$G${t-1},{kunci},Anggaran!$C$2:$C${t-1})",
+                  f"=SUMIF(Anggaran!$G$2:$G${t-1},{kunci},Anggaran!$D$2:$D${t-1})"])
+        d[f"B{i}"].number_format = d[f"C{i}"].number_format = RP
+
+    c = wb.create_sheet("Cheat sheet")
+    judul(c, "Cheat Sheet Anggaran Pernikahan", "Rumus cepat. Harga vendor berubah; selalu minta penawaran tertulis.")
+    header(c, 4, ["Hal", "Rumus atau patokan"], [30, 90])
+    c.freeze_panes = None
+    for baris in [
+        ("Porsi katering", "Undangan × 2 porsi (satu undangan biasanya datang berdua), lalu × harga per porsi"),
+        ("Souvenir", "Satu per undangan + cadangan 10%"),
+        ("Dana darurat", "5-10% dari total anggaran, dipisah sejak awal"),
+        ("Katering + venue", "Biasanya pos terbesar; sering lebih dari separuh total anggaran"),
+        ("Biaya nikah di KUA", "Gratis di KUA pada jam kerja; Rp600.000 (PNBP) di luar KUA atau di luar jam kerja"),
+        ("Daftar nikah", "Paling lambat 10 hari kerja sebelum akad, di KUA atau lewat SIMKAH"),
+        ("Photobooth", "Satu booth melayani sekitar 200 orang dalam 3 jam; booking bersama vendor hiburan (H-6 bulan)"),
+        ("Cara memangkas", "Kurangi undangan dulu: katering, souvenir, dan undangan semuanya dikali jumlah undangan"),
+    ]:
+        c.append(list(baris))
+        for cell in c[c.max_row]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
     buat_rundown().save(OUT / "template-rundown-acara-pernikahan-tetra.xlsx")
+    buat_kalkulator().save(OUT / "kalkulator-anggaran-pernikahan-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

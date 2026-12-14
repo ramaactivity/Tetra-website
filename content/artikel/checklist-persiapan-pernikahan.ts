@@ -70,7 +70,7 @@ Untuk tanggal yang ramai, seperti akhir pekan setelah Lebaran atau akhir tahun, 
 
 ## Bagaimana mengatur anggaran dalam checklist?
 
-Tab anggaran di template memisahkan estimasi dan biaya aktual per kategori: venue, katering, dekorasi, busana dan MUA, foto dan video, MC dan hiburan, photobooth, undangan, souvenir, seserahan dan mahar, cincin, administrasi nikah, transport, dan dana darurat. Selisih dihitung otomatis, jadi kelebihan biaya di satu kategori langsung terlihat.
+Tab anggaran di template memisahkan estimasi dan biaya aktual per kategori: venue, katering, dekorasi, busana dan MUA, foto dan video, MC dan hiburan, photobooth, undangan, souvenir, seserahan dan mahar, cincin, administrasi nikah, transport, dan dana darurat. Selisih dihitung otomatis, jadi kelebihan biaya di satu kategori langsung terlihat. Cara menghitung tiap pos, termasuk katering dari jumlah undangan, dibahas di artikel [rincian biaya pernikahan](/artikel/rincian-biaya-pernikahan).
 
 Sisihkan dana darurat sekitar 5–10% dari total anggaran untuk biaya yang muncul di minggu terakhir, seperti tambahan porsi, transport keluarga, atau perbaikan busana. Tab vendor mencatat total harga, DP, sisa, dan jatuh tempo pelunasan setiap vendor, sehingga tidak ada pelunasan yang terlewat di minggu yang paling sibuk.
 

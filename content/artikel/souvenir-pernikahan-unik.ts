@@ -25,7 +25,7 @@ Contoh: 400 undangan ditambah cadangan 10% berarti 440 buah. Kalau souvenir diba
 
 ## Berapa anggaran souvenir per undangan?
 
-Hitung mundur dari total anggaran souvenir, bukan dari harga barang di katalog. Bagi total anggaran dengan jumlah yang dipesan, dan hasilnya adalah batas harga per buah, termasuk kemasan dan tag nama. Misalnya anggaran Rp 5.000.000 untuk 440 buah berarti batasnya sekitar sebelas ribu rupiah per buah.
+Hitung mundur dari total anggaran souvenir, bukan dari harga barang di katalog. Kalau anggaran souvenir belum ditentukan, mulai dari [rincian biaya pernikahan](/artikel/rincian-biaya-pernikahan) yang membagi total anggaran per pos. Bagi total anggaran dengan jumlah yang dipesan, dan hasilnya adalah batas harga per buah, termasuk kemasan dan tag nama. Misalnya anggaran Rp 5.000.000 untuk 440 buah berarti batasnya sekitar sebelas ribu rupiah per buah.
 
 Batas harga ini juga menentukan kategori ide yang realistis. Souvenir massal yang sederhana masuk di batas bawah, barang pakai sehari-hari dengan sablon atau bordir di tengah, dan produk lokal dalam kemasan khusus atau barang berbahan premium di batas atas. Harga di marketplace berubah cepat, jadi minta penawaran tertulis yang mencantumkan harga per buah, minimal order, biaya kemasan, dan waktu produksi.
 
