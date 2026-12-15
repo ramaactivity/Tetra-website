@@ -65,11 +65,14 @@ export const artikelIndexMetadata: Metadata = {
   },
 };
 
+const idKategori = (k: string) => k.toLowerCase().replace(/[^a-z]+/g, "-");
+
 export function ArtikelIndex() {
   const semua = artikelTayang();
   const kelompok = KATEGORI_ARTIKEL.map((k) => ({ k, items: semua.filter((p) => p.kategori === k) })).filter(
     (g) => g.items.length > 0
   );
+  const baru = semua[0];
 
   return (
     <>
@@ -96,18 +99,44 @@ export function ArtikelIndex() {
       })}
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Artikel
-          </span>
-          <h1 className="gx-title" data-rv>
-            Panduan sewa <span className="it">photobooth</span>.
-          </h1>
-          <p className="gx-lead" data-rv>
-            Jawaban langsung untuk pertanyaan yang paling sering masuk ke admin kami: harga, durasi, kebutuhan venue,
-            sampai cara membuat tamu benar-benar ikut berfoto.
-          </p>
+      <section className="gx-hero aih">
+        <div className="wrap aih-wrap">
+          <div className="aih-teks">
+            <h1 className="gx-title" data-rv>
+              Panduan acara &amp; <span className="it">photobooth</span>.
+            </h1>
+            <p className="gx-lead" data-rv>
+              Jawaban langsung untuk pertanyaan yang paling sering masuk ke admin kami, dari harga dan durasi photobooth
+              sampai persiapan acaranya: rincian biaya, contoh undangan dan ucapan, juga rundown.
+            </p>
+            {kelompok.length > 1 && (
+              <nav className="aih-kat" aria-label="Kategori artikel" data-rv>
+                {kelompok.map((g) => (
+                  <a key={g.k} className="pl-chip" href={`#${idKategori(g.k)}`}>
+                    {g.k} <span className="aih-n">{g.items.length}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
+          {baru && (
+            <a className="aih-baru" href={pathArtikel(baru.slug)} data-rv>
+              <span className="artikel-sampul">
+                <span className="artikel-print artikel-print--strip" aria-hidden>
+                  <Pic src={baru.sampulStrip} alt="" className="" />
+                </span>
+                <span className="artikel-print artikel-print--main">
+                  <Pic src={baru.sampul} alt={baru.sampulAlt} />
+                </span>
+              </span>
+              <span className="aih-baru-teks">
+                <span className="artikel-kartu-judul">{baru.judul}</span>
+                <span className="artikel-kartu-meta">
+                  Terbaru · {tanggalPanjang(baru.terbit)} · {menitBaca(baru.isi)} menit baca
+                </span>
+              </span>
+            </a>
+          )}
         </div>
       </section>
 
@@ -117,7 +146,7 @@ export function ArtikelIndex() {
         <div className="wrap">
           {kelompok.length === 0 && <p className="lead area-p">Artikel pertama sedang disiapkan.</p>}
           {kelompok.map((g) => (
-            <div className="artikel-grup" key={g.k}>
+            <div className="artikel-grup" id={idKategori(g.k)} key={g.k}>
               <div className="eyebrow">{g.k}</div>
               <ul className="artikel-daftar">
                 {g.items.map((p) => (
