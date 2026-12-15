@@ -6674,6 +6674,33 @@ html.wa-open {
 .artikel-prose blockquote > * + * {
   margin-top: 0.8em;
 }
+/* Foto contoh di isi artikel: cetakan putih seperti sampul, keterangan di bawahnya */
+.artikel-prose .artikel-foto {
+  display: block;
+  width: fit-content; /* = lebar foto; keterangan tidak ikut melebarkan (lihat -ket) */
+  margin: 1.6em auto;
+  background: var(--card);
+  padding: 8px 8px 0;
+  border-radius: 5px;
+  box-shadow: var(--sh);
+}
+.artikel-prose .artikel-foto img {
+  display: block;
+  width: auto;
+  max-width: min(100vw - 64px, 440px);
+  max-height: 520px;
+  border-radius: 2px;
+}
+.artikel-prose .artikel-foto-ket {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 4px 12px;
+  color: #5a4f42;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .artikel-prose h2 + * {
   margin-top: 0.7em;
 }

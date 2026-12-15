@@ -102,8 +102,19 @@ function cek(p: Artikel) {
     if (kol > 4) { err.push(`tabel ${kol} kolom (maks 4)`); break; }
   }
 
-  // tautan internal
-  const tautan = [...p.isi.matchAll(/\]\((\/[^)\s#]*)(#[^)]*)?\)/g)].map((m) => m[1]);
+  // foto di isi: ![alt](/images/x.jpg "keterangan") — semua varian (penuh & -sm) wajib ada, alt wajib diisi
+  const GAMBAR = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+  for (const [, alt, src] of p.isi.matchAll(GAMBAR)) {
+    if (!/^\/images\/[^/]+\.jpg$/.test(src)) { err.push(`foto di isi harus /images/<nama>.jpg: ${src}`); continue; }
+    if (!alt.trim()) err.push(`alt foto kosong: ${src}`);
+    for (const ext of [".jpg", ".webp", ".avif", "-sm.jpg", "-sm.webp", "-sm.avif"]) {
+      try { readFileSync(new URL(`../public${src.replace(/\.jpg$/, ext)}`, import.meta.url)); }
+      catch { err.push(`varian foto tidak ada: ${src.replace(/\.jpg$/, ext)}`); }
+    }
+  }
+
+  // tautan internal (foto dibuang dulu supaya tidak terhitung tautan)
+  const tautan = [...p.isi.replace(GAMBAR, "").matchAll(/\]\((\/[^)\s#]*)(#[^)]*)?\)/g)].map((m) => m[1]);
   let keLanding = 0;
   let keArtikel = 0;
   for (const href of tautan) {

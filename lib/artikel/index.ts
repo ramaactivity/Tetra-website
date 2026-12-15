@@ -59,6 +59,15 @@ export function renderIsi(md: string): { html: string; subjudul: Subjudul[] } {
     // Tabel dibungkus agar bisa digeser di layar HP tanpa merusak tata letak.
     return `<div class="artikel-tabel">${marked.Renderer.prototype.table.call(this, token)}</div>`;
   };
+  renderer.image = function ({ href, title, text }) {
+    // ![alt](/images/x.jpg "keterangan") → cetakan foto, varian sama dengan <Pic>: HP (≤768px)
+    // dapat -sm, layar besar versi penuh; avif → webp → jpg. <span> karena marked
+    // membungkus gambar di dalam <p>.
+    const f = href.replace(/\.jpg$/i, "");
+    const hp = "(max-width: 768px)";
+    const alt = text.replace(/"/g, "&quot;");
+    return `<span class="artikel-foto"><picture><source media="${hp}" srcset="${f}-sm.avif" type="image/avif"><source media="${hp}" srcset="${f}-sm.webp" type="image/webp"><source media="${hp}" srcset="${f}-sm.jpg"><source srcset="${f}.avif" type="image/avif"><source srcset="${f}.webp" type="image/webp"><img src="${href}" alt="${alt}" loading="lazy" decoding="async"></picture>${title ? `<span class="artikel-foto-ket">${title}</span>` : ""}</span>`;
+  };
   const html = marked.parse(md, { renderer, async: false }) as string;
   return { html, subjudul };
 }
