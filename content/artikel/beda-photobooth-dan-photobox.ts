@@ -2,21 +2,27 @@ import type { Artikel } from "../../lib/artikel/types.ts";
 
 const artikel: Artikel = {
   slug: "beda-photobooth-dan-photobox",
-  judul: "Beda Photobooth dan Photobox: 5 Perbedaan dan Mana yang Cocok",
+  judul: "Photobooth atau Photobox, Mana yang Benar? Ini 5 Bedanya",
   ringkasan:
-    "Photobooth dan photobox sering dianggap sama. Ini bedanya dari cara kerja, biaya, hasil cetak, dan kapan sebaiknya menyewa photobooth untuk acara.",
+    "Photobooth atau photobox, mana yang benar? Keduanya dipakai, tapi artinya beda. Ini bedanya dari cara kerja, biaya, dan hasil cetak untuk acara.",
   jawaban:
-    "Bedanya ada di siapa yang datang ke siapa. Photobox adalah bilik swafoto di mal atau tempat umum: pengunjung datang sendiri dan membayar per sesi. Photobooth sewaan dibawa ke acaramu lengkap dengan operator, frame bertema acara, dan durasi yang kamu tentukan, sehingga semua tamu bisa berfoto sepuasnya selama acara berlangsung.",
+    "Photobooth atau photobox sama-sama dipakai, tapi menunjuk hal yang berbeda. Photobox adalah bilik swafoto di mal atau tempat umum: pengunjung datang sendiri dan membayar per sesi. Photobooth sewaan dibawa ke acaramu lengkap dengan operator, frame bertema acara, dan durasi yang kamu tentukan, sehingga semua tamu bisa berfoto sepuasnya selama acara berlangsung.",
   kategori: "Perencanaan",
-  keyword: "photobooth dan photobox",
+  keyword: "photobooth atau photobox",
   terbit: "2026-12-04",
-  diperbarui: "2026-12-14",
+  diperbarui: "2026-12-15",
   sampul: "/images/g-wed-anne-arif.jpg",
   sampulAlt:
     "Cetakan 4R pernikahan berisi empat foto rombongan tamu dalam satu lembar mendatar, frame putih dengan tulisan terima kasih",
   sampulStrip: "/images/a-msc-strip-b.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/wedding", "/sewa-photobooth/bogor"],
   isi: `Kata photobooth dan photobox sering dipakai bergantian, dan wajar kalau banyak orang mengira keduanya sama. Bentuknya memang mirip: ada kamera, ada lampu, lalu keluar cetakan foto. Tapi kalau kamu sedang menyiapkan pernikahan, ulang tahun, wisuda, atau acara kantor, perbedaan photobooth dan photobox menentukan siapa yang mengurus alatnya, berapa biayanya, dan seberapa banyak tamu yang benar-benar ikut berfoto. Artikel ini menjelaskan bedanya dari sudut orang yang sedang memilih untuk acara, bukan untuk jalan-jalan di mal.
+
+## Yang benar photobooth atau photobox?
+
+Dua-duanya dipakai sehari-hari, jadi tidak ada yang salah. Yang perlu dibedakan adalah benda yang dimaksud. Dalam bahasa Inggris, istilah yang tercatat di kamus adalah *photo booth*, misalnya di [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/photo-booth); kata *photobox* tidak punya entri di sana. Di Indonesia, "photobox" lebih sering dipakai untuk bilik swafoto berbayar per sesi di mal, sedangkan "photobooth" dipakai untuk alat foto yang disewa dan dibawa ke acara.
+
+Jadi kalau kamu mencari layanan untuk pernikahan, ulang tahun, atau acara kantor, kata yang tepat adalah photobooth, atau lebih lengkapnya sewa photobooth. Kalau yang dicari tempat foto bareng teman di mal, orang biasanya menyebutnya photobox.
 
 ## Apa itu photobox?
 
@@ -75,6 +81,10 @@ Persiapannya sederhana. Untuk photobooth classic, siapkan area sekitar 3 × 4 me
 
 Booking dilakukan dengan DP minimal Rp 500.000, dan DP itulah yang mengunci tanggalmu. Pelunasan paling lambat H-1 sebelum acara. Tetra berbasis di Bogor dan melayani seluruh Jabodetabek; info layanan di Bogor ada di halaman [sewa photobooth Bogor](/sewa-photobooth/bogor).`,
   faq: [
+    {
+      q: "Yang benar photobooth atau photobox?",
+      a: "Keduanya dipakai. Istilah yang tercatat di kamus bahasa Inggris adalah photo booth. Di Indonesia, photobox biasanya berarti bilik swafoto berbayar di mal, sedangkan photobooth berarti alat foto yang disewa untuk acara.",
+    },
     {
       q: "Apakah photobooth dan photobox itu sama?",
       a: "Tidak. Photobox adalah bilik swafoto tetap di mal yang dibayar per sesi oleh pengunjung. Photobooth sewaan dibawa ke acaramu dengan operator dan frame bertema acara, dan semua tamu bisa berfoto sepuasnya selama durasi sewa.",
