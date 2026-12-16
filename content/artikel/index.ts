@@ -63,6 +63,7 @@ import undanganPernikahan from "./undangan-pernikahan.ts";
 import ucapanWisuda from "./ucapan-wisuda.ts";
 import maharPernikahan from "./mahar-pernikahan.ts";
 import posePhotobooth from "./pose-photobooth.ts";
+import tempatGatheringDiPuncak from "./tempat-gathering-di-puncak.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -135,6 +136,7 @@ export const semuaArtikel: Artikel[] = [
   ucapanWisuda,
   maharPernikahan,
   posePhotobooth,
+  tempatGatheringDiPuncak,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];
