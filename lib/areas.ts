@@ -64,7 +64,7 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth wisuda sekolah di Bogor" },
+      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth 4R wisuda sekolah" },
       { src: "/images/g-corp1.jpg", alt: "Photobooth corporate event dengan cetak 4R" },
       { src: "/images/g-grad2.jpg", alt: "Hasil photobooth acara wisuda" },
     ],
@@ -110,7 +110,7 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-corp2.jpg", alt: "Photobooth corporate event instansi di Jakarta" },
+      { src: "/images/g-corp2.jpg", alt: "Cetakan photobooth 4R acara instansi" },
       { src: "/images/g-strip3.jpg", alt: "Photo strip brand activation dengan frame custom" },
       { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
     ],
@@ -207,7 +207,7 @@ export const AREAS: Area[] = [
     ],
     prints: [
       { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth wedding format 4R" },
-      { src: "/images/g-wed9.jpg", alt: "Hasil photobooth pernikahan dengan frame custom" },
+      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth pernikahan: lima tamu muda berpose di depan dekorasi bunga biru dan putih" },
       { src: "/images/g-bday3.jpg", alt: "Photo strip 2R acara ulang tahun" },
     ],
     faq: [
@@ -252,7 +252,7 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-corp3.jpg", alt: "Photobooth gathering perusahaan format 4R" },
+      { src: "/images/g-corp3.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
       { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth pernikahan dengan frame custom" },
       { src: "/images/g-corp6.jpg", alt: "Photo strip acara tahun baru hotel" },
     ],
@@ -299,8 +299,8 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth pernikahan di venue kawasan Sentul" },
-      { src: "/images/g-corp2.jpg", alt: "Photobooth gathering perusahaan di Sentul" },
+      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-corp2.jpg", alt: "Cetakan photobooth 4R acara instansi" },
       { src: "/images/g-wed6.jpg", alt: "Hasil cetak photobooth 2R acara pernikahan" },
     ],
     faq: [
@@ -346,9 +346,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-corp4.jpg", alt: "Photobooth acara instansi di Cibinong" },
+      { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
       { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth wisuda sekolah" },
-      { src: "/images/g-wed8.jpg", alt: "Hasil photobooth resepsi pernikahan di gedung" },
+      { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth resepsi pernikahan format 4R" },
     ],
     faq: [
       {
@@ -457,9 +457,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-bday1.jpg", alt: "Photobooth pesta ulang tahun di rumah kawasan Cileungsi" },
-      { src: "/images/g-corp5.jpg", alt: "Photobooth gathering karyawan kawasan industri" },
-      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth resepsi pernikahan di gedung" },
+      { src: "/images/g-bday1.jpg", alt: "Cetakan photobooth pesta sweet seventeen" },
+      { src: "/images/g-corp5.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth pernikahan: lima tamu muda berpose di depan dekorasi bunga biru dan putih" },
     ],
     faq: [
       {
@@ -504,9 +504,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-wed7.jpg", alt: "Cetakan photobooth resepsi pernikahan di venue Ciawi" },
-      { src: "/images/g-bday3.jpg", alt: "Photobooth acara keluarga di kawasan Gadog" },
-      { src: "/images/g-strip2.jpg", alt: "Photostrip 2R hasil photobooth acara kumpul keluarga" },
+      { src: "/images/g-wed7.jpg", alt: "Cetakan photobooth 2R resepsi pernikahan" },
+      { src: "/images/g-bday3.jpg", alt: "Photo strip 2R pesta ulang tahun" },
+      { src: "/images/g-strip2.jpg", alt: "Photostrip 2R pesta ulang tahun" },
     ],
     faq: [
       {
@@ -551,9 +551,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-grad2.jpg", alt: "Cetakan photobooth wisuda kampus di kawasan Dramaga" },
-      { src: "/images/g-grad1.jpg", alt: "Hasil photobooth acara wisuda dengan frame almamater" },
-      { src: "/images/g-wed2.jpg", alt: "Photobooth resepsi pernikahan di Bogor Barat" },
+      { src: "/images/g-grad2.jpg", alt: "Cetakan photobooth 4R wisuda madrasah" },
+      { src: "/images/g-grad1.jpg", alt: "Hasil photobooth acara wisuda sekolah" },
+      { src: "/images/g-wed2.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
     ],
     faq: [
       {
@@ -598,9 +598,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-bday4.jpg", alt: "Photobooth ulang tahun di clubhouse kawasan Cibubur" },
-      { src: "/images/g-wed4.jpg", alt: "Cetakan photobooth resepsi pernikahan di gedung Cibubur" },
-      { src: "/images/g-corp7.jpg", alt: "Photobooth gathering perusahaan di kawasan Cibubur" },
+      { src: "/images/g-bday4.jpg", alt: "Photo strip 2R pesta sweet seventeen" },
+      { src: "/images/g-wed4.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-corp7.jpg", alt: "Photo strip 2R acara festival" },
     ],
     faq: [
       {
@@ -645,9 +645,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth wisuda kampus di kawasan Margonda Depok" },
-      { src: "/images/g-corp3.jpg", alt: "Photobooth acara seminar perusahaan di Depok" },
-      { src: "/images/g-wed1.jpg", alt: "Hasil photobooth resepsi pernikahan di hotel Margonda" },
+      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth 4R wisuda sekolah" },
+      { src: "/images/g-corp3.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-wed1.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
     ],
     faq: [
       {
@@ -692,9 +692,9 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth resepsi rumahan di Sawangan Depok" },
-      { src: "/images/g-bday2.jpg", alt: "Photobooth ulang tahun keluarga di Depok selatan" },
-      { src: "/images/g-strip3.jpg", alt: "Photostrip 2R hasil photobooth acara keluarga" },
+      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth pernikahan: lima tamu muda berpose di depan dekorasi bunga biru dan putih" },
+      { src: "/images/g-bday2.jpg", alt: "Cetakan photobooth 4R pesta ulang tahun" },
+      { src: "/images/g-strip3.jpg", alt: "Photo strip brand activation dengan frame custom" },
     ],
     faq: [
       {
@@ -739,8 +739,8 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-corp3.jpg", alt: "Photobooth brand activation di Jakarta Selatan" },
-      { src: "/images/g-wed1.jpg", alt: "Cetakan photobooth pernikahan di hotel Jakarta Selatan" },
+      { src: "/images/g-corp3.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-wed1.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
       { src: "/images/g-strip3.jpg", alt: "Photostrip 2R hasil photobooth aktivasi brand" },
     ],
     faq: [
@@ -786,8 +786,8 @@ export const AREAS: Area[] = [
       },
     ],
     prints: [
-      { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth resepsi pernikahan di gedung Jakarta Timur" },
-      { src: "/images/g-corp5.jpg", alt: "Photobooth gathering karyawan kawasan industri Jakarta Timur" },
+      { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-corp5.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
       { src: "/images/g-grad2.jpg", alt: "Hasil photobooth wisuda sekolah" },
     ],
     faq: [
