@@ -369,38 +369,55 @@ export const AREAS: Area[] = [
     slug: "puncak-cisarua",
     parent: "bogor",
     name: "Puncak & Cisarua",
-    title: "Sewa Photobooth Puncak & Cisarua",
+    title: "Sewa Photobooth Puncak untuk Wedding & Gathering",
     description:
-      "Sewa photobooth untuk acara di Puncak, Cisarua, dan Megamendung. Cetak instan unlimited di villa dan resort pegunungan, dengan tim yang berangkat lebih awal agar booth siap tepat waktu.",
+      "Sewa photobooth wedding dan gathering di Puncak, Cisarua, dan Megamendung. Pernah di Amaryllis Resort, Wisma Tugu, dan Hotel Seruni.",
     h1Tail: "Puncak",
-    lead: "Acara di Puncak hampir selalu berarti villa, resort, atau ruang terbuka yang dingin dan lembap. Kami menyiapkan perangkat dan jadwal berangkat dengan memperhitungkan itu semua.",
+    lead: "Resepsi di wisma kawasan Tugu, gathering kantor di hotel Cisarua, sampai acara kecil di villa Megamendung. Kami sudah melayani semuanya, dan tahu cara tiba tepat waktu di jalur Puncak.",
     story: [
-      "Kawasan Puncak, Cisarua, dan Megamendung ramai oleh gathering perusahaan, retreat, dan pernikahan intim di villa. Tantangan terbesarnya bukan jaraknya, melainkan lalu lintas dan sistem buka-tutup jalurnya, jadi tim kami selalu berangkat jauh lebih awal agar booth tetap siap satu jam sebelum acara.",
-      "Udara pegunungan yang lembap bisa mempengaruhi kertas cetak, maka perangkat dan bahan kami simpan dalam wadah tertutup sampai menjelang pemakaian. Hasilnya cetakan tetap kering, tajam, dan tahan lama meski acaranya berlangsung di teras terbuka.",
+      "Pernikahan di Puncak punya pola sendiri. Jalur Puncak bisa diberlakukan satu arah saat lalu lintas akhir pekan padat, jadi banyak keluarga memilih hari kerja: dua dari enam pernikahan Puncak yang kami layani tahun ini jatuh pada hari Selasa dan Kamis. Venue-nya beragam, dari Wisma Tugu dan Wisma Arga Mulya di kawasan Tugu sampai Gedung Wijaya Kusuma dan Amaryllis Resort di Cisarua, dan empat di antaranya memilih cetakan polaroid.",
+      "Untuk gathering dan acara kantor, kami melayani Hotel Seruni di Cisarua, yang mencetak 323 lembar dalam tiga jam, dan Grand 3G Resort di Gadog, Megamendung. Tim kami berangkat jauh lebih awal dengan memperhitungkan buka-tutup jalur, jadi booth tetap siap satu jam sebelum acara dimulai.",
     ],
     points: [
       {
-        h: "Berangkat lebih awal",
-        p: "Kami memperhitungkan buka-tutup jalur Puncak sejak awal, jadi keterlambatan lalu lintas tidak pernah jadi urusanmu.",
+        h: "Wedding di hari kerja",
+        p: "Senin sampai Jumat jalur Puncak lebih lengang untuk tamu dan keluarga. Tanyakan ketersediaan tanggal hari kerja lewat WhatsApp.",
+      },
+      {
+        h: "Gathering satu tim satu lembar",
+        p: "Cetakan 4R muat satu tim sekaligus, dan menjadi pilihan sebagian besar gathering kantor yang kami layani di kawasan ini.",
       },
       {
         h: "Siap untuk udara lembap",
         p: "Kertas dan perangkat kami simpan tertutup sampai menjelang dipakai, supaya cetakan tidak melengkung atau buram.",
       },
-      {
-        h: "Cocok untuk villa dan resort",
-        p: `Booth kami muat di teras maupun ruang keluarga villa, cukup dengan area sekitar ${AREA_CLASSIC} dan satu sumber listrik.`,
-      },
     ],
     prints: [
-      { src: "/images/g-corp6.jpg", alt: "Photobooth gathering perusahaan di villa kawasan Puncak" },
-      { src: "/images/g-wed3.jpg", alt: "Cetakan photobooth pernikahan intim di resort" },
-      { src: "/images/g-strip1.jpg", alt: "Photostrip 2R hasil photobooth acara kumpul keluarga" },
+      {
+        src: "/images/a-wedding-cisarua.jpg",
+        alt: "Cetakan photobooth pernikahan di Gedung Wijaya Kusuma, Cisarua: empat orang berpose di depan dekorasi bunga dan tirai biru muda",
+      },
+      {
+        src: "/images/a-wetwild-properti.jpg",
+        alt: "Cetakan 4R gathering kantor di resort kawasan Ciawi: rombongan karyawan berpose dengan topi dan kacamata properti",
+      },
+      {
+        src: "/images/a-pullman-rombongan-strip.jpg",
+        alt: "Photostrip 2R konferensi penjualan di Pullman Ciawi Vimala Hills: rombongan peserta muda berpose bersama",
+      },
     ],
     faq: [
       {
         q: "Apakah Puncak kena biaya transport?",
         a: "Puncak dan Cisarua masuk Kabupaten Bogor, jadi bebas biaya transport. Kami hanya minta info lokasi lebih awal supaya tim bisa berangkat sebelum jalur ramai.",
+      },
+      {
+        q: "Wedding di Puncak lebih baik hari kerja atau akhir pekan?",
+        a: "Keduanya bisa kami layani. Hari kerja menghindari risiko sistem satu arah yang bisa berlaku saat akhir pekan padat, sehingga tamu dari Jakarta dan Bogor lebih mudah datang tepat waktu.",
+      },
+      {
+        q: "Venue gathering mana saja yang pernah dilayani di Puncak?",
+        a: "Tahun ini antara lain Hotel Seruni di Cisarua, Grand 3G Resort di Gadog, Jambu Luwuk Resort di Ciawi, dan Pullman Ciawi Vimala Hills.",
       },
       {
         q: "Bagaimana kalau acaranya di villa tanpa ballroom?",
