@@ -76,7 +76,7 @@ Kuncinya ada pada urutan: momen formal seperti akad dan sungkeman diletakkan di 
 
 ## Photobooth apa yang cocok untuk wedding Gen Z?
 
-Di pernikahan Ceca dan Iqbal, photobooth polaroid unlimited selama tiga jam mencatat 158 sesi foto, dengan jam tersibuk pukul 13.00 sebanyak 60 sesi. Pernikahan itu juga memakai photostage untuk foto rombongan di pelaminan dan buku tamu foto dari Tetra.
+Di pernikahan Ceca dan Iqbal, photobooth polaroid unlimited selama tiga jam mencatat 158 sesi foto, dengan jam tersibuk pukul 13.00 sebanyak 60 sesi. Pernikahan itu juga memakai photostage untuk foto rombongan di pelaminan dan Snapbook sebagai buku tamu digital, dibahas di artikel [photostage pernikahan](/artikel/photostage-pernikahan).
 
 ![Rombongan teman muda berpose bersama pengantin di depan tirai hijau pelaminan](/images/a-ceca-iqbal-teman.jpg "Sesi foto rombongan teman bersama pengantin.")
 
