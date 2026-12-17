@@ -74,6 +74,8 @@ import halalBihalalKeluargaBesar from "./halal-bihalal-keluarga-besar.ts";
 import menikahBulanSyawal from "./menikah-bulan-syawal.ts";
 import acaraBukber from "./acara-bukber.ts";
 import bukberPerusahaanJakarta from "./bukber-perusahaan-jakarta.ts";
+import halalBihalalPerusahaanJakarta from "./halal-bihalal-perusahaan-jakarta.ts";
+import ideFotoKeluargaLebaran from "./ide-foto-keluarga-lebaran.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -157,6 +159,8 @@ export const semuaArtikel: Artikel[] = [
   menikahBulanSyawal,
   acaraBukber,
   bukberPerusahaanJakarta,
+  halalBihalalPerusahaanJakarta,
+  ideFotoKeluargaLebaran,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

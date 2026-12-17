@@ -134,6 +134,6 @@ Tayang 17 Des: #1 `halal-bihalal-keluarga-besar` (+ naskah Word), #2 `menikah-bu
 (alumni/komunitas/organisasi + template Excel), dan tambahan korporat `bukber-perusahaan-jakarta` (+ kit Word) atas
 permintaan Rama: bukber korporat lebih banyak di **Jakarta**; di Bogor bukber di hotel kebanyakan alumni, komunitas,
 organisasi. Autocomplete korporat: "bukber perusahaan" & "halal bihalal perusahaan" → proposal, mc, sambutan, undangan,
-tema, rundown. Belum: #4 jadwal acara Ramadan–Syawal, #5 ide foto keluarga Lebaran (+ frame Lebaran /photobooth-online),
-#6 tempat bukber Bogor untuk rombongan, #7 halal bihalal sekolah, retarget `photobooth-lebaran`, dan kemungkinan
-"halal bihalal perusahaan Jakarta" (pasangan dari bukber-perusahaan-jakarta).
+tema, rundown. Menyusul di hari yang sama: `halal-bihalal-perusahaan-jakarta` (+ kit Word) dan #5
+`ide-foto-keluarga-lebaran`. Belum: #4 jadwal acara Ramadan–Syawal, frame Lebaran di /photobooth-online,
+#6 tempat bukber Bogor untuk rombongan, #7 halal bihalal sekolah, retarget `photobooth-lebaran`.

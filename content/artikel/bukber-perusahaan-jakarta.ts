@@ -78,7 +78,7 @@ Tema Ramadan juga bisa dipakai lebih awal. Di sebuah pertemuan bisnis perusahaan
 | Unlimited Photobooth | 4 jam | Rp 3.000.000 |
 | Mingle Photobooth | 3 jam | Rp 2.800.000 |
 
-Sesi dijeda saat azan dan salat maghrib; kalau jedanya panjang, tambahan break time Rp 150.000 per jam menjaga jam sewa tidak terpotong. Satu booth nyaman untuk sekitar 200 orang dalam tiga jam, dan untuk perusahaan yang lebih besar admin akan mengonfirmasi ketersediaan titik kedua. Transport gratis di seluruh Jakarta, dan kami menyiapkan penawaran tertulis serta invoice. Layanan untuk perusahaan dijelaskan di halaman [photobooth corporate event](/photobooth/corporate-event), dan rincian semua paket ada di halaman [harga sewa photobooth](/harga-sewa-photobooth). Setelah Lebaran, susunan acara halal bihalal untuk kantor ada di artikel [halal bihalal kantor](/artikel/halal-bihalal-kantor).
+Sesi dijeda saat azan dan salat maghrib; kalau jedanya panjang, tambahan break time Rp 150.000 per jam menjaga jam sewa tidak terpotong. Satu booth nyaman untuk sekitar 200 orang dalam tiga jam, dan untuk perusahaan yang lebih besar admin akan mengonfirmasi ketersediaan titik kedua. Transport gratis di seluruh Jakarta, dan kami menyiapkan penawaran tertulis serta invoice. Layanan untuk perusahaan dijelaskan di halaman [photobooth corporate event](/photobooth/corporate-event), dan rincian semua paket ada di halaman [harga sewa photobooth](/harga-sewa-photobooth). Setelah Lebaran, susunan acara halal bihalal untuk kantor ada di artikel [halal bihalal kantor](/artikel/halal-bihalal-kantor), dan tema, teks MC, ikrar, serta proposalnya ada di artikel [halal bihalal perusahaan Jakarta](/artikel/halal-bihalal-perusahaan-jakarta).
 
 ## Unduh kit panitia bukber perusahaan
 

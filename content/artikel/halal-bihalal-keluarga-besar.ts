@@ -83,7 +83,7 @@ Foto keluarga besar biasanya kacau karena semua orang ingin berfoto di waktu yan
 
 Seragam warna per keluarga, misalnya semua cabang memakai hijau atau krem, membuat foto bersama terlihat rapi tanpa harus membeli baju baru. Untuk foto per keluarga yang langsung dibawa pulang, photobooth dengan cetak unlimited membuat tiap cabang bisa berfoto kapan saja sepanjang acara. Frame bisa memuat nama keluarga besar atau nama bani, ucapan mohon maaf lahir dan batin, dan nuansa hijau atau emas. Tips posisi untuk rombongan besar dan keluarga dengan anak kecil ada di artikel [pose photobooth](/artikel/pose-photobooth).
 
-Kalau keluarga lebih suka tetap duduk di meja sambil makan, [Mingle Photobooth](/photobooth/mingle) membawa fotografer ke meja tiap keluarga.
+Kalau keluarga lebih suka tetap duduk di meja sambil makan, [Mingle Photobooth](/photobooth/mingle) membawa fotografer ke meja tiap keluarga. Ide pose per jumlah anggota keluarga, baju senada, dan caption ada di artikel [ide foto keluarga Lebaran](/artikel/ide-foto-keluarga-lebaran).
 
 ## Berapa biaya photobooth untuk halal bihalal keluarga?
 

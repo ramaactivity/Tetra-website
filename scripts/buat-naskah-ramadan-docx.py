@@ -2,6 +2,7 @@
 
 - public/unduh/naskah-halal-bihalal-keluarga-besar-tetra.docx  (artikel halal-bihalal-keluarga-besar)
 - public/unduh/kit-bukber-perusahaan-tetra.docx                 (artikel bukber-perusahaan-jakarta)
+- public/unduh/kit-halal-bihalal-perusahaan-tetra.docx          (artikel halal-bihalal-perusahaan-jakarta)
 
 Jalankan: ~/.local/bin/uv run --with python-docx python scripts/buat-naskah-ramadan-docx.py
 Isi naskah = sumber kebenarannya; ubah di sini lalu jalankan ulang, jangan edit .docx langsung.
@@ -459,8 +460,203 @@ def bukber_perusahaan():
     n.simpan("kit-bukber-perusahaan-tetra.docx")
 
 
+# ============================================================== halal bihalal perusahaan
+TEMA_HBH = [
+    "Kembali Fitri, Kembali Berkarya",
+    "Saling Memaafkan, Satu Tujuan",
+    "Merajut Silaturahmi, Menguatkan Sinergi",
+    "Bersih Hati, Kuat Bersama",
+    "Fitri Bersama [nama perusahaan]",
+    "Satu Keluarga, Satu Langkah",
+    "Silaturahmi Hari Ini, Kolaborasi Esok Hari",
+    "Memaafkan untuk Melangkah Lebih Jauh",
+]
+
+
+def halal_bihalal_perusahaan():
+    n = Naskah("Kit gratis dari Tetra Photobooth · tetraphoto.com/artikel/halal-bihalal-perusahaan-jakarta")
+    n.judul_dokumen("Kit Panitia Halal Bihalal Perusahaan", "Proposal, undangan, teks MC, sambutan direksi, ikrar, doa, tema, caption, dan daftar cek · Tetra Photobooth")
+    n.p("Cara memakai kit ini:", tebal=True)
+    n.daftar([
+        "Ganti semua teks yang distabilo kuning, lalu hapus stabilonya.",
+        "Contoh jam memakai acara pukul 09.00 sampai 12.00 di hari kerja. Geser sesuai jadwal kantor.",
+        "Ajukan proposal (bagian 1) sebelum Ramadan selesai: venue dan vendor di pekan-pekan awal Syawal cepat penuh.",
+        "Susunan acara dan penjelasannya ada juga di tetraphoto.com/artikel/halal-bihalal-kantor.",
+    ])
+    n.p("Isi kit:", tebal=True)
+    n.daftar([
+        "1. Proposal halal bihalal perusahaan",
+        "2. Undangan internal (email dan WhatsApp)",
+        "3. Teks MC",
+        "4. Sambutan direksi",
+        "5. Ikrar halal bihalal perusahaan dan doa",
+        "6. Pilihan tema",
+        "7. Caption media sosial dan laporan internal",
+        "8. Daftar cek panitia",
+    ])
+
+    n.bagian(1, "Proposal halal bihalal perusahaan")
+    n.p("**PROPOSAL KEGIATAN HALAL BIHALAL**\n**[NAMA PERUSAHAAN]**", spasi=12)
+    n.p("**A. Latar belakang**")
+    n.p("Setelah libur Idul Fitri dan cuti bersama, karyawan kembali bekerja dari berbagai kota. [Nama perusahaan] "
+        "bermaksud mengadakan halal bihalal sebagai sarana saling memaafkan antara manajemen dan karyawan, mempererat "
+        "hubungan lintas divisi, dan membuka kembali semangat kerja setelah libur panjang.")
+    n.p("**B. Tujuan**")
+    n.daftar([
+        "Saling memaafkan antara manajemen dan seluruh karyawan.",
+        "Mempererat silaturahmi lintas divisi dan cabang.",
+        "Menyampaikan arah kerja perusahaan untuk sisa tahun ini.",
+        "Mendokumentasikan kegiatan untuk laporan internal dan media sosial.",
+    ])
+    n.p("**C. Tema**")
+    n.p("[Pilih dari bagian 6, misalnya \"Kembali Fitri, Kembali Berkarya\"]")
+    n.p("**D. Peserta**")
+    n.p("[Jumlah] karyawan dari [divisi/cabang], [jumlah] direksi dan komisaris, [jumlah] tamu undangan.")
+    n.p("**E. Waktu dan tempat**")
+    n.p("Hari/tanggal: [hari, tanggal]\nWaktu: pukul 09.00 sampai 12.00 WIB\nTempat: [nama venue / aula kantor], [alamat]")
+    n.p("**F. Susunan acara**")
+    n.tabel(["Jam", "Kegiatan", "Keterangan"], [
+        ["08.30–09.00", "Registrasi", "Photobooth dibuka"],
+        ["09.00–09.15", "Pembukaan dan pembacaan ayat suci Al-Qur'an", ""],
+        ["09.15–09.35", "Sambutan direksi", ""],
+        ["09.35–10.05", "Hikmah halal bihalal", "Penceramah"],
+        ["10.05–10.10", "Ikrar halal bihalal", "Perwakilan karyawan"],
+        ["10.10–10.50", "Salam-salaman", "Direksi berjajar, karyawan per divisi"],
+        ["10.50–11.00", "Doa dan foto bersama direksi", ""],
+        ["11.00–12.00", "Ramah tamah, makan siang, doorprize", "Jam ramai photobooth"],
+    ], [3, 8.6, 5])
+    n.p("**G. Susunan panitia**")
+    n.tabel(["Jabatan", "Nama", "Divisi"], [
+        ["Penanggung jawab", "[nama]", "[divisi]"],
+        ["Ketua panitia", "[nama]", "[divisi]"],
+        ["Sekretaris dan registrasi", "[nama]", "[divisi]"],
+        ["Bendahara", "[nama]", "[divisi]"],
+        ["Acara (MC, penceramah, ikrar, doorprize)", "[nama]", "[divisi]"],
+        ["Konsumsi dan venue", "[nama]", "[divisi]"],
+        ["Dokumentasi dan photobooth", "[nama]", "[divisi]"],
+    ], [6, 5.3, 5.3])
+    n.p("**H. Rencana anggaran**")
+    n.tabel(["Pos", "Perhitungan", "Jumlah (Rp)"], [
+        ["Katering atau paket venue", "[jumlah peserta] × [harga per orang]", "[ ]"],
+        ["Sewa ruang / minimum charge", "", "[ ]"],
+        ["Sound system, panggung, dekorasi", "", "[ ]"],
+        ["Penceramah", "", "[ ]"],
+        ["Photobooth dan dokumentasi", "[durasi] jam", "[ ]"],
+        ["Doorprize", "[jumlah hadiah]", "[ ]"],
+        ["Transport dan lain-lain", "", "[ ]"],
+        ["**Total**", "", "**[ ]**"],
+    ], [6, 6.3, 4.3])
+    n.p("**I. Penutup**")
+    n.p("Demikian proposal ini kami sampaikan. Atas perhatian dan persetujuan Bapak/Ibu, kami ucapkan terima kasih.")
+    n.p("[Kota], [tanggal]\n\nKetua panitia,\n\n\n[nama]\n\nMengetahui,\n\n\n[nama direksi]\n[jabatan]")
+
+    n.bagian(2, "Undangan internal")
+    n.p("**Email**")
+    n.p("Subjek: Undangan Halal Bihalal [nama perusahaan], [hari, tanggal]")
+    n.p("Yth. Seluruh karyawan [nama perusahaan],\n\n"
+        "Dalam rangka Idul Fitri, manajemen mengundang Bapak/Ibu untuk hadir di acara halal bihalal:\n\n"
+        "Hari/tanggal: [hari, tanggal]\n"
+        "Waktu: registrasi mulai pukul 08.30 WIB\n"
+        "Tempat: [nama venue], [alamat] ([link Google Maps])\n"
+        "Dress code: [busana muslim / batik / warna]\n\n"
+        "Karyawan cabang [nama cabang] dapat mengikuti secara daring melalui [tautan rapat].\n"
+        "Mohon konfirmasi kehadiran melalui [link formulir] paling lambat [tanggal].\n\n"
+        "Mohon maaf lahir dan batin.\nPanitia Halal Bihalal [nama perusahaan]")
+    n.p("**Pengingat WhatsApp H-1**", spasi=6)
+    n.p("Pengingat: besok [hari] halal bihalal [nama perusahaan] di [venue]. Registrasi mulai 08.30, dress code [warna]. "
+        "Sampai ketemu, mohon maaf lahir dan batin!")
+
+    n.bagian(3, "Teks MC")
+    n.p("**Pembukaan**")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh. Selamat pagi, Bapak dan Ibu sekalian.\n"
+        "Alhamdulillah, setelah libur Idul Fitri kita bisa berkumpul lagi dalam keadaan sehat di acara halal bihalal "
+        "[nama perusahaan] dengan tema \"[tema]\". Yang kami hormati jajaran direksi, [nama dan jabatan], para kepala "
+        "divisi, rekan-rekan karyawan, dan tamu undangan.")
+    n.p("Acara kita pagi ini: pembacaan ayat suci, sambutan direksi, hikmah halal bihalal, ikrar, salam-salaman, doa, "
+        "foto bersama, lalu makan siang dan doorprize. Photobooth sudah dibuka di [lokasi]; cetakannya langsung jadi "
+        "dan boleh dibawa pulang.")
+    n.p("**Pembacaan ayat suci**")
+    n.p("Untuk membuka acara, kita dengarkan pembacaan ayat suci Al-Qur'an oleh [nama]. Kami persilakan.")
+    n.p("**Sambutan direksi**")
+    n.p("Acara berikutnya, sambutan dari [jabatan], Bapak/Ibu [nama]. Kami persilakan.")
+    n.p("**Hikmah halal bihalal**")
+    n.p("Terima kasih, Bapak/Ibu [nama]. Selanjutnya hikmah halal bihalal oleh [nama penceramah]. Kami persilakan.")
+    n.p("**Ikrar**")
+    n.p("Kita masuk ke inti acara. Ikrar halal bihalal akan dibacakan oleh [nama], perwakilan karyawan. Mohon seluruh "
+        "hadirin berdiri dan menirukan kalimat demi kalimat.")
+    n.p("**Salam-salaman**")
+    n.p("Mari kita saling bermaaf-maafan. Jajaran direksi kami persilakan berdiri berjajar di [lokasi]. Karyawan bergerak "
+        "satu arah per divisi, dimulai dari [divisi pertama], lalu [divisi berikutnya]. Setelah bersalaman dengan direksi, "
+        "silakan langsung menuju area ramah tamah.")
+    n.p("**Doa dan foto bersama**")
+    n.p("Doa akan dipimpin oleh [nama]. Setelah itu kita foto bersama direksi per divisi di [lokasi], dipanggil satu per satu.")
+    n.p("**Ramah tamah dan penutup**")
+    n.p("Silakan menikmati hidangan. Doorprize akan diundi pukul [jam], jadi kartu registrasinya disimpan baik-baik. "
+        "[Undian.] Terima kasih atas kehadiran Bapak dan Ibu. Mohon maaf atas segala kekurangan. Selamat kembali bekerja.\n"
+        "Wassalamu'alaikum warahmatullahi wabarakatuh.")
+
+    n.bagian(4, "Sambutan direksi")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh.\nSelamat pagi, Bapak dan Ibu sekalian.")
+    n.p("Alhamdulillah, kita sudah melewati Ramadan dan merayakan Idul Fitri. Selamat datang kembali, terutama untuk "
+        "rekan-rekan yang baru pulang dari kampung halaman.")
+    n.p("Halal bihalal ini kesempatan kita untuk saling memaafkan. Dalam setahun bekerja bersama, tentu ada keputusan, "
+        "target, atau sikap kami yang memberatkan. Atas nama direksi, saya mohon maaf lahir dan batin.")
+    n.p("Sepanjang [periode], kita [satu atau dua capaian nyata]. Untuk sisa tahun ini, fokus kita adalah [satu atau dua "
+        "prioritas]. Saya percaya kita bisa mencapainya kalau semua divisi tetap saling mendukung seperti selama ini.")
+    n.p("Terima kasih kepada panitia yang sudah menyiapkan acara ini. Selamat Idul Fitri, taqabbalallahu minna wa minkum.\n"
+        "Wassalamu'alaikum warahmatullahi wabarakatuh.")
+
+    n.bagian(5, "Ikrar halal bihalal perusahaan dan doa")
+    n.p("**Ikrar halal bihalal keluarga besar [nama perusahaan]**", spasi=10)
+    n.p("Bismillahirrahmanirrahim.\n"
+        "Kami, keluarga besar [nama perusahaan],\n"
+        "di hari yang fitri ini,\n"
+        "dengan tulus dan ikhlas saling memaafkan\n"
+        "segala kesalahan dan kekhilafan,\n"
+        "baik dalam perkataan, perbuatan, maupun pekerjaan.\n"
+        "Kami berjanji untuk menjaga silaturahmi,\n"
+        "bekerja dengan jujur dan bertanggung jawab,\n"
+        "saling mendukung antardivisi,\n"
+        "dan menjaga nama baik perusahaan.\n"
+        "Taqabbalallahu minna wa minkum.\n"
+        "Mohon maaf lahir dan batin.", spasi=14)
+    n.p("**Doa (bahasa Indonesia)**", spasi=6)
+    n.p("Ya Allah, terimalah puasa dan amal kami selama Ramadan. Ampunilah dosa kami dan dosa kedua orang tua kami. "
+        "Bersihkan hati kami dari prasangka dan dendam, satukan kami dalam kebaikan, dan jadikan pekerjaan kami bernilai "
+        "ibadah. Berikan kesehatan, keselamatan, dan rezeki yang berkah kepada seluruh keluarga besar [nama perusahaan]. "
+        "Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adzaban-nar. Aamiin.")
+
+    n.bagian(6, "Pilihan tema")
+    n.daftar(TEMA_HBH)
+    n.catatan("Tema dipakai di undangan, backdrop, dan frame foto. Pilih yang pendek supaya terbaca di cetakan foto.")
+
+    n.bagian(7, "Caption media sosial dan laporan internal")
+    n.p("1. Kembali fitri, kembali berkarya. Terima kasih seluruh keluarga besar [nama perusahaan] yang hadir di halal bihalal hari ini. Mohon maaf lahir dan batin.")
+    n.p("2. Satu barisan salam-salaman, dari direksi sampai tim lapangan. Selamat Idul Fitri dari kami semua di [nama perusahaan].")
+    n.p("3. Rangkuman halal bihalal [nama perusahaan]: ikrar, salam-salaman, dan foto per divisi. Geser untuk menemukan timmu.")
+    n.p("**Paragraf laporan internal**", spasi=6)
+    n.p("Halal bihalal [nama perusahaan] diselenggarakan pada [hari, tanggal] di [venue] dan dihadiri [jumlah] karyawan. "
+        "Rangkaian acara meliputi sambutan [jabatan], hikmah halal bihalal oleh [nama], ikrar yang dibacakan [nama], "
+        "salam-salaman, makan siang, dan doorprize. Dokumentasi lengkap tersedia di [link galeri].")
+
+    n.bagian(8, "Daftar cek panitia")
+    n.daftar([
+        "Proposal disetujui sebelum libur Lebaran",
+        "Venue dikunci: kapasitas, ruang salat, parkir atau akses transportasi umum, lift",
+        "Undangan internal terkirim setelah cuti bersama selesai, formulir konfirmasi dibuka",
+        "Penceramah, MC, pembaca ayat, pembaca ikrar, dan pemimpin doa dikonfirmasi",
+        "Vendor photobooth: tanggal dikunci, logo dan tema frame dikirim, urutan foto per divisi disiapkan",
+        "Area salam-salaman terpisah dari meja makan",
+        "Daftar urutan divisi untuk salam-salaman dan foto bersama direksi",
+        "Doorprize dibeli dan nomor registrasi dicetak",
+        "Tautan daring untuk karyawan cabang (kalau ada)",
+    ], cek=True)
+    n.simpan("kit-halal-bihalal-perusahaan-tetra.docx")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     halal_bihalal()
     bukber_perusahaan()
+    halal_bihalal_perusahaan()
     print("ok", sorted(p.name for p in OUT.glob("*.docx")))
