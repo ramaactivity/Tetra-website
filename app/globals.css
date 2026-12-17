@@ -4763,6 +4763,34 @@ header nav a.lnk:hover .roll span {
 .artikel-faq .faql {
   margin-top: 18px;
 }
+/* FAQ artikel: sentuhan tipis dari kartu sorotan (gradasi hangat, tepi emas samar);
+   saat dibuka muncul cahaya flash di pojok + tombol jadi bulatan emas */
+.artikel-faq .faql-item {
+  background: linear-gradient(160deg, #221b13 0%, #1a150f 100%);
+  border-color: rgba(200, 169, 106, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05);
+}
+.artikel-faq .faql-item:hover {
+  border-color: rgba(200, 169, 106, 0.3);
+}
+.artikel-faq .faql-item[open] {
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(226, 200, 140, 0.16) 0%, transparent 60%),
+    linear-gradient(160deg, #241c14 0%, #1a150f 100%);
+  border-color: rgba(200, 169, 106, 0.4);
+}
+.artikel-faq .faql-pm {
+  background: rgba(200, 169, 106, 0.08);
+  transition: background-color 0.3s var(--ease-out-quart), border-color 0.3s var(--ease-out-quart);
+}
+.artikel-faq .faql-item[open] .faql-pm {
+  border-color: transparent;
+  background: radial-gradient(circle at 32% 28%, #f1dcaa 0%, #c8a96a 70%);
+}
+.artikel-faq .faql-item[open] .faql-pm::before,
+.artikel-faq .faql-item[open] .faql-pm::after {
+  background: var(--paper);
+}
 
 /* duration ↔ price rows (still used by the add-ons table) */
 .pl-tiers {
