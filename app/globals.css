@@ -6164,20 +6164,71 @@ html.reduced .ahero-col {
   flex: none;
   fill: var(--gold);
 }
+/* Pita diam (HP & reduced-motion, Rama 17 Des 2026: teks terpotong di HP).
+   Item dibungkus ke baris berikut lalu tinggi grup dipotong satu baris: yang
+   tampil selalu item utuh di tengah, tidak ada teks terpotong di tepi. */
 @media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
+  .pita {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .pita-track {
+    width: auto;
     animation: none;
   }
+  .pita-grup + .pita-grup {
+    display: none;
+  }
+  .pita-grup {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 22px;
+    height: 1.3em;
+    overflow: hidden;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .pita-grup span {
+    gap: 10px;
+    font-size: inherit;
+  }
+  /* pita penutup menampilkan pasangan item berikutnya, bukan yang sama */
+  .pita--penutup .pita-grup span:nth-child(-n + 2) {
+    order: 1;
+  }
+}
+html.reduced .pita--penutup .pita-grup span:nth-child(-n + 2) {
+  order: 1;
+}
+html.reduced .pita {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 html.reduced .pita-track {
+  width: auto;
   animation: none;
+}
+html.reduced .pita-grup + .pita-grup {
+  display: none;
+}
+html.reduced .pita-grup {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 22px;
+  height: 1.3em;
+  overflow: hidden;
+  padding: 0 16px;
+  font-size: 15px;
+}
+html.reduced .pita-grup span {
+  gap: 10px;
+  font-size: inherit;
 }
 @media (max-width: 768px) {
   .pita {
     padding: 13px 0;
-  }
-  .pita-grup span {
-    font-size: 16px;
   }
   .ahero-crumb a {
     display: inline-flex;

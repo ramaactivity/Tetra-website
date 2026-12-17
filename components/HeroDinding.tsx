@@ -140,11 +140,11 @@ export default function HeroDinding({
 /** Isi paket Unlimited (lib/pricelist PACKAGES) dalam kalimat pendek. */
 const PITA = [
   "Cetak unlimited",
-  "2R photostrip, 4R & polaroid",
-  "Frame custom sesuai acara",
-  "Softfile real-time via QR code",
+  "Strip, 4R & polaroid",
+  "Frame custom",
+  "Softfile via QR",
   "Gratis transport Jabodetabek",
-  "Galeri foto aktif 90 hari",
+  "Galeri foto 90 hari",
   "Crew profesional",
 ];
 
