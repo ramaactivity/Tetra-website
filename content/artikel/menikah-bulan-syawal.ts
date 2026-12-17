@@ -43,7 +43,7 @@ Karena pernikahan yang tertunda selama Ramadan menumpuk di beberapa pekan setela
 
 Pernikahan pertama setelah Lebaran jatuh delapan hari setelah Idul Fitri, di akhir pekan pertama setelah libur Lebaran selesai. Di akhir pekan itu saja ada lima pernikahan dalam dua hari, terbanyak dalam satu akhir pekan sepanjang musim tersebut. Dua pernikahan Syawal lain jatuh di hari Kamis di kawasan Puncak, pola yang memang sering terjadi di sana karena akhir pekan Puncak padat; ceritanya ada di artikel [wedding di Puncak](/artikel/wedding-di-puncak).
 
-Artinya, tanggal di akhir pekan pertama dan kedua setelah Lebaran adalah tanggal yang paling diperebutkan. Venue, katering, MUA, dekorasi, dan vendor hiburan semuanya menerima permintaan di tanggal yang sama.
+Artinya, tanggal di akhir pekan pertama dan kedua setelah Lebaran adalah tanggal yang paling diperebutkan. Venue, katering, MUA, dekorasi, dan vendor hiburan semuanya menerima permintaan di tanggal yang sama. Jadwal acara lain di musim yang sama, dari bukber sampai halal bihalal, dirangkum di artikel [jadwal acara Ramadan sampai Syawal](/artikel/jadwal-acara-ramadan-syawal).
 
 ## Kapan sebaiknya mulai booking vendor untuk menikah bulan Syawal?
 

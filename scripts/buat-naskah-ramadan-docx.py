@@ -1,8 +1,9 @@
-"""Bangun dua naskah Word gratis untuk seri artikel Ramadan & Lebaran:
+"""Bangun naskah Word gratis untuk seri artikel Ramadan & Lebaran:
 
 - public/unduh/naskah-halal-bihalal-keluarga-besar-tetra.docx  (artikel halal-bihalal-keluarga-besar)
 - public/unduh/kit-bukber-perusahaan-tetra.docx                 (artikel bukber-perusahaan-jakarta)
 - public/unduh/kit-halal-bihalal-perusahaan-tetra.docx          (artikel halal-bihalal-perusahaan-jakarta)
+- public/unduh/naskah-halal-bihalal-sekolah-tetra.docx          (artikel halal-bihalal-sekolah)
 
 Jalankan: ~/.local/bin/uv run --with python-docx python scripts/buat-naskah-ramadan-docx.py
 Isi naskah = sumber kebenarannya; ubah di sini lalu jalankan ulang, jangan edit .docx langsung.
@@ -654,9 +655,161 @@ def halal_bihalal_perusahaan():
     n.simpan("kit-halal-bihalal-perusahaan-tetra.docx")
 
 
+# ============================================================== halal bihalal sekolah
+def halal_bihalal_sekolah():
+    n = Naskah("Naskah gratis dari Tetra Photobooth · tetraphoto.com/artikel/halal-bihalal-sekolah")
+    n.judul_dokumen("Naskah Halal Bihalal Sekolah",
+                    "Susunan acara, teks MC, sambutan kepala sekolah, ikrar siswa kepada guru, doa, surat pemberitahuan, berita, dan daftar cek · Tetra Photobooth")
+    n.p("Cara memakai naskah ini:", tebal=True)
+    n.daftar([
+        "Ganti semua teks yang distabilo kuning, lalu hapus stabilonya.",
+        "Contoh jam memakai acara pagi pukul 07.30 sampai 10.30 di hari sekolah. Geser sesuai jadwal sekolah.",
+        "Untuk TK dan SD kelas rendah, pakai susunan singkat dan ikrar versi anak (bagian 4).",
+        "Penjelasan tiap bagian ada di tetraphoto.com/artikel/halal-bihalal-sekolah.",
+    ])
+    n.p("Isi naskah:", tebal=True)
+    n.daftar([
+        "1. Susunan acara (SD/SMP/SMA dan versi singkat TK)",
+        "2. Teks MC",
+        "3. Sambutan kepala sekolah",
+        "4. Ikrar siswa kepada guru (versi SMP/SMA dan versi anak) dan doa",
+        "5. Surat pemberitahuan untuk orang tua",
+        "6. Berita sekolah dan caption media sosial",
+        "7. Daftar cek panitia",
+    ])
+
+    n.bagian(1, "Susunan acara")
+    n.p("**SD, SMP, SMA**")
+    n.tabel(["Jam", "Kegiatan", "Petugas"], [
+        ["07.30–07.45", "Siswa berbaris per kelas di lapangan atau aula", "Wali kelas"],
+        ["07.45–07.55", "Pembukaan dan pembacaan ayat suci Al-Qur'an", "MC, siswa"],
+        ["07.55–08.10", "Sambutan kepala sekolah", "Kepala sekolah"],
+        ["08.10–08.15", "Sambutan ketua komite (kalau hadir)", "Ketua komite"],
+        ["08.15–08.35", "Hikmah halal bihalal", "Guru agama / penceramah"],
+        ["08.35–08.40", "Ikrar siswa kepada guru", "Perwakilan OSIS"],
+        ["08.40–09.30", "Salam-salaman per kelas", "Guru berjajar"],
+        ["09.30–09.40", "Doa penutup", "Guru agama"],
+        ["09.40–10.30", "Makan bersama di kelas dan foto per kelas", "Wali kelas"],
+    ], [3, 8.6, 5])
+    n.p("**Versi singkat TK dan SD kelas rendah (sekitar satu jam)**")
+    n.tabel(["Jam", "Kegiatan"], [
+        ["08.00–08.10", "Pembukaan, salam, dan bernyanyi bersama"],
+        ["08.10–08.20", "Cerita singkat tentang saling memaafkan"],
+        ["08.20–08.25", "Ikrar versi anak, ditirukan bersama"],
+        ["08.25–08.45", "Salam-salaman dengan guru dan teman"],
+        ["08.45–09.00", "Makan kue Lebaran bersama dan foto kelas"],
+    ], [3, 13.6])
+
+    n.bagian(2, "Teks MC")
+    n.p("**Pembukaan**")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh. Selamat pagi, Bapak dan Ibu guru, dan teman-teman semua.\n"
+        "Alhamdulillah, setelah libur Idul Fitri kita bisa kembali ke sekolah dalam keadaan sehat. Pagi ini kita "
+        "mengadakan halal bihalal keluarga besar [nama sekolah]. Yang kami hormati Bapak/Ibu kepala sekolah, "
+        "[nama], Bapak/Ibu ketua komite, Bapak dan Ibu guru serta staf, dan teman-teman siswa yang kami banggakan.")
+    n.p("Acara kita pagi ini: pembacaan ayat suci, sambutan kepala sekolah, sambutan ketua komite, hikmah halal "
+        "bihalal, ikrar, salam-salaman, doa, lalu makan bersama dan foto per kelas.")
+    n.p("**Pembacaan ayat suci**")
+    n.p("Untuk membuka acara, kita dengarkan pembacaan ayat suci Al-Qur'an oleh [nama siswa], dari kelas [kelas]. Kami persilakan.")
+    n.p("**Sambutan**")
+    n.p("Acara berikutnya, sambutan dari kepala [nama sekolah], Bapak/Ibu [nama]. Kami persilakan.")
+    n.p("Terima kasih, Bapak/Ibu. Selanjutnya sambutan dari ketua komite sekolah, Bapak/Ibu [nama]. Kami persilakan.")
+    n.p("**Hikmah halal bihalal**")
+    n.p("Selanjutnya hikmah halal bihalal yang akan disampaikan oleh [nama guru agama / penceramah]. Kami persilakan.")
+    n.p("**Ikrar**")
+    n.p("Kita masuk ke acara inti. Ikrar siswa kepada guru akan dibacakan oleh [nama], ketua OSIS. Teman-teman semua, "
+        "mohon berdiri dan tirukan kalimat demi kalimat.")
+    n.p("**Salam-salaman**")
+    n.p("Bapak dan Ibu guru kami persilakan berdiri berjajar di [lokasi]. Teman-teman bergerak per kelas, dimulai dari "
+        "kelas [kelas pertama], dipimpin wali kelas masing-masing. Setelah bersalaman, langsung kembali ke kelas.")
+    n.p("**Doa dan penutup**")
+    n.p("Doa penutup akan dipimpin oleh [nama]. [Doa.] Demikian acara halal bihalal pagi ini. Silakan kembali ke kelas "
+        "masing-masing untuk makan bersama dan foto kelas. Mohon maaf atas segala kekurangan.\n"
+        "Wassalamu'alaikum warahmatullahi wabarakatuh.")
+
+    n.bagian(3, "Sambutan kepala sekolah")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh.\nSelamat pagi, Bapak dan Ibu guru, staf, dan anak-anakku sekalian.")
+    n.p("Alhamdulillah, kita sudah menyelesaikan puasa Ramadan dan merayakan Idul Fitri. Selamat datang kembali di "
+        "sekolah. Ibu/Bapak senang melihat kalian sehat dan bersemangat lagi pagi ini.")
+    n.p("Halal bihalal adalah waktu kita untuk saling memaafkan. Dalam satu tahun belajar bersama, tentu ada guru yang "
+        "pernah terlalu keras, ada siswa yang pernah membantah atau lupa tugas, dan ada teman yang pernah saling "
+        "menyakiti. Pagi ini semuanya kita maafkan. Atas nama seluruh guru dan staf, Ibu/Bapak mohon maaf lahir dan batin.")
+    n.p("Setelah libur ini, [satu atau dua agenda nyata, misalnya: kelas enam, sembilan, dan dua belas segera menghadapi "
+        "ujian akhir]. Mari kita mulai lagi dengan hati yang bersih dan semangat belajar yang baru.")
+    n.p("Terima kasih kepada panitia, OSIS, dan orang tua yang sudah membantu acara ini. Taqabbalallahu minna wa minkum.\n"
+        "Wassalamu'alaikum warahmatullahi wabarakatuh.")
+    n.catatan("Panjang ideal tiga sampai lima menit. Siswa berdiri di lapangan, jadi sambutan yang singkat lebih didengar.")
+
+    n.bagian(4, "Ikrar siswa kepada guru dan doa")
+    n.p("**Ikrar siswa [nama sekolah] (SMP/SMA)**", spasi=10)
+    n.p("Bismillahirrahmanirrahim.\n"
+        "Kami, siswa-siswi [nama sekolah],\n"
+        "di hari yang fitri ini,\n"
+        "dengan tulus memohon maaf kepada Bapak dan Ibu guru serta staf\n"
+        "atas segala kesalahan kami,\n"
+        "baik dalam perkataan, sikap, maupun perbuatan.\n"
+        "Kami juga saling memaafkan sesama teman.\n"
+        "Kami berjanji untuk menghormati guru,\n"
+        "belajar dengan sungguh-sungguh,\n"
+        "menjaga persahabatan,\n"
+        "dan menjaga nama baik sekolah.\n"
+        "Taqabbalallahu minna wa minkum.\n"
+        "Mohon maaf lahir dan batin.", spasi=14)
+    n.p("**Ikrar versi anak (TK dan SD kelas rendah)**", spasi=10)
+    n.p("Bismillah.\n"
+        "Bu Guru, Pak Guru,\n"
+        "kami minta maaf kalau nakal dan tidak mendengar.\n"
+        "Teman-teman, kami juga minta maaf.\n"
+        "Kami mau jadi anak baik,\n"
+        "rajin belajar, dan saling menyayangi.\n"
+        "Mohon maaf lahir dan batin.", spasi=14)
+    n.p("**Doa penutup (bahasa Indonesia)**", spasi=6)
+    n.p("Ya Allah, terimalah puasa dan amal kami selama Ramadan. Ampunilah dosa kami, dosa guru-guru kami, dan dosa "
+        "kedua orang tua kami. Bersihkan hati kami dari rasa kesal dan dendam, jadikan ilmu yang kami pelajari bermanfaat, "
+        "dan lindungilah seluruh keluarga besar [nama sekolah]. Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, "
+        "wa qina 'adzaban-nar. Aamiin.")
+
+    n.bagian(5, "Surat pemberitahuan untuk orang tua")
+    n.p("Yth. Bapak/Ibu orang tua/wali siswa [nama sekolah],\n\n"
+        "Dalam rangka Idul Fitri, sekolah mengadakan halal bihalal keluarga besar [nama sekolah] pada:\n\n"
+        "Hari/tanggal: [hari, tanggal]\n"
+        "Waktu: pukul 07.30 sampai [jam pulang] WIB\n"
+        "Tempat: [lapangan / aula sekolah]\n"
+        "Pakaian: [baju muslim / seragam / bebas rapi]\n"
+        "Membawa: [makanan untuk dimakan bersama di kelas, misalnya kue Lebaran atau nasi kotak]\n\n"
+        "Siswa pulang pukul [jam], lebih awal dari biasanya. [Orang tua dipersilakan hadir / Kegiatan khusus siswa, guru, dan staf.]\n\n"
+        "Atas perhatian Bapak/Ibu, kami ucapkan terima kasih. Mohon maaf lahir dan batin.\n\n"
+        "[Kota], [tanggal]\nKepala [nama sekolah],\n\n\n[nama]")
+
+    n.bagian(6, "Berita sekolah dan caption media sosial")
+    n.p("**Berita untuk situs atau buletin sekolah**")
+    n.p("[Nama sekolah] mengadakan halal bihalal pada [hari, tanggal] di [lokasi]. Acara diikuti [jumlah] siswa, "
+        "[jumlah] guru dan staf, [serta komite sekolah]. Dalam sambutannya, kepala sekolah [nama] mengajak seluruh warga "
+        "sekolah memulai kembali kegiatan belajar dengan hati yang bersih. Ikrar dibacakan oleh ketua OSIS, [nama], "
+        "dilanjutkan salam-salaman per kelas, makan bersama, dan foto kelas.")
+    n.p("**Caption**", spasi=6)
+    n.p("1. Kembali ke sekolah, kembali fitri. Mohon maaf lahir dan batin dari keluarga besar [nama sekolah].")
+    n.p("2. Satu barisan panjang salam-salaman, dari kelas [kelas terendah] sampai kelas [kelas tertinggi]. Selamat Idul Fitri.")
+    n.p("3. Foto kelas edisi halal bihalal. Geser untuk menemukan kelasmu.")
+
+    n.bagian(7, "Daftar cek panitia")
+    n.daftar([
+        "Tanggal disepakati rapat guru sebelum libur Lebaran",
+        "Surat pemberitahuan dibagikan ke orang tua sebelum libur atau di hari pertama masuk",
+        "Petugas dikonfirmasi: MC, pembaca ayat, pembaca ikrar, penceramah, pemimpin doa",
+        "Sound system dan mikrofon dicoba sehari sebelumnya",
+        "Urutan kelas untuk salam-salaman dibagikan ke wali kelas",
+        "Tenda atau tempat teduh kalau acara di lapangan",
+        "Makanan per kelas dikoordinasi wali kelas dan paguyuban orang tua",
+        "Jadwal foto per kelas (dan photobooth kalau ada) dibagikan",
+        "Petugas dokumentasi untuk berita sekolah",
+    ], cek=True)
+    n.simpan("naskah-halal-bihalal-sekolah-tetra.docx")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     halal_bihalal()
     bukber_perusahaan()
     halal_bihalal_perusahaan()
+    halal_bihalal_sekolah()
     print("ok", sorted(p.name for p in OUT.glob("*.docx")))
