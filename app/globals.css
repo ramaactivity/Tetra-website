@@ -4765,11 +4765,6 @@ header nav a.lnk:hover .roll span {
 }
 /* FAQ artikel: sentuhan tipis dari kartu sorotan (gradasi hangat, tepi emas samar);
    saat dibuka muncul cahaya flash di pojok + tombol jadi bulatan emas */
-.artikel-faq .faql-item {
-  background: linear-gradient(160deg, #221b13 0%, #1a150f 100%);
-  border-color: rgba(200, 169, 106, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05);
-}
 .artikel-faq .faql-item:hover {
   border-color: rgba(200, 169, 106, 0.3);
 }
@@ -7045,4 +7040,84 @@ html.wa-open {
   .ha-daftar a {
     padding: 20px 0;
   }
+}
+
+/* Kartu tipis (Rama 17 Des 2026: kartu polos kerasa AI slop). Bahasa yang sama dengan
+   kartu sorotan artikel (.artikel-jawaban) tapi jauh lebih pelan: gradasi hangat,
+   cahaya flash samar di pojok kanan atas, tepi emas tipis, butiran film halus.
+   Ditaruh di akhir file supaya menimpa background dasar tiap kartu. */
+.manifest,
+.tcard,
+.hinc,
+.hinc-bd,
+.hinc-need,
+.artikel-faq .faql-item {
+  background:
+    radial-gradient(90% 110% at 100% 0%, rgba(226, 200, 140, 0.07) 0%, transparent 60%),
+    linear-gradient(160deg, #221b13 0%, #1a150f 100%);
+  border-color: rgba(200, 169, 106, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05);
+}
+.manifest {
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05), var(--sh);
+}
+.hinc--gold {
+  border-color: rgba(200, 169, 106, 0.5);
+  background:
+    radial-gradient(100% 90% at 100% 0%, rgba(226, 200, 140, 0.2) 0%, rgba(200, 169, 106, 0.07) 36%, transparent 64%),
+    linear-gradient(160deg, #261e15 0%, #1a150f 100%);
+}
+.manifest,
+.tcard,
+.hinc,
+.hinc-bd,
+.hinc-need,
+.hbn {
+  position: relative;
+  isolation: isolate;
+}
+.manifest::before,
+.tcard::before,
+.hinc::before,
+.hinc-bd::before,
+.hinc-need::before,
+.hbn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hbn {
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.07), var(--sh);
+}
+/* ikon judul kartu "Yang sudah termasuk" (/harga-sewa-photobooth) */
+.hinc h3,
+.hinc-bd h3,
+.hinc-need h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.hinc-ikon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 100px;
+  color: var(--gold);
+  background: rgba(200, 169, 106, 0.08);
+  border: 1px solid rgba(200, 169, 106, 0.32);
+}
+.hinc--gold .hinc-ikon {
+  color: var(--paper);
+  border-color: transparent;
+  background: radial-gradient(circle at 32% 28%, #f1dcaa 0%, #c8a96a 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px -6px rgba(200, 169, 106, 0.6);
 }

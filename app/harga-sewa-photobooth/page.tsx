@@ -111,9 +111,59 @@ const ADDONS: { id: string; name: string; desc: string; price: string; unit?: st
   { id: "flashdisk", name: "Flashdisk + box", desc: "Semua file acara dalam flashdisk dan box custom.", price: addonPrice("Flashdisk + Box Custom"), tambahan: "Flashdisk" },
 ];
 
-const INCLUDED: { h: string; gold?: boolean; rows: [string, string][] }[] = [
+// Ikon garis kecil di judul kartu "Yang sudah termasuk" (Rama 17 Des 2026: kartu polos kerasa AI slop).
+const IKON = {
+  kamera: (
+    <>
+      <path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z" />
+      <circle cx="12" cy="13.2" r="3.3" />
+    </>
+  ),
+  kru: (
+    <>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M15.5 5.8a3 3 0 0 1 0 5.6M17.5 14.7c1.6.6 2.7 2 3 4.3" />
+    </>
+  ),
+  hadiah: (
+    <>
+      <rect x="4" y="9" width="16" height="11" rx="1.5" />
+      <path d="M12 9v11M4 13h16M12 9c-1.5-3.5-5.5-3.5-5-1 .3 1.3 2.6 1 5 1Zm0 0c1.5-3.5 5.5-3.5 5-1-.3 1.3-2.6 1-5 1Z" />
+    </>
+  ),
+  palet: (
+    <>
+      <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.5-1-2.6 0-1 .8-1.7 1.9-1.7h2.2c2.1 0 3.6-1.6 3.6-3.8 0-4-3.8-7.2-8.5-7.2Z" />
+      <circle cx="7.8" cy="11.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="10.6" cy="7.6" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="8.2" r="1.1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  ceklis: (
+    <>
+      <rect x="5" y="4.5" width="14" height="16" rx="2" />
+      <path d="M9 3.5h6v2.5H9zM8.5 11l1.5 1.5 2.5-2.5M14.5 11.5h1.5M8.5 16l1.5 1.5 2.5-2.5M14.5 16.5h1.5" />
+    </>
+  ),
+};
+
+function KartuJudul({ ikon, children }: { ikon: keyof typeof IKON; children: string }) {
+  return (
+    <h3>
+      <span className="hinc-ikon" aria-hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          {IKON[ikon]}
+        </svg>
+      </span>
+      {children}
+    </h3>
+  );
+}
+
+const INCLUDED: { h: string; ikon: keyof typeof IKON; gold?: boolean; rows: [string, string][] }[] = [
   {
     h: "Hasil foto",
+    ikon: "kamera",
     rows: [
       ["Cetak unlimited", "2R, 4R, atau polaroid-style"],
       ["Softfile realtime", "Lewat QR code, langsung di HP tamu"],
@@ -122,6 +172,7 @@ const INCLUDED: { h: string; gold?: boolean; rows: [string, string][] }[] = [
   },
   {
     h: "Tim & peralatan",
+    ikon: "kru",
     rows: [
       ["Dua crew", "Menemani tamu sepanjang acara"],
       ["Alat profesional", "Kamera, printer, dan lighting"],
@@ -130,6 +181,7 @@ const INCLUDED: { h: string; gold?: boolean; rows: [string, string][] }[] = [
   },
   {
     h: "Biasanya berbayar, di sini gratis",
+    ikon: "hadiah",
     gold: true,
     rows: [
       ["Desain frame", "Sesuai tema acaramu"],
@@ -468,7 +520,7 @@ export default function HargaPage() {
           <div className="hinc-grid">
             {INCLUDED.map((g) => (
               <div className={`hinc${g.gold ? " hinc--gold" : ""}`} data-rv key={g.h}>
-                <h3>{g.h}</h3>
+                <KartuJudul ikon={g.ikon}>{g.h}</KartuJudul>
                 <dl>
                   {g.rows.map(([t, d]) => (
                     <div key={t}>
@@ -483,7 +535,7 @@ export default function HargaPage() {
 
           <div className="hinc-extra">
             <div className="hinc-bd" data-rv>
-              <h3>Backdrop basic, pilih satu warna</h3>
+              <KartuJudul ikon="palet">Backdrop basic, pilih satu warna</KartuJudul>
               <ul className="hinc-sw">
                 {BACKDROP_BASIC.map((c) => (
                   <li key={c}>
@@ -495,7 +547,7 @@ export default function HargaPage() {
               <p>{BACKDROP_LUXURY_NOTE}</p>
             </div>
             <div className="hinc-need" data-rv>
-              <h3>Dari pihakmu cukup</h3>
+              <KartuJudul ikon="ceklis">Dari pihakmu cukup</KartuJudul>
               <ul>
                 <li>
                   <b>{AREA_CLASSIC.replace(" meter", " m")}</b>

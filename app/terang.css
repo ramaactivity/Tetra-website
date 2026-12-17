@@ -215,3 +215,33 @@ html.terang .artikel-faq .faql-item[open] .faql-pm::before,
 html.terang .artikel-faq .faql-item[open] .faql-pm::after {
   background: var(--ink);
 }
+
+/* Kartu tipis versi terang (pasangan blok "Kartu tipis" di akhir globals.css) */
+html.terang .manifest,
+html.terang .tcard,
+html.terang .hinc,
+html.terang .hinc-bd,
+html.terang .hinc-need {
+  background:
+    radial-gradient(90% 110% at 100% 0%, rgba(200, 169, 106, 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, #fffdf9 0%, #faf2e4 100%);
+}
+html.terang .hinc--gold {
+  border-color: rgba(122, 90, 34, 0.35);
+  background:
+    radial-gradient(100% 90% at 100% 0%, rgba(200, 169, 106, 0.26) 0%, transparent 62%),
+    linear-gradient(160deg, #fffaf1 0%, #f6ead6 100%);
+}
+html.terang .manifest::before,
+html.terang .tcard::before,
+html.terang .hinc::before,
+html.terang .hinc-bd::before,
+html.terang .hinc-need::before,
+html.terang .hbn::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+html.terang .hinc--gold .hinc-ikon {
+  color: var(--ink);
+}
+
