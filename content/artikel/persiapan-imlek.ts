@@ -52,7 +52,7 @@ Angpao (红包, hóngbāo) disiapkan sekitar dua minggu sebelumnya, karena uang 
 - **Yang memberi** adalah orang yang sudah menikah. Penerimanya anak-anak, keponakan, cucu, dan kerabat yang belum menikah.
 - **Anak yang sudah bekerja** biasanya ganti memberi angpao kepada orang tua dan kakek-nenek sebagai tanda bakti.
 - **Nominal genap** dan memakai uang baru. Angka 4 dihindari karena bunyinya mirip kata "mati", sedangkan angka 8 disukai karena bunyinya mirip "berkembang" atau makmur.
-- **Amplop merah atau emas.** Amplop putih tidak dipakai karena putih lekat dengan duka.
+- **Amplop merah atau emas.** Amplop putih tidak dipakai karena putih lekat dengan duka. Aturan yang sama dipakai untuk angpao pernikahan, misalnya uang susu dan uang pesta pada [sangjit](/artikel/sangjit).
 
 Besarnya angpao tergantung kemampuan dan kedekatan keluarga; tidak ada patokan yang berlaku untuk semua. Tab Angpao di checklist Excel memuat daftar penerima, hubungan, nominal, dan status amplop, dengan total yang terhitung otomatis supaya anggaran tidak melebar.
 

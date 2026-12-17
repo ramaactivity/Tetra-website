@@ -41,7 +41,7 @@ Ucapan Imlek dalam bahasa Mandarin umumnya berupa frasa empat aksara. Pilih sesu
 | 生意兴隆<br>*shēngyì xīnglóng* | Usaha makmur dan ramai | Pemilik usaha |
 | 财源广进<br>*cáiyuán guǎng jìn* | Rezeki mengalir dari banyak arah | Rekan bisnis, pelanggan |
 | 步步高升<br>*bùbù gāoshēng* | Naik selangkah demi selangkah | Rekan kerja, karier |
-| 学业进步<br>*xuéyè jìnbù* | Studi makin maju | Pelajar dan mahasiswa |
+| 学业有成<br>*xuéyè yǒuchéng* | Studi berhasil | Pelajar dan mahasiswa |
 | 年年有余<br>*niánnián yǒuyú* | Setiap tahun ada lebihnya | Keluarga |
 | 大吉大利<br>*dàjí dàlì* | Penuh keberuntungan | Semua orang |
 | 平安喜乐<br>*píng'ān xǐlè* | Selamat dan bahagia | Keluarga, teman |
@@ -133,7 +133,7 @@ Caption media sosial dan teks di frame foto sebaiknya pendek; di frame cetakan, 
 - 恭喜发财 · [nama perusahaan]
 - 福 · Berkah untuk Semua
 
-Kalau keluarga mengadakan open house atau kantor merayakan Imlek, teks seperti ini bisa dicetak di frame photobooth bersama logo atau nama keluarga, dengan warna merah dan emas. Backdrop basic kami tersedia dalam warna Merah dan Gold, Unlimited Photobooth dua jam Rp 2.000.000 dengan cetak tanpa batas, dan transport gratis di seluruh Jabodetabek termasuk PIK. Layanannya dijelaskan di halaman [sewa photobooth Jakarta](/sewa-photobooth/jakarta) dan [sewa photobooth Jakarta Utara](/sewa-photobooth/jakarta-utara), rincian paket di [harga sewa photobooth](/harga-sewa-photobooth). Persiapan lengkap menjelang Imlek ada di artikel [persiapan Imlek](/artikel/persiapan-imlek), dan ide acara kantor di [acara Imlek di kantor](/artikel/acara-imlek-di-kantor).
+Kalau keluarga mengadakan open house atau kantor merayakan Imlek, teks seperti ini bisa dicetak di frame photobooth bersama logo atau nama keluarga, dengan warna merah dan emas. Backdrop basic kami tersedia dalam warna Merah dan Gold, Unlimited Photobooth dua jam Rp 2.000.000 dengan cetak tanpa batas, dan transport gratis di seluruh Jabodetabek termasuk PIK. Layanannya dijelaskan di halaman [sewa photobooth Jakarta](/sewa-photobooth/jakarta) dan [sewa photobooth Jakarta Utara](/sewa-photobooth/jakarta-utara), rincian paket di [harga sewa photobooth](/harga-sewa-photobooth). Persiapan lengkap menjelang Imlek ada di artikel [persiapan Imlek](/artikel/persiapan-imlek), ide acara kantor di [acara Imlek di kantor](/artikel/acara-imlek-di-kantor), dan adat seserahan pernikahan Tionghoa di [sangjit](/artikel/sangjit).
 
 ## Unduh kartu ucapan Imlek
 

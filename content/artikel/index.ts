@@ -82,6 +82,7 @@ import tempatBukberDiBogor from "./tempat-bukber-di-bogor.ts";
 import persiapanImlek from "./persiapan-imlek.ts";
 import acaraImlekDiKantor from "./acara-imlek-di-kantor.ts";
 import ucapanImlek from "./ucapan-imlek.ts";
+import sangjit from "./sangjit.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -173,6 +174,7 @@ export const semuaArtikel: Artikel[] = [
   persiapanImlek,
   acaraImlekDiKantor,
   ucapanImlek,
+  sangjit,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

@@ -1272,6 +1272,87 @@ def buat_imlek_kantor():
     return wb
 
 
+# ---------------------------------------------------------------- sangjit
+# (baki, isi, makna, yang dikembalikan ke pihak pria). Sumber: Popbela, IDN Times, Hipwee, WeddingMarket (cek 17 Des 2026).
+SANGJIT_BAKI = [
+    ("Angpao uang susu", "Amplop merah untuk orang tua mempelai wanita", "Terima kasih telah membesarkan mempelai wanita", "Boleh diambil seluruhnya"),
+    ("Angpao uang pesta", "Amplop merah, nominal sering mengikuti usia mempelai wanita", "Modal resepsi", "Sebagian, aturannya tergantung keluarga"),
+    ("Perhiasan", "Kalung (wajib), cincin, anting, gelang; berat tanpa angka 4", "Ikatan", "Tidak"),
+    ("Kain atau pakaian", "Bahan pakaian", "Pria mencukupi sandang istrinya", "Tidak"),
+    ("Tas dan sepatu", "Pelengkap baki pakaian", "Pria mencukupi sandang istrinya", "Tidak"),
+    ("Kosmetik", "Kosmetik dan perlengkapan mandi", "", "Tidak"),
+    ("Buah", "12 atau 18 buah: apel, jeruk, anggur", "Kedamaian dan rezeki", "Separuh"),
+    ("Kue", "Kue mangkuk merah, kue keranjang, pia, kue wijen", "Pernikahan harmonis dan berlimpah", "Separuh"),
+    ("Lilin naga & burung hong", "2 pasang lilin merah berpita merah", "Perlindungan", "Sepasang (satu pasang disimpan)"),
+    ("Kaki babi atau makanan kaleng", "Sepasang kaki babi, atau 8–12 kaleng lengkeng/leci dan kacang polong", "Keselamatan", "Separuh"),
+    ("Arak atau wine", "2 botol arak, sampanye, atau wine merah", "", "Ditukar 2 botol sirup merah"),
+    ("Pelengkap", "Cermin, pita 囍, koin bertulisan 福", "", "Tidak"),
+]
+SANGJIT_BALASAN = ["Kemeja", "Celana", "Ikat pinggang", "Dompet", "Jam tangan", "Parfum", "Sepatu", "Pakaian dalam dan saputangan",
+                   "Permen atau cokelat", "Angpao untuk setiap pembawa baki"]
+SANGJIT_RUNDOWN = [
+    ("Wakil keluarga wanita yang sudah menikah menunggu di pintu", 10, "Keluarga wanita", "Pintu masuk"),
+    ("Rombongan pria tiba; baki dibawa kerabat yang belum menikah", 15, "Keluarga pria", "Pintu masuk"),
+    ("Penyerahan baki: orang tua, lalu mempelai, lalu keluarga lain", 20, "MC / sesepuh", "Ruang tamu"),
+    ("Baki dibawa ke kamar; keluarga wanita mengambil bagiannya", 15, "Keluarga wanita", "Kamar"),
+    ("Ramah tamah, foto keluarga, dan makan siang", 60, "Keluarga wanita", "Ruang makan"),
+    ("Penyerahan barang kembalian, balasan, dan angpao pembawa baki", 15, "Keluarga wanita", "Ruang tamu"),
+]
+
+
+def buat_sangjit():
+    wb = Workbook()
+    slug = "sangjit"
+    ws = wb.active
+    ws.title = "Baki seserahan"
+    judul(ws, "Daftar Baki Sangjit", "Jumlah baki genap dan bukan 4. Hapus baris yang tidak dipakai keluargamu.")
+    header(ws, 4, ["No", "Baki", "Isi", "Makna", "Dikembalikan ke pihak pria", "Sudah siap"], [5, 26, 46, 30, 26, 12])
+    for i, (b, isi, makna, kembali) in enumerate(SANGJIT_BAKI, start=1):
+        ws.append([i, b, isi, makna, kembali, "Belum"])
+        for cell in ws[4 + i]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    akhir = 4 + len(SANGJIT_BAKI)
+    dropdown(ws, f"F5:F{akhir + 10}", ["Belum", "Sudah"])
+    ws[f"H4"], ws["I4"] = "Jumlah baki terisi", f"=COUNTA(B5:B{akhir + 10})"
+    ws["H5"], ws["I5"] = "Genap dan bukan 4?", f'=IF(AND(MOD(I4,2)=0,I4<>4),"Ya","Ubah jumlah baki")'
+    ws["H6"], ws["I6"] = "Baki sudah siap", f'=COUNTIF(F5:F{akhir + 10},"Sudah")'
+    for r in (4, 5, 6):
+        ws[f"H{r}"].font = Font(bold=True)
+    ws.column_dimensions["H"].width = 22
+    ws.column_dimensions["I"].width = 18
+    ws.cell(row=akhir + 12, column=1, value="Aturan pengembalian berbeda antarkeluarga; sepakati dengan keluarga wanita sebelum hari H.")
+    ws.cell(row=akhir + 13, column=1, value=KAKI + slug).font = Font(color="7A7065")
+
+    a = wb.create_sheet("Angpao")
+    judul(a, "Angpao Sangjit", "Isi nominal di sel kuning. Uang popok dan uang saudara hanya kalau adat keluarga memakainya.")
+    header(a, 4, ["Angpao", "Dari", "Untuk", "Nominal", "Catatan"], [22, 16, 32, 16, 34])
+    for row in [("Uang susu", "Pihak pria", "Orang tua mempelai wanita", None, "Boleh diambil seluruhnya"),
+                ("Uang pesta", "Pihak pria", "Keluarga mempelai wanita", None, "Sebagian dikembalikan; tanda pembagian biaya resepsi"),
+                ("Uang popok", "Pihak pria", "Sesuai adat keluarga", None, "Opsional"),
+                ("Uang saudara", "Pihak pria", "Sesuai adat keluarga", None, "Opsional"),
+                ("Angpao pembawa baki", "Pihak wanita", "Setiap pembawa baki", None, "Jumlah = jumlah pembawa")]:
+        a.append(list(row))
+    for r in range(5, 10):
+        a[f"D{r}"].number_format = RP
+        a[f"D{r}"].fill = INPUT_FILL
+        for cell in a[r]:
+            cell.border = GARIS
+    a["A11"], a["D11"] = "TOTAL", "=SUM(D5:D9)"
+    a["A11"].font = a["D11"].font = Font(bold=True)
+    a["D11"].number_format = RP
+
+    b = wb.create_sheet("Balasan pihak wanita")
+    judul(b, "Balasan untuk Pihak Pria", "Disiapkan keluarga wanita dan diserahkan di akhir acara.")
+    header(b, 4, ["Barang", "Keterangan", "Sudah siap"], [32, 40, 12])
+    for x in SANGJIT_BALASAN:
+        b.append([x, None, "Belum"])
+    dropdown(b, "C5:C30", ["Belum", "Sudah"])
+
+    sheet_rundown(wb, "Susunan acara", time(10, 30), SANGJIT_RUNDOWN, slug=slug)
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1286,4 +1367,5 @@ if __name__ == "__main__":
     buat_bukber().save(OUT / "template-bukber-tetra.xlsx")
     buat_persiapan_imlek().save(OUT / "checklist-persiapan-imlek-tetra.xlsx")
     buat_imlek_kantor().save(OUT / "kit-acara-imlek-kantor-tetra.xlsx")
+    buat_sangjit().save(OUT / "checklist-baki-sangjit-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
