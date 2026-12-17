@@ -178,3 +178,23 @@ html.terang .it {
 html.terang .hero-fluid {
   opacity: 0.4;
 }
+
+/* Kartu "Jawaban singkat" artikel: gradasi krem-emas, butiran lebih tipis */
+html.terang .artikel-jawaban,
+html.terang .artikel-cta {
+  background:
+    radial-gradient(110% 85% at 100% 0%, rgba(200, 169, 106, 0.34) 0%, rgba(200, 169, 106, 0.1) 38%, transparent 64%),
+    radial-gradient(70% 60% at 0% 100%, rgba(226, 178, 132, 0.2) 0%, transparent 62%),
+    linear-gradient(160deg, #fffaf1 0%, #f6ead6 100%);
+  border-color: rgba(122, 90, 34, 0.2);
+  box-shadow: inset 0 1px 0 #fff, var(--sh);
+}
+html.terang .artikel-jawaban::before,
+html.terang .artikel-cta::before {
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+html.terang .artikel-jawaban-ikon,
+html.terang .artikel-cta-ikon {
+  color: var(--ink);
+}

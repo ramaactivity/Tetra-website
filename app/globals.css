@@ -6540,15 +6540,69 @@ html.wa-open {
   grid-area: jawaban;
   margin-top: clamp(26px, 4vh, 40px);
   max-width: 64ch;
-  background: var(--paper2);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: clamp(20px, 2.4vw, 30px);
+  padding: clamp(22px, 2.6vw, 34px);
+}
+/* Permukaan kartu sorotan artikel (Jawaban singkat + ajakan di akhir) */
+.artikel-jawaban,
+.artikel-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* cahaya flash hangat di pojok kanan atas + pantulan amber di kiri bawah;
+     bagian tengah tempat teks tetap gelap supaya kontras tidak turun */
+  background:
+    radial-gradient(105% 80% at 100% 0%, rgba(226, 200, 140, 0.34) 0%, rgba(200, 169, 106, 0.13) 34%, transparent 64%),
+    radial-gradient(75% 65% at 0% 100%, rgba(156, 119, 51, 0.26) 0%, transparent 64%),
+    linear-gradient(160deg, #282017 0%, #1a150f 100%);
+  border: 1px solid rgba(200, 169, 106, 0.24);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.08), var(--sh);
+}
+/* butiran film, sama dengan .grain halaman */
+.artikel-jawaban::before,
+.artikel-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.artikel-jawaban-kepala,
+.artikel-cta-kepala {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.artikel-jawaban-ikon,
+.artikel-cta-ikon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 100px;
+  color: var(--paper);
+  background: radial-gradient(circle at 32% 28%, #f1dcaa 0%, #c8a96a 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 18px -8px rgba(200, 169, 106, 0.6);
+}
+.artikel-jawaban-ikon svg,
+.artikel-cta-ikon svg {
+  fill: currentColor;
+  fill-opacity: 0.18;
 }
 .artikel-jawaban .eyebrow {
-  margin-bottom: 12px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  line-height: 1;
+  color: var(--gold2);
 }
 .artikel-jawaban p {
+  color: var(--ink);
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.75;
 }
@@ -6777,14 +6831,27 @@ html.wa-open {
 }
 .artikel-cta {
   margin-top: clamp(40px, 6vh, 60px);
-  padding: clamp(24px, 3vw, 36px);
-  background: var(--paper2);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  padding: clamp(24px, 3vw, 40px);
 }
-.artikel-cta > p:first-child {
-  font-family: var(--disp);
+.artikel-cta-kepala {
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 4px;
   font-size: clamp(20px, 2vw, 26px);
+}
+/* ikon setinggi dua baris judul (2 × line-height 1.3) */
+.artikel-cta-kepala .artikel-cta-ikon {
+  width: 2.6em;
+  height: 2.6em;
+}
+.artikel-cta-ikon svg {
+  width: 44%;
+  height: 44%;
+}
+.artikel-cta-kepala p {
+  color: var(--ink);
+  font-family: var(--disp);
+  font-size: 1em;
   line-height: 1.3;
   text-wrap: balance;
 }

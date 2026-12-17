@@ -291,7 +291,15 @@ export function ArtikelDetail({ slug }: { slug: string }) {
               <time dateTime={tgl}>{tanggalPanjang(tgl)}</time> · {menitBaca(p.isi)} menit baca
             </p>
             <div className="artikel-jawaban" data-rv>
-              <div className="eyebrow">Jawaban singkat</div>
+              <div className="artikel-jawaban-kepala">
+                {/* kilat = lampu flash photobooth sekaligus "jawaban cepat" */}
+                <span className="artikel-jawaban-ikon" aria-hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                    <path d="M13.2 2.8 5.6 13.1h5.6l-.9 8.1 7.6-10.3h-5.6l.9-8.1Z" />
+                  </svg>
+                </span>
+                <span className="eyebrow">Jawaban singkat</span>
+              </div>
               <p>{p.jawaban}</p>
             </div>
             <div className="artikel-sampul">
@@ -331,7 +339,16 @@ export function ArtikelDetail({ slug }: { slug: string }) {
               </section>
 
               <div className="artikel-cta">
-                <p>Sudah punya tanggal acara? Ceritakan tanggal, lokasi, dan jumlah tamunya ke admin.</p>
+                <div className="artikel-cta-kepala">
+                  <span className="artikel-cta-ikon" aria-hidden>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+                      <path d="M8 3v4M16 3v4M3.5 10h17" />
+                      <path d="m9.2 15 2 2 3.8-3.8" fill="none" />
+                    </svg>
+                  </span>
+                  <p>Sudah punya tanggal acara? Ceritakan tanggal, lokasi, dan jumlah tamunya ke admin.</p>
+                </div>
                 <div className="area-cta">
                   <WaButton label="Cek Jadwal & Harga" asal="artikel" />
                   <a className="btn" href="/harga-sewa-photobooth">
