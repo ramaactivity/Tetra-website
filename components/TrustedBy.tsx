@@ -36,13 +36,19 @@ const CLIENTS: Client[] = [
   { name: "Bank Raya", logo: "/images/logos/bank-raya.svg", tall: true },
   { name: "United Tractors", logo: "/images/logos/united-tractors.svg" },
   // — sisanya: di HP ada di balik tombol "Lihat klien lainnya" —
+  { name: "EssilorLuxottica", logo: "/images/logos/essilorluxottica.svg" },
   { name: "Daihatsu Sales Operation", logo: "/images/logos/daihatsu.svg" }, // divisi Astra
   { name: "Indocement", logo: "/images/logos/indocement.svg", tall: true },
+  // acara "Patria Innovation Award"; Patria kini bernama UTPE (logo resmi patria.co.id)
+  { name: "UTPE (Patria)", logo: "/images/logos/patria.png", tall: true },
   { name: "BAZNAS", logo: "/images/logos/baznas.svg", tall: true, big: true },
   { name: "JW Marriott", logo: "/images/logos/jw-marriott.svg", tall: true },
   // NOTE: logo provided is "Kementerian Pendidikan Dasar & Menengah"
   // (Kemendikdasmen), which differs from the previous "Kemenag DKI" entry.
   { name: "Kemendikdasmen", logo: "/images/logos/kemendikdasmen.svg", tall: true },
+  { name: "Kangean Energy Indonesia", logo: "/images/logos/kangean.png", tall: true },
+  { name: "Gratama Finance", logo: "/images/logos/gratama-finance.png" },
+  { name: "Framas", logo: "/images/logos/framas.svg" },
   // PT Mitra Transaksi Indonesia tidak punya logo korporat terpisah; merek resminya Yokke.
   { name: "Mitra Transaksi Indonesia (Yokke)", logo: "/images/logos/mitra-transaksi.svg", big: true },
   { name: "Ancol", logo: "/images/logos/ancol.svg" },

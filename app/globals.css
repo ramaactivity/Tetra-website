@@ -1159,7 +1159,7 @@ html.terang .tema-btn .tema-moon {
   width: max-content;
   /* jalan ke KANAN — lawan arah pita running text di atasnya (kanan→kiri), supaya
      dua pita yang berdekatan tidak terbaca sebagai satu arus (Rama 17 Des) */
-  animation: marquee 60s linear infinite reverse;
+  animation: marquee 74s linear infinite reverse;
   will-change: transform;
 }
 .marquee:hover .marquee-track {
