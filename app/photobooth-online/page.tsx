@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Photobooth from "@/components/photobooth/Photobooth";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import "./pb.css";
 
 // DEMO: noindex & tidak ada di sitemap sampai Rama setuju tayang.
@@ -16,18 +17,22 @@ export default function PhotoboothOnlinePage() {
   return (
     <>
       <Header />
-      <section className="gx-hero pb-hero">
-        <div className="wrap">
-          <span className="eyebrow">Gratis · langsung di browser</span>
-          <h1 className="gx-title">
-            Photobooth <span className="it">online</span> buat berdua.
-          </h1>
-          <p className="gx-lead">
-            Empat jepretan, satu strip, nama kalian di bawahnya. Pakai kamera HP atau laptop, tanpa pasang aplikasi.
-          </p>
+      <HeroDinding kunci="photobooth-online" pendek>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Photobooth Online" }]} />
+        <h1 className="ahero-title">
+          Photobooth <span className="it">online</span> buat berdua.
+        </h1>
+        <p className="ahero-lead">
+          Empat jepretan, satu strip, nama kalian di bawahnya. Pakai kamera HP atau laptop, tanpa pasang aplikasi.
+        </p>
+        {/* hero tinggi mendorong alatnya ke bawah: satu tombol langsung ke kamera */}
+        <div className="ahero-cta">
+          <a className="btn fill" href="#mulai">
+            Coba Sekarang
+          </a>
         </div>
-      </section>
-      <section className="pb-sec">
+      </HeroDinding>
+      <section className="pb-sec" id="mulai">
         <div className="wrap">
           <Photobooth />
         </div>

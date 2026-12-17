@@ -1,9 +1,8 @@
-/* Photobooth online. Memakai ulang gx-hero, btn, wa-chip/wa-input/wa-toggle. */
-.pb-hero {
-  padding-bottom: clamp(24px, 4vh, 44px);
-}
+/* Photobooth online. Hero = HeroDinding; memakai ulang btn, wa-chip/wa-input/wa-toggle. */
 .pb-sec {
   position: relative;
+  scroll-margin-top: 90px;
+  padding-top: clamp(32px, 5vh, 52px);
   padding-bottom: clamp(64px, 12vh, 140px);
 }
 .pb {
@@ -290,16 +289,6 @@ html.reduced .pb-kilat {
   }
 }
 @media (max-width: 768px) {
-  .pb-hero {
-    padding-top: 84px;
-  }
-  .pb-hero .gx-title {
-    font-size: clamp(34px, 10vw, 44px);
-  }
-  .pb-hero .gx-lead {
-    font-size: 15px;
-    margin-top: 14px;
-  }
   .pb-view {
     margin: 0 -8px;
   }
