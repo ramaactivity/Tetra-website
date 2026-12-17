@@ -137,10 +137,12 @@ export default function HeroDinding({
   );
 }
 
-/** Isi paket Unlimited (lib/pricelist PACKAGES) dalam kalimat pendek. */
+/** Isi paket Unlimited + layanan Mingle (lib/pricelist PACKAGES) dalam kalimat pendek.
+ *  Dua item pertama = pita atas di HP, item 3–4 = pita penutup di HP. */
 const PITA = [
   "Cetak unlimited",
   "Strip, 4R & polaroid",
+  "Mingle Photobooth",
   "Frame custom",
   "Softfile via QR",
   "Gratis transport Jabodetabek",
