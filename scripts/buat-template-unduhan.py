@@ -1505,6 +1505,76 @@ def buat_grand_opening():
     return wb
 
 
+PEMBERKATAN_CHECKLIST = [
+    ("Katolik", 180, "Daftar ke paroki dan pilih slot pemberkatan (beberapa paroki minta 6-12 bulan sebelumnya)"),
+    ("Katolik", 150, "Ikut Kursus Persiapan Perkawinan (KPP/MRT); jadwalnya hanya di bulan tertentu"),
+    ("Katolik", 120, "Minta surat baptis terbaru (umumnya maksimal 6 bulan) dari paroki tempat baptis"),
+    ("Katolik", 90, "Penyelidikan kanonik bersama pastor paroki"),
+    ("Katolik", 75, "Urus dispensasi atau izin kalau pasangan beda gereja atau beda agama"),
+    ("Katolik", 35, "Pengumuman perkawinan 3 kali di paroki domisili"),
+    ("Katolik", 30, "Tentukan 2 saksi perkawinan sesuai aturan paroki"),
+    ("Kristen", 120, "Ikut bina pranikah atau katekisasi pernikahan; jadwalnya hanya di bulan tertentu"),
+    ("Kristen", 90, "Daftar ke gereja (umumnya minimal 3 bulan sebelumnya)"),
+    ("Kristen", 90, "Siapkan surat baptis dan/atau sidi"),
+    ("Kristen", 28, "Pewartaan di warta jemaat 3 Minggu berturut-turut"),
+    ("Buddha", 60, "Hubungi vihara dan pandita, tanyakan hari dan syaratnya"),
+    ("Buddha", 30, "Lengkapi berkas ke vihara"),
+    ("Buddha", 30, "Tentukan saksi sesuai aturan vihara"),
+    ("Semua", 60, "Tanyakan apakah pencatatan sipil bisa dilakukan di gereja atau vihara pada hari H"),
+    ("Semua", 30, "Brief fotografer: aturan foto di gereja atau vihara, momen penting, posisi"),
+    ("Semua", 14, "Siapkan dokumen Dukcapil: formulir F-2.01, KTP-el, KK, pas foto berwarna suami-istri"),
+    ("Semua", -60, "Batas lapor perkawinan ke Dukcapil: 60 hari sejak tanggal perkawinan"),
+]
+PEMBERKATAN_HARI_H = [
+    ("Rias pengantin dan keluarga", 150, "MUA", "Rumah / hotel"),
+    ("Berangkat ke gereja atau vihara", 30, "Keluarga", "Perjalanan"),
+    ("Tiba, brief fotografer dan petugas", 30, "WO", "Gereja / vihara"),
+    ("Pemberkatan (sesuaikan dengan slot dari gereja atau vihara)", 90, "Pastor / pendeta / pandita", "Gereja / vihara"),
+    ("Foto bersama keluarga dan tamu", 30, "Fotografer", "Gereja / vihara"),
+    ("Perjalanan dan makan siang", 60, "Keluarga", ""),
+    ("Tea pai (kalau keluarga menjalankan)", 60, "Keluarga", "Rumah / hotel"),
+    ("Istirahat, ganti busana, rias ulang", 180, "MUA", "Hotel"),
+    ("Persiapan resepsi, photobooth siap", 60, "WO / vendor", "Venue resepsi"),
+    ("Resepsi", 180, "MC", "Venue resepsi"),
+]
+
+
+def buat_pemberkatan():
+    wb = Workbook()
+    slug = "susunan-acara-pemberkatan-nikah"
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    judul(ws, "Kit Pemberkatan Nikah", "Isi tanggal pernikahan di sel kuning; tenggat di tab Persiapan dihitung otomatis.")
+    ws["A4"], ws["B4"] = "Tanggal pernikahan", date(2027, 6, 5)
+    ws["B4"].number_format = "dddd, d mmmm yyyy"
+    ws["B4"].fill = INPUT_FILL
+    ws["A4"].font = Font(bold=True)
+    ws["A6"] = "Tab Persiapan: saring kolom Agama sesuai gereja atau vihara kalian. Aturan tiap paroki, gereja, dan vihara berbeda; ubah hari sebelumnya sesuai info dari sana."
+    ws["A7"] = "Tab Susunan hari H: ubah jam mulai dan durasi; jam lainnya menyesuaikan. Hapus tea pai kalau tidak dijalankan."
+    ws["A9"] = KAKI + slug
+    ws["A9"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 22
+    ws.column_dimensions["B"].width = 34
+
+    c = wb.create_sheet("Persiapan")
+    header(c, 1, ["Agama", "Tugas", "Hari sebelum (minus = sesudah)", "Tenggat", "Status", "Catatan"], [11, 70, 14, 20, 11, 28])
+    for i, (agama, hari, tugas) in enumerate(PEMBERKATAN_CHECKLIST, start=2):
+        c.append([agama, tugas, hari, f"='Mulai di sini'!$B$4-C{i}", "Belum", ""])
+        c[f"D{i}"].number_format = "ddd, d mmm yyyy"
+        for cell in c[i]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    akhir = len(PEMBERKATAN_CHECKLIST) + 31
+    dropdown(c, f"E2:E{akhir}", ["Belum", "Proses", "Selesai"])
+    dropdown(c, f"A2:A{akhir}", ["Katolik", "Kristen", "Buddha", "Semua"])
+    c.auto_filter.ref = f"A1:F{akhir}"
+    c.conditional_formatting.add(f"A2:F{akhir}", FormulaRule(formula=['$E2="Selesai"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A2:F{akhir}", FormulaRule(formula=['AND($D2<>"",$D2<TODAY(),$E2<>"Selesai")'], font=Font(color="B42318", bold=True)))
+
+    sheet_rundown(wb, "Susunan hari H", time(6, 30), PEMBERKATAN_HARI_H, slug=slug)
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1522,4 +1592,5 @@ if __name__ == "__main__":
     buat_sangjit().save(OUT / "checklist-baki-sangjit-tetra.xlsx")
     buat_tea_pai().save(OUT / "daftar-penerima-tea-pai-tetra.xlsx")
     buat_grand_opening().save(OUT / "kit-grand-opening-tetra.xlsx")
+    buat_pemberkatan().save(OUT / "kit-pemberkatan-nikah-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

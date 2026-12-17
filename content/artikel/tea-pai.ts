@@ -25,7 +25,7 @@ Tea pai berbeda dari [sangjit](/artikel/sangjit). Sangjit adalah seserahan dari 
 
 ## Kapan tea pai diadakan, sebelum atau sesudah pemberkatan?
 
-Umumnya sesudah pasangan sah menikah dan sebelum resepsi, sering di pagi hari. Untuk pasangan Kristen dan Katolik, tea pai diadakan setelah pemberkatan; untuk pasangan Muslim, setelah akad nikah. Pengecualian tetap ada: sebagian keluarga mengadakannya sebelum pemberkatan, malam hari, atau bahkan setelah resepsi, menyesuaikan jadwal keluarga besar.
+Umumnya sesudah pasangan sah menikah dan sebelum resepsi, sering di pagi hari. Untuk pasangan Kristen dan Katolik, tea pai diadakan setelah [pemberkatan](/artikel/susunan-acara-pemberkatan-nikah); untuk pasangan Muslim, setelah akad nikah. Pengecualian tetap ada: sebagian keluarga mengadakannya sebelum pemberkatan, malam hari, atau bahkan setelah resepsi, menyesuaikan jadwal keluarga besar.
 
 Tempatnya dulu di rumah keluarga, sekarang sering di venue pernikahan atau hotel tempat resepsi, supaya keluarga tidak perlu berpindah tempat.
 

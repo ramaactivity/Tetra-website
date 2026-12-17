@@ -77,7 +77,7 @@ Format duduk seperti ini cocok dengan Mingle Photobooth: fotografer berkeliling 
 
 ## Bagaimana pernikahan Tionghoa beda agama atau beda adat?
 
-Prosesi keagamaan mengikuti agama pasangan. Pasangan Kristen dan Katolik menjalani pemberkatan di gereja, pasangan Buddha dan Tri Dharma di vihara atau klenteng, dan pasangan Muslim menjalani akad nikah. Peneguhan pernikahan Konghucu (*Li Yuan*) hanya untuk pasangan yang keduanya beragama Konghucu. Prosesi adat seperti sangjit dan tea pai tetap bisa dijalankan di samping prosesi agama mana pun.
+Prosesi keagamaan mengikuti agama pasangan. Pasangan Kristen dan Katolik menjalani pemberkatan di gereja ([susunan acara pemberkatan nikah](/artikel/susunan-acara-pemberkatan-nikah)), pasangan Buddha dan Tri Dharma di vihara atau klenteng, dan pasangan Muslim menjalani akad nikah. Peneguhan pernikahan Konghucu (*Li Yuan*) hanya untuk pasangan yang keduanya beragama Konghucu. Prosesi adat seperti sangjit dan tea pai tetap bisa dijalankan di samping prosesi agama mana pun.
 
 Jangan lupa mencatatkan pernikahan di catatan sipil atau KUA. Sebagian pasangan pernah lalai karena menganggap pernikahan adat dan agama sudah cukup. Untuk pasangan beda agama, Surat Edaran Mahkamah Agung Nomor 2 Tahun 2023 meminta pengadilan tidak mengabulkan permohonan pencatatan perkawinan antarumat yang berbeda agama, jadi konsultasikan rencananya sejak awal.
 
