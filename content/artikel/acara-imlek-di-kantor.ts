@@ -61,7 +61,7 @@ Barongsai adalah bagian yang paling ditunggu, sekaligus yang paling cepat penuh 
 - **Durasi dan jumlah pemain**, termasuk apakah ada atraksi naik tiang.
 - **Ruang dan tinggi plafon** yang dibutuhkan untuk menari di dalam gedung.
 - **Izin gedung**, karena tabuhan tambur dan simbal keras; beberapa gedung perkantoran membatasi jam pertunjukan.
-- **Prosesi petik angpao** (采青, cǎi qīng): barongsai "memakan" sayuran berisi angpao yang digantung panitia, lambang membawa keberuntungan ke kantor.
+- **Prosesi petik angpao** (采青, cǎi qīng): barongsai "memakan" sayuran berisi angpao yang digantung panitia, lambang membawa keberuntungan ke kantor. Prosesi yang sama lazim di pembukaan toko dan kantor baru; susunan acaranya ada di artikel [photobooth grand opening](/artikel/photobooth-grand-opening).
 - **Angpao untuk grup**, di luar biaya pertunjukan, sesuai kebiasaan grup itu.
 
 ## Menu apa yang cocok untuk acara Imlek di kantor?

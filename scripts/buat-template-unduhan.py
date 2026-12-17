@@ -1397,6 +1397,114 @@ def buat_tea_pai():
     return wb
 
 
+GO_RUNDOWN = [
+    ("Briefing tim, cek photobooth, sound, dan stok", 60, "Manajer toko", "Toko"),
+    ("Tamu undangan datang, welcome drink, photobooth mulai", 30, "Tim toko", "Pintu masuk"),
+    ("MC membuka acara", 5, "MC", "Depan toko"),
+    ("Sambutan pemilik (maksimal 5 menit)", 5, "Pemilik", "Depan toko"),
+    ("Doa, gunting pita atau potong tumpeng", 15, "Pemilik / tokoh agama", "Depan toko"),
+    ("Foto bersama pemilik dan tamu undangan", 5, "Fotografer", "Depan toko"),
+    ("Barongsai dan petik angpao (opsional; konfirmasi durasi ke sanggar)", 15, "Sanggar barongsai", "Depan toko"),
+    ("Pintu dibuka untuk umum: promo, hiburan, cicip produk", 105, "Tim toko", "Toko"),
+    ("Door prize", 30, "MC", "Depan toko"),
+]
+GO_CHECKLIST = [
+    ("H-4 minggu", 28, [
+        ("Tentukan tanggal; cek hari baik kalau keluarga memakai Tong Shu", "Konsep"),
+        ("Tentukan konsep, target tamu undangan, dan anggaran", "Konsep"),
+        ("Pesan photobooth atau Mingle Photobooth, MC, dan katering atau tumpeng", "Vendor"),
+        ("Pesan barongsai kalau dipakai; tanyakan durasi dan perlengkapan yang perlu disiapkan", "Vendor"),
+        ("Tanyakan aturan pengelola mal atau gedung: izin acara, area, jam loading", "Izin"),
+    ]),
+    ("H-3 minggu", 21, [
+        ("Desain frame photobooth: logo, nama toko, tanggal, akun media sosial, hashtag", "Promosi"),
+        ("Rancang promo hari pembukaan lengkap dengan kuota", "Promosi"),
+        ("Siapkan voucher kunjungan kedua", "Promosi"),
+        ("Kirim undangan: relasi, tokoh setempat, pelanggan lama", "Tamu"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Soft opening: uji coba layanan untuk tamu terbatas", "Operasional"),
+        ("Mulai teaser dan hitung mundur di media sosial", "Promosi"),
+        ("Siapkan pita, gunting besar, dan door prize", "Perlengkapan"),
+    ]),
+    ("H-1 minggu", 7, [
+        ("Simulasi jam sibuk bersama seluruh tim", "Operasional"),
+        ("Konfirmasi ulang semua vendor dan jam kedatangan", "Vendor"),
+        ("Finalkan susunan acara dan naskah MC", "Acara"),
+        ("Cetak materi promo dan papan nama acara", "Promosi"),
+        ("Siapkan angpao dan selada untuk barongsai sesuai arahan sanggar", "Perlengkapan"),
+    ]),
+    ("H-1", 1, [
+        ("Cek area photobooth: sekitar 3 x 4 meter, 1 meja, 2 kursi, listrik sekitar 500 watt", "Perlengkapan"),
+        ("Cek stok produk untuk kuota promo", "Operasional"),
+    ]),
+    ("Hari H", 0, [
+        ("Briefing tim 60 menit sebelum tamu datang", "Operasional"),
+        ("Tunjuk satu orang untuk dokumentasi momen gunting pita", "Acara"),
+        ("Minta izin sebelum memakai ulang foto pengunjung di akun toko", "Promosi"),
+    ]),
+]
+GO_NASKAH = [
+    ("Pembukaan", "Selamat pagi Bapak, Ibu, dan rekan-rekan sekalian. Terima kasih sudah hadir di grand opening [nama toko] di [alamat]. Saya [nama MC], yang akan memandu acara hari ini."),
+    ("Sambutan", "Untuk membuka acara, kami persilakan [nama dan jabatan] menyampaikan sambutan."),
+    ("Doa", "Supaya usaha ini diberkahi, kita berdoa menurut agama dan kepercayaan masing-masing. Doa akan dipimpin oleh [nama]. Berdoa, dimulai."),
+    ("Gunting pita", "Kita sampai di acara utama. Kami persilakan [nama] untuk menggunting pita, tanda resminya [nama toko] dibuka. Kita hitung bersama: tiga, dua, satu!"),
+    ("Foto bersama", "Untuk mengabadikan momen ini, kami persilakan [nama] dan para tamu undangan berfoto bersama di depan toko."),
+    ("Barongsai (opsional)", "Sebagai doa supaya usaha ini ramai dan membawa rezeki, mari kita sambut barongsai dari [nama sanggar]!"),
+    ("Dibuka untuk umum", "[Nama toko] resmi dibuka untuk umum! Promo hari ini: [isi promo], untuk [kuota] pembeli pertama. Jangan lupa berfoto di photobooth dan bawa pulang cetakannya."),
+    ("Door prize", "Saatnya door prize. Siapkan kupon Anda; nomor yang disebut silakan maju ke depan."),
+    ("Penutup", "Terima kasih atas kehadiran Bapak dan Ibu. Sampai jumpa lagi di [nama toko]."),
+]
+
+
+def buat_grand_opening():
+    wb = Workbook()
+    slug = "photobooth-grand-opening"
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    judul(ws, "Kit Grand Opening", "Isi tanggal grand opening di sel kuning; tenggat di tab Checklist dihitung otomatis.")
+    ws["A4"], ws["B4"] = "Tanggal grand opening", date(2027, 3, 6)
+    ws["B4"].number_format = "dddd, d mmmm yyyy"
+    ws["B4"].fill = INPUT_FILL
+    ws["A4"].font = Font(bold=True)
+    ws["A6"] = "Tab Checklist: ubah status Belum / Proses / Selesai. Tugas lewat tenggat yang belum selesai berwarna merah."
+    ws["A7"] = "Tab Susunan acara: ubah jam mulai dan durasi; jam lainnya menyesuaikan. Hapus barongsai kalau tidak dipakai."
+    ws["A8"] = "Tab Naskah MC: ganti teks dalam kurung siku."
+    ws["A10"] = KAKI + slug
+    ws["A10"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 24
+    ws.column_dimensions["B"].width = 34
+
+    c = wb.create_sheet("Checklist")
+    header(c, 1, ["Tahap", "Tugas", "Kategori", "Penanggung jawab", "Hari sebelum acara", "Tenggat", "Status", "Catatan"],
+           [14, 62, 13, 18, 11, 20, 11, 28])
+    r = 2
+    for tahap, hari, tugas in GO_CHECKLIST:
+        for t, kat in tugas:
+            c.append([tahap, t, kat, "", hari, f"='Mulai di sini'!$B$4-E{r}", "Belum", ""])
+            c[f"F{r}"].number_format = "ddd, d mmm yyyy"
+            for cell in c[r]:
+                cell.border = GARIS
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            r += 1
+    akhir = r + 30
+    dropdown(c, f"G2:G{akhir}", ["Belum", "Proses", "Selesai"])
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['$G2="Selesai"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['AND($F2<>"",$F2<TODAY(),$G2<>"Selesai")'], font=Font(color="B42318", bold=True)))
+
+    sheet_rundown(wb, "Susunan acara", time(9, 30), GO_RUNDOWN, slug=slug)
+
+    n = wb.create_sheet("Naskah MC")
+    judul(n, "Naskah MC Grand Opening", "Ganti teks dalam kurung siku. Sambutan pemilik idealnya tidak lebih dari 5 menit.")
+    header(n, 4, ["Segmen", "Naskah"], [20, 100])
+    for seg, teks in GO_NASKAH:
+        n.append([seg, teks])
+        for cell in n[n.max_row]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1413,4 +1521,5 @@ if __name__ == "__main__":
     buat_imlek_kantor().save(OUT / "kit-acara-imlek-kantor-tetra.xlsx")
     buat_sangjit().save(OUT / "checklist-baki-sangjit-tetra.xlsx")
     buat_tea_pai().save(OUT / "daftar-penerima-tea-pai-tetra.xlsx")
+    buat_grand_opening().save(OUT / "kit-grand-opening-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
