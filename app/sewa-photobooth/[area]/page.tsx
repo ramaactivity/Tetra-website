@@ -189,11 +189,11 @@ export default async function AreaPage({ params }: Props) {
         <div className="wrap">
           <JawabanSingkat
             teks={`Sewa photobooth di ${area.name} bersama Tetra mulai ${UNLIMITED.harga} untuk ${UNLIMITED.durasi} cetak unlimited. Transport dari Bogor gratis ke ${area.cakupanLabel ?? `seluruh ${area.name}`}, kecuali paket Magazine Box. ${CREW_SENTENCE}.`}
+            asal="area-jawaban"
+            lokasi={area.name}
           />
         </div>
       </section>
-
-      <Divider />
 
       <section className="area-story">
         <div className="wrap">

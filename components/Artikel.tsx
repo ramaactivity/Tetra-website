@@ -55,7 +55,7 @@ const SOROT = /(Rp\s?\d+(?:\.\d{3})*(?:\s(?:juta|ribu))?|\b\d+(?:[.,]\d+)?\s(?:j
 
 /** Kartu "Jawaban singkat" (artikel & halaman area): paragraf answer-first untuk
  *  cuplikan Google & mesin jawab AI. */
-export function JawabanSingkat({ teks }: { teks: string }) {
+export function JawabanSingkat({ teks, asal, lokasi }: { teks: string; asal: string; lokasi?: string }) {
   return (
     <div className="artikel-jawaban jwb" data-rv>
       {/* kilat = lampu flash photobooth sekaligus "jawaban cepat" */}
@@ -67,6 +67,12 @@ export function JawabanSingkat({ teks }: { teks: string }) {
       <div className="jwb-isi">
         <span className="eyebrow">Jawaban singkat</span>
         <p>{teks.split(SOROT).map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}</p>
+      </div>
+      {/* kolom kanan (Rama 17 Des 2026: kartu selebar kartu di bawahnya, sisi kanan
+          jangan kosong): pertanyaan lanjutan langsung ke admin */}
+      <div className="jwb-aksi">
+        <span>Masih ada yang mau ditanyakan?</span>
+        <WaButton label="Tanya Admin" asal={asal} lokasi={lokasi} />
       </div>
     </div>
   );
@@ -301,7 +307,7 @@ export function ArtikelDetail({ slug }: { slug: string }) {
 
         <section className="area-jawaban-sec">
           <div className="wrap">
-            <JawabanSingkat teks={p.jawaban} />
+            <JawabanSingkat teks={p.jawaban} asal="artikel-jawaban" />
           </div>
         </section>
 

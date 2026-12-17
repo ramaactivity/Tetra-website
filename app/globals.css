@@ -6239,10 +6239,9 @@ html.reduced .pita-track {
    di kanan, harga & angka penting disorot stabilo emas supaya bisa dipindai. */
 .artikel-jawaban.jwb {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: clamp(18px, 2.4vw, 32px);
   align-items: start;
-  max-width: 980px;
   margin: 0;
   padding: clamp(26px, 3vw, 40px) clamp(24px, 3.4vw, 48px);
 }
@@ -6269,7 +6268,39 @@ html.reduced .pita-track {
   margin: 0 -0.06em;
   border-radius: 2px;
 }
+.jwb-aksi {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 230px;
+  padding-left: clamp(20px, 3vw, 44px);
+  border-left: 1px solid rgba(200, 169, 106, 0.24);
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 960px) {
+  .artikel-jawaban.jwb {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .jwb-aksi {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: none;
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(200, 169, 106, 0.24);
+  }
+}
 @media (max-width: 640px) {
+  .jwb-aksi {
+    grid-column: 1;
+  }
   .artikel-jawaban.jwb {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
