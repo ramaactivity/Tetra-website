@@ -65,6 +65,8 @@ Ketiganya ditulis dengan aksara yang sama; hanya pelafalannya yang berbeda. Kala
 - "Gong Xi Fa Cai untuk seluruh keluarga. Semoga rumah kita makin rukun dan kita berkumpul lagi di Imlek berikutnya."
 - Untuk pasangan: "Imlek pertama kita bersama keluargamu. Terima kasih sudah mengajakku. Semoga kita makin dekat tahun ini."
 
+Ucapan panjang umur untuk ulang tahun orang tua, seperti 福如东海，寿比南山, ada di artikel [ulang tahun ke-60](/artikel/ulang-tahun-ke-60).
+
 ## Contoh ucapan Imlek untuk teman, atasan, dan pelanggan
 
 **Untuk teman:** "Xin Nian Kuai Le! Semoga semua rencanamu tahun ini jalan, dan liburan bareng kita akhirnya kesampaian."

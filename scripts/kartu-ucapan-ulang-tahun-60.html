@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Sumber PDF gratis artikel /artikel/ulang-tahun-ke-60 → public/unduh/kartu-ucapan-ulang-tahun-60-tetra.pdf
+  Render ulang (Chrome, butuh internet untuk Google Fonts):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --virtual-time-budget=8000 --print-to-pdf=public/unduh/kartu-ucapan-ulang-tahun-60-tetra.pdf \
+      "file://$PWD/scripts/kartu-ucapan-ulang-tahun-60.html"
+  Teks ucapan = salinan dari artikel; ubah keduanya bersamaan. Kartu tanpa aksara memakai angka 60 di posisi aksara.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kartu Ucapan Ulang Tahun ke-60 · Tetra Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+SC:wght@600&family=Outfit:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #2a1512; --muted: #7d625a; --red: #a3231b; --gold: #b8945a; --paper: #fbf6ee; --cut: #d8c9b8; }
+  body { font-family: "Outfit", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 296.5mm; overflow: hidden; break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); page-break-after: always; }
+  .sheet:last-child { page-break-after: auto; }
+  .card { position: relative; border: 0.3mm dashed var(--cut); margin: -0.15mm; background: var(--paper); padding: 6mm; }
+  .inner { height: 100%; border: 0.3mm solid color-mix(in srgb, var(--red) 55%, transparent); border-radius: 2.5mm; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; position: relative; }
+  .inner::after { content: "寿"; position: absolute; right: 5mm; top: 4mm; font-family: "Noto Serif SC", serif; font-size: 13pt; color: var(--red); opacity: .18; }
+  .label { font-size: 6.5pt; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); font-weight: 500; }
+  .hanzi { font-family: "Noto Serif SC", serif; font-weight: 600; font-size: 25pt; color: var(--red); letter-spacing: 0.08em; margin-top: 3mm; line-height: 1.2; }
+  .pinyin { font-size: 9pt; color: var(--gold); letter-spacing: 0.04em; margin-top: 1mm; }
+  .text { font-family: "Marcellus", serif; font-size: 12pt; line-height: 1.4; margin-top: 3mm; text-wrap: pretty; }
+  .arti { font-size: 7.6pt; color: var(--muted); margin-top: 1.6mm; line-height: 1.4; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; }
+  .dari { font-size: 8pt; color: var(--muted); flex: 1; display: flex; align-items: flex-end; gap: 2mm; }
+  .dari span.line { flex: 1; border-bottom: 0.25mm solid var(--cut); height: 3.5mm; }
+  .brand { font-size: 5.5pt; letter-spacing: 0.12em; color: var(--gold); white-space: nowrap; }
+  .lines { margin-top: 4mm; display: grid; gap: 6.2mm; }
+  .lines span { border-bottom: 0.25mm solid var(--cut); height: 1px; }
+  .angka { font-family: "Marcellus", serif; letter-spacing: 0.02em; font-size: 30pt; }
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <div class="card"><div class="inner">
+    <div class="label">Rezeki dan umur panjang</div>
+    <div class="hanzi">寿比南山</div>
+    <div class="pinyin">Shòu bǐ nán shān</div>
+    <div class="arti">Lengkapnya 福如东海，寿比南山: rezeki seluas Laut Timur, umur sepanjang Gunung Selatan. Ucapan paling umum untuk ulang tahun orang tua.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk papa</div>
+    <div class="hanzi">福寿双全</div>
+    <div class="pinyin">Fúshòu shuāngquán</div>
+    <div class="text">Selamat ulang tahun ke-60, Papa. Terima kasih untuk semua yang Papa jalani demi kami. Semoga sehat selalu.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk mama</div>
+    <div class="hanzi">健康长寿</div>
+    <div class="pinyin">Jiànkāng chángshòu</div>
+    <div class="text">Selamat ulang tahun ke-60, Mama. Semoga Mama sehat, bahagia, dan selalu dikelilingi anak dan cucu.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk mertua</div>
+    <div class="hanzi">身体健康</div>
+    <div class="pinyin">Shēntǐ jiànkāng</div>
+    <div class="text">Selamat ulang tahun ke-60. Terima kasih sudah menerima saya sebagai anak sendiri. Semoga sehat selalu.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk oma dan opa</div>
+    <div class="hanzi">长命百岁</div>
+    <div class="pinyin">Chángmìng bǎisuì</div>
+    <div class="text">Selamat ulang tahun ke-60! Cucu-cucu sayang sekali. Semoga sehat terus dan menemani kami lebih lama lagi.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk atasan</div>
+    <div class="hanzi angka">60</div>
+    <div class="text">Selamat ulang tahun ke-60, Bapak/Ibu. Terima kasih atas teladan dan bimbingannya. Semoga sehat selalu.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Barakallah fii umrik</div>
+    <div class="hanzi angka">60</div>
+    <div class="text">Selamat milad ke-60. Semoga Allah memberkahi usia Bapak/Ibu dan menjaga kesehatan selalu.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Doa keluarga Kristen</div>
+    <div class="hanzi angka">60</div>
+    <div class="text">"Pada masa tua pun mereka masih berbuah." (Mazmur 92:14) Selamat ulang tahun ke-60, Tuhan memberkati.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+</section>
+
+<section class="sheet">
+  <div class="card"><div class="inner">
+    <div class="label">Untuk sahabat</div>
+    <div class="hanzi">生日快乐</div>
+    <div class="pinyin">Shēngrì kuàilè</div>
+    <div class="text">Selamat ulang tahun ke-60, sahabatku. Enam puluh tahun, dan kamu masih yang paling seru di grup kita.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Happy 60th birthday</div>
+    <div class="hanzi angka">60</div>
+    <div class="text">Here's to sixty years of love and wisdom. Wishing you good health and many more happy years.</div>
+    <div class="foot"><div class="dari">From <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk diri sendiri</div>
+    <div class="hanzi angka">60</div>
+    <div class="text">Hari ini aku 60. Terima kasih untuk keluarga dan sahabat yang menemani sejauh ini. Babak berikutnya, ayo jalani dengan gembira.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Terima kasih sudah datang</div>
+    <div class="hanzi">谢谢</div>
+    <div class="pinyin">Xièxie</div>
+    <div class="text">Terima kasih sudah merayakan ulang tahun ke-60 bersama kami. Kehadiran Anda sangat berarti.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Panjang umur</div>
+    <div class="hanzi">寿</div>
+    <div class="pinyin">Shòu</div>
+    <div class="arti">Aksara panjang umur. Paling sering dipasang di dekorasi dan frame ulang tahun orang tua di keluarga Tionghoa.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat ulang tahun ke-60</div>
+    <div class="hanzi">福寿</div>
+    <div class="pinyin">Fú shòu</div>
+    <div class="arti">Berkah dan umur panjang. Cocok untuk ditempel di hampers atau amplop angpao.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Tulis sendiri</div>
+    <div class="hanzi">生日快乐</div>
+    <div class="lines"><span></span><span></span><span></span></div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Tulis sendiri</div>
+    <div class="hanzi angka">60</div>
+    <div class="lines"><span></span><span></span><span></span></div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+</section>
+
+</body>
+</html>

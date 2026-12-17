@@ -88,6 +88,7 @@ import teaPai from "./tea-pai.ts";
 import photoboothGrandOpening from "./photobooth-grand-opening.ts";
 import pernikahanTionghoa from "./pernikahan-tionghoa.ts";
 import susunanAcaraPemberkatanNikah from "./susunan-acara-pemberkatan-nikah.ts";
+import ulangTahunKe60 from "./ulang-tahun-ke-60.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -185,6 +186,7 @@ export const semuaArtikel: Artikel[] = [
   photoboothGrandOpening,
   pernikahanTionghoa,
   susunanAcaraPemberkatanNikah,
+  ulangTahunKe60,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

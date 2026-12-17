@@ -35,7 +35,7 @@ Pilih tiga jam kalau pesta digabung dengan acara keluarga besar atau tamunya dat
 
 Format 2R photostrip paling sering dipilih untuk ulang tahun. Kelima pesta ulang tahun dalam catatan kami memakai 2R. Satu lembar berisi dua sampai empat pose, jadi anak bisa membuat urutan pose lucu, dan ukurannya pas untuk dibawa pulang di tas kecil.
 
-Pilih format 4R kalau kamu ingin foto keluarga besar dengan kakek-nenek, karena satu foto bisa memuat lebih banyak orang. Ukuran tiap format dibahas di artikel [ukuran frame photobooth](/artikel/ukuran-frame-photobooth).
+Pilih format 4R kalau kamu ingin foto keluarga besar dengan kakek-nenek, karena satu foto bisa memuat lebih banyak orang. Ukuran tiap format dibahas di artikel [ukuran frame photobooth](/artikel/ukuran-frame-photobooth). Kalau yang berulang tahun justru kakek atau nenek, ide dan tradisinya ada di artikel [ulang tahun ke-60](/artikel/ulang-tahun-ke-60).
 
 ## Properti apa yang disukai anak-anak?
 
