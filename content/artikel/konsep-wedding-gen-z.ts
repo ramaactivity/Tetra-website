@@ -29,7 +29,7 @@ Jadi konsep wedding Gen Z bukan menolak tradisi. Yang berubah adalah cara meraya
 
 ## Apakah intimate wedding berarti tamunya sedikit sekali?
 
-Tidak selalu. Survei Bridestory terhadap 5.000 calon pengantin pada akhir 2025 mencatat 42% responden menyiapkan 101 sampai 300 tamu, dan hanya 3,5% yang tamunya di bawah 50 orang ([Liputan6](https://www.liputan6.com/lifestyle/read/6262327/survei-tren-pernikahan-2026-november-jadi-bulan-favorit-calon-pengantin-dengan-persiapan-lebih-dari-setahun)). Data Jakpat juga menunjukkan 86% Gen Z tetap mengundang keluarga besar.
+Tidak selalu. Survei Bridestory terhadap 5.000 calon pengantin pada akhir 2025 mencatat 42% responden menyiapkan 101 sampai 300 tamu, dan hanya 3,5% yang tamunya di bawah 50 orang ([Liputan6](https://www.liputan6.com/lifestyle/read/6262327/survei-tren-pernikahan-2026-november-jadi-bulan-favorit-calon-pengantin-dengan-persiapan-lebih-dari-setahun)). Data Jakpat juga menunjukkan 86% Gen Z tetap mengundang keluarga besar. Angka lain dari survei Bridestory, termasuk bulan favorit dan venue, dirangkum di artikel [tren pernikahan 2026](/artikel/tren-pernikahan-2026).
 
 Artinya, "intimate" lebih tepat dibaca sebagai suasana daripada angka. Tamu yang datang adalah orang yang memang kenal pengantin, sehingga resepsi bisa terasa akrab meski jumlahnya ratusan. Panduan jumlah tamu dan rundown versi kecil ada di artikel [intimate wedding](/artikel/intimate-wedding).
 
