@@ -2,20 +2,44 @@ import type { Artikel } from "../../lib/artikel/types.ts";
 
 const artikel: Artikel = {
   slug: "photobooth-lebaran",
-  judul: "Photobooth Lebaran untuk Open House: Backdrop, Frame, dan Properti",
+  judul: "Backdrop Halal Bihalal dan Photobooth Lebaran: Dekorasi, Frame",
   ringkasan:
-    "Ide photobooth Lebaran dan Idul Fitri untuk open house di rumah, kantor, atau komunitas: warna backdrop, isi frame, properti, area, dan kapan perlu sewa.",
+    "Ide backdrop halal bihalal dan photobooth Lebaran: tulisan backdrop, dekorasi sederhana untuk keluarga, RT, kantor, sekolah, warna, frame, properti, dan biaya.",
   jawaban:
-    "Photobooth Lebaran paling cocok untuk open house dan halal bihalal yang tamunya datang bergelombang dalam rombongan keluarga. Pakai backdrop hijau, emas, atau putih, frame berisi ucapan dan nama keluarga, serta cetak unlimited supaya tiap keluarga membawa pulang fotonya. Di Tetra, Unlimited Photobooth mulai Rp 2.000.000 untuk dua jam dan butuh area sekitar 3 × 4 meter.",
+    "Backdrop halal bihalal cukup memuat lima hal: tulisan halal bihalal, nama keluarga atau instansi, tema, ucapan mohon maaf lahir dan batin, serta bulan Syawal. Warna yang paling sering dipakai hijau, emas, dan putih. Untuk foto, pisahkan backdrop panggung dari backdrop foto, lalu pasang photobooth dengan cetak unlimited supaya tiap rombongan membawa pulang fotonya.",
   kategori: "Perencanaan",
-  keyword: "photobooth lebaran",
+  keyword: "backdrop halal bihalal",
   terbit: "2026-12-11",
+  diperbarui: "2026-12-17",
   sampul: "/images/a-seragam-satin.jpg",
   sampulAlt:
     "Cetakan photobooth empat pose: dua perempuan muda berhijab dengan busana satin krem senada berpose ceria di depan tirai putih dan hijau",
   sampulStrip: "/images/g-wed-naad-sultan.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/corporate-event", "/photobooth/360-spin-booth"],
-  isi: `Lebaran adalah hari ketika keluarga besar berkumpul dengan pakaian paling rapi, sering kali dengan warna seragam. Wajar kalau foto menjadi bagian penting dari open house, silaturahmi, dan halal bihalal. Photobooth Lebaran membuat setiap rombongan keluarga bisa berfoto rapi tanpa harus menunggu satu orang memotret yang lain, lalu langsung membawa pulang cetakannya. Artikel ini membahas ide backdrop, frame, properti, dan cara menyiapkan photobooth untuk open house di rumah, kantor, maupun komunitas.
+  isi: `Lebaran adalah hari ketika keluarga besar berkumpul dengan pakaian paling rapi, sering kali dengan warna seragam. Wajar kalau foto menjadi bagian penting dari open house, silaturahmi, dan halal bihalal. Photobooth Lebaran membuat setiap rombongan keluarga bisa berfoto rapi tanpa harus menunggu satu orang memotret yang lain, lalu langsung membawa pulang cetakannya. Artikel ini membahas isi backdrop halal bihalal, dekorasi sederhana untuk keluarga, RT, kantor, dan sekolah, lalu ide frame, properti, dan cara menyiapkan photobooth untuk open house maupun halal bihalal.
+
+## Apa saja yang ditulis di backdrop halal bihalal?
+
+Backdrop halal bihalal, baik yang di panggung maupun yang dipakai untuk foto, cukup memuat lima hal:
+
+1. **Tulisan utama.** Halal bihalal, atau silaturahmi Idul Fitri.
+2. **Penyelenggara.** Nama keluarga besar atau bani, nama RT dan RW, nama sekolah, atau logo instansi.
+3. **Tema.** Satu kalimat pendek, misalnya Kembali Fitri, Kembali Berkarya untuk kantor atau Satu Sekolah, Satu Keluarga untuk sekolah.
+4. **Ucapan.** Mohon maaf lahir dan batin, atau taqabbalallahu minna wa minkum.
+5. **Waktu dan tempat.** Bulan Syawal dan tahun Hijriah, atau tanggal Masehi acara.
+
+Jangan memenuhi backdrop dengan foto pejabat atau terlalu banyak logo sponsor. Untuk foto, ruang kosong di tengah dibutuhkan supaya wajah tamu tidak bertabrakan dengan tulisan. Contoh tema untuk kantor ada di artikel [halal bihalal perusahaan Jakarta](/artikel/halal-bihalal-perusahaan-jakarta), dan untuk sekolah di artikel [halal bihalal sekolah](/artikel/halal-bihalal-sekolah).
+
+## Bagaimana dekorasi halal bihalal yang sederhana?
+
+Dekorasi tidak harus mahal. Yang penting ada satu titik yang jelas untuk sambutan dan satu titik untuk foto:
+
+- **Keluarga besar di rumah.** Kain atau tirai hijau dan putih di dinding ruang tamu, ketupat anyaman, dan bunga di meja. Susunan acaranya ada di artikel [halal bihalal keluarga besar](/artikel/halal-bihalal-keluarga-besar).
+- **RT dan RW.** Acara biasanya di halaman atau jalan dengan tenda. Pasang backdrop di sisi yang tidak menghadap matahari sore, dan ikat kuat-kuat kalau berangin.
+- **Kantor.** Backdrop panggung berlogo untuk sambutan, ditambah satu sudut foto di jalur keluar ruangan.
+- **Sekolah.** Banner di panggung lapangan atau aula, lalu foto per kelas di depan banner yang sama.
+
+Pisahkan backdrop panggung dan backdrop foto kalau tamunya banyak. Antrean foto di depan panggung mengganggu sambutan dan salam-salaman.
 
 ## Acara Lebaran apa saja yang cocok memakai photobooth?
 
@@ -76,14 +100,18 @@ Semua paket sudah termasuk dua crew, desain frame custom, transport gratis di se
 
 Photobooth classic butuh area sekitar 3 × 4 meter, satu meja dan dua kursi, serta listrik sekitar 500 watt di dekat booth. Di rumah, area yang paling sering dipakai adalah ruang tamu yang perabotnya sudah digeser, carport, atau teras dengan atap.
 
-Pilih titik yang dilewati tamu setelah bersalaman dengan tuan rumah. Tamu yang sudah duduk dan makan lebih jarang berdiri lagi untuk berfoto. Kalau booth di teras, pastikan terlindung dari hujan dan sinar matahari langsung. Panduan ukuran area untuk tiap jenis booth ada di artikel [ukuran area photobooth](/artikel/ukuran-area-photobooth).
+Pilih titik yang dilewati tamu setelah bersalaman dengan tuan rumah. Tamu yang sudah duduk dan makan lebih jarang berdiri lagi untuk berfoto. Kalau booth di teras, pastikan terlindung dari hujan dan sinar matahari langsung. Panduan ukuran area untuk tiap jenis booth ada di artikel [ukuran area photobooth](/artikel/ukuran-area-photobooth), dan ide pose untuk tiap formasi keluarga ada di artikel [ide foto keluarga Lebaran](/artikel/ide-foto-keluarga-lebaran).
 
 ## Kapan sebaiknya memesan photobooth untuk Lebaran?
 
-Pesan sebelum Ramadan berakhir. Hari-hari pertama Syawal adalah waktu ketika banyak keluarga, kantor, dan komunitas mengadakan acara di tanggal yang berdekatan. Karena Idul Fitri bergeser sekitar 11 hari lebih awal setiap tahun Masehi, cek kalender Hijriah tahun berjalan, lalu kunci tanggal dengan DP minimal Rp 500.000.
+Pesan sebelum Ramadan berakhir. Hari-hari pertama Syawal adalah waktu ketika banyak keluarga, kantor, dan komunitas mengadakan acara di tanggal yang berdekatan; urutannya ada di artikel [jadwal acara Ramadan sampai Syawal](/artikel/jadwal-acara-ramadan-syawal). Karena Idul Fitri bergeser sekitar 11 hari lebih awal setiap tahun Masehi, cek kalender Hijriah tahun berjalan, lalu kunci tanggal dengan DP minimal Rp 500.000.
 
 Kirim tanggal, lokasi, jam open house, dan perkiraan jumlah tamu ke admin lewat WhatsApp. Untuk open house kantor atau instansi, kami menyiapkan penawaran tertulis dan invoice; layanan untuk acara perusahaan dijelaskan di halaman [photobooth corporate event](/photobooth/corporate-event).`,
   faq: [
+    {
+      q: "Apa yang ditulis di backdrop halal bihalal?",
+      a: "Tulisan halal bihalal, nama keluarga atau instansi, tema singkat, ucapan mohon maaf lahir dan batin, serta bulan Syawal atau tanggal acara. Sisakan ruang kosong di tengah kalau backdrop juga dipakai untuk foto.",
+    },
     {
       q: "Warna backdrop apa yang cocok untuk photobooth Lebaran?",
       a: "Hijau, emas, atau putih. Backdrop basic Tetra tersedia dalam Hijau Emerald dan Gold yang paling sering dipilih untuk Lebaran. Pilih warna yang kontras dengan seragam keluarga.",

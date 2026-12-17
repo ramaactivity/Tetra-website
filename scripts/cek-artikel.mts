@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import { semuaArtikel } from "../content/artikel/index.ts";
 import { FAKTA_LUAR } from "../content/artikel/fakta-luar.ts";
-import { KATEGORI_ARTIKEL, type Artikel } from "../lib/artikel/types.ts";
+import { KATEGORI_ARTIKEL, hariIniWib, type Artikel } from "../lib/artikel/types.ts";
 
 // lib/areas.ts & lib/events.ts mengimpor modul tanpa ekstensi .ts, jadi tidak
 // bisa di-import langsung oleh Node; slug cukup dibaca dari teksnya.
@@ -19,6 +19,7 @@ const slugDari = (src: string) => [...src.matchAll(/^\s{2,4}slug: "([a-z0-9-]+)"
 const ACARA = slugDari(baca("events.ts")).map((s) => `/photobooth/${s}`);
 const AREA = slugDari(baca("areas.ts")).map((s) => `/sewa-photobooth/${s}`);
 const LANDING = ["/harga-sewa-photobooth", ...ACARA, ...AREA];
+const HARI_INI = hariIniWib();
 const STATIS = ["/", "/galeri", "/artikel", "/syarat-ketentuan", "/kebijakan-refund", "/privasi"];
 const VALID = new Set([...STATIS, ...LANDING]);
 
@@ -121,7 +122,9 @@ function cek(p: Artikel) {
     if (href.startsWith("/artikel/")) {
       const t = slugs.get(href.slice(9));
       if (!t) err.push(`tautan ke artikel tidak ada: ${href}`);
-      else if (t.terbit > p.terbit) err.push(`tautan ke ${href} yang baru tayang ${t.terbit} (artikel ini ${p.terbit}) → 404`);
+      // Tautan aman kalau artikel tujuan sudah tayang saat artikel ini terlihat:
+      // artikel lama boleh menautkan artikel baru yang sudah tayang hari ini.
+      else if (t.terbit > (p.terbit > HARI_INI ? p.terbit : HARI_INI)) err.push(`tautan ke ${href} yang baru tayang ${t.terbit} (artikel ini terlihat ${p.terbit > HARI_INI ? p.terbit : HARI_INI}) → 404`);
       else keArtikel++;
     } else if (href.startsWith("/unduh/")) {
       try { readFileSync(new URL(`../public${href}`, import.meta.url)); }

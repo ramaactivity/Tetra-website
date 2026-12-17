@@ -10,6 +10,7 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "halal bihalal kantor",
   terbit: "2026-12-11",
+  diperbarui: "2026-12-17",
   sampul: "/images/g-corp2.jpg",
   sampulAlt:
     "Cetakan 4R rapat kerja wilayah sebuah instansi: rombongan pegawai berkerudung memegang papan tulisan dalam dua foto, frame biru-putih",
@@ -23,7 +24,7 @@ Halal bihalal diadakan di bulan Syawal, setelah Idul Fitri. Kantor biasanya memi
 
 Karena Syawal bergeser sekitar 11 hari lebih awal setiap tahun Masehi, cek kalender Hijriah tahun berjalan sebelum menetapkan tanggal. Venue dan vendor di pekan-pekan setelah Lebaran cepat terisi, karena banyak kantor, sekolah, dan komunitas mengadakan halal bihalal di waktu yang sama.
 
-Waktu yang paling sering dipilih adalah pagi menjelang siang, ditutup dengan makan siang bersama. Di acara siang yang kami layani, jam tersibuk photobooth jatuh antara pukul 11.00 dan 13.00, ketika acara inti selesai dan tamu mulai berkumpul.
+Waktu yang paling sering dipilih adalah pagi menjelang siang, ditutup dengan makan siang bersama. Di acara siang yang kami layani, jam tersibuk photobooth jatuh antara pukul 11.00 dan 13.00, ketika acara inti selesai dan tamu mulai berkumpul. Urutan halal bihalal sepanjang Syawal, dari sekolah, keluarga, sampai kantor, ada di artikel [jadwal acara Ramadan sampai Syawal](/artikel/jadwal-acara-ramadan-syawal).
 
 ## Seperti apa susunan acara halal bihalal kantor?
 
@@ -80,7 +81,7 @@ Warna yang sering dipakai adalah hijau, emas, dan putih. Backdrop basic kami ter
 
 Kirim tanggal, venue, jam acara, dan perkiraan jumlah karyawan ke admin lewat WhatsApp. Tanggal dikunci dengan DP minimal Rp 500.000, pelunasan paling lambat H-1, dan kami menyiapkan penawaran tertulis serta invoice untuk keperluan kantor.
 
-Satu booth nyaman untuk sekitar 200 orang dalam tiga jam; untuk kantor yang lebih besar, admin akan mengonfirmasi ketersediaan titik kedua. Layanan untuk acara perusahaan dijelaskan di halaman [photobooth corporate event](/photobooth/corporate-event). Kalau kantormu juga mengadakan buka bersama di bulan Ramadan, rundownnya ada di artikel [bukber kantor](/artikel/bukber-kantor).`,
+Satu booth nyaman untuk sekitar 200 orang dalam tiga jam; untuk kantor yang lebih besar, admin akan mengonfirmasi ketersediaan titik kedua. Layanan untuk acara perusahaan dijelaskan di halaman [photobooth corporate event](/photobooth/corporate-event). Kalau kantormu juga mengadakan buka bersama di bulan Ramadan, rundownnya ada di artikel [bukber kantor](/artikel/bukber-kantor). Tema, kalimat pembuka MC, sambutan direksi, ikrar, dan proposal siap pakai ada di artikel [halal bihalal perusahaan Jakarta](/artikel/halal-bihalal-perusahaan-jakarta), lengkap dengan kit Word gratis.`,
   faq: [
     {
       q: "Kapan halal bihalal kantor sebaiknya diadakan?",

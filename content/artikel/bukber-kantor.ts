@@ -10,6 +10,7 @@ const artikel: Artikel = {
   kategori: "Corporate",
   keyword: "bukber kantor",
   terbit: "2026-12-11",
+  diperbarui: "2026-12-17",
   sampul: "/images/g-corp5.jpg",
   sampulAlt:
     "Cetakan 4R acara internal perusahaan: tiga foto rombongan karyawan berpose ceria, frame hijau-biru bergambar gedung kantor",
@@ -23,7 +24,7 @@ Bukber kantor paling sering diadakan di pekan kedua dan ketiga Ramadan. Pekan pe
 
 Ramadan bergeser sekitar 11 hari lebih awal setiap tahun Masehi, karena tahun Hijriah lebih pendek. Jadi cek kalender Hijriah tahun berjalan sebelum menetapkan tanggal, lalu kunci venue dan vendor sedini mungkin. Restoran dan ballroom yang populer biasanya penuh untuk tanggal-tanggal di tengah Ramadan.
 
-Di Jabodetabek, waktu maghrib jatuh sekitar pukul 17.45 sampai 18.15 WIB, bergantung bulannya. Pakai jadwal imsakiyah resmi untuk tanggal acaramu sebagai patokan rundown.
+Di Jabodetabek, waktu maghrib jatuh sekitar pukul 17.45 sampai 18.20 WIB, bergantung bulannya. Hitungan mundur dari Lebaran untuk semua acara musim ini ada di artikel [jadwal acara Ramadan sampai Syawal](/artikel/jadwal-acara-ramadan-syawal). Pakai jadwal imsakiyah resmi untuk tanggal acaramu sebagai patokan rundown.
 
 ## Seperti apa contoh rundown bukber kantor?
 
@@ -60,7 +61,7 @@ Pilih venue berdasarkan jumlah peserta dan anggaran:
 - **Restoran.** Praktis untuk 20 sampai 100 orang. Tanyakan apakah ada ruang privat dan musala.
 - **Ballroom hotel.** Cocok untuk ratusan peserta, biasanya dengan paket buffet berbuka.
 
-Apa pun venuenya, pastikan tiga hal: tempat shalat yang cukup untuk peserta, takjil yang sudah tersaji sebelum adzan, dan parkir yang tidak membuat peserta terlambat berbuka.
+Apa pun venuenya, pastikan tiga hal: tempat shalat yang cukup untuk peserta, takjil yang sudah tersaji sebelum adzan, dan parkir yang tidak membuat peserta terlambat berbuka. Untuk kantor di Jakarta, proposal, teks MC, sambutan, dan undangan siap pakai ada di artikel [bukber perusahaan Jakarta](/artikel/bukber-perusahaan-jakarta). Daftar hotel, gedung, dan resto di Bogor yang muat rombongan ada di artikel [tempat bukber di Bogor](/artikel/tempat-bukber-di-bogor).
 
 ## Bagaimana menyiapkan photobooth untuk bukber kantor?
 

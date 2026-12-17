@@ -30,7 +30,7 @@ Untuk bukber kantor, susunannya berbeda karena ada sambutan pimpinan dan anggara
 
 ## Seperti apa contoh rundown acara bukber?
 
-Rundown di bawah ini memakai patokan maghrib pukul 18.00. Di Jabodetabek, waktu maghrib selama Ramadan jatuh sekitar pukul 17.45 sampai 18.15 WIB bergantung musimnya, jadi geser semua jam mengikuti jadwal imsakiyah di tanggal acaramu:
+Rundown di bawah ini memakai patokan maghrib pukul 18.00. Di Jabodetabek, waktu maghrib selama Ramadan jatuh sekitar pukul 17.45 sampai 18.20 WIB bergantung musimnya, jadi geser semua jam mengikuti jadwal imsakiyah di tanggal acaramu:
 
 | Jam | Kegiatan | Catatan |
 |---|---|---|
