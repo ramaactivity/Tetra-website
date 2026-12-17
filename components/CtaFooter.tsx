@@ -120,7 +120,13 @@ export default function CtaFooter() {
                 <KartuIkon ikon="pin" />
                 Area layanan
               </h3>
-              <span className="ftr-areas-note">{TRANSPORT_FREE}</span>
+              {/* pill emas (Rama 17 Des 2026: biar lebih ke-highlight) */}
+              <span className="ftr-areas-note">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 12.5 4.2 4.2L19 7" />
+                </svg>
+                {TRANSPORT_FREE}
+              </span>
             </summary>
             <div className="ftr-areas-grid">
               {AREAS.filter((a) => !a.parent).map((kota) => (

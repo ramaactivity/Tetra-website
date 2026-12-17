@@ -3169,8 +3169,17 @@ footer .ftr-areas > summary h3 {
   margin: 0;
 }
 .ftr-areas-note {
-  color: var(--ink2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 13px;
+  border: 1px solid rgba(200, 169, 106, 0.42);
+  border-radius: 100px;
+  background: rgba(200, 169, 106, 0.12);
+  color: var(--gold2);
   font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 .ftr-areas-grid {
   display: grid;
@@ -5852,6 +5861,30 @@ html.reduced .gx-controls {
   max-width: 62ch;
   margin-top: 22px;
 }
+/* Cerita area/acara + kartu ulasan Google di kanan (pengganti 3 foto) */
+.area-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+.area-ulasan {
+  margin-top: 22px;
+  padding: clamp(26px, 2.6vw, 36px);
+}
+.area-ulasan .trate {
+  margin: 0 0 24px;
+}
+.area-ulasan .q {
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+@media (max-width: 860px) {
+  .area-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 /* Jawaban singkat tepat di bawah hero (area & artikel) */
 .area-jawaban-sec {
   position: relative;

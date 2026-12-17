@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
 import HeroDinding, { Remah } from "@/components/HeroDinding";
+import { UlasanSamping } from "@/components/Testimonials";
 import { EVENTS, getEvent } from "@/lib/events";
 import { GALLERY } from "@/lib/gallery";
 import { AREAS } from "@/lib/areas";
@@ -138,11 +139,16 @@ export default async function EventPage({ params }: Props) {
             Jasa photobooth <span className="it">{ev.name}</span>{" "}
             di Bogor &amp; Jabodetabek.
           </h2>
-          {ev.story.map((p) => (
-            <p className="lead area-p" data-rv key={p.slice(0, 24)}>
-              {p}
-            </p>
-          ))}
+          <div className="area-story-grid">
+            <div>
+              {ev.story.map((p) => (
+                <p className="lead area-p" data-rv key={p.slice(0, 24)}>
+                  {p}
+                </p>
+              ))}
+            </div>
+            <UlasanSamping kunci={ev.slug} />
+          </div>
         </div>
       </section>
 

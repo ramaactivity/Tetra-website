@@ -39,3 +39,29 @@ export default function Testimonials() {
     </section>
   );
 }
+
+/** Kartu ulasan di samping cerita halaman area & acara (Rama 17 Des 2026: kanan
+ *  kosong setelah 3 foto dibuang). Kutipan dipilih tetap per halaman supaya
+ *  halaman bertetangga tidak menampilkan kutipan yang sama. */
+export function UlasanSamping({ kunci }: { kunci: string }) {
+  const t = REVIEWS[[...kunci].reduce((n, c) => n + c.charCodeAt(0), 0) % REVIEWS.length];
+  return (
+    <figure className="tcard area-ulasan" data-rv>
+      <a className="trate" href={GBP_URL} target="_blank" rel="noopener noreferrer">
+        <span className="trate-num">{GBP_RATING}</span>
+        <span className="trate-meta">
+          <span className="stars" aria-hidden>
+            ★★★★★
+          </span>
+          <span>
+            dari {GBP_COUNT} ulasan di Google · <u>baca semua</u>
+          </span>
+        </span>
+      </a>
+      <blockquote className="q">{`“${t.q}”`}</blockquote>
+      <figcaption className="who">
+        <b>{t.who}</b> · Ulasan Google
+      </figcaption>
+    </figure>
+  );
+}

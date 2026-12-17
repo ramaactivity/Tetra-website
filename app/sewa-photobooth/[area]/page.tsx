@@ -9,6 +9,7 @@ import { AREAS, getArea } from "@/lib/areas";
 import { WaButton } from "@/components/Wa";
 import { BacaanTerkait, JawabanSingkat } from "@/components/Artikel";
 import BannerWedding from "@/components/BannerWedding";
+import { UlasanSamping } from "@/components/Testimonials";
 import {
   AREA_CLASSIC,
   BUSINESS_REF,
@@ -200,11 +201,16 @@ export default async function AreaPage({ params }: Props) {
           <h2 className="sec-title" data-rv>
             Jasa photobooth di <span className="it">{area.name}</span>.
           </h2>
-          {area.story.map((p) => (
-            <p className="lead area-p" data-rv key={p.slice(0, 24)}>
-              {p}
-            </p>
-          ))}
+          <div className="area-story-grid">
+            <div>
+              {area.story.map((p) => (
+                <p className="lead area-p" data-rv key={p.slice(0, 24)}>
+                  {p}
+                </p>
+              ))}
+            </div>
+            <UlasanSamping kunci={area.slug} />
+          </div>
         </div>
       </section>
 
