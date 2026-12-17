@@ -57,7 +57,7 @@ Dari pola itu, ada dua hal yang bisa langsung dipakai panitia:
 - **Durasi sewa harus menutup jam makan.** Untuk acara malam seperti contoh rundown di atas, tiga jam sudah cukup.
 - **Jeda booth saat ibadah.** Sesi bisa dihentikan sementara supaya ruangan tetap khidmat, lalu dibuka lagi setelah renungan selesai. Jeda ini masuk ke durasi sewa. Kalau tidak ingin jam sewa terpotong, ambil tambahan break time Rp 150.000 per jam dan informasikan sebelum hari H.
 
-Ide frame, warna backdrop, dan isi properti untuk tema Natal dibahas lengkap di artikel [photobooth untuk Natal](/artikel/photobooth-untuk-natal).
+Ide frame, warna backdrop, dan isi properti untuk tema Natal dibahas lengkap di artikel [ide photobooth Natal](/artikel/photobooth-untuk-natal).
 
 ## Berapa biaya photobooth untuk Natal kantor?
 

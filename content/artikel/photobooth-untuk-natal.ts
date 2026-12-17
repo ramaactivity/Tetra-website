@@ -2,20 +2,21 @@ import type { Artikel } from "../../lib/artikel/types.ts";
 
 const artikel: Artikel = {
   slug: "photobooth-untuk-natal",
-  judul: "Photobooth untuk Natal: Ide Frame, Backdrop, dan Paket yang Pas",
+  judul: "Ide Photobooth Natal untuk Gereja, Kantor, dan Keluarga",
   ringkasan:
-    "Panduan sewa photobooth untuk acara Natal keluarga, gereja, sekolah, dan kantor: pilihan backdrop, ide frame, paket, durasi, dan kapan sebaiknya booking.",
+    "Ide photobooth Natal untuk gereja, kantor, sekolah, dan keluarga: warna backdrop, dekor sederhana, properti, isi frame, durasi, dan harga sewa photobooth cetak.",
   jawaban:
-    "Photobooth untuk Natal paling pas memakai backdrop Merah, Gold, Hijau Emerald, atau Putih dan frame custom berisi nama acara serta tanggalnya. Untuk perayaan keluarga atau komunitas sampai sekitar 200 orang, paket Unlimited Photobooth tiga jam biasanya cukup. Natal 2026 jatuh pada Jumat, 25 Desember, jadi kunci tanggal dengan DP lebih awal.",
+    "Photobooth Natal paling mudah dibuat dari backdrop Merah, Hijau Emerald, Gold, atau Putih, ditambah pohon Natal, lampu kecil, dan kotak kado di sekitarnya, lalu frame bertuliskan nama acara dan tanggalnya. Untuk gereja atau kantor dengan 100 sampai 200 tamu, photobooth cetak tiga jam biasanya cukup. Acara Natal berdekatan dengan acara akhir tahun lain, jadi kunci tanggal lebih awal.",
   kategori: "Perencanaan",
-  keyword: "photobooth untuk natal",
+  keyword: "photobooth natal",
   terbit: "2026-12-04",
+  diperbarui: "2026-12-17",
   sampul: "/images/g-corp1.jpg",
   sampulAlt:
     "Cetakan 4R malam penghargaan perusahaan: barisan karyawan berkemeja kotak-kotak berdiri bersama di depan latar perak, frame hitam-emas",
   sampulStrip: "/images/g-corp-framas.jpg",
   terkait: ["/harga-sewa-photobooth", "/photobooth/corporate-event", "/photobooth/360-spin-booth"],
-  isi: `Akhir tahun selalu penuh acara kumpul: perayaan Natal keluarga besar, ibadah dan perayaan di gereja, Christmas party kantor, sampai acara Natal sekolah. Semuanya punya satu kebutuhan yang sama, yaitu tempat berfoto yang membuat tamu mau berkumpul dan pulang membawa kenang-kenangan. Artikel ini membahas cara menyiapkan photobooth untuk Natal, dari warna backdrop sampai durasi sewa, supaya hasilnya cocok dengan suasana acaramu.
+  isi: `Akhir tahun selalu penuh acara kumpul: perayaan Natal keluarga besar, ibadah dan perayaan di gereja, Christmas party kantor, sampai acara Natal sekolah. Semuanya punya satu kebutuhan yang sama, yaitu tempat berfoto yang membuat tamu mau berkumpul dan pulang membawa kenang-kenangan. Artikel ini berisi ide photobooth Natal, dari warna backdrop, dekor sederhana yang bisa dibuat panitia sendiri, sampai durasi sewa photobooth cetak, supaya hasilnya cocok dengan suasana acaramu.
 
 ## Acara Natal apa saja yang cocok memakai photobooth?
 
@@ -40,6 +41,19 @@ Paket photobooth Tetra sudah termasuk backdrop basic dalam enam pilihan warna: P
 | Putih | Bersih dan terang | Acara siang atau tema winter |
 
 Kalau kamu ingin backdrop luxury atau tema khusus, misalnya dinding dengan ornamen Natal penuh, bisa kami adakan dengan biaya tambahan. Kamu juga boleh memakai dekorasi acaramu sendiri, seperti pohon Natal atau rangkaian lampu, sebagai latar booth.
+
+## Ide dekor photo booth Natal sederhana untuk gereja
+
+Banyak gereja dan komunitas membuat sudut foto Natal sendiri dari dekorasi yang sudah ada. Beberapa ide yang mudah dan murah:
+
+1. **Pohon Natal di satu sisi.** Taruh di kiri atau kanan latar, bukan di tengah, supaya tidak menutupi wajah orang yang berfoto.
+2. **Lampu kecil di belakang.** Rangkaian lampu yang digantung beberapa jengkal di belakang orang terlihat berkilau di foto tanpa membuat wajah gelap.
+3. **Kotak kado bertumpuk.** Kardus bekas yang dibungkus kertas kado merah, hijau, atau emas, diletakkan di lantai depan latar.
+4. **Bintang atau tulisan di atas.** Bintang besar atau tulisan "Selamat Natal" di bagian atas latar, sejajar atau sedikit di atas kepala.
+5. **Karangan Natal di dinding.** Satu karangan bulat dari daun dan pita sudah cukup menjadi titik fokus.
+6. **Properti pegangan.** Bando tanduk rusa, topi Santa, kacamata lucu, dan papan bertuliskan "Merry Christmas" atau ayat Natal favorit jemaat.
+
+Pilih tempat yang tidak mengganggu ibadah, misalnya foyer, lorong, atau aula, dan pastikan cahayanya cukup terang dari depan. Kalau jemaat ingin langsung membawa pulang cetakan foto, sudut foto ini bisa dilengkapi photobooth cetak: booth kami cukup dipasang di depan dekorasi tersebut.
 
 ## Frame foto Natal sebaiknya berisi apa?
 
@@ -72,9 +86,9 @@ Tempatkan jam sewa di bagian acara yang paling longgar, misalnya setelah ibadah 
 
 ## Kapan sebaiknya booking photobooth untuk Natal?
 
-Natal 2026 jatuh pada Jumat, 25 Desember, dan malam Natal pada Kamis, 24 Desember. Karena tanggalnya berdekatan dengan acara akhir tahun lainnya, sebaiknya tanggal dikunci lebih awal.
+Natal jatuh setiap 25 Desember, dan banyak gereja, sekolah, dan kantor merayakannya di minggu-minggu sebelum atau sesudahnya. Karena tanggalnya berdekatan dengan acara akhir tahun lainnya, sebaiknya tanggal dikunci lebih awal.
 
-Booking dilakukan dengan DP minimal Rp 500.000, dan DP itulah yang mengunci tanggalmu. Pelunasan paling lambat H-1 sebelum acara. DP yang sudah masuk tidak dapat diambil kembali, dan reschedule hanya bisa dilakukan paling lambat H-30 selama tanggal baru masih kosong. Untuk acara Natal tahun ini batas H-30 itu sudah lewat, jadi pastikan tanggal acara sudah disepakati keluarga atau panitia sebelum membayar DP.
+Booking dilakukan dengan DP minimal Rp 500.000, dan DP itulah yang mengunci tanggalmu. Pelunasan paling lambat H-1 sebelum acara. DP yang sudah masuk tidak dapat diambil kembali, dan reschedule hanya bisa dilakukan paling lambat H-30 selama tanggal baru masih kosong. Kalau acaranya kurang dari 30 hari lagi, pastikan tanggal acara sudah disepakati keluarga atau panitia sebelum membayar DP.
 
 ## Apa yang perlu disiapkan di lokasi acara?
 

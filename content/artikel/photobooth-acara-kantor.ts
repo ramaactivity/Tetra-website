@@ -69,7 +69,7 @@ Tanggal dikunci dengan DP minimal Rp 500.000 dan pelunasan paling lambat H-1. Ka
 Kami punya panduan terpisah untuk acara kantor yang paling sering ditanyakan:
 
 - Gathering dan outing: [photobooth gathering Sentul](/artikel/photobooth-gathering-sentul) dan [outing kantor di Sentul](/artikel/outing-kantor-sentul).
-- Akhir tahun: [acara Natal kantor](/artikel/acara-natal-kantor) dan [acara tahun baru kantor](/artikel/acara-tahun-baru-kantor).
+- Akhir tahun: [acara Natal kantor](/artikel/acara-natal-kantor), [ide photobooth Natal](/artikel/photobooth-untuk-natal), dan [acara tahun baru kantor](/artikel/acara-tahun-baru-kantor).
 - Ramadan dan Lebaran: [bukber kantor](/artikel/bukber-kantor) dan [halal bihalal kantor](/artikel/halal-bihalal-kantor).
 - Aktivasi brand dan acara publik: [photobooth gratis untuk pengunjung](/artikel/photobooth-gratis-bogor).
 

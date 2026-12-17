@@ -205,6 +205,9 @@ dengan alt jujur sampai ada), harga dari PACKAGES, fakta dari lib/facts.ts, jam 
    teks "sewa photobooth Jakarta". Cek lagi di GSC ±4 minggu.
 4. **photobooth-untuk-natal** — sudah pos 4–7 tapi 267 tayangan cuma 1 klik. Judul & deskripsi perlu
    dibuat lebih "bisa diklik" (sebelum 25 Des kalau mau terasa musim ini).
+   ✅ 17 Des 2026: judul jadi "Ide Photobooth Natal untuk Gereja, Kantor, dan Keluarga" (niat pencari = ide
+   spot foto: "photobooth natal gereja" 83 tayangan, "ide/contoh/dekor"), tambah bagian ide dekor DIY,
+   buang tahun 2026 (evergreen), keyword → "photobooth natal". Cek CTR lagi setelah Natal 2027 mendekat.
 5. **Frame bertema** — tawarkan desain frame Imlek, sangjit/tea pai (merah-emas, 囍), dan grand opening
    di halaman/artikel. Ini pembeda yang kelihatan di foto, bukan klaim. (✅ Dikonfirmasi Rama 17 Des 2026:
    tim desain sanggup bikin frame beraksara Mandarin. Sudah dijanjikan di /sewa-photobooth/jakarta,
