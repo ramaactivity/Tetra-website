@@ -9,12 +9,16 @@ import { EVENTS } from "@/lib/events";
 import LipatFooter from "./LipatFooter";
 import KartuIkon from "./KartuIkon";
 import { TRANSPORT_FREE } from "@/lib/facts";
+import { Pita } from "./HeroDinding";
 
 // CTA + Footer. The prototype's "Preview situs" toast and the footer's preview
 // fine-print are intentionally removed for production.
 export default function CtaFooter() {
   return (
     <>
+      {/* Pita penutup sebelum CTA (Rama 17 Des 2026): pasangan pita di dasar hero,
+          arahnya dibalik supaya halaman dibuka & ditutup dengan bingkai yang sama. */}
+      <Pita className="pita--penutup" />
       <section className="cta" id="kontak">
         <div className="wrap">
           {/* Five scattered prints — a different set from the hero stack

@@ -1,15 +1,19 @@
 import { BookingLink } from "./BookingLink";
 import { WaButton } from "./Wa";
 import FluidBg from "./hero/FluidBg";
-import PrintStack from "./hero/PrintStack";
+import PrintStack, { STACK } from "./hero/PrintStack";
+import { Dinding, Pita } from "./HeroDinding";
 
 export default function Hero() {
   return (
     <section className="hero" id="top">
+      {/* Dinding cetakan versi beranda (Rama 17 Des 2026: "konsep sama tapi lebih
+          spesial"): 6 kolom di belakang tumpukan cetakan, disinari cahaya emas
+          FluidBg di atasnya, bergeser berlawanan kursor & pelan saat digulir
+          (MotionRoot #heroWall) → tiga lapis kedalaman. Menggantikan kata latar
+          "kenangan.". Cetakan tumpukan tidak diulang di dinding. */}
+      <Dinding kunci="beranda" kolom={6} tanpa={STACK.map((s) => s.src)} className="ahero-bg--beranda" id="heroWall" />
       <FluidBg />
-      <div className="hero-bgword" id="bgword">
-        kenangan.
-      </div>
       <div className="wrap">
         <div className="hero-copy">
           {/* H1 = baris kata kunci (yang dibaca Google & AI); kalimat puitis di bawahnya
@@ -59,10 +63,7 @@ export default function Hero() {
         </div>
         <PrintStack />
       </div>
-      <div className="scrollcue">
-        <span className="ln" />
-        Scroll
-      </div>
+      <Pita className="pita--beranda" />
     </section>
   );
 }

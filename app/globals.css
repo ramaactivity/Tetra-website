@@ -822,26 +822,7 @@ html.terang .tema-btn .tema-moon {
     opacity: 0.52;
   }
 }
-.hero-bgword {
-  position: absolute;
-  top: 46%;
-  left: 38%;
-  transform: translateY(-50%);
-  z-index: 1;
-  white-space: nowrap;
-  font-family: var(--disp);
-  font-style: italic;
-  font-size: clamp(150px, 25vw, 420px);
-  line-height: 0.8;
-  color: rgba(226, 200, 140, 0.06);
-  pointer-events: none;
-  user-select: none;
-  will-change: transform;
-}
 @media (max-width: 880px) {
-  .hero-bgword {
-    display: none;
-  }
   .hero-fluid b {
     filter: blur(28px);
   }
@@ -1095,35 +1076,6 @@ html.terang .tema-btn .tema-moon {
     animation: none;
   }
 }
-.scrollcue {
-  position: absolute;
-  left: 48px;
-  bottom: 6.5vh;
-  z-index: 3;
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink2);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.scrollcue .ln {
-  width: 42px;
-  height: 1px;
-  background: var(--ink2);
-  transform-origin: left;
-  animation: cue 2.4s ease-in-out infinite;
-}
-@keyframes cue {
-  0%,
-  100% {
-    transform: scaleX(0.3);
-  }
-  50% {
-    transform: scaleX(1);
-  }
-}
 @media (max-width: 880px) {
   .hero {
     padding-top: 104px;
@@ -1134,9 +1086,6 @@ html.terang .tema-btn .tema-moon {
   }
   .hero-media {
     order: 2;
-  }
-  .scrollcue {
-    display: none;
   }
 }
 
@@ -5903,72 +5852,46 @@ html.reduced .gx-controls {
   max-width: 62ch;
   margin-top: 22px;
 }
-/* Deretan cetakan asli: semua setinggi sama (lebar mengikuti format), rata bawah
-   seperti cetakan yang dijajarkan di meja. Dulu grid 3 kolom sama lebar, sehingga
-   photostrip 1:3 jadi raksasa dan cetakan landscape menyisakan ruang kosong
-   (keluhan Rama 17 Des 2026, /sewa-photobooth/depok). */
-.area-prints {
-  --ap-h: clamp(220px, 24vw, 320px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(18px, 3vw, 40px);
-  margin-top: clamp(34px, 6vh, 56px);
-}
-.area-prints .ap {
-  flex: none;
-  background: var(--card);
-  border-radius: 5px;
-  padding: clamp(6px, 0.8vw, 10px) clamp(6px, 0.8vw, 10px) clamp(18px, 2.2vw, 28px);
-  box-shadow: var(--sh);
-}
-.area-prints .ap:nth-child(1) {
-  transform: rotate(-2.2deg);
-}
-.area-prints .ap:nth-child(2) {
-  transform: rotate(1.4deg) translateY(-8px);
-}
-.area-prints .ap:nth-child(3) {
-  transform: rotate(-1deg);
-}
-.area-prints img {
-  display: block;
-  height: var(--ap-h);
-  width: auto;
-  border-radius: 2px;
-}
-/* Jawaban singkat tepat di bawah hero area (kulit kartu sorotan artikel) */
+/* Jawaban singkat tepat di bawah hero (area & artikel) */
 .area-jawaban-sec {
-  padding-top: clamp(28px, 5vh, 48px);
-}
-.area-jawaban {
-  max-width: 72ch;
-  margin: 0;
+  position: relative;
+  padding-top: clamp(32px, 5vh, 52px);
 }
 
-/* Hero area "dinding cetakan" (Rama 17 Des 2026: hero kurang wah). Kolom cetakan
-   asli miring di kanan, bergerak pelan berlawanan arah (desktop saja), ditutup
-   gradasi warna kertas di kiri supaya teks tetap terbaca. */
+/* Hero "dinding cetakan" (Rama 17 Des 2026: hero kurang wah). Kolom cetakan
+   asli miring di kanan, bergerak pelan berlawanan arah (desktop saja). Dinding +
+   tirai warna kertas ada di .ahero-bg yang DIMASKER ke transparan di atas &
+   bawah: tidak ada isian warna yang berhenti di tepi section, jadi foto memudar
+   mulus ke latar body (cahaya emas body::before tetap kelihatan). */
 .ahero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: clamp(640px, 94vh, 880px);
-  padding: clamp(120px, 16vh, 170px) 0 clamp(64px, 9vh, 96px);
+  padding: clamp(120px, 16vh, 170px) 0 clamp(130px, 17vh, 170px);
 }
-.ahero::before {
-  content: "";
+.ahero--pendek {
+  min-height: clamp(520px, 74vh, 700px);
+}
+.ahero-bg {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
+  /* kurva pudar bertahap (bukan linear dua titik) supaya tidak ada "garis" */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 46%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.56) 66%, rgba(0, 0, 0, 0.32) 76%, rgba(0, 0, 0, 0.14) 85%, rgba(0, 0, 0, 0.04) 92%, transparent 97%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 46%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.56) 66%, rgba(0, 0, 0, 0.32) 76%, rgba(0, 0, 0, 0.14) 85%, rgba(0, 0, 0, 0.04) 92%, transparent 97%);
+}
+/* tirai warna kertas di kiri supaya teks terbaca */
+.ahero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(60% 70% at 18% 45%, rgba(200, 169, 106, 0.1), transparent 70%),
-    linear-gradient(90deg, var(--paper) 0%, var(--paper) 42%, color-mix(in srgb, var(--paper) 80%, transparent) 52%, color-mix(in srgb, var(--paper) 15%, transparent) 70%, color-mix(in srgb, var(--paper) 35%, transparent) 100%),
-    linear-gradient(180deg, var(--paper) 0%, transparent 20%, transparent 78%, var(--paper) 100%);
+    linear-gradient(90deg, var(--paper) 0%, var(--paper) 42%, color-mix(in srgb, var(--paper) 80%, transparent) 52%, color-mix(in srgb, var(--paper) 15%, transparent) 70%, color-mix(in srgb, var(--paper) 35%, transparent) 100%);
 }
 .ahero-wall {
   position: absolute;
@@ -5976,7 +5899,6 @@ html.reduced .gx-controls {
   bottom: -18%;
   left: 50%;
   right: -6%;
-  z-index: -2;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.5vw, 22px);
@@ -6040,6 +5962,11 @@ html.reduced .ahero-col {
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
+.ahero-crumb-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 .ahero-crumb a {
   color: var(--gold);
   text-decoration: none;
@@ -6054,6 +5981,15 @@ html.reduced .ahero-col {
   font-weight: 400;
   font-size: clamp(46px, 6.4vw, 92px);
   line-height: 1;
+  text-wrap: balance;
+}
+.ahero--panjang .ahero-wall {
+  left: 60%;
+}
+.ahero--panjang .ahero-title {
+  max-width: 18ch;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.08;
 }
 .ahero-lead {
   max-width: 46ch;
@@ -6092,26 +6028,70 @@ html.reduced .ahero-col {
 .ahero-note {
   position: absolute;
   right: clamp(20px, 4vw, 48px);
-  bottom: 18px;
+  bottom: 86px;
   color: var(--ink2);
   font-size: 11.5px;
   opacity: 0.8;
 }
+.ahero .artikel-meta {
+  color: var(--ink2);
+  font-size: 14px;
+}
+/* /artikel: tautan artikel terbaru di bawah chip kategori */
+.aih-kat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 560px;
+  margin-top: clamp(24px, 3.6vh, 34px);
+}
+.aih-n {
+  color: var(--gold);
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.aih-baru {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 46ch;
+  margin-top: clamp(24px, 3.6vh, 34px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.aih-baru-label {
+  color: var(--gold);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .aih-baru:hover .artikel-kartu-judul {
+    color: var(--gold2);
+  }
+}
 @media (max-width: 768px) {
-  .ahero {
+  .ahero,
+  .ahero--pendek {
     display: block;
     min-height: 0;
-    padding: 330px 0 48px;
+    padding: 232px 0 104px;
   }
-  .ahero::before {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 30%, transparent) 0, color-mix(in srgb, var(--paper) 10%, transparent) 120px, color-mix(in srgb, var(--paper) 70%, transparent) 250px, var(--paper) 330px);
+  /* HP: pita foto pendek di atas, memudar sebelum remah roti */
+  .ahero-bg {
+    bottom: auto;
+    height: 290px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 42%, rgba(0, 0, 0, 0.7) 58%, rgba(0, 0, 0, 0.36) 72%, rgba(0, 0, 0, 0.12) 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 42%, rgba(0, 0, 0, 0.7) 58%, rgba(0, 0, 0, 0.36) 72%, rgba(0, 0, 0, 0.12) 86%, transparent 100%);
+  }
+  .ahero-bg::after {
+    background: color-mix(in srgb, var(--paper) 28%, transparent);
   }
   .ahero-wall {
-    top: -40px;
-    bottom: auto;
+    top: -60px;
+    bottom: -40px;
     left: -18%;
     right: -18%;
-    height: 420px;
     gap: 10px;
     transform: rotate(-6deg);
   }
@@ -6120,8 +6100,7 @@ html.reduced .ahero-col {
     padding: 4px 4px 10px;
   }
   .ahero-note {
-    top: 290px;
-    bottom: auto;
+    display: none;
   }
   .ahero-facts {
     display: grid;
@@ -6135,6 +6114,173 @@ html.reduced .ahero-col {
   .ahero-facts dd {
     font-size: 11.5px;
     letter-spacing: 0;
+  }
+}
+
+/* Pita running text di dasar hero: garis emas tipis atas-bawah, tirai kertas
+   tembus pandang di atas foto yang sedang memudar, tepi kiri-kanan dimasker. */
+.pita {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  padding: 17px 0;
+  border-block: 1px solid rgba(200, 169, 106, 0.3);
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.pita--penutup {
+  position: relative;
+  z-index: 2;
+}
+.pita--penutup .pita-track {
+  animation-direction: reverse;
+}
+.pita-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 64s linear infinite;
+}
+.pita-grup {
+  display: flex;
+  flex: none;
+  gap: clamp(30px, 3.4vw, 52px);
+  padding-right: clamp(30px, 3.4vw, 52px);
+}
+.pita-grup span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(30px, 3.4vw, 52px);
+  font-family: var(--disp);
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pita-grup svg {
+  flex: none;
+  fill: var(--gold);
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) and (max-width: 768px) {
+  .pita-track {
+    animation: none;
+  }
+}
+html.reduced .pita-track {
+  animation: none;
+}
+@media (max-width: 768px) {
+  .pita {
+    padding: 13px 0;
+  }
+  .pita-grup span {
+    font-size: 16px;
+  }
+  .ahero-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Beranda: dinding 6 kolom di belakang tumpukan cetakan (z 0, di bawah cahaya
+   FluidBg & teks). Tirai: kiri pekat untuk teks, lingkar gelap lembut tepat di
+   belakang tumpukan supaya cetakan depan "terangkat" dari dinding. */
+.hero .ahero-bg--beranda {
+  z-index: 0;
+}
+.ahero-bg--beranda::after {
+  background:
+    radial-gradient(34% 46% at 70% 52%, color-mix(in srgb, var(--paper) 72%, transparent), transparent 100%),
+    linear-gradient(90deg, var(--paper) 0%, var(--paper) 34%, color-mix(in srgb, var(--paper) 82%, transparent) 46%, color-mix(in srgb, var(--paper) 50%, transparent) 62%, color-mix(in srgb, var(--paper) 58%, transparent) 100%);
+}
+.ahero-bg--beranda .ahero-wall {
+  left: 42%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.hero {
+  padding-bottom: calc(6vh + 84px);
+}
+.pita--beranda {
+  z-index: 3;
+}
+@media (max-width: 768px) {
+  /* HP: dinding jadi latar kipas cetakan di bagian bawah, bukan di belakang teks */
+  .hero .ahero-bg--beranda {
+    top: auto;
+    bottom: 0;
+    height: 62%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 12%, rgba(0, 0, 0, 0.4) 28%, #000 46%, #000 76%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, transparent 12%, rgba(0, 0, 0, 0.4) 28%, #000 46%, #000 76%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
+  }
+  .ahero-bg--beranda::after {
+    background: color-mix(in srgb, var(--paper) 52%, transparent);
+  }
+  .ahero-bg--beranda .ahero-wall {
+    top: -20px;
+    bottom: -20px;
+    left: -20%;
+    right: -20%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ahero-bg--beranda .ahero-col:nth-child(n + 5) {
+    display: none;
+  }
+  .hero {
+    padding-bottom: 68px;
+  }
+}
+
+/* Kartu "Jawaban singkat" (Rama 17 Des 2026: harus lebih bagus). Kulit kartu
+   sorotan .artikel-jawaban; isi: ikon kilat besar di kiri, paragraf lebih besar
+   di kanan, harga & angka penting disorot stabilo emas supaya bisa dipindai. */
+.artikel-jawaban.jwb {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: start;
+  max-width: 980px;
+  margin: 0;
+  padding: clamp(26px, 3vw, 40px) clamp(24px, 3.4vw, 48px);
+}
+.jwb .artikel-jawaban-ikon {
+  width: 56px;
+  height: 56px;
+}
+.jwb .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+.jwb p {
+  max-width: 70ch;
+  font-size: clamp(17px, 1.45vw, 19.5px);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+.jwb b {
+  font-weight: 500;
+  color: var(--gold2);
+  white-space: nowrap;
+  background: linear-gradient(transparent 64%, rgba(200, 169, 106, 0.22) 0);
+  padding: 0 0.12em;
+  margin: 0 -0.06em;
+  border-radius: 2px;
+}
+@media (max-width: 640px) {
+  .artikel-jawaban.jwb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 20px 24px;
+  }
+  .jwb .artikel-jawaban-ikon {
+    width: 44px;
+    height: 44px;
+  }
+  .jwb p {
+    font-size: 16px;
   }
 }
 /* Tabel harga & ringkasan per area */
@@ -6378,11 +6524,6 @@ html.reduced .ahero-col {
   .area-grid {
     grid-template-columns: 1fr;
     gap: 18px;
-  }
-  .area-prints {
-    --ap-h: 112px;
-    gap: 12px;
-    margin-top: 34px;
   }
 }
 
@@ -6873,139 +7014,10 @@ html.wa-open {
   }
 }
 
-/* Hero /artikel: judul + chip kategori (lompat ke kelompoknya) di kiri, artikel
-   terbaru sebagai tumpukan cetakan asli di kanan (memakai ulang .artikel-sampul). */
-.aih {
-  text-align: left;
-}
-.aih-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
-.aih .gx-title {
-  margin: 0;
-  max-width: 12ch;
-}
-.aih .gx-lead {
-  margin-left: 0;
-  margin-right: 0;
-  max-width: 52ch;
-  text-wrap: pretty;
-}
-.aih-kat {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: clamp(26px, 4vh, 38px);
-}
-.aih-n {
-  color: var(--gold);
-  margin-left: 4px;
-  font-variant-numeric: tabular-nums;
-}
-.aih-baru {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.aih .artikel-print--main img {
-  max-width: min(28vw, 330px);
-  max-height: 380px;
-}
-.aih-baru-teks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 30ch;
-  margin-left: clamp(48px, 5vw, 76px);
-}
-.aih-baru .artikel-print--main {
-  transition: transform 0.5s var(--ease-out-quint);
-}
 .artikel-grup {
   scroll-margin-top: 100px;
 }
-@media (hover: hover) {
-  .aih-baru:hover .artikel-kartu-judul {
-    color: var(--gold2);
-  }
-  .aih-baru:hover .artikel-print--main {
-    transform: rotate(0deg) translateY(-4px);
-  }
-}
-@media (max-width: 860px) {
-  .aih-wrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .aih-baru {
-    align-items: center;
-    text-align: center;
-    margin-top: 40px;
-  }
-  .aih .artikel-print--main img {
-    max-width: 58vw;
-    max-height: 280px;
-  }
-  .aih-baru-teks {
-    margin-left: 0;
-    align-items: center;
-  }
-}
 
-/* Detail */
-.artikel-hero {
-  text-align: left;
-  padding-bottom: clamp(20px, 4vh, 40px);
-}
-.artikel-hero .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "remah remah"
-    "judul sampul"
-    "meta sampul"
-    "jawaban sampul";
-  column-gap: clamp(40px, 6vw, 96px);
-  align-items: start;
-}
-.artikel-remah {
-  grid-area: remah;
-  font-size: 13px;
-  color: var(--ink2);
-  margin-bottom: clamp(18px, 3vh, 28px);
-}
-.artikel-remah a {
-  color: var(--ink2);
-  transition: color 0.3s;
-}
-.artikel-remah a:hover {
-  color: var(--gold);
-}
-.artikel-remah span[aria-hidden] {
-  margin: 0 6px;
-  opacity: 0.6;
-}
-.artikel-hero .artikel-judul {
-  grid-area: judul;
-  font-size: clamp(34px, 4.6vw, 62px);
-  line-height: 1.08;
-  max-width: 18ch;
-  margin: 0;
-}
-.artikel-meta {
-  grid-area: meta;
-  color: var(--ink2);
-  font-size: 14px;
-  margin-top: 18px;
-}
-.artikel-jawaban {
-  grid-area: jawaban;
-  margin-top: clamp(26px, 4vh, 40px);
-  max-width: 64ch;
-  padding: clamp(22px, 2.6vw, 34px);
-}
 /* Permukaan kartu sorotan artikel (Jawaban singkat + ajakan di akhir) */
 .artikel-jawaban,
 .artikel-cta {
@@ -7070,57 +7082,6 @@ html.wa-open {
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.75;
 }
-/* Sampul = tumpukan cetakan asli: 4R di depan, strip 2R terselip di belakang
-   (pola yang sama dengan PkgPrints di halaman Paket). Wadah mengikuti ukuran 4R;
-   strip menempel di kiri dan setengahnya menyembul keluar. */
-.artikel-sampul {
-  grid-area: sampul;
-  align-self: center;
-  justify-self: end;
-  position: relative;
-  margin-left: clamp(48px, 5vw, 76px);
-}
-.artikel-print {
-  display: block;
-  background: var(--card);
-  border-radius: 5px;
-  box-shadow: var(--sh);
-}
-.artikel-print img {
-  display: block;
-  border-radius: 2px;
-}
-.artikel-print--main {
-  position: relative;
-  z-index: 1;
-  padding: 10px 10px 30px;
-  transform: rotate(2deg);
-}
-.artikel-print--main img {
-  width: auto;
-  max-width: min(34vw, 380px);
-  max-height: 440px;
-}
-.artikel-print--strip {
-  position: absolute;
-  z-index: 0;
-  top: 7%;
-  left: 0;
-  height: 86%;
-  aspect-ratio: 1 / 3.05;
-  padding: 5px 5px 14px;
-  transform: translateX(-66%) rotate(-7deg);
-}
-.artikel-print--strip picture {
-  display: block;
-  height: 100%;
-}
-.artikel-print--strip img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .artikel-badan {
   padding: clamp(28px, 6vh, 64px) 0 9vh;
 }
@@ -7362,23 +7323,6 @@ html.wa-open {
   }
   .artikel-daftar li:nth-child(even) .artikel-kartu {
     padding-left: 0;
-  }
-  .artikel-hero .wrap {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "remah" "judul" "meta" "jawaban" "sampul";
-  }
-  .artikel-sampul {
-    justify-self: center;
-    margin-top: 34px;
-    margin-left: 0;
-    left: 9vw;
-  }
-  .artikel-print--main {
-    transform: rotate(1.4deg);
-  }
-  .artikel-print--main img {
-    max-width: 62vw;
-    max-height: 320px;
   }
   .artikel-lain {
     grid-template-columns: minmax(0, 1fr);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { LEGAL, EMAIL, waLink, waMessage } from "@/lib/site";
 import { BUSINESS_REF } from "@/lib/facts";
 
@@ -102,20 +103,16 @@ export default function KebijakanRefundPage() {
       />
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Legal
-          </span>
-          <h1 className="gx-title" data-rv>
+      <HeroDinding kunci="kebijakan-refund" pendek>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Kebijakan Refund" }]} />
+          <h1 className="ahero-title" data-rv>
             Kebijakan <span className="it">Refund</span> &amp; Pembatalan.
           </h1>
-          <p className="gx-lead" data-rv>
+          <p className="ahero-lead" data-rv>
             Ketentuan pengembalian dana untuk pemesanan acara dan layanan photobox per
             sesi. Berlaku sejak {LEGAL.updated}.
           </p>
-        </div>
-      </section>
+      </HeroDinding>
 
       <Divider />
 

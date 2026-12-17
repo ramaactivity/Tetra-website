@@ -145,8 +145,8 @@ export default function MotionRoot() {
       });
 
       /* ---- hero scrubs (scroll-tied, start immediately) ---- */
-      gsap.to("#bgword", {
-        xPercent: -26,
+      gsap.to("#heroWall", {
+        yPercent: 10,
         ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
       });
@@ -640,7 +640,7 @@ export default function MotionRoot() {
         const hero = document.querySelector<HTMLElement>(".hero");
         const inner = document.getElementById("heroMediaInner");
         const fluid = document.getElementById("heroFluid");
-        const bg = document.getElementById("bgword");
+        const bg = document.getElementById("heroWall");
         if (!hero || !inner) return;
         const ry = gsap.quickTo(inner, "rotationY", { duration: 0.6, ease: "power3" });
         const rx = gsap.quickTo(inner, "rotationX", { duration: 0.6, ease: "power3" });

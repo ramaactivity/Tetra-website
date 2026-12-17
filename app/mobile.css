@@ -1248,11 +1248,6 @@ footer details.col > summary::-webkit-details-marker {
   footer .col .ftr-sub {
     padding: 12px 14px 12px 0;
   }
-  .artikel-remah a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
 }
 
 /* Galeri (HP): dinding cetakan 2 kolom (cetakan utuh + label acara), bukan pita "arus"

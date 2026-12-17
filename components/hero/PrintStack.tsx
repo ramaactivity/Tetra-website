@@ -3,7 +3,7 @@ import Pic from "../Pic";
 // Positions/rotations are locked to 03_DESIGN_SPEC.md §2 (do not change).
 // Wrapped in .hero-media-inner so MotionRoot can tilt the whole pile in 3D
 // toward the cursor (the outer .hero-media keeps the scroll-scrub transform).
-const STACK = [
+export const STACK = [
   { cls: "s-mia", src: "/images/g-bday1.jpg", alt: "Cetakan 4R photobooth acara ulang tahun" },
   { cls: "s-awd", src: "/images/g-corp1.jpg", alt: "Cetakan 4R photobooth corporate event" },
   { cls: "s-ner", src: "/images/g-strip2.jpg", alt: "Photo strip 2R photobooth ulang tahun" },

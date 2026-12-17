@@ -25,6 +25,7 @@ import Pic from "@/components/Pic";
 import KartuIkon, { type IkonNama } from "@/components/KartuIkon";
 import Testimonials from "@/components/Testimonials";
 import BannerWedding from "@/components/BannerWedding";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import {
   BUSINESS_REF,
   TRANSPORT_SENTENCE,
@@ -278,24 +279,18 @@ export default function HargaPage() {
       ))}
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Harga &amp; Paket
-          </span>
-          <h1 className="gx-title" data-rv>
-            Harga Sewa Photobooth <span className="it">Bogor</span>{" "}
-            &amp; Jabodetabek.
-          </h1>
-          <p className="gx-lead" data-rv>
-            Mulai {fmtIDR(MIN)}. Frame custom, crew, softfile, dan transport
-            se-Jabodetabek sudah termasuk.
-          </p>
-          <div className="area-cta" data-rv>
-            <WaButton label="Cek Jadwal & Harga" asal="harga" />
-          </div>
+      <HeroDinding kunci="harga" judulPanjang>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Harga & Paket" }]} />
+        <h1 className="ahero-title" data-rv>
+          Harga Sewa Photobooth <span className="it">Bogor</span> &amp; Jabodetabek.
+        </h1>
+        <p className="ahero-lead" data-rv>
+          Mulai {fmtIDR(MIN)}. Frame custom, crew, softfile, dan transport se-Jabodetabek sudah termasuk.
+        </p>
+        <div className="ahero-cta" data-rv>
+          <WaButton label="Cek Jadwal & Harga" asal="harga" />
         </div>
-      </section>
+      </HeroDinding>
 
       <Divider />
 

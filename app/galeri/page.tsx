@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import GaleriBoard from "@/components/galeri/GaleriBoard";
 import GaleriFormat from "@/components/galeri/GaleriFormat";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { GALLERY_ALL as GALLERY, galleryAlt } from "@/lib/gallery";
 
 export const metadata: Metadata = {
@@ -64,20 +65,16 @@ export default function GaleriPage() {
       ))}
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Galeri &amp; Dokumentasi
-          </span>
-          <h1 className="gx-title" data-rv>
-            Satu bingkai, <span className="it">satu cerita</span>.
-          </h1>
-          <p className="gx-lead" data-rv>
-            Ragam momen terkurasi dari mereka yang pernah merayakan harinya bersama kami.
-            Silakan jelajahi, siapa tahu cerita kamu adalah yang berikutnya.
-          </p>
-        </div>
-      </section>
+      <HeroDinding kunci="galeri" pendek pita={false}>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Galeri & Dokumentasi" }]} />
+        <h1 className="ahero-title" data-rv>
+          Satu bingkai, <span className="it">satu cerita</span>.
+        </h1>
+        <p className="ahero-lead" data-rv>
+          Ragam momen terkurasi dari mereka yang pernah merayakan harinya bersama kami. Silakan jelajahi, siapa tahu
+          cerita kamu adalah yang berikutnya.
+        </p>
+      </HeroDinding>
 
       <GaleriBoard />
 

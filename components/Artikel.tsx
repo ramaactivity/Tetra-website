@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import FaqList from "@/components/FaqList";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
 import Pic from "@/components/Pic";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { WaButton } from "@/components/Wa";
 import { BUSINESS_REF } from "@/lib/facts";
 import { EVENTS } from "@/lib/events";
@@ -47,6 +47,29 @@ export function labelHalaman(path: string): string | null {
     return a ? `Sewa Photobooth ${a.name}` : null;
   }
   return { "/harga-sewa-photobooth": "Harga sewa photobooth", "/galeri": "Galeri" }[path] ?? null;
+}
+
+/** Harga, angka bersatuan, dan "gratis" disorot supaya kartu bisa dipindai
+ *  sekilas. Satu grup tangkap → indeks ganjil hasil split = yang cocok. */
+const SOROT = /(Rp\s?\d+(?:\.\d{3})*(?:\s(?:juta|ribu))?|\b\d+(?:[.,]\d+)?\s(?:jam|menit|detik|lembar|orang|tamu|hari)\b|\bgratis\b)/gi;
+
+/** Kartu "Jawaban singkat" (artikel & halaman area): paragraf answer-first untuk
+ *  cuplikan Google & mesin jawab AI. */
+export function JawabanSingkat({ teks }: { teks: string }) {
+  return (
+    <div className="artikel-jawaban jwb" data-rv>
+      {/* kilat = lampu flash photobooth sekaligus "jawaban cepat" */}
+      <span className="artikel-jawaban-ikon" aria-hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+          <path d="M13.2 2.8 5.6 13.1h5.6l-.9 8.1 7.6-10.3h-5.6l.9-8.1Z" />
+        </svg>
+      </span>
+      <div className="jwb-isi">
+        <span className="eyebrow">Jawaban singkat</span>
+        <p>{teks.split(SOROT).map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}</p>
+      </div>
+    </div>
+  );
 }
 
 // ─── Daftar artikel ───────────────────────────────────────────────────────────
@@ -99,46 +122,34 @@ export function ArtikelIndex() {
       })}
       <Header />
 
-      <section className="gx-hero aih">
-        <div className="wrap aih-wrap">
-          <div className="aih-teks">
-            <h1 className="gx-title" data-rv>
-              Panduan acara &amp; <span className="it">photobooth</span>.
-            </h1>
-            <p className="gx-lead" data-rv>
-              Jawaban langsung untuk pertanyaan yang paling sering masuk ke admin kami, dari harga dan durasi photobooth
-              sampai persiapan acaranya: rincian biaya, contoh undangan dan ucapan, juga rundown.
-            </p>
-            {kelompok.length > 1 && (
-              <nav className="aih-kat" aria-label="Kategori artikel" data-rv>
-                {kelompok.map((g) => (
-                  <a key={g.k} className="pl-chip" href={`#${idKategori(g.k)}`}>
-                    {g.k} <span className="aih-n">{g.items.length}</span>
-                  </a>
-                ))}
-              </nav>
-            )}
-          </div>
-          {baru && (
-            <a className="aih-baru" href={pathArtikel(baru.slug)} data-rv>
-              <span className="artikel-sampul">
-                <span className="artikel-print artikel-print--strip" aria-hidden>
-                  <Pic src={baru.sampulStrip} alt="" className="" />
-                </span>
-                <span className="artikel-print artikel-print--main">
-                  <Pic src={baru.sampul} alt={baru.sampulAlt} />
-                </span>
-              </span>
-              <span className="aih-baru-teks">
-                <span className="artikel-kartu-judul">{baru.judul}</span>
-                <span className="artikel-kartu-meta">
-                  Terbaru · {tanggalPanjang(baru.terbit)} · {menitBaca(baru.isi)} menit baca
-                </span>
-              </span>
-            </a>
-          )}
-        </div>
-      </section>
+      <HeroDinding kunci="artikel" seed={semua.slice(0, 4).map((p) => p.sampul)} pendek>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Artikel" }]} />
+        <h1 className="ahero-title" data-rv>
+          Panduan acara &amp; <span className="it">photobooth</span>.
+        </h1>
+        <p className="ahero-lead" data-rv>
+          Jawaban langsung untuk pertanyaan yang paling sering masuk ke admin kami, dari harga dan durasi photobooth
+          sampai persiapan acaranya: rincian biaya, contoh undangan dan ucapan, juga rundown.
+        </p>
+        {kelompok.length > 1 && (
+          <nav className="aih-kat" aria-label="Kategori artikel" data-rv>
+            {kelompok.map((g) => (
+              <a key={g.k} className="pl-chip" href={`#${idKategori(g.k)}`}>
+                {g.k} <span className="aih-n">{g.items.length}</span>
+              </a>
+            ))}
+          </nav>
+        )}
+        {baru && (
+          <a className="aih-baru" href={pathArtikel(baru.slug)} data-rv>
+            <span className="aih-baru-label">Terbaru</span>
+            <span className="artikel-kartu-judul">{baru.judul}</span>
+            <span className="artikel-kartu-meta">
+              {tanggalPanjang(baru.terbit)} · {menitBaca(baru.isi)} menit baca
+            </span>
+          </a>
+        )}
+      </HeroDinding>
 
       <Divider />
 
@@ -277,39 +288,20 @@ export function ArtikelDetail({ slug }: { slug: string }) {
       <Header />
 
       <article>
-        <section className="gx-hero artikel-hero">
+        <HeroDinding kunci={p.slug} seed={[p.sampul, p.sampulStrip]} pendek judulPanjang>
+          <Remah items={[{ href: "/", label: "Beranda" }, { href: "/artikel", label: "Artikel" }, { label: p.kategori }]} />
+          <h1 className="ahero-title" data-rv>
+            {p.judul}
+          </h1>
+          <p className="artikel-meta">
+            Oleh Tim Tetra Photobooth · {p.diperbarui ? "Diperbarui" : "Terbit"}{" "}
+            <time dateTime={tgl}>{tanggalPanjang(tgl)}</time> · {menitBaca(p.isi)} menit baca
+          </p>
+        </HeroDinding>
+
+        <section className="area-jawaban-sec">
           <div className="wrap">
-            <nav className="artikel-remah" aria-label="Remah roti">
-              <Link href="/">Beranda</Link> <span aria-hidden>›</span> <Link href="/artikel">Artikel</Link>{" "}
-              <span aria-hidden>›</span> <span>{p.kategori}</span>
-            </nav>
-            <h1 className="gx-title artikel-judul" data-rv>
-              {p.judul}
-            </h1>
-            <p className="artikel-meta">
-              Oleh Tim Tetra Photobooth · {p.diperbarui ? "Diperbarui" : "Terbit"}{" "}
-              <time dateTime={tgl}>{tanggalPanjang(tgl)}</time> · {menitBaca(p.isi)} menit baca
-            </p>
-            <div className="artikel-jawaban" data-rv>
-              <div className="artikel-jawaban-kepala">
-                {/* kilat = lampu flash photobooth sekaligus "jawaban cepat" */}
-                <span className="artikel-jawaban-ikon" aria-hidden>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-                    <path d="M13.2 2.8 5.6 13.1h5.6l-.9 8.1 7.6-10.3h-5.6l.9-8.1Z" />
-                  </svg>
-                </span>
-                <span className="eyebrow">Jawaban singkat</span>
-              </div>
-              <p>{p.jawaban}</p>
-            </div>
-            <div className="artikel-sampul">
-              <span className="artikel-print artikel-print--strip" aria-hidden>
-                <Pic src={p.sampulStrip} alt="" className="" />
-              </span>
-              <span className="artikel-print artikel-print--main">
-                <Pic src={p.sampul} alt={p.sampulAlt} />
-              </span>
-            </div>
+            <JawabanSingkat teks={p.jawaban} />
           </div>
         </section>
 

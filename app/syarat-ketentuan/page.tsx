@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { LEGAL, EMAIL, waLink, waMessage } from "@/lib/site";
 import {
   BUSINESS_REF,
@@ -151,20 +152,16 @@ export default function SyaratKetentuanPage() {
       />
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Legal
-          </span>
-          <h1 className="gx-title" data-rv>
+      <HeroDinding kunci="syarat-ketentuan" pendek>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Syarat & Ketentuan" }]} />
+          <h1 className="ahero-title" data-rv>
             Syarat &amp; <span className="it">Ketentuan</span>.
           </h1>
-          <p className="gx-lead" data-rv>
+          <p className="ahero-lead" data-rv>
             Ketentuan layanan sewa photobooth dan photobox Tetra Photobooth. Berlaku
             sejak {LEGAL.updated}.
           </p>
-        </div>
-      </section>
+      </HeroDinding>
 
       <Divider />
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { LEGAL, EMAIL, waLink, waMessage } from "@/lib/site";
 import { BUSINESS_REF } from "@/lib/facts";
 
@@ -111,20 +112,16 @@ export default function PrivasiPage() {
       />
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Legal
-          </span>
-          <h1 className="gx-title" data-rv>
+      <HeroDinding kunci="privasi" pendek>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: "Kebijakan Privasi" }]} />
+          <h1 className="ahero-title" data-rv>
             Kebijakan <span className="it">Privasi</span>.
           </h1>
-          <p className="gx-lead" data-rv>
+          <p className="ahero-lead" data-rv>
             Bagaimana kami memperlakukan foto dan data pribadi tamu maupun klien.
             Berlaku sejak {LEGAL.updated}.
           </p>
-        </div>
-      </section>
+      </HeroDinding>
 
       <Divider />
 

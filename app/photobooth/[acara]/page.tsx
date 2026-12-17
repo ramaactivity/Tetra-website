@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Divider from "@/components/Divider";
-import Pic from "@/components/Pic";
+import HeroDinding, { Remah } from "@/components/HeroDinding";
 import { EVENTS, getEvent } from "@/lib/events";
 import { GALLERY } from "@/lib/gallery";
 import { AREAS } from "@/lib/areas";
@@ -95,7 +95,7 @@ export default async function EventPage({ params }: Props) {
   if (!ev) notFound();
 
   const others = EVENTS.filter((e) => e.slug !== ev.slug);
-  const shots = ev.gallery ? GALLERY.filter((g) => g.cat === ev.gallery).slice(0, 3) : [];
+  const shots = ev.gallery ? GALLERY.filter((g) => g.cat === ev.gallery).slice(0, 6) : [];
 
   return (
     <>
@@ -110,18 +110,15 @@ export default async function EventPage({ params }: Props) {
       ))}
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            {ev.pkgs ? "Layanan" : "Jenis Acara"} · {ev.name}
-          </span>
-          <h1 className="gx-title" data-rv>
+      <HeroDinding kunci={ev.slug} seed={shots.map((s) => s.src)}>
+        <Remah items={[{ href: "/", label: "Beranda" }, { label: ev.pkgs ? `Layanan · ${ev.name}` : ev.name }]} />
+          <h1 className="ahero-title" data-rv>
             Sewa Photobooth <span className="it">{ev.h1Tail}</span>.
           </h1>
-          <p className="gx-lead" data-rv>
+          <p className="ahero-lead" data-rv>
             {ev.lead}
           </p>
-          <div className="area-cta" data-rv>
+          <div className="ahero-cta" data-rv>
             {ev.pkgs ? (
               <WaButton label="Cek Jadwal & Harga" asal="layanan" paket={pkgsOf(ev)[0].name} />
             ) : (
@@ -131,8 +128,7 @@ export default async function EventPage({ params }: Props) {
               Lihat Harga
             </a>
           </div>
-        </div>
-      </section>
+      </HeroDinding>
 
       <Divider />
 
@@ -147,19 +143,6 @@ export default async function EventPage({ params }: Props) {
               {p}
             </p>
           ))}
-          {shots.length > 0 && (
-            <div className="area-prints" data-rv>
-              {shots.map((s) => (
-                <div className="ap" key={s.src}>
-                  <Pic
-                    src={s.src}
-                    alt={`Hasil photobooth ${ev.name.toLowerCase()} — ${s.title}, ${s.sub}`}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
