@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
@@ -36,6 +37,26 @@ const HARGA = PACKAGES.map((p) => {
   };
 });
 const UNLIMITED = HARGA.find((h) => h.id === "unlimited")!;
+
+/** Cetakan asli (sudah tayang di galeri) untuk dinding hero. Campuran 4R & strip
+ *  supaya kolom punya ritme; tanpa frame bermerek perusahaan. */
+const WALL_POOL = [
+  "g-wed-adel-alpi", "a-tugu-bridesmaid-strip", "g-wed-aisy-bima", "a-rombongan-ungu-strip",
+  "g-wed-riky-ita", "g-wed-dinda-rafi", "g-wed-filbert-yuliana", "a-rombongan-hitam-strip",
+  "g-wed-shella-alfian", "a-cisarua-pink-strip", "g-wed-syifa-hilmi", "g-wed-iqbal-indi",
+  "g-wed-rizka-iqbal", "a-kebaya-putih-strip", "g-wed-febi-rifki", "a-outing-topi-strip",
+  "g-bday2", "g-wed-naad-sultan", "g-wed3", "a-rekan-kantor-strip", "g-wed-anne-arif",
+  "g-strip1", "g-grad1",
+].map((n) => `/images/${n}.jpg`);
+
+/** 4 kolom × 3 cetakan: cetakan halaman ini dulu, sisanya dari pool dengan titik
+ *  mulai yang ditentukan slug, jadi tiap kota punya dinding yang berbeda. */
+function heroWall(area: { slug: string; prints: { src: string }[] }): string[][] {
+  const pool = WALL_POOL.filter((src) => !area.prints.some((p) => p.src === src));
+  const start = [...area.slug].reduce((n, c) => n + c.charCodeAt(0), 0) % pool.length;
+  const picks = [...area.prints.map((p) => p.src), ...pool.slice(start), ...pool.slice(0, start)];
+  return [0, 1, 2, 3].map((c) => [picks[c], picks[c + 4], picks[c + 8]]);
+}
 
 // Halaman area layanan — SEO lokal per kota. Statis penuh.
 export const dynamicParams = false;
@@ -129,6 +150,7 @@ export default async function AreaPage({ params }: Props) {
   const others = AREAS.filter((a) => a.slug !== area.slug && a.parent === area.parent);
   const subs = AREAS.filter((a) => a.parent === area.slug);
   const parent = area.parent ? getArea(area.parent) : undefined;
+  const wall = heroWall(area);
 
   return (
     <>
@@ -143,26 +165,70 @@ export default async function AreaPage({ params }: Props) {
       ))}
       <Header />
 
-      <section className="gx-hero">
-        <div className="wrap">
-          <span className="eyebrow" data-rv>
-            Area Layanan · {parent ? `${parent.name} · ` : ""}
-            {area.name}
-          </span>
-          <h1 className="gx-title" data-rv>
+      {/* Hero "dinding cetakan" (Rama 17 Des 2026: hero kurang wah, perlu foto besar).
+          Latar = kolom-kolom cetakan asli acara Tetra yang pelan bergerak di desktop
+          (diam di HP & reduced-motion), seperti papan kenangan di resepsi. Teks kiri
+          + tiga fakta cepat. Cetakan bukan foto lokasi kota ini: diberi keterangan. */}
+      <section className="ahero">
+        <div className="ahero-wall" aria-hidden="true">
+          {wall.map((col, i) => (
+            <div className="ahero-col" key={i}>
+              {/* 4× ulang: animasi menggeser satu putaran (-25%), sisa tiga putaran
+                  cukup tinggi menutup layar walau kolomnya berisi cetakan landscape */}
+              {[...col, ...col, ...col, ...col].map((src, j) => (
+                <div className="ahero-card" key={j}>
+                  <Pic src={src} alt="" loading={j < col.length ? "eager" : "lazy"} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="wrap ahero-in">
+          <nav className="ahero-crumb" aria-label="Breadcrumb">
+            <Link href="/">Beranda</Link>
+            <span aria-hidden>/</span>
+            {parent ? (
+              <>
+                <a href={`/sewa-photobooth/${parent.slug}`}>{parent.name}</a>
+                <span aria-hidden>/</span>
+              </>
+            ) : null}
+            <span aria-current="page">{area.name}</span>
+          </nav>
+          <h1 className="ahero-title" data-rv>
             Sewa Photobooth <span className="it">{area.h1Tail}</span>.
           </h1>
-          <p className="gx-lead" data-rv>
+          <p className="ahero-lead" data-rv>
             {area.lead}
           </p>
-          <div className="area-cta" data-rv>
+          <div className="ahero-cta" data-rv>
             <WaButton label="Cek Jadwal & Harga" asal="area" lokasi={area.name} />
             <a className="btn" href="#harga">
               Lihat Harga
             </a>
           </div>
-          {/* Jawaban singkat untuk mesin jawab AI & cuplikan Google: harga, transport,
-              wilayah, kru dalam satu paragraf. Semua angka dari lib/facts & PACKAGES. */}
+          <dl className="ahero-facts" data-rv>
+            <div>
+              <dt>{hargaMulai()}</dt>
+              <dd>mulai, {UNLIMITED.durasi} unlimited</dd>
+            </div>
+            <div>
+              <dt>Gratis</dt>
+              <dd>transport ke {area.name}</dd>
+            </div>
+            <div>
+              <dt>±10 dtk</dt>
+              <dd>per lembar cetak</dd>
+            </div>
+          </dl>
+        </div>
+        <p className="ahero-note">Cetakan asli dari acara-acara Tetra.</p>
+      </section>
+
+      {/* Jawaban singkat untuk mesin jawab AI & cuplikan Google: harga, transport,
+          wilayah, kru dalam satu paragraf. Semua angka dari lib/facts & PACKAGES. */}
+      <section className="area-jawaban-sec">
+        <div className="wrap">
           <div className="artikel-jawaban area-jawaban" data-rv>
             <div className="artikel-jawaban-kepala">
               <span className="artikel-jawaban-ikon" aria-hidden>
