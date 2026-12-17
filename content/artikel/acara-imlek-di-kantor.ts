@@ -52,7 +52,7 @@ Dekorasi Imlek di kantor dipusatkan di tiga titik: pintu masuk, lobi, dan ruang 
 
 Ada dua hal yang sebaiknya dihindari. Pertama, warna putih dan hitam yang dominan, karena keduanya lekat dengan duka dalam tradisi Tionghoa; latar putih boleh selama aksennya merah dan emas. Kedua, angka 4 di nomor meja, nomor undian, atau hiasan, karena bunyinya mirip kata "mati". Sebaliknya, angka 8 disukai karena bunyinya mirip "makmur".
 
-Area foto paling ramai kalau ditempatkan dekat lobi, di jalur yang dilewati semua karyawan. Backdrop basic kami tersedia dalam warna Merah dan Gold, dan frame cetakan bisa memuat logo perusahaan, aksara 福 (berkah), serta ucapan 恭喜发财 (*Gong Xi Fa Cai*).
+Area foto paling ramai kalau ditempatkan dekat lobi, di jalur yang dilewati semua karyawan. Backdrop basic kami tersedia dalam warna Merah dan Gold, dan frame cetakan bisa memuat logo perusahaan, aksara 福 (berkah), serta ucapan 恭喜发财 (*Gong Xi Fa Cai*). Pilihan ucapan lain untuk kartu dan pesan ke pelanggan ada di artikel [ucapan Imlek](/artikel/ucapan-imlek).
 
 ## Apa yang perlu disiapkan untuk barongsai di kantor?
 

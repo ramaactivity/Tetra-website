@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  Sumber PDF gratis artikel /artikel/ucapan-imlek → public/unduh/kartu-ucapan-imlek-tetra.pdf
+  Render ulang (Chrome, butuh internet untuk Google Fonts):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --virtual-time-budget=8000 --print-to-pdf=public/unduh/kartu-ucapan-imlek-tetra.pdf \
+      "file://$PWD/scripts/kartu-ucapan-imlek.html"
+  Teks ucapan = salinan dari artikel; ubah keduanya bersamaan. Tanpa tahun & tanpa shio (evergreen).
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kartu Ucapan Imlek · Tetra Photobooth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+SC:wght@600&family=Outfit:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #2a1512; --muted: #7d625a; --red: #a3231b; --gold: #b8945a; --paper: #fbf6ee; --cut: #d8c9b8; }
+  body { font-family: "Outfit", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 296.5mm; overflow: hidden; break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); page-break-after: always; }
+  .sheet:last-child { page-break-after: auto; }
+  .card { position: relative; border: 0.3mm dashed var(--cut); margin: -0.15mm; background: var(--paper); padding: 6mm; }
+  .inner { height: 100%; border: 0.3mm solid color-mix(in srgb, var(--red) 55%, transparent); border-radius: 2.5mm; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; position: relative; }
+  .inner::after { content: "福"; position: absolute; right: 5mm; top: 4mm; font-family: "Noto Serif SC", serif; font-size: 13pt; color: var(--red); opacity: .18; }
+  .label { font-size: 6.5pt; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); font-weight: 500; }
+  .hanzi { font-family: "Noto Serif SC", serif; font-weight: 600; font-size: 25pt; color: var(--red); letter-spacing: 0.08em; margin-top: 3mm; line-height: 1.2; }
+  .pinyin { font-size: 9pt; color: var(--gold); letter-spacing: 0.04em; margin-top: 1mm; }
+  .text { font-family: "Marcellus", serif; font-size: 12pt; line-height: 1.4; margin-top: 3mm; text-wrap: pretty; }
+  .arti { font-size: 7.6pt; color: var(--muted); margin-top: 1.6mm; line-height: 1.4; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; }
+  .dari { font-size: 8pt; color: var(--muted); flex: 1; display: flex; align-items: flex-end; gap: 2mm; }
+  .dari span.line { flex: 1; border-bottom: 0.25mm solid var(--cut); height: 3.5mm; }
+  .brand { font-size: 5.5pt; letter-spacing: 0.12em; color: var(--gold); white-space: nowrap; }
+  .lines { margin-top: 4mm; display: grid; gap: 6.2mm; }
+  .lines span { border-bottom: 0.25mm solid var(--cut); height: 1px; }
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <div class="card"><div class="inner">
+    <div class="label">Selamat Tahun Baru Imlek</div>
+    <div class="hanzi">新年快乐</div>
+    <div class="pinyin">Xīnnián kuàilè</div>
+    <div class="arti">Selamat tahun baru. Ucapan tahun baru yang paling umum.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Selamat dan makmur</div>
+    <div class="hanzi">恭喜发财</div>
+    <div class="pinyin">Gōngxǐ fācái</div>
+    <div class="arti">Selamat, semoga makmur. Dalam Hokkien: Kiong Hi Huat Cai.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk orang tua</div>
+    <div class="hanzi">身体健康</div>
+    <div class="pinyin">Shēntǐ jiànkāng</div>
+    <div class="text">Selamat Imlek, Papa dan Mama. Terima kasih untuk setahun penuh kasih. Semoga sehat selalu dan panjang umur.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk oma dan opa</div>
+    <div class="hanzi">龙马精神</div>
+    <div class="pinyin">Lóngmǎ jīngshén</div>
+    <div class="text">Selamat Imlek, Oma dan Opa. Semoga tetap sehat dan bersemangat seperti naga dan kuda.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk keluarga besar</div>
+    <div class="hanzi">阖家欢乐</div>
+    <div class="pinyin">Héjiā huānlè</div>
+    <div class="text">Gong Xi Fa Cai untuk seluruh keluarga. Semoga rumah kita makin rukun dan kita berkumpul lagi di Imlek berikutnya.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk sahabat</div>
+    <div class="hanzi">心想事成</div>
+    <div class="pinyin">Xīnxiǎng shìchéng</div>
+    <div class="text">Xin Nian Kuai Le! Semoga semua rencanamu tahun ini jalan, dan liburan bareng kita akhirnya kesampaian.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk atasan</div>
+    <div class="hanzi">万事如意</div>
+    <div class="pinyin">Wànshì rúyì</div>
+    <div class="text">Selamat Tahun Baru Imlek. Terima kasih atas bimbingannya. Semoga Bapak/Ibu sekeluarga sehat dan lancar dalam setiap rencana.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk rekan usaha</div>
+    <div class="hanzi">生意兴隆</div>
+    <div class="pinyin">Shēngyì xīnglóng</div>
+    <div class="text">Selamat Tahun Baru Imlek. Semoga usaha Bapak/Ibu makin ramai dan rezeki terus mengalir.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+</section>
+
+<section class="sheet">
+  <div class="card"><div class="inner">
+    <div class="label">Untuk pelanggan</div>
+    <div class="hanzi">财源广进</div>
+    <div class="pinyin">Cáiyuán guǎng jìn</div>
+    <div class="text">Terima kasih atas kepercayaan Anda selama ini. Selamat Tahun Baru Imlek, semoga sehat, bahagia, dan makmur.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk pelajar &amp; mahasiswa</div>
+    <div class="hanzi">学业进步</div>
+    <div class="pinyin">Xuéyè jìnbù</div>
+    <div class="text">Selamat Imlek! Semoga nilaimu naik, tugasmu cepat beres, dan cita-citamu makin dekat.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Doa untuk keluarga</div>
+    <div class="hanzi">平安喜乐</div>
+    <div class="pinyin">Píng'ān xǐlè</div>
+    <div class="text">Selamat Tahun Baru Imlek. Kiranya kasih Tuhan menyertai keluarga kita sepanjang tahun. Tuhan memberkati.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Rezeki berlebih</div>
+    <div class="hanzi">年年有余</div>
+    <div class="pinyin">Niánnián yǒuyú</div>
+    <div class="arti">Setiap tahun ada lebihnya. Sering ditulis bersama gambar ikan.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Happy Lunar New Year</div>
+    <div class="hanzi">大吉大利</div>
+    <div class="pinyin">Dàjí dàlì</div>
+    <div class="text">Wishing you and your family good health, happiness, and prosperity in the year ahead.</div>
+    <div class="foot"><div class="dari">From <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Untuk pasangan</div>
+    <div class="hanzi">新春快乐</div>
+    <div class="pinyin">Xīnchūn kuàilè</div>
+    <div class="text">Imlek pertama kita bersama keluargamu. Terima kasih sudah mengajakku. Semoga kita makin dekat tahun ini.</div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Tulis sendiri</div>
+    <div class="hanzi">恭喜恭喜</div>
+    <div class="lines"><span></span><span></span><span></span></div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+
+  <div class="card"><div class="inner">
+    <div class="label">Tulis sendiri</div>
+    <div class="hanzi">吉祥如意</div>
+    <div class="lines"><span></span><span></span><span></span></div>
+    <div class="foot"><div class="dari">Dari <span class="line"></span></div><div class="brand">tetraphoto.com</div></div>
+  </div></div>
+</section>
+
+</body>
+</html>
