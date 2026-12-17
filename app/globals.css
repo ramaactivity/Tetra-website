@@ -6301,7 +6301,12 @@ html.reduced .pita-grup span {
     mask-image: linear-gradient(180deg, transparent 0, transparent 12%, rgba(0, 0, 0, 0.4) 28%, #000 46%, #000 76%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
   }
   .ahero-bg--beranda::after {
-    background: color-mix(in srgb, var(--paper) 52%, transparent);
+    background: color-mix(in srgb, var(--paper) 30%, transparent);
+  }
+  /* HP: tumpukan 5 cetakan disembunyikan, dinding cetakan jadi visual utama
+     (Rama 17 Des 2026: cukup di desktop) */
+  .hero .hero-media {
+    display: none;
   }
   .ahero-bg--beranda .ahero-wall {
     top: -20px;
@@ -6312,9 +6317,6 @@ html.reduced .pita-grup span {
   }
   .ahero-bg--beranda .ahero-col:nth-child(n + 5) {
     display: none;
-  }
-  .hero {
-    padding-bottom: 68px;
   }
 }
 

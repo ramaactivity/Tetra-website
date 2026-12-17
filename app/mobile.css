@@ -84,7 +84,7 @@ picture.rsp {
   /* trusted strip — see the dedicated block lower down for the static two-line
      client roster; padding kept tight here so it hugs the hero */
   .trust-strip {
-    padding: 6px 0 28px;
+    padding: 30px 0 28px;
   }
   .gal {
     padding: 44px 0 48px;
@@ -178,8 +178,9 @@ picture.rsp {
   .hero {
     min-height: 100svh;
     align-items: stretch; /* let .wrap fill the full height for space-between */
-    padding: 92px 0 16px; /* top clears the header; small bottom so the fan sits
-                             near the fold and the trusted strip stays hidden */
+    /* top clears the header; bottom = ruang pita running text (±48px) + jarak,
+       supaya kipas cetakan tidak menimpa pita (Rama 17 Des 2026) */
+    padding: 92px 0 84px;
   }
   .hero .wrap {
     display: flex;
