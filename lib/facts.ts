@@ -9,6 +9,11 @@
 // (~/tetra-wa-bot/docs/FAQ-KLIEN.md) — perbarui keduanya bersamaan.
 // PDF pricelist di /public dibuat di Canva dan diperbarui manual oleh owner.
 
+/** Jumlah acara yang sudah dilayani, untuk teks publik. Sengaja "lebih dari" dan
+ *  dibulatkan ke bawah: angka pasti cepat basi, dan catatan Tetra Ops belum memuat
+ *  semua acara lama (Rama 17 Des 2026: "163 acara" membatasi). Naikkan manual. */
+export const ACARA_TOTAL = "lebih dari 200 acara";
+
 /** Paket yang transportnya gratis se-Jabodetabek. */
 export const TRANSPORT_FREE = "Free transport seluruh area Jabodetabek";
 

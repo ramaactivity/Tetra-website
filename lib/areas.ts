@@ -5,7 +5,7 @@
 // basis Bogor, transport gratis se-Jabodetabek, setup ±1 jam sebelum acara,
 // butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC, AREA_SPIN, LISTRIK_CLASSIC, MEJA_KURSI } from "./facts";
+import { ACARA_TOTAL, AREA_CLASSIC, AREA_SPIN, LISTRIK_CLASSIC, MEJA_KURSI } from "./facts";
 import { PACKAGES, fromPrice, fmtIDR } from "./pricelist";
 
 export interface AreaFaq {
@@ -100,7 +100,7 @@ export const AREAS: Area[] = [
     cakupan: ["Jakarta Selatan", "Jakarta Timur", "Jakarta Barat", "Jakarta Utara", "Jakarta Pusat"],
     lead: "Dari ballroom hotel sampai lantai kantor, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
     story: [
-      "Dari 163 acara yang sudah kami layani, 11 berlangsung di Jakarta, terbanyak setelah Bogor. Yang paling sering memanggil kami adalah corporate event, brand activation, dan wedding, di ballroom hotel, aula kantor, dan gedung pertemuan dari Jakarta Selatan sampai Jakarta Utara.",
+      `Kami sudah melayani ${ACARA_TOTAL}, dan di luar Bogor, Jakarta yang paling sering kami datangi. Yang paling sering memanggil kami di sini adalah corporate event, brand activation, dan wedding, di ballroom hotel, aula kantor, dan gedung pertemuan dari Jakarta Selatan sampai Jakarta Utara.`,
       "Kami tiba paling lambat satu jam sebelum acara, membawa semua kebutuhan sendiri, dan tamu bisa langsung membawa pulang cetakan sekitar 10 detik setelah berpose. Softfile-nya terkirim ke HP lewat QR, siap diunggah sebelum acara selesai.",
     ],
     points: [

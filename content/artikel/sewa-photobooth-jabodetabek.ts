@@ -1,4 +1,5 @@
 import type { Artikel } from "../../lib/artikel/types.ts";
+import { ACARA_TOTAL } from "../../lib/facts.ts";
 
 const artikel: Artikel = {
   slug: "sewa-photobooth-jabodetabek",
@@ -10,6 +11,7 @@ const artikel: Artikel = {
   kategori: "Perencanaan",
   keyword: "sewa photobooth jabodetabek",
   terbit: "2026-12-11",
+  diperbarui: "2026-12-17",
   sampul: "/images/a-keluarga-depok.jpg",
   sampulAlt:
     "Photostrip resepsi di Depok: satu keluarga dengan dua anak laki-laki berpose di depan backdrop putih bertirai hijau dan rangkaian bunga",
@@ -33,16 +35,16 @@ Di luar Jabodetabek, misalnya Cicurug dan Sukabumi, ada biaya transport yang kam
 
 ## Ke mana saja acara kami tersebar?
 
-Kami berbasis di Bogor. Dari 163 acara yang sudah kami layani, sebarannya seperti ini:
+Kami berbasis di Bogor dan sudah melayani ${ACARA_TOTAL}. Sebarannya seperti ini:
 
-| Wilayah | Jumlah acara | Halaman area |
+| Wilayah | Seberapa sering | Halaman area |
 |---|---|---|
-| Bogor (kota dan kabupaten) | 141 | [Bogor](/sewa-photobooth/bogor) |
-| Jakarta | 11 | [Jakarta](/sewa-photobooth/jakarta) |
-| Bekasi | 4 | [Bekasi](/sewa-photobooth/bekasi) |
-| Depok | 3 | [Depok](/sewa-photobooth/depok) |
-| Tangerang | 3 | [Tangerang](/sewa-photobooth/tangerang) |
-| Cibubur | 1 | [Cibubur](/sewa-photobooth/cibubur) |
+| Bogor (kota dan kabupaten) | Sebagian besar acara kami | [Bogor](/sewa-photobooth/bogor) |
+| Jakarta | Terbanyak setelah Bogor | [Jakarta](/sewa-photobooth/jakarta) |
+| Bekasi | Sudah kami layani | [Bekasi](/sewa-photobooth/bekasi) |
+| Depok | Sudah kami layani | [Depok](/sewa-photobooth/depok) |
+| Tangerang | Sudah kami layani | [Tangerang](/sewa-photobooth/tangerang) |
+| Cibubur | Sudah kami layani | [Cibubur](/sewa-photobooth/cibubur) |
 
 Bogor mendominasi karena di sinilah tim kami tinggal dan bekerja sehari-hari. Kami hafal akses gedung pernikahan di kota, jalur ke resort di Ciawi dan Caringin, serta jam padat di jalur Puncak. Acara di Jakarta, Depok, Tangerang, dan Bekasi kebanyakan acara kantor dan resepsi di hotel, dengan durasi yang cenderung lebih panjang.
 
