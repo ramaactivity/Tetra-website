@@ -206,8 +206,9 @@ dengan alt jujur sampai ada), harga dari PACKAGES, fakta dari lib/facts.ts, jam 
 4. **photobooth-untuk-natal** — sudah pos 4–7 tapi 267 tayangan cuma 1 klik. Judul & deskripsi perlu
    dibuat lebih "bisa diklik" (sebelum 25 Des kalau mau terasa musim ini).
 5. **Frame bertema** — tawarkan desain frame Imlek, sangjit/tea pai (merah-emas, 囍), dan grand opening
-   di halaman/artikel. Ini pembeda yang kelihatan di foto, bukan klaim. (Perlu konfirmasi Rama: tim
-   desain sanggup bikin frame beraksara Mandarin?)
+   di halaman/artikel. Ini pembeda yang kelihatan di foto, bukan klaim. (✅ Dikonfirmasi Rama 17 Des 2026:
+   tim desain sanggup bikin frame beraksara Mandarin. Sudah dijanjikan di /sewa-photobooth/jakarta,
+   jakarta-utara, pik-2, dan artikel tea-pai, ulang-tahun-ke-60.)
 
 ### C. Bahasa Inggris — satu halaman dulu, ukur
 
