@@ -5800,34 +5800,170 @@ html.reduced .gx-controls {
   max-width: 62ch;
   margin-top: 22px;
 }
+/* Deretan cetakan asli: semua setinggi sama (lebar mengikuti format), rata bawah
+   seperti cetakan yang dijajarkan di meja. Dulu grid 3 kolom sama lebar, sehingga
+   photostrip 1:3 jadi raksasa dan cetakan landscape menyisakan ruang kosong
+   (keluhan Rama 17 Des 2026, /sewa-photobooth/depok). */
 .area-prints {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* tiap cetakan setinggi fotonya sendiri; tanpa ini kartu foto landscape ikut setinggi photostrip
-     dan bagian bawahnya kosong putih */
-  align-items: start;
-  gap: clamp(14px, 2.4vw, 28px);
+  --ap-h: clamp(220px, 24vw, 320px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(18px, 3vw, 40px);
   margin-top: clamp(34px, 6vh, 56px);
 }
 .area-prints .ap {
+  flex: none;
   background: var(--card);
   border-radius: 5px;
-  padding: clamp(8px, 1vw, 12px) clamp(8px, 1vw, 12px) clamp(24px, 3vw, 34px);
+  padding: clamp(6px, 0.8vw, 10px) clamp(6px, 0.8vw, 10px) clamp(18px, 2.2vw, 28px);
   box-shadow: var(--sh);
 }
 .area-prints .ap:nth-child(1) {
   transform: rotate(-2.2deg);
 }
 .area-prints .ap:nth-child(2) {
-  transform: rotate(1.4deg) translateY(10px);
+  transform: rotate(1.4deg) translateY(-8px);
 }
 .area-prints .ap:nth-child(3) {
   transform: rotate(-1deg);
 }
 .area-prints img {
-  width: 100%;
   display: block;
+  height: var(--ap-h);
+  width: auto;
   border-radius: 2px;
+}
+/* Jawaban singkat di hero halaman area (kulit kartu sorotan artikel) */
+.area-jawaban {
+  max-width: 68ch;
+  margin: clamp(34px, 5vh, 52px) auto 0;
+  text-align: left;
+}
+/* Tabel harga & ringkasan per area */
+.atbl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: start;
+  margin-top: clamp(28px, 5vh, 44px);
+}
+.atbl {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper2);
+  box-shadow: var(--sh);
+}
+.atbl table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.atbl caption {
+  padding: 20px 20px 14px;
+  text-align: left;
+  font-family: var(--disp);
+  font-size: clamp(18px, 1.7vw, 22px);
+  color: var(--ink);
+}
+.atbl th,
+.atbl td {
+  padding: 13px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.atbl thead th {
+  color: var(--ink2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.atbl tbody th {
+  font-weight: 400;
+  color: var(--ink);
+}
+.atbl tbody th small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink2);
+  font-size: 12.5px;
+}
+.atbl td {
+  color: var(--ink2);
+}
+.atbl td.num {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.atbl tr.on {
+  background: rgba(200, 169, 106, 0.08);
+}
+.atbl tr.on td.num {
+  color: var(--gold2);
+}
+/* tabel ringkasan: kolom label sempit, huruf kapital kecil */
+.atbl--ringkas tbody th {
+  width: 34%;
+  color: var(--ink2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.atbl--ringkas td {
+  color: var(--ink);
+}
+.area-p a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 169, 106, 0.35);
+}
+@media (max-width: 900px) {
+  .atbl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .atbl table {
+    font-size: 13.5px;
+  }
+  .atbl caption {
+    padding: 18px 14px 12px;
+  }
+  .atbl th,
+  .atbl td {
+    padding: 12px 10px;
+  }
+  .atbl th:first-child,
+  .atbl td:first-child {
+    padding-left: 14px;
+  }
+  .atbl th:last-child,
+  .atbl td:last-child {
+    padding-right: 14px;
+  }
+  .atbl thead th {
+    letter-spacing: 0.08em;
+  }
+}
+/* baris cakupan non-tautan di banner area (sama dengan baris tautan) */
+.hbn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--disp);
+  font-size: clamp(19px, 1.7vw, 23px);
 }
 .area-grid {
   display: grid;
@@ -5925,7 +6061,8 @@ html.reduced .gx-controls {
     gap: 18px;
   }
   .area-prints {
-    gap: 10px;
+    --ap-h: 128px;
+    gap: 12px;
     margin-top: 34px;
   }
 }
@@ -7051,6 +7188,7 @@ html.wa-open {
 .hinc,
 .hinc-bd,
 .hinc-need,
+.atbl,
 .artikel-faq .faql-item {
   background:
     radial-gradient(90% 110% at 100% 0%, rgba(226, 200, 140, 0.07) 0%, transparent 60%),
@@ -7072,6 +7210,7 @@ html.wa-open {
 .hinc,
 .hinc-bd,
 .hinc-need,
+.atbl,
 .hbn {
   position: relative;
   isolation: isolate;
@@ -7081,6 +7220,7 @@ html.wa-open {
 .hinc::before,
 .hinc-bd::before,
 .hinc-need::before,
+.atbl::before,
 .hbn::before {
   content: "";
   position: absolute;

@@ -221,7 +221,8 @@ html.terang .manifest,
 html.terang .tcard,
 html.terang .hinc,
 html.terang .hinc-bd,
-html.terang .hinc-need {
+html.terang .hinc-need,
+html.terang .atbl {
   background:
     radial-gradient(90% 110% at 100% 0%, rgba(200, 169, 106, 0.12) 0%, transparent 60%),
     linear-gradient(160deg, #fffdf9 0%, #faf2e4 100%);
@@ -237,6 +238,7 @@ html.terang .tcard::before,
 html.terang .hinc::before,
 html.terang .hinc-bd::before,
 html.terang .hinc-need::before,
+html.terang .atbl::before,
 html.terang .hbn::before {
   opacity: 0.07;
   mix-blend-mode: multiply;

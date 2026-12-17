@@ -105,7 +105,7 @@ export default function CtaFooter() {
               <summary>
                 <h3>Area Layanan</h3>
               </summary>
-              {/* Kota utama dulu, lalu sub-areanya. Semua 16 halaman area
+              {/* Kota utama dulu, lalu sub-areanya. Semua halaman area
                   ditaut dari sini supaya tidak ada yang hanya bergantung pada
                   tautan dari halaman hub — sub-area sempat tidak terjangkau
                   dari beranda sama sekali. */}

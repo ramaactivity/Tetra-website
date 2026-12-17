@@ -23,6 +23,7 @@ import { WaButton } from "@/components/Wa";
 import PkgOffer from "@/components/pricelist/PkgOffer";
 import Pic from "@/components/Pic";
 import Testimonials from "@/components/Testimonials";
+import BannerWedding from "@/components/BannerWedding";
 import {
   BUSINESS_REF,
   TRANSPORT_SENTENCE,
@@ -35,7 +36,6 @@ import {
   DURASI_PANJANG_NOTE,
   BACKDROP_BASIC,
   POUCH,
-  KENANGAN_SHORT,
   BACKDROP_LUXURY_NOTE,
   DP_MIN,
   PELUNASAN,
@@ -479,32 +479,7 @@ export default function HargaPage() {
           </div>
         </div>
       </section>
-      {/* Banner besar 1 (pola kemarinphotobooth, Rama 14 Des 2026): fasilitas asli
-          wedding Unlimited dari lib/facts, bukan promo karangan. Foto = cetakan
-          acara pernikahan asli. */}
-      <section className="hbn-sec">
-        <div className="wrap">
-          <div className="hbn" data-rv>
-            <div className="hbn-text">
-              <span className="hbn-chip">Khusus pernikahan</span>
-              <h2>
-                Bawa pulang <span className="it">kenang-kenangan</span> dari hari kalian.
-              </h2>
-              <p>{KENANGAN_SHORT}, sudah termasuk di paket Unlimited Photobooth.</p>
-              <WaButton
-                label="Tanya Paket Pernikahan"
-                asal="harga-banner-wedding"
-                acara="Wedding"
-                paket="Unlimited Photobooth"
-              />
-            </div>
-            <div className="hbn-art" aria-hidden="true">
-              <Pic src="/images/a-wedding-cisarua.jpg" alt="" className="hbn-print hbn-print--a" loading="lazy" />
-              <Pic src="/images/a-wedding-hijau.jpg" alt="" className="hbn-print hbn-print--b" loading="lazy" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <BannerWedding asal="harga-banner-wedding" />
       <Testimonials />
 
       <Divider />

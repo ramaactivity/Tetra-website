@@ -5,7 +5,7 @@
 // basis Bogor, transport gratis se-Jabodetabek, setup ±1 jam sebelum acara,
 // butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC, LISTRIK_CLASSIC } from "./facts";
+import { AREA_CLASSIC, LISTRIK_CLASSIC, MEJA_KURSI } from "./facts";
 import { PACKAGES, fromPrice, fmtIDR } from "./pricelist";
 
 export interface AreaFaq {
@@ -34,6 +34,11 @@ export interface Area {
   points: { h: string; p: string }[];
   prints: AreaPrint[];
   faq: AreaFaq[];
+  /** Wilayah yang dicakup halaman ini (kecamatan, atau kota/kabupaten untuk kota
+   *  utama). Tampil di banner, tabel ringkasan, dan areaServed JSON-LD. */
+  cakupan: string[];
+  /** Pengganti "seluruh {name}" di kalimat transport, kalau perlu lebih tepat. */
+  cakupanLabel?: string;
 }
 
 export const AREAS: Area[] = [
@@ -44,6 +49,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Bogor langsung dari basisnya: tanpa biaya transport, respon cepat, cetak instan unlimited, dan frame custom untuk wedding, wisuda, ulang tahun, sampai corporate event.",
     h1Tail: "Bogor",
+    cakupan: ["Kota Bogor (6 kecamatan)", "Kabupaten Bogor (40 kecamatan)"],
+    cakupanLabel: "seluruh Kota & Kabupaten Bogor",
     lead: "Basis kami memang di Bogor. Dari sinilah tim, kamera, dan printer kami berangkat ke ratusan acara, jadi untuk acaramu di kota hujan, kamilah yang paling dekat.",
     story: [
       "Sewa photobooth di Bogor bersama Tetra berarti tanpa biaya transport sama sekali, jadwal yang lebih fleksibel, dan tim yang hafal medannya: gedung pertemuan di tengah kota, aula sekolah, sampai venue ke arah Sentul dan Puncak.",
@@ -90,6 +97,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Jakarta Selatan, Pusat, Barat, Timur, dan Utara tanpa biaya transport: cetak instan unlimited, frame custom, dan kru untuk wedding dan acara kantor.",
     h1Tail: "Jakarta",
+    cakupan: ["Jakarta Selatan", "Jakarta Timur", "Jakarta Barat", "Jakarta Utara", "Jakarta Pusat"],
     lead: "Dari ballroom hotel sampai lantai kantor, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
     story: [
       "Dari 163 acara yang sudah kami layani, 11 berlangsung di Jakarta, terbanyak setelah Bogor. Yang paling sering memanggil kami adalah corporate event, brand activation, dan wedding, di ballroom hotel, aula kantor, dan gedung pertemuan dari Jakarta Selatan sampai Jakarta Utara.",
@@ -140,6 +148,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Depok tanpa biaya transport: cetak unlimited 10 detik, frame custom gratis, dan softfile realtime untuk wedding, wisuda kampus, dan ulang tahun.",
     h1Tail: "Depok",
+    cakupan: ["Beji", "Bojongsari", "Cilodong", "Cimanggis", "Cinere", "Cipayung", "Limo", "Pancoran Mas", "Sawangan", "Sukmajaya", "Tapos"],
     lead: "Depok itu tetangga dekat: berangkat dari Bogor, tim kami sampai dalam hitungan menit ke Margonda maupun Sawangan. Dekat, gratis transport, dan tanpa drama.",
     story: [
       "Acara di Depok punya rentang yang luas: wisuda dan acara kampus, intimate wedding di rumah keluarga, sampai ulang tahun anak. Karena jaraknya dekat dari basis kami, jadwal sore atau malam pun tetap nyaman kami layani.",
@@ -186,6 +195,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Tangerang, BSD, Gading Serpong & Alam Sutera dengan transport gratis: cetak instan unlimited, frame custom, dan kru profesional untuk wedding dan gathering.",
     h1Tail: "Tangerang",
+    cakupan: ["Kota Tangerang", "Tangerang Selatan", "Kabupaten Tangerang"],
+    cakupanLabel: "seluruh Tangerang Raya",
     lead: "Tangerang Raya, dari kota sampai BSD, Gading Serpong, dan Alam Sutera, semuanya masuk rute reguler kami. Jauh di peta, dekat di hati, gratis di transport.",
     story: [
       "Venue di Tangerang berkembang cepat: cluster dan clubhouse, restoran semi-outdoor, sampai ballroom baru di BSD dan Gading Serpong. Booth kami ringkas dan rapi dipasang, cocok untuk venue modern yang menjaga estetika ruangannya.",
@@ -232,6 +243,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Bekasi dan Cikarang dengan transport gratis: cetak instan unlimited, frame custom gratis, dan dua kru profesional untuk wedding, ulang tahun, dan acara kantor.",
     h1Tail: "Bekasi",
+    cakupan: ["Kota Bekasi (12 kecamatan)", "Kabupaten Bekasi (23 kecamatan)"],
+    cakupanLabel: "seluruh Kota & Kabupaten Bekasi",
     lead: "Kota Bekasi, kabupaten, sampai kawasan Cikarang: semua kami layani dengan paket yang sama lengkapnya dan transport yang sama gratisnya.",
     story: [
       "Di Bekasi, panggilan kami berimbang antara acara keluarga dan acara kantor: pernikahan di gedung serbaguna, ulang tahun di rumah, sampai gathering dan family day perusahaan kawasan industri Cikarang.",
@@ -279,6 +292,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Sentul dan Sentul City tanpa biaya transport. Cetak instan unlimited, frame custom, dan crew yang hafal venue-venue di kawasan ini.",
     h1Tail: "Sentul",
+    cakupan: ["Babakan Madang", "Sentul City", "Sukaraja"],
     lead: "Sentul penuh venue dengan pemandangan bukit dan ruang terbuka yang lapang. Kami sudah sering bekerja di sana, jadi tahu di mana booth sebaiknya berdiri agar tidak kalah oleh cahaya sore.",
     story: [
       "Sentul dan Sentul City hanya sekitar setengah jam dari basis kami, jadi untuk acara di kawasan ini kami tidak menarik biaya transport sama sekali. Tim biasanya berangkat pagi dan booth sudah siap sekitar satu jam sebelum tamu pertama datang.",
@@ -326,6 +340,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Cibinong tanpa biaya transport. Cetak instan unlimited untuk resepsi gedung, wisuda sekolah, dan acara kantor pemerintahan di sekitar Cibinong.",
     h1Tail: "Cibinong",
+    cakupan: ["Cibinong", "Bojonggede", "Citeureup", "Tajurhalang"],
     lead: "Cibinong sibuk oleh resepsi gedung dan acara instansi. Dua-duanya butuh booth yang cepat dan crew yang tidak perlu dipandu, dan itulah cara kami bekerja.",
     story: [
       "Cibinong dekat sekali dari basis kami, jadi tidak ada biaya transport dan jadwal kami jauh lebih fleksibel di sana, termasuk untuk permintaan yang datang mendadak. Kawasan ini juga padat gedung pertemuan, sehingga tim kami sudah hafal pola loading dan pembagian ruangnya.",
@@ -373,6 +388,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth wedding dan gathering di Puncak, Cisarua, dan Megamendung. Pernah di Amaryllis Resort, Wisma Tugu, dan Hotel Seruni.",
     h1Tail: "Puncak",
+    cakupan: ["Cisarua", "Megamendung"],
+    cakupanLabel: "seluruh Puncak & Cisarua",
     lead: "Resepsi di wisma kawasan Tugu, gathering kantor di hotel Cisarua, sampai acara kecil di villa Megamendung. Kami sudah melayani semuanya, dan tahu cara tiba tepat waktu di jalur Puncak.",
     story: [
       "Pernikahan di Puncak punya pola sendiri. Jalur Puncak bisa diberlakukan satu arah saat lalu lintas akhir pekan padat, jadi banyak keluarga memilih hari kerja: dua dari enam pernikahan Puncak yang kami layani tahun ini jatuh pada hari Selasa dan Kamis. Venue-nya beragam, dari Wisma Tugu dan Wisma Arga Mulya di kawasan Tugu sampai Gedung Wijaya Kusuma dan Amaryllis Resort di Cisarua, dan empat di antaranya memilih cetakan polaroid.",
@@ -437,6 +454,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Cileungsi, Gunung Putri, dan Jonggol tanpa biaya transport. Cetak instan unlimited untuk resepsi, ulang tahun, dan acara pabrik di Bogor timur.",
     h1Tail: "Cileungsi",
+    cakupan: ["Cileungsi", "Gunung Putri", "Klapanunggal", "Jonggol"],
     lead: "Cileungsi berada di perbatasan Bogor dan Bekasi, dan kami melayaninya sebagai area Bogor: tanpa biaya transport, dengan jadwal yang tetap longgar.",
     story: [
       "Bogor timur, mulai Cileungsi, Gunung Putri, sampai Jonggol, punya campuran acara yang menarik: resepsi keluarga di gedung, pesta ulang tahun di rumah, dan gathering karyawan di kawasan industri. Semuanya kami layani dari basis Bogor tanpa biaya perjalanan.",
@@ -484,6 +502,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Ciawi, Gadog, dan Cipayung tanpa biaya transport. Cetak instan unlimited untuk resepsi gedung dan acara di venue kaki gunung, dengan tim yang datang sebelum jalur ramai.",
     h1Tail: "Ciawi",
+    cakupan: ["Ciawi", "Gadog", "Caringin"],
     lead: "Ciawi adalah gerbangnya. Dari sini jalur bercabang ke Puncak, ke Sukabumi, dan kembali ke kota Bogor, dan kami sudah terbiasa menghitung waktu berangkat mengikuti ritmenya.",
     story: [
       "Ciawi, Gadog, dan Cipayung punya campuran venue yang khas kaki gunung: gedung pertemuan di pinggir jalur utama, restoran dengan area terbuka, dan vila berukuran sedang untuk resepsi keluarga. Semuanya masih Kabupaten Bogor, jadi tidak ada biaya transport sama sekali.",
@@ -531,6 +550,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Dramaga dan Bogor Barat tanpa biaya transport. Cetak instan unlimited untuk wisuda, sidang, dan acara kampus di sekitar IPB, sampai resepsi keluarga di Ciampea dan Cibungbulang.",
     h1Tail: "Dramaga",
+    cakupan: ["Dramaga", "Ciampea", "Cibungbulang", "Ciomas"],
     lead: "Dramaga hidup oleh kalender kampus. Musim wisuda dan sidang membawa ratusan orang yang ingin berfoto dalam waktu yang sama sempitnya, dan booth kami memang dirancang untuk beban itu.",
     story: [
       "Kawasan Dramaga dan Bogor Barat berputar mengikuti ritme IPB. Wisuda, sidang, pelepasan angkatan, dan syukuran keluarga menumpuk di bulan-bulan tertentu, dan kami sudah terbiasa dengan pola antreannya: ramai serentak setelah prosesi, lalu mengalir sampai acara ditutup.",
@@ -578,6 +598,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Cibubur, Cimanggis, dan sekitarnya. Cetak instan unlimited untuk resepsi gedung, ulang tahun di cluster, dan gathering perusahaan di kawasan Cibubur.",
     h1Tail: "Cibubur",
+    cakupan: ["Cibubur (Ciracas, Jakarta Timur)", "Harjamukti (Cimanggis, Depok)", "Jatikarya (Jatisampurna, Bekasi)", "Kota Wisata & Legenda Wisata (Gunung Putri)"],
+    cakupanLabel: "seluruh kawasan Cibubur",
     lead: "Cibubur duduk di pertemuan tiga wilayah sekaligus. Kami melayaninya dari sisi Bogor, jadi jaraknya dekat dan jadwal kami tetap longgar untuk acaramu di sana.",
     story: [
       "Cibubur adalah salah satu area yang paling sering ditanyakan ke kami setelah kota-kota besarnya sendiri. Wilayahnya menyambung dari Cimanggis di Depok, Jatisampurna di Bekasi, sampai Gunung Putri di Bogor, dan kami mendatanginya dari arah Bogor sehingga perjalanannya singkat.",
@@ -586,7 +608,7 @@ export const AREAS: Area[] = [
     points: [
       {
         h: "Dekat dari arah Bogor",
-        p: "Kami mendatangi Cibubur lewat sisi Gunung Putri, jadi perjalanannya pendek dan biaya transportnya ringan.",
+        p: "Kami mendatangi Cibubur lewat sisi Gunung Putri, jadi perjalanannya pendek. Transportnya gratis.",
       },
       {
         h: "Cocok untuk acara cluster",
@@ -605,7 +627,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Cibubur dihitung area mana?",
-        a: "Kami mendatanginya dari sisi Bogor lewat Gunung Putri, jadi biaya transportnya ringan. Sebutkan alamat venue-nya dan kami sampaikan angkanya di awal, bukan di akhir.",
+        a: "Cibubur menyambung ke empat wilayah: Jakarta Timur, Depok, Kota Bekasi, dan Kabupaten Bogor. Semuanya masuk Jabodetabek, jadi di sisi mana pun venue-nya, transport gratis dan harganya sama.",
       },
       {
         q: "Bisa untuk acara di clubhouse perumahan?",
@@ -625,6 +647,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Margonda, Beji, dan pusat kota Depok. Cetak instan unlimited untuk wisuda dan acara kampus di sekitar UI, seminar, sampai resepsi di hotel sepanjang Margonda.",
     h1Tail: "Margonda",
+    cakupan: ["Beji", "Pancoran Mas", "Cipayung"],
+    cakupanLabel: "seluruh Margonda & Depok kota",
     lead: "Sepanjang Margonda berjejer kampus, hotel, dan gedung pertemuan. Acaranya jarang santai: rundown ketat, tamu banyak, dan waktu bongkar pasang yang sempit.",
     story: [
       "Pusat kota Depok berputar di sekitar Margonda dan Beji, dengan Universitas Indonesia sebagai magnetnya. Wisuda, seminar, pelepasan angkatan, dan job fair membawa ratusan orang yang semuanya ingin berfoto dalam jendela waktu yang sama, dan cetakan kami yang keluar sekitar sepuluh detik per lembar dibuat persis untuk beban itu.",
@@ -660,7 +684,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Berapa biaya transport ke Depok?",
-        a: "Menyesuaikan jarak dari basis kami di Bogor, dan angkanya selalu kami sebutkan di penawaran awal, bukan setelah acara.",
+        a: "Gratis. Seluruh Depok, termasuk Margonda, Beji, dan Pancoran Mas, masuk area bebas biaya transport kami.",
       },
     ],
   },
@@ -670,17 +694,19 @@ export const AREAS: Area[] = [
     name: "Sawangan",
     title: "Sewa Photobooth Sawangan & Depok Selatan",
     description:
-      "Sewa photobooth di Sawangan, Bojongsari, Cinere, dan Limo. Cetak instan unlimited untuk resepsi rumahan, ulang tahun, dan acara di gedung serbaguna Depok selatan.",
+      "Sewa photobooth di Sawangan, Bojongsari, dan Depok selatan tanpa biaya transport. Cetak instan unlimited untuk resepsi rumahan, ulang tahun, dan acara di gedung serbaguna.",
     h1Tail: "Sawangan",
+    cakupan: ["Sawangan", "Bojongsari"],
+    cakupanLabel: "Sawangan & Bojongsari",
     lead: "Depok selatan adalah wilayah resepsi rumahan: tenda di halaman, tetangga yang datang berombongan, dan suasana yang lebih hangat daripada ballroom manapun.",
     story: [
-      "Sawangan, Bojongsari, Limo, dan Cinere adalah sisi Depok yang paling dekat dari basis kami di Bogor, jadi biaya transportnya paling ringan di antara seluruh area Depok. Jadwal kami pun lebih longgar untuk permintaan yang datang agak mendadak.",
+      "Sawangan dan Bojongsari adalah sisi Depok yang paling dekat dari basis kami di Bogor, jadi jadwal kami lebih longgar untuk permintaan yang datang agak mendadak. Transportnya gratis, sama seperti seluruh Depok.",
       "Sebagian besar acara di sini berlangsung di rumah atau gedung serbaguna berukuran sedang, dengan tamu yang datang bergelombang sepanjang hari. Cetak unlimited membuat setiap rombongan tetap dapat lembarannya sendiri, dan dua crew kami menjaga alur booth tanpa perlu dipandu tuan rumah.",
     ],
     points: [
       {
         h: "Sisi Depok terdekat",
-        p: "Dari Bogor, Sawangan dan Bojongsari adalah pintu masuk paling dekat, jadi biaya transportnya paling ringan.",
+        p: "Dari Bogor, Sawangan dan Bojongsari adalah pintu masuk Depok paling dekat, jadi tim sampai lebih cepat.",
       },
       {
         h: "Siap untuk resepsi rumahan",
@@ -702,12 +728,12 @@ export const AREAS: Area[] = [
         a: `Bisa, dan itu yang paling sering kami kerjakan di area ini. Kami hanya butuh area sekitar ${AREA_CLASSIC} yang terlindung dan satu sumber listrik.`,
       },
       {
-        q: "Apakah Sawangan lebih murah transportnya dibanding Depok kota?",
-        a: "Ya, karena jaraknya paling dekat dari basis kami di Bogor. Sebutkan alamat venue-nya dan kami sampaikan angkanya di awal.",
+        q: "Berapa biaya transport ke Sawangan?",
+        a: "Gratis, sama seperti seluruh Depok. Bedanya hanya jarak: Sawangan paling dekat dari basis kami, jadi jadwal mendadak lebih mudah kami terima.",
       },
       {
         q: "Melayani Cinere dan Limo juga?",
-        a: "Melayani, dengan paket dan ketentuan yang sama seperti Sawangan dan Bojongsari.",
+        a: "Melayani. Cinere dan Limo punya halaman sendiri, dengan paket dan harga yang sama seperti Sawangan dan Bojongsari.",
       },
     ],
   },
@@ -719,6 +745,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Jakarta Selatan: Kemang, Senayan, Pondok Indah, sampai TB Simatupang. Cetak instan unlimited dan frame custom untuk wedding, brand activation, dan acara kantor.",
     h1Tail: "Jakarta Selatan",
+    cakupan: ["Cilandak", "Jagakarsa", "Kebayoran Baru", "Kebayoran Lama", "Mampang Prapatan", "Pancoran", "Pasar Minggu", "Pesanggrahan", "Setiabudi", "Tebet"],
     lead: "Jakarta Selatan menuntut booth yang tampilannya sebersih venue-nya. Kami datang dengan setup yang rapi, crew yang paham rundown, dan cetakan yang layak dipajang.",
     story: [
       "Dari Kemang dan Senayan sampai Pondok Indah dan koridor TB Simatupang, Jakarta Selatan adalah wilayah dengan standar visual paling tinggi yang kami layani. Resepsi hotel, peluncuran produk, dan aktivasi brand di sini menuntut booth yang tidak mengganggu desain ruangan, dan setup kami memang dibuat untuk menyatu, bukan menonjol.",
@@ -746,7 +773,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Berapa biaya transport ke Jakarta Selatan?",
-        a: "Menyesuaikan jarak dan lokasi venue-nya, dan selalu kami sebutkan di penawaran awal. Tidak pernah muncul sebagai tambahan setelah acara.",
+        a: "Gratis. Seluruh Jakarta Selatan masuk area bebas biaya transport kami, jadi harganya sama dengan di Bogor. Di wilayah ini kami pernah melayani resepsi di JW Marriott Hotel Jakarta dan di Universitas Budi Luhur (127 cetakan dalam dua jam).",
       },
       {
         q: "Bisa untuk acara di hotel dengan aturan vendor yang ketat?",
@@ -766,7 +793,8 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Jakarta Timur: Cawang, Cakung, Duren Sawit, sampai Pulo Gadung. Cetak instan unlimited untuk resepsi gedung, wisuda sekolah, dan gathering karyawan kawasan industri.",
     h1Tail: "Jakarta Timur",
-    lead: "Jakarta Timur adalah sisi ibu kota yang paling dekat dari Bogor, dan wilayah dengan gedung resepsi terbanyak yang kami datangi setiap bulannya.",
+    cakupan: ["Cakung", "Cipayung", "Ciracas", "Duren Sawit", "Jatinegara", "Kramat Jati", "Makasar", "Matraman", "Pasar Rebo", "Pulo Gadung"],
+    lead: "Jakarta Timur adalah sisi ibu kota yang paling dekat dari Bogor, dengan gedung resepsi dan aula serbaguna di hampir setiap kecamatannya.",
     story: [
       "Lewat tol Jagorawi, Jakarta Timur adalah bagian ibu kota yang paling cepat kami capai. Cawang, Kramat Jati, Duren Sawit, sampai Cakung penuh gedung pertemuan dan aula serbaguna yang jadwalnya padat oleh resepsi hampir setiap akhir pekan.",
       "Selain resepsi, wilayah ini ramai oleh wisuda sekolah dan gathering karyawan di kawasan industri Pulo Gadung dan Cakung. Dua-duanya berarti antrean panjang dalam waktu singkat, dan cetakan kami yang keluar sekitar sepuluh detik per lembar menjaga alurnya tetap bergerak.",
@@ -793,7 +821,7 @@ export const AREAS: Area[] = [
     faq: [
       {
         q: "Berapa biaya transport ke Jakarta Timur?",
-        a: "Paling ringan di antara wilayah Jakarta karena jaraknya paling dekat lewat Jagorawi. Angkanya kami sebutkan di penawaran awal sesuai alamat venue.",
+        a: "Gratis, seperti seluruh Jakarta. Acara terakhir kami di sini berlangsung di IS Plaza Ballroom pada Desember 2026: 232 cetakan dalam dua jam.",
       },
       {
         q: "Bisa untuk wisuda sekolah dengan ratusan siswa?",
@@ -802,6 +830,594 @@ export const AREAS: Area[] = [
       {
         q: "Melayani acara di kawasan industri?",
         a: "Ya. Kirimkan ketentuan izin masuk dan jam loading-nya, lalu tim kami menyesuaikan waktu kedatangan.",
+      },
+    ],
+  },
+  // ── 17 Des 2026: Jakarta, Depok, dan Bekasi dilengkapi sampai setara Bogor
+  //    (Rama). Bukti acara diambil dari snapshot Tetra Ops; nama venue publik
+  //    boleh, nama perusahaan klien jangan.
+  {
+    slug: "jakarta-barat",
+    parent: "jakarta",
+    name: "Jakarta Barat",
+    title: "Sewa Photobooth Jakarta Barat",
+    description:
+      "Sewa photobooth di Jakarta Barat: Puri Indah, Kebon Jeruk, Grogol, sampai Cengkareng, tanpa biaya transport. Cetak instan unlimited untuk resepsi, ulang tahun, dan acara kantor.",
+    h1Tail: "Jakarta Barat",
+    cakupan: ["Cengkareng", "Grogol Petamburan", "Kalideres", "Kebon Jeruk", "Kembangan", "Palmerah", "Taman Sari", "Tambora"],
+    lead: "Jakarta Barat punya banyak ballroom hotel, restoran keluarga besar, dan gedung serbaguna dari kawasan Puri sampai Daan Mogot. Tamunya datang serentak, jadi booth harus cepat sejak menit pertama.",
+    story: [
+      "Puri Indah, Kembangan, dan Kebon Jeruk ramai oleh resepsi di ballroom hotel dan restoran besar, sementara Grogol, Tambora, dan Taman Sari menyimpan gedung serbaguna yang sudah puluhan tahun jadi langganan pesta keluarga. Di Cengkareng dan Kalideres, acaranya lebih banyak di aula perumahan dan gedung pertemuan.",
+      `Ke Jakarta Barat kami berangkat dari Bogor lewat tol lingkar luar dengan margin waktu tambahan, karena ruas ke arah barat padat sejak sore. Booth tetap siap satu jam sebelum acara, dan yang perlu kamu siapkan cuma sumber listrik ${LISTRIK_CLASSIC} serta area sekitar ${AREA_CLASSIC}.`,
+    ],
+    points: [
+      {
+        h: "Gratis transport sampai barat",
+        p: "Jakarta Barat masuk area bebas biaya perjalanan, sama seperti Jakarta Selatan dan Timur yang lebih dekat dari Bogor.",
+      },
+      {
+        h: "Siap untuk tamu serentak",
+        p: "Resepsi restoran dan ballroom sering mendatangkan ratusan tamu di jam pertama. Satu lembar keluar sekitar 10 detik, jadi antrean tetap bergerak.",
+      },
+      {
+        h: "Frame dua bahasa",
+        p: "Desain frame dibuat ulang untuk tiap acara, termasuk teks dua bahasa kalau tamumu datang dari keluarga besar yang beragam.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed2.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
+      { src: "/images/g-bday3.jpg", alt: "Photo strip 2R pesta ulang tahun" },
+      { src: "/images/g-corp1.jpg", alt: "Photobooth corporate event dengan cetak 4R" },
+    ],
+    faq: [
+      {
+        q: "Apakah Jakarta Barat kena biaya transport?",
+        a: "Tidak. Seluruh Jakarta Barat, dari Kembangan sampai Kalideres, termasuk area transport gratis kami. Harga yang kamu terima sama dengan harga di Bogor.",
+      },
+      {
+        q: "Bisa untuk resepsi di restoran dengan ruang terbatas?",
+        a: `Bisa. Kami butuh area sekitar ${AREA_CLASSIC}. Kalau ruangnya lebih sempit, kirim foto lokasinya dan kami bantu cari titik yang tidak menghalangi jalur tamu.`,
+      },
+      {
+        q: "Jam berapa tim datang ke venue?",
+        a: "Paling lambat satu jam sebelum acara. Setup alat sekitar 30 menit, sisanya cadangan untuk lalu lintas dan aturan loading gedung.",
+      },
+    ],
+  },
+  {
+    slug: "jakarta-utara",
+    parent: "jakarta",
+    name: "Jakarta Utara",
+    title: "Sewa Photobooth Jakarta Utara",
+    description:
+      "Sewa photobooth di Jakarta Utara: Kelapa Gading, Pantai Indah Kapuk, Ancol, sampai Sunter, tanpa biaya transport. Pernah di Sea World Ancol. Cetak instan unlimited untuk wedding dan gathering.",
+    h1Tail: "Jakarta Utara",
+    cakupan: ["Cilincing", "Kelapa Gading", "Koja", "Pademangan", "Penjaringan", "Tanjung Priok"],
+    lead: "Dari ballroom Kelapa Gading sampai venue tepi laut di Ancol dan Pantai Indah Kapuk, Jakarta Utara adalah titik terjauh kami di ibu kota. Jaraknya kami tanggung sendiri: transport tetap gratis.",
+    story: [
+      "Kami pernah membawa booth ke Sea World Ancol untuk acara gathering dengan cetakan 4R selama tiga jam. Venue di kawasan Ancol dan Pantai Indah Kapuk sering semi-terbuka dan berangin, jadi tim memilih titik booth yang terlindung dari angin dan cipratan air sebelum memasang alat.",
+      "Kelapa Gading, Sunter, dan Pluit lebih banyak mengadakan resepsi di ballroom hotel dan mal, serta acara kantor di gedung perkantoran. Karena Jakarta Utara paling jauh dari basis kami di Bogor, tim berangkat lebih awal dari biasanya supaya booth tetap siap satu jam sebelum acara.",
+    ],
+    points: [
+      {
+        h: "Transport gratis sampai pesisir",
+        p: "Penjaringan, Pademangan, Koja, sampai Cilincing masuk area bebas biaya perjalanan.",
+      },
+      {
+        h: "Siap untuk venue semi-terbuka",
+        p: `Untuk venue tepi laut kami cukup butuh area sekitar ${AREA_CLASSIC} yang beratap dan satu sumber listrik.`,
+      },
+      {
+        h: "Berangkat lebih awal",
+        p: "Jarak terjauh di Jakarta kami hitung sejak awal, jadi jam kedatangan tidak bergantung pada macet hari itu.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
+      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth wedding format 4R" },
+      { src: "/images/g-strip1.jpg", alt: "Photo strip acara reuni dengan frame custom" },
+    ],
+    faq: [
+      {
+        q: "Jakarta Utara termasuk transport gratis?",
+        a: "Termasuk. Kelapa Gading, Pantai Indah Kapuk, Ancol, Sunter, sampai Cilincing tidak dikenai biaya perjalanan.",
+      },
+      {
+        q: "Pernah melayani acara di Ancol?",
+        a: "Pernah, di Sea World Ancol untuk acara gathering dengan cetakan 4R selama tiga jam.",
+      },
+      {
+        q: "Bisa untuk acara outdoor di tepi pantai?",
+        a: `Bisa, selama booth berada di bawah atap atau tenda dan ada listrik ${LISTRIK_CLASSIC}. Printer harus terlindung dari hujan dan angin laut, jadi kabari kami kalau venue-nya terbuka.`,
+      },
+    ],
+  },
+  {
+    slug: "jakarta-pusat",
+    parent: "jakarta",
+    name: "Jakarta Pusat",
+    title: "Sewa Photobooth Jakarta Pusat",
+    description:
+      "Sewa photobooth di Jakarta Pusat: Thamrin, Menteng, Kemayoran, sampai Senayan, tanpa biaya transport. Pernah di Hotel Indonesia Kempinski dan Artotel Thamrin. Cetak instan unlimited.",
+    h1Tail: "Jakarta Pusat",
+    cakupan: ["Cempaka Putih", "Gambir", "Johar Baru", "Kemayoran", "Menteng", "Sawah Besar", "Senen", "Tanah Abang"],
+    lead: "Jakarta Pusat adalah wilayah ballroom hotel dan gedung negara. Acaranya formal, rundown-nya ketat, dan vendor yang terlambat lima menit pun langsung terlihat.",
+    story: [
+      "Tahun ini kami melayani dua acara perusahaan di koridor Thamrin: Artotel Thamrin Ballroom dengan 187 cetakan dalam tiga jam, dan Hotel Indonesia Kempinski dengan 361 cetakan selama lima jam. Hotel di kawasan ini punya aturan vendor yang rinci, dari jadwal loading sampai jalur lift barang, dan kami mengikutinya sejak penawaran.",
+      "Di luar hotel, Jakarta Pusat ramai oleh acara di gedung pertemuan Kemayoran, Menteng, dan Senen, serta wisuda dan seminar di aula kampus. Cetakan yang keluar sekitar 10 detik per lembar menjaga antrean tetap pendek walaupun tamu keluar ruangan bersamaan saat jeda acara.",
+    ],
+    points: [
+      {
+        h: "Terbiasa ballroom hotel",
+        p: "Ketentuan vendor dan jadwal loading hotel kami ikuti sejak penawaran, tanpa perlu dikejar panitia.",
+      },
+      {
+        h: "Kuat untuk durasi panjang",
+        p: "Paket tersedia sampai 8 jam. Acara lima jam di Kempinski mencetak 361 lembar.",
+      },
+      {
+        h: "Siap untuk pengadaan kantor",
+        p: "Penawaran tertulis dan invoice kami kirim di awal, jadi proses pengadaan perusahaan tidak tertahan di vendor.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-corp3.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-corp6.jpg", alt: "Photo strip acara tahun baru hotel" },
+      { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth pernikahan dengan frame custom" },
+    ],
+    faq: [
+      {
+        q: "Apakah Jakarta Pusat kena biaya transport?",
+        a: "Tidak. Seluruh Jakarta Pusat, termasuk Thamrin, Menteng, dan Kemayoran, masuk area transport gratis kami.",
+      },
+      {
+        q: "Pernah melayani acara di hotel Jakarta Pusat?",
+        a: "Pernah, di Hotel Indonesia Kempinski (361 cetakan, 5 jam) dan Artotel Thamrin Ballroom (187 cetakan, 3 jam), keduanya acara perusahaan pada 2026.",
+      },
+      {
+        q: "Berapa jam yang pas untuk gala dinner kantor?",
+        a: "Biasanya tiga sampai lima jam, mengikuti rundown dari registrasi sampai penutupan. Paket Unlimited Photobooth tersedia dari 2 sampai 8 jam.",
+      },
+    ],
+  },
+  {
+    slug: "cinere",
+    parent: "depok",
+    name: "Cinere & Limo",
+    title: "Sewa Photobooth Cinere & Limo",
+    description:
+      "Sewa photobooth di Cinere dan Limo, Depok, tanpa biaya transport. Cetak instan unlimited untuk resepsi di gedung dan rumah, ulang tahun anak, dan arisan keluarga besar.",
+    h1Tail: "Cinere",
+    cakupan: ["Cinere", "Limo"],
+    cakupanLabel: "Cinere & Limo",
+    lead: "Cinere dan Limo berbatasan langsung dengan Jakarta Selatan. Acaranya banyak di gedung pertemuan, restoran keluarga, dan rumah dengan halaman luas.",
+    story: [
+      "Cinere dan Limo ada di ujung barat laut Depok, menempel dengan Pondok Labu dan Lebak Bulus di Jakarta Selatan serta Cirendeu di Tangerang Selatan. Kami pernah membawa booth ke Bale Ayu Pendopo di Cirendeu, tepat di seberang perbatasan, untuk resepsi dengan 126 cetakan selama tiga jam.",
+      `Resepsi di gedung, arisan besar, dan ulang tahun anak di rumah adalah acara yang paling sering di sini. Booth kami cukup dengan area sekitar ${AREA_CLASSIC} dan listrik ${LISTRIK_CLASSIC}, jadi ruang tamu atau carport yang sudah dikosongkan pun bisa dipakai.`,
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Cinere dan Limo termasuk Kota Depok, jadi tidak ada biaya perjalanan.",
+      },
+      {
+        h: "Pas untuk acara di rumah",
+        p: `Booth berdiri di tenda halaman atau ruang tamu. Dari tuan rumah cukup ${MEJA_KURSI}.`,
+      },
+      {
+        h: "Foto langsung di HP",
+        p: "Setiap cetakan memuat QR ke galeri digital, jadi tamu yang pulang lebih dulu tetap bisa mengunduh fotonya.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-bday1.jpg", alt: "Cetakan photobooth pesta sweet seventeen" },
+      { src: "/images/g-wed7.jpg", alt: "Cetakan photobooth 2R resepsi pernikahan" },
+      { src: "/images/g-wed4.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+    ],
+    faq: [
+      {
+        q: "Cinere masuk Depok atau Jakarta?",
+        a: "Cinere dan Limo masuk Kota Depok. Untuk kami tidak ada bedanya: Depok, Jakarta Selatan, dan Tangerang Selatan semuanya bebas biaya transport.",
+      },
+      {
+        q: "Bisa untuk ulang tahun anak di rumah?",
+        a: `Bisa. Siapkan area sekitar ${AREA_CLASSIC}, ${MEJA_KURSI}, dan colokan listrik. Frame bisa dibuat mengikuti tema ulang tahunnya.`,
+      },
+      {
+        q: "Kelurahan mana saja yang dilayani?",
+        a: "Semuanya: Cinere, Gandul, Pangkalan Jati, dan Pangkalan Jati Baru di Kecamatan Cinere, serta Limo, Meruyung, Grogol, dan Krukut di Kecamatan Limo.",
+      },
+    ],
+  },
+  {
+    slug: "cimanggis",
+    parent: "depok",
+    name: "Cimanggis & Tapos",
+    title: "Sewa Photobooth Cimanggis & Tapos",
+    description:
+      "Sewa photobooth di Cimanggis, Tapos, dan Kelapa Dua, Depok, tanpa biaya transport. Cetak instan unlimited untuk resepsi di masjid dan gedung, wisuda sekolah, dan acara kantor.",
+    h1Tail: "Cimanggis",
+    cakupan: ["Cimanggis", "Tapos"],
+    cakupanLabel: "Cimanggis & Tapos",
+    lead: "Cimanggis dan Tapos adalah sisi timur Depok yang paling dekat dengan tol Jagorawi, jadi tim kami sampai lebih cepat daripada ke pusat kota Depok.",
+    story: [
+      "Agustus 2026 kami melayani resepsi di Masjid Al-Huda, Kelapa Dua: 116 lembar tercetak dalam dua jam. Resepsi di aula masjid adalah pola yang umum di Cimanggis dan Tapos, dan jadwal bongkar pasang kami sesuaikan dengan pengelola tempat sejak awal.",
+      "Di luar resepsi, kawasan ini punya banyak sekolah, kampus, dan kantor di sepanjang Jalan Raya Bogor. Untuk wisuda dan acara kantor, satu booth melayani sekitar 200 orang dalam tiga jam; di atas itu kami sarankan dua titik supaya antrean tidak memanjang.",
+    ],
+    points: [
+      {
+        h: "Dekat jalur Jagorawi",
+        p: "Cimanggis dan Tapos dekat tol Jagorawi, jadi tim cepat sampai. Transportnya gratis.",
+      },
+      {
+        h: "Terbiasa resepsi di masjid",
+        p: "Aula masjid sering jadi tempat resepsi di sini, dan aturan tempatnya kami ikuti tanpa perlu diingatkan.",
+      },
+      {
+        h: "Kapasitas untuk wisuda",
+        p: "Satu booth melayani sekitar 200 orang dalam tiga jam. Untuk peserta lebih banyak, kami siapkan dua titik.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-grad2.jpg", alt: "Cetakan photobooth 4R wisuda madrasah" },
+      { src: "/images/g-wed6.jpg", alt: "Hasil cetak photobooth 2R acara pernikahan" },
+      { src: "/images/g-corp2.jpg", alt: "Cetakan photobooth 4R acara instansi" },
+    ],
+    faq: [
+      {
+        q: "Apakah Cimanggis dan Tapos kena biaya transport?",
+        a: "Tidak. Keduanya masuk Kota Depok, dan seluruh Depok bebas biaya perjalanan.",
+      },
+      {
+        q: "Bisa untuk resepsi di masjid?",
+        a: "Bisa. Kami pernah melayani resepsi di Masjid Al-Huda, Kelapa Dua dengan 116 cetakan selama dua jam. Kabari aturan tempatnya supaya kami sesuaikan sejak awal.",
+      },
+      {
+        q: "Cimanggis dekat Cibubur, apa bedanya?",
+        a: "Tidak ada beda harga. Kawasan perumahan Cibubur yang menyeberang ke Jakarta Timur, Bekasi, dan Bogor kami bahas di halaman Sewa Photobooth Cibubur.",
+      },
+    ],
+  },
+  {
+    slug: "sukmajaya",
+    parent: "depok",
+    name: "Sukmajaya & Cilodong",
+    title: "Sewa Photobooth Sukmajaya & Cilodong",
+    description:
+      "Sewa photobooth di Sukmajaya, Cilodong, dan Depok II tanpa biaya transport. Cetak instan unlimited untuk resepsi di gedung serbaguna, aqiqah, khitanan, dan ulang tahun.",
+    h1Tail: "Sukmajaya",
+    cakupan: ["Sukmajaya", "Cilodong"],
+    cakupanLabel: "Sukmajaya & Cilodong",
+    lead: "Sukmajaya dan Cilodong adalah kawasan perumahan lama Depok, dengan gedung serbaguna, aula komplek, dan rumah warga yang jadi tempat pesta hampir setiap akhir pekan.",
+    story: [
+      "Kompleks Depok II dan Depok Timur di Sukmajaya, serta perumahan di Cilodong, sudah berdiri puluhan tahun. Acaranya kebanyakan acara keluarga: resepsi di gedung serbaguna, aqiqah, khitanan, dan ulang tahun di aula komplek.",
+      "Cilodong juga punya kompleks militer dengan gedung pertemuannya sendiri. Untuk tempat dengan pemeriksaan di gerbang, kirimkan aturan masuknya sebelum hari H supaya data kru dan kendaraan kami siapkan dan tim tidak tertahan di pos.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Sukmajaya dan Cilodong masuk Kota Depok, jadi tidak ada biaya perjalanan.",
+      },
+      {
+        h: "Muat di aula komplek",
+        p: `Booth cukup dengan area sekitar ${AREA_CLASSIC}, jadi aula RW dan gedung serbaguna berukuran sedang pun bisa dipakai.`,
+      },
+      {
+        h: "Cocok untuk aqiqah & khitanan",
+        p: "Frame bisa memuat nama anak dan tanggal acara, dan cetakannya langsung jadi kenang-kenangan untuk tamu.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-bday2.jpg", alt: "Cetakan photobooth 4R pesta ulang tahun" },
+      { src: "/images/g-strip2.jpg", alt: "Photostrip 2R pesta ulang tahun" },
+      { src: "/images/g-wed1.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
+    ],
+    faq: [
+      {
+        q: "Apakah Sukmajaya dan Cilodong kena biaya transport?",
+        a: "Tidak, seluruh Kota Depok bebas biaya perjalanan.",
+      },
+      {
+        q: "Bisa untuk aqiqah atau khitanan di rumah?",
+        a: `Bisa. Siapkan ${MEJA_KURSI}, area sekitar ${AREA_CLASSIC}, dan listrik ${LISTRIK_CLASSIC}. Untuk acara rumahan, paket 2 jam biasanya sudah cukup.`,
+      },
+      {
+        q: "Acara di kompleks militer Cilodong, apa yang perlu disiapkan?",
+        a: "Kirimkan aturan masuk dari pengelola. Biasanya yang diminta adalah nama kru dan nomor kendaraan sebelum hari H, dan kami lengkapi sejak awal.",
+      },
+    ],
+  },
+  {
+    slug: "bekasi-barat",
+    parent: "bekasi",
+    name: "Bekasi Barat",
+    title: "Sewa Photobooth Bekasi Barat",
+    description:
+      "Sewa photobooth di Bekasi Barat, Bekasi Utara, Harapan Indah, dan Summarecon Bekasi tanpa biaya transport. Cetak instan unlimited untuk resepsi, ulang tahun, dan acara kantor.",
+    h1Tail: "Bekasi Barat",
+    cakupan: ["Bekasi Barat", "Bekasi Utara", "Medan Satria"],
+    cakupanLabel: "Bekasi Barat & Utara",
+    lead: "Bekasi Barat dan Utara adalah gerbang Bekasi dari arah Jakarta. Harapan Indah, Summarecon Bekasi, dan kawasan Kalimalang menyimpan banyak gedung pertemuan, hotel, dan restoran untuk resepsi.",
+    story: [
+      "Dari Jakarta Timur, Bekasi Barat cuma selangkah: Kranji, Kalimalang, dan Jakasampurna menyambung langsung dengan Duren Sawit dan Pondok Kopi. Di utara, Harapan Indah dan Summarecon Bekasi berkembang jadi kota mandiri dengan ballroom, restoran besar, dan clubhouse yang ramai oleh resepsi dan ulang tahun.",
+      "Kami berangkat dari Bogor lewat tol lingkar luar, dengan margin waktu untuk ruas Bekasi yang padat menjelang akhir pekan. Booth tetap siap satu jam sebelum acara, dan transportnya gratis seperti seluruh Bekasi.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Bekasi Barat, Bekasi Utara, dan Medan Satria tidak dikenai biaya perjalanan.",
+      },
+      {
+        h: "Pas untuk clubhouse kota mandiri",
+        p: "Clubhouse dan ballroom di Harapan Indah atau Summarecon Bekasi biasanya punya aturan vendor sendiri, dan kami mengikutinya sejak awal.",
+      },
+      {
+        h: "Rombongan tidak menunggu lama",
+        p: "Cetakan keluar sekitar 10 detik per lembar, jadi rombongan keluarga besar langsung bergantian tanpa antre panjang.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth pernikahan: lima tamu muda berpose di depan dekorasi bunga biru dan putih" },
+      { src: "/images/g-bday4.jpg", alt: "Photo strip 2R pesta sweet seventeen" },
+      { src: "/images/g-corp5.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+    ],
+    faq: [
+      {
+        q: "Apakah Bekasi Barat kena biaya transport?",
+        a: "Tidak. Bekasi Barat, Bekasi Utara, dan Medan Satria termasuk Kota Bekasi, dan seluruh Bekasi bebas biaya perjalanan.",
+      },
+      {
+        q: "Harapan Indah sebagian masuk Kabupaten Bekasi. Tetap dilayani?",
+        a: "Tetap. Sisi Harapan Indah di Medan Satria maupun di Tarumajaya kami datangi dengan paket dan harga yang sama.",
+      },
+      {
+        q: "Bisa untuk acara di clubhouse perumahan?",
+        a: `Bisa. Kami butuh area sekitar ${AREA_CLASSIC}, ${MEJA_KURSI}, dan satu sumber listrik.`,
+      },
+    ],
+  },
+  {
+    slug: "bekasi-timur",
+    parent: "bekasi",
+    name: "Bekasi Timur",
+    title: "Sewa Photobooth Bekasi Timur & Selatan",
+    description:
+      "Sewa photobooth di Bekasi Timur, Bekasi Selatan, Rawalumbu, dan Mustika Jaya tanpa biaya transport. Cetak instan unlimited untuk resepsi gedung, wisuda, ulang tahun, dan gathering kantor.",
+    h1Tail: "Bekasi Timur",
+    cakupan: ["Bekasi Timur", "Bekasi Selatan", "Rawalumbu", "Mustika Jaya", "Bantargebang"],
+    cakupanLabel: "Bekasi Timur & Selatan",
+    lead: "Pusat keramaian Kota Bekasi ada di sini: kawasan Galaxy, Jalan Ahmad Yani, sampai Rawalumbu. Gedung pertemuan dan restorannya jarang kosong di akhir pekan.",
+    story: [
+      "Bekasi Selatan dan Bekasi Timur adalah jantung Kota Bekasi, dengan pusat perbelanjaan, hotel, dan gedung pemerintahan di sekitar Jalan Ahmad Yani. Di Rawalumbu dan Mustika Jaya, acaranya lebih banyak di perumahan: ulang tahun, arisan, dan resepsi di gedung serbaguna komplek.",
+      "Untuk wisuda sekolah dan gathering kantor, satu booth melayani sekitar 200 orang dalam tiga jam. Kalau pesertanya lebih banyak dan datang serentak, kami siapkan dua titik booth supaya antrean tidak memanjang sampai ke pintu.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Bekasi Timur sampai Bantargebang termasuk area bebas biaya perjalanan.",
+      },
+      {
+        h: "Dua titik untuk acara besar",
+        p: "Wisuda dan gathering dengan ratusan peserta bisa dilayani dua booth sekaligus.",
+      },
+      {
+        h: "Satu galeri untuk semua tamu",
+        p: "Semua file foto masuk satu galeri digital yang bisa dibagikan tuan rumah ke tamu setelah acara.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth 4R wisuda sekolah" },
+      { src: "/images/g-wed7.jpg", alt: "Cetakan photobooth 2R resepsi pernikahan" },
+      { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
+    ],
+    faq: [
+      {
+        q: "Apakah Bekasi Timur dan Bekasi Selatan kena biaya transport?",
+        a: "Tidak, seluruh Kota Bekasi bebas biaya perjalanan, termasuk Rawalumbu, Mustika Jaya, dan Bantargebang.",
+      },
+      {
+        q: "Berapa booth untuk wisuda 400 siswa?",
+        a: "Kami sarankan dua titik. Satu booth melayani sekitar 200 orang dalam tiga jam, jadi 400 siswa yang berfoto di jam yang sama perlu dua titik supaya antrean tetap nyaman.",
+      },
+      {
+        q: "Bisa untuk resepsi di gedung serbaguna komplek?",
+        a: `Bisa. Booth hanya butuh area sekitar ${AREA_CLASSIC} dan listrik ${LISTRIK_CLASSIC}.`,
+      },
+    ],
+  },
+  {
+    slug: "jatiasih",
+    parent: "bekasi",
+    name: "Jatiasih & Jatisampurna",
+    title: "Sewa Photobooth Jatiasih & Jatisampurna",
+    description:
+      "Sewa photobooth di Jatiasih, Jatisampurna, dan Kranggan tanpa biaya transport. Cetak instan unlimited untuk resepsi, acara gereja dan komunitas, ulang tahun, dan reuni.",
+    h1Tail: "Jatiasih",
+    cakupan: ["Jatiasih", "Jatisampurna"],
+    cakupanLabel: "Jatiasih & Jatisampurna",
+    lead: "Jatiasih dan Jatisampurna adalah sisi selatan Kota Bekasi yang menyambung ke Cibubur. Dari Bogor, ini bagian Bekasi yang paling cepat kami capai.",
+    story: [
+      "Lewat Jagorawi dan Cibubur, Jatisampurna hanya selemparan dari jalur kami, dan Jatiasih punya gerbang tol sendiri di lingkar luar. Kawasan perumahan seperti Kranggan dan Jatiluhur ramai oleh acara keluarga, sementara gereja dan aula komunitas sering mengadakan perayaan besar.",
+      "Acara komunitas seperti perayaan Natal gereja, halalbihalal warga, dan reuni sekolah cocok dengan cetak unlimited: semua anggota pulang membawa lembarannya sendiri, dan frame bisa memuat nama komunitas serta tanggal acaranya.",
+    ],
+    points: [
+      {
+        h: "Bekasi terdekat dari Bogor",
+        p: "Jatisampurna dan Jatiasih dekat jalur Jagorawi dan tol lingkar luar, jadi tim cepat sampai. Transportnya gratis.",
+      },
+      {
+        h: "Pas untuk acara komunitas",
+        p: "Natal gereja, halalbihalal, dan reuni dengan ratusan anggota terlayani cetak unlimited tanpa batas lembar.",
+      },
+      {
+        h: "Perbatasan tetap satu harga",
+        p: "Venue yang menyeberang ke Cibubur atau Gunung Putri kami layani dengan harga yang sama.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-strip1.jpg", alt: "Photo strip acara reuni dengan frame custom" },
+      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-bday3.jpg", alt: "Photo strip 2R acara ulang tahun" },
+    ],
+    faq: [
+      {
+        q: "Apakah Jatiasih dan Jatisampurna kena biaya transport?",
+        a: "Tidak. Keduanya masuk Kota Bekasi, dan seluruh Bekasi bebas biaya perjalanan.",
+      },
+      {
+        q: "Bisa untuk perayaan Natal di gereja?",
+        a: "Bisa. Frame bisa memuat nama gereja atau komunitas dan tanggal acara, dan untuk jemaat yang banyak kami bantu hitung durasi serta jumlah booth.",
+      },
+      {
+        q: "Venue saya di Kranggan, masuk Bekasi atau Bogor?",
+        a: "Kranggan masuk Jatisampurna, Kota Bekasi. Apa pun wilayah administrasinya, harganya sama karena Bekasi dan Bogor sama-sama bebas biaya transport.",
+      },
+    ],
+  },
+  {
+    slug: "pondok-gede",
+    parent: "bekasi",
+    name: "Pondok Gede",
+    title: "Sewa Photobooth Pondok Gede",
+    description:
+      "Sewa photobooth di Pondok Gede, Jatiwaringin, Jatibening, dan Pondok Melati tanpa biaya transport. Cetak instan unlimited untuk resepsi di gedung dan masjid, ulang tahun, dan wisuda sekolah.",
+    h1Tail: "Pondok Gede",
+    cakupan: ["Pondok Gede", "Pondok Melati"],
+    cakupanLabel: "Pondok Gede & Pondok Melati",
+    lead: "Pondok Gede menempel dengan Jakarta Timur di sisi Halim dan Taman Mini. Jalannya padat, gedung resepsinya banyak, dan tamunya datang dari dua kota sekaligus.",
+    story: [
+      "Jatiwaringin, Jaticempaka, Jatibening, dan Jatimakmur adalah kawasan padat dengan gedung pertemuan, masjid besar, dan sekolah swasta yang ramai acara. Pondok Melati di selatannya lebih banyak diisi perumahan dengan aula komplek.",
+      "Karena wilayah ini bersambung dengan Jakarta Timur, tamu sering datang dari dua kota dan ramai di jam yang sama. Satu lembar cetakan keluar sekitar 10 detik, dan semua file masuk galeri digital untuk dibagikan setelah acara.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Pondok Gede dan Pondok Melati masuk Kota Bekasi, bebas biaya perjalanan.",
+      },
+      {
+        h: "Cepat lewat tol",
+        p: "Kami datang lewat tol lingkar luar dan keluar di Jatiwaringin, jadi kawasan ini cepat dicapai dari Bogor.",
+      },
+      {
+        h: "Resepsi di masjid & gedung",
+        p: "Aula masjid dan gedung pertemuan sudah biasa kami tangani, termasuk jam bongkar yang ditentukan pengelola.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed4.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-strip2.jpg", alt: "Photostrip 2R pesta ulang tahun" },
+      { src: "/images/g-wed2.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
+    ],
+    faq: [
+      {
+        q: "Apakah Pondok Gede kena biaya transport?",
+        a: "Tidak. Pondok Gede, Jatiwaringin, dan Pondok Melati termasuk Kota Bekasi, dan seluruh Bekasi bebas biaya perjalanan.",
+      },
+      {
+        q: "Venue saya di perbatasan Jakarta Timur, ikut area mana?",
+        a: "Tidak masalah. Jakarta Timur dan Bekasi sama-sama bebas biaya transport, jadi harganya sama.",
+      },
+      {
+        q: "Bisa untuk wisuda sekolah?",
+        a: "Bisa. Satu booth melayani sekitar 200 siswa dalam tiga jam. Untuk angkatan yang lebih besar, kami siapkan dua titik.",
+      },
+    ],
+  },
+  {
+    slug: "tambun-cibitung",
+    parent: "bekasi",
+    name: "Tambun & Cibitung",
+    title: "Sewa Photobooth Tambun & Cibitung",
+    description:
+      "Sewa photobooth di Tambun, Cibitung, Grand Wisata, sampai Bekasi utara tanpa biaya transport. Pernah di Artotel Grand Wisata. Cetak instan unlimited untuk resepsi, gathering, dan acara pabrik.",
+    h1Tail: "Tambun",
+    cakupan: ["Tambun Selatan", "Tambun Utara", "Cibitung", "Babelan", "Tarumajaya", "Tambelang", "Sukawangi", "Sukakarya", "Cabangbungin", "Muaragembong"],
+    cakupanLabel: "Tambun, Cibitung & Bekasi utara",
+    lead: "Tambun dan Cibitung adalah kawasan perumahan besar dan pabrik di antara Kota Bekasi dan Cikarang. Acaranya bergantian antara resepsi keluarga dan acara karyawan.",
+    story: [
+      "Awal Desember 2026 kami melayani acara di Artotel Grand Wisata, Tambun Selatan: 116 lembar tercetak dalam dua jam. Grand Wisata dan perumahan besar lain di Tambun menyimpan ballroom, clubhouse, dan gedung serbaguna yang ramai oleh resepsi dan ulang tahun.",
+      "Di sekitar Cibitung ada kawasan industri seperti MM2100, dengan family day dan gathering karyawan yang pesertanya ratusan orang. Ke arah utara, Babelan, Tarumajaya, sampai Muaragembong lebih banyak acara keluarga di rumah dan gedung desa. Semuanya kami datangi dengan paket dan harga yang sama.",
+    ],
+    points: [
+      {
+        h: "Gratis sampai pesisir utara",
+        p: "Dari Tambun sampai Muaragembong, seluruh Kabupaten Bekasi bebas biaya perjalanan.",
+      },
+      {
+        h: "Terbiasa acara karyawan",
+        p: "Izin masuk kawasan industri dan jadwal loading kami urus sebelum hari H, jadi booth siap sebelum karyawan pertama datang.",
+      },
+      {
+        h: "Tanpa hitung lembar",
+        p: "Acara dua jam di Artotel Grand Wisata menghasilkan 116 cetakan, tanpa biaya tambahan per lembar.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-corp1.jpg", alt: "Photobooth corporate event dengan cetak 4R" },
+      { src: "/images/g-strip3.jpg", alt: "Photo strip brand activation dengan frame custom" },
+      { src: "/images/g-corp2.jpg", alt: "Cetakan photobooth 4R acara instansi" },
+    ],
+    faq: [
+      {
+        q: "Apakah Tambun dan Cibitung kena biaya transport?",
+        a: "Tidak. Seluruh Kabupaten Bekasi, termasuk Babelan, Tarumajaya, dan Muaragembong, bebas biaya perjalanan.",
+      },
+      {
+        q: "Pernah melayani acara di Grand Wisata?",
+        a: "Pernah, di Artotel Grand Wisata pada Desember 2026 dengan 116 cetakan selama dua jam.",
+      },
+      {
+        q: "Bisa untuk family day pabrik dengan ribuan karyawan?",
+        a: "Bisa dengan beberapa titik booth. Hitungan kasarnya satu booth untuk sekitar 200 orang dalam tiga jam; sebutkan jumlah peserta dan rundown-nya, lalu kami susun jumlah titiknya.",
+      },
+    ],
+  },
+  {
+    slug: "cikarang",
+    parent: "bekasi",
+    name: "Cikarang",
+    title: "Sewa Photobooth Cikarang",
+    description:
+      "Sewa photobooth di Cikarang, Jababeka, Lippo Cikarang, dan Deltamas tanpa biaya transport. Pernah di Nuanza Hotel & Convention. Cetak instan unlimited untuk gathering, family day, dan resepsi.",
+    h1Tail: "Cikarang",
+    cakupan: ["Cikarang Utara", "Cikarang Selatan", "Cikarang Barat", "Cikarang Timur", "Cikarang Pusat", "Serang Baru", "Setu", "Cibarusah", "Bojongmangu", "Karangbahagia", "Kedungwaringin", "Pebayuran", "Sukatani"],
+    cakupanLabel: "seluruh Cikarang & Bekasi timur",
+    lead: "Cikarang adalah kota industri terbesar di Bekasi. Acaranya didominasi gathering, family day, dan acara akhir tahun perusahaan, dengan resepsi keluarga di sela-selanya.",
+    story: [
+      "September 2026 kami melayani gathering di Nuanza Hotel & Convention Cikarang: 218 lembar tercetak dalam dua jam. Kawasan Jababeka, Lippo Cikarang, dan Deltamas penuh hotel dan convention hall yang dipakai perusahaan untuk acara karyawan, dengan aturan vendor yang rapi: jadwal loading, izin kendaraan, dan jam bongkar yang ketat.",
+      "Resepsi dan ulang tahun juga ramai di perumahan Cikarang, Setu, dan Serang Baru. Paketnya sama: cetak unlimited sekitar 10 detik per lembar, dua kru, frame custom, dan galeri digital untuk semua file.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Semua kecamatan Cikarang sampai Cibarusah dan Pebayuran bebas biaya perjalanan.",
+      },
+      {
+        h: "Kapasitas untuk acara karyawan",
+        p: "Untuk peserta di atas 200 orang yang berfoto serentak, kami siapkan dua titik booth.",
+      },
+      {
+        h: "Dokumen vendor siap",
+        p: "Penawaran, invoice, dan data kru untuk izin kawasan kami kirim sebelum hari H.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-corp5.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-corp6.jpg", alt: "Photo strip acara tahun baru hotel" },
+      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth wedding format 4R" },
+    ],
+    faq: [
+      {
+        q: "Apakah Cikarang kena biaya transport?",
+        a: "Tidak. Cikarang masuk Kabupaten Bekasi, dan seluruh Bekasi bebas biaya perjalanan.",
+      },
+      {
+        q: "Pernah melayani acara di Cikarang?",
+        a: "Pernah, salah satunya gathering di Nuanza Hotel & Convention Cikarang pada September 2026: 218 cetakan dalam dua jam.",
+      },
+      {
+        q: "Bisa masuk kawasan industri Jababeka atau Deltamas?",
+        a: "Bisa. Kirim ketentuan izin masuk dari pengelola kawasan atau HRD, lalu kami lengkapi data kru dan kendaraan sebelum hari H.",
       },
     ],
   },
