@@ -1059,6 +1059,219 @@ def buat_bukber():
     return wb
 
 
+# ---------------------------------------------------------------- Imlek (keluarga)
+IMLEK_CHECKLIST = [
+    ("H-4 minggu", 28, [
+        ("Sepakati kumpul keluarga: di rumah siapa, malam Imlek atau hari pertama", "Keluarga"),
+        ("Pesan meja restoran untuk makan malam keluarga (malam Imlek cepat penuh)", "Makan"),
+        ("Booking photobooth atau fotografer kalau ada open house", "Foto"),
+    ]),
+    ("H-3 minggu", 21, [
+        ("Pesan kue keranjang dan kue kering", "Makan"),
+        ("Pesan hampers untuk relasi dan kerabat jauh", "Hadiah"),
+        ("Beli atau jahit baju baru (warna cerah, hindari dominan hitam/putih)", "Busana"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Tukar uang baru di bank untuk angpao", "Angpao"),
+        ("Beli amplop angpao merah", "Angpao"),
+        ("Susun daftar penerima angpao di tab Angpao", "Angpao"),
+        ("Kirim hampers ke luar kota", "Hadiah"),
+    ]),
+    ("H-1 minggu", 7, [
+        ("Bersih-bersih rumah menyeluruh, termasuk buang barang rusak", "Rumah"),
+        ("Pasang lampion, chunlian di pintu, dan aksara Fu", "Rumah"),
+        ("Potong rambut", "Busana"),
+        ("Beli jeruk mandarin, bunga, dan bahan masakan", "Makan"),
+    ]),
+    ("H-1 (malam Imlek)", 1, [
+        ("Siapkan meja sembahyang leluhur (bagi keluarga yang menjalankan)", "Ibadah"),
+        ("Isi semua amplop angpao", "Angpao"),
+        ("Makan malam keluarga", "Makan"),
+        ("Sapu dan buang sampah terakhir sebelum tengah malam", "Rumah"),
+    ]),
+    ("Hari pertama", 0, [
+        ("Ibadah sesuai keyakinan: klenteng, vihara, atau gereja", "Ibadah"),
+        ("Kunjungi orang tua dan kerabat tertua lebih dulu", "Keluarga"),
+        ("Foto keluarga lengkap selagi semua berkumpul", "Foto"),
+        ("Bagikan angpao", "Angpao"),
+    ]),
+    ("Cap Go Meh (hari ke-15)", -14, [
+        ("Kumpul dan makan lontong Cap Go Meh", "Makan"),
+        ("Turunkan dekorasi Imlek", "Rumah"),
+    ]),
+]
+
+
+def buat_persiapan_imlek():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    slug = "persiapan-imlek"
+    judul(ws, "Checklist Persiapan Imlek", "Isi tanggal Imlek tahun ini di sel kuning; tenggat di tab Checklist dihitung otomatis.")
+    ws["A4"], ws["B4"] = "Tanggal Imlek", date(2027, 2, 6)
+    ws["B4"].number_format = "dddd, d mmmm yyyy"
+    ws["B4"].fill = INPUT_FILL
+    ws["A4"].font = Font(bold=True)
+    ws["A6"] = "Tab Checklist: ubah status Belum / Proses / Selesai. Tugas lewat tenggat yang belum selesai berwarna merah."
+    ws["A7"] = "Tab Angpao: daftar penerima, nominal, dan status amplop. Total dihitung otomatis."
+    ws["A8"] = "Tab Belanja: kue, buah, dekorasi, dan hampers beserta anggarannya."
+    ws["A10"] = KAKI + slug
+    ws["A10"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 22
+    ws.column_dimensions["B"].width = 34
+
+    c = wb.create_sheet("Checklist")
+    header(c, 1, ["Tahap", "Tugas", "Kategori", "Penanggung jawab", "Hari sebelum Imlek", "Tenggat", "Status", "Catatan"],
+           [20, 62, 12, 18, 11, 20, 11, 28])
+    r = 2
+    for tahap, hari, tugas in IMLEK_CHECKLIST:
+        for t, kat in tugas:
+            c.append([tahap, t, kat, "", hari, f"='Mulai di sini'!$B$4-E{r}", "Belum", ""])
+            c[f"F{r}"].number_format = "ddd, d mmm yyyy"
+            for cell in c[r]:
+                cell.border = GARIS
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            r += 1
+    akhir = r + 30
+    dropdown(c, f"G2:G{akhir}", ["Belum", "Proses", "Selesai"])
+    dropdown(c, f"C2:C{akhir}", ["Keluarga", "Rumah", "Makan", "Busana", "Angpao", "Hadiah", "Ibadah", "Foto"])
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['$G2="Selesai"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['AND($F2<>"",$F2<TODAY(),$G2<>"Selesai")'], font=Font(color="B42318", bold=True)))
+
+    a = wb.create_sheet("Angpao")
+    judul(a, "Daftar Angpao", "Nominal genap, hindari angka 4. Isi sel kuning; total di bawah dihitung otomatis.")
+    header(a, 4, ["No", "Nama penerima", "Hubungan", "Nominal", "Amplop sudah diisi", "Sudah diberikan"], [5, 28, 18, 16, 16, 16])
+    for i in range(1, 51):
+        a.append([i, None, None, None, None, None])
+        a[f"D{4 + i}"].number_format = RP
+        for col in "BCD":
+            a[f"{col}{4 + i}"].fill = INPUT_FILL
+        for cell in a[4 + i]:
+            cell.border = GARIS
+    dropdown(a, "C5:C54", ["Anak", "Keponakan", "Cucu", "Orang tua", "Kakek/nenek", "Karyawan/ART", "Lainnya"])
+    dropdown(a, "E5:F54", ["Belum", "Sudah"])
+    a["H4"], a["I4"] = "Total angpao", "=SUM(D5:D54)"
+    a["H5"], a["I5"] = "Jumlah penerima", "=COUNTA(B5:B54)"
+    a["H6"], a["I6"] = "Amplop belum diisi", '=COUNTIF(E5:E54,"Belum")'
+    a["I4"].number_format = RP
+    for rr in (4, 5, 6):
+        a[f"H{rr}"].font = Font(bold=True)
+    a.column_dimensions["H"].width = 20
+    a.column_dimensions["I"].width = 16
+
+    b = wb.create_sheet("Belanja")
+    judul(b, "Belanja Imlek", "Isi jumlah dan harga satuan; subtotal dan total dihitung otomatis.")
+    header(b, 4, ["Barang", "Kelompok", "Jumlah", "Harga satuan", "Subtotal", "Sudah dibeli"], [34, 14, 10, 16, 16, 13])
+    barang = [("Kue keranjang", "Makanan"), ("Kue kering", "Makanan"), ("Jeruk mandarin", "Makanan"),
+              ("Bahan makan malam Imlek", "Makanan"), ("Lampion", "Dekorasi"), ("Chunlian (kertas harapan pintu)", "Dekorasi"),
+              ("Aksara Fu", "Dekorasi"), ("Bunga", "Dekorasi"), ("Amplop angpao", "Angpao"), ("Hampers relasi", "Hadiah"),
+              ("Baju baru", "Busana"), ("Photobooth / fotografer", "Foto")]
+    for i, (n, k) in enumerate(barang, start=5):
+        b.append([n, k, None, None, f'=IF(C{i}="","",C{i}*D{i})', "Belum"])
+        b[f"D{i}"].number_format = b[f"E{i}"].number_format = RP
+        b[f"C{i}"].fill = b[f"D{i}"].fill = INPUT_FILL
+        for cell in b[i]:
+            cell.border = GARIS
+    for i in range(5 + len(barang), 30):
+        b.append([None, None, None, None, f'=IF(C{i}="","",C{i}*D{i})', None])
+        b[f"D{i}"].number_format = b[f"E{i}"].number_format = RP
+    dropdown(b, "F5:F29", ["Belum", "Sudah"])
+    b["A31"], b["E31"] = "TOTAL", "=SUM(E5:E29)"
+    b["A31"].font = b["E31"].font = Font(bold=True)
+    b["E31"].number_format = RP
+    b["A33"] = KAKI + slug
+    b["A33"].font = Font(color="7A7065")
+    return wb
+
+
+# ---------------------------------------------------------------- Imlek (kantor)
+IMLEK_KANTOR_RUNDOWN = [
+    ("Karyawan datang, registrasi, photobooth dibuka", 30, "Panitia", "Lobi"),
+    ("Pembukaan oleh MC, sambutan pimpinan", 15, "MC", "Ruang acara"),
+    ("Pertunjukan barongsai dan petik angpao (cai qing)", 20, "Koordinator barongsai", "Lobi / halaman"),
+    ("Makan bersama menu Imlek", 40, "Katering", "Ruang acara"),
+    ("Games: teka-teki lampion, lomba sumpit, tebak shio", 30, "Koordinator acara", "Ruang acara"),
+    ("Lucky draw angpao", 15, "MC", "Panggung"),
+    ("Foto bersama per divisi, penutupan", 20, "Fotografer", "Area foto"),
+]
+IMLEK_KANTOR_CHECKLIST = [
+    (30, "Ajukan proposal dan anggaran ke manajemen", "Panitia"),
+    (28, "Kunci tanggal, venue, dan jumlah peserta", "Panitia"),
+    (25, "Booking barongsai (pekan Imlek sampai Cap Go Meh paling padat)", "Hiburan"),
+    (25, "Booking photobooth dan kirim logo untuk frame", "Dokumentasi"),
+    (21, "Pilih katering; pastikan menu halal bila ada karyawan muslim", "Konsumsi"),
+    (14, "Kirim undangan dan dress code", "Panitia"),
+    (14, "Siapkan hadiah lucky draw dan amplop angpao", "Hadiah"),
+    (10, "Pesan dekorasi: lampion, chunlian, pohon angpao, area foto", "Dekorasi"),
+    (7, "Susun teka-teki lampion dan perlengkapan games", "Acara"),
+    (3, "Pasang dekorasi di lobi dan ruang acara", "Dekorasi"),
+    (1, "Rapat teknis dengan vendor, cek listrik untuk photobooth", "Panitia"),
+]
+IMLEK_KANTOR_GAMES = [
+    ("Teka-teki lampion", "Teka-teki ditempel di lampion; yang menjawab benar mengambil angpao kecil", "Lampion, kertas teka-teki, angpao"),
+    ("Lomba sumpit", "Pindahkan kacang atau kelereng dari satu mangkuk ke mangkuk lain dengan sumpit dalam 1 menit", "Sumpit, mangkuk, kacang"),
+    ("Tebak shio", "Peserta menebak shio rekan kerja dari tahun lahir yang dibacakan", "Tabel shio"),
+    ("Estafet jeruk", "Jeruk dioper tanpa tangan, dijepit dagu, antarbaris per divisi", "Jeruk mandarin"),
+    ("Lomba kostum", "Penilaian busana bertema Imlek; pemenang dapat angpao", "Kertas nilai"),
+]
+
+
+def buat_imlek_kantor():
+    wb = Workbook()
+    slug = "acara-imlek-di-kantor"
+    sheet_rundown(wb, "Acara Imlek kantor", time(15, 0), IMLEK_KANTOR_RUNDOWN, pertama=True, slug=slug)
+
+    c = wb.create_sheet("Checklist panitia")
+    judul(c, "Checklist Panitia Imlek Kantor", "Isi tanggal acara di sel kuning; tenggat dihitung otomatis.")
+    c["A3"], c["B3"] = "Tanggal acara", date(2027, 2, 4)
+    c["B3"].number_format = "dddd, d mmmm yyyy"
+    c["B3"].fill = INPUT_FILL
+    c["A3"].font = Font(bold=True)
+    header(c, 5, ["Hari sebelum acara", "Tugas", "Bagian", "Tenggat", "Nama", "Status"], [11, 60, 14, 18, 18, 11])
+    for i, (hari, tugas, bagian) in enumerate(IMLEK_KANTOR_CHECKLIST, start=6):
+        c.append([hari, tugas, bagian, f"=$B$3-A{i}", None, "Belum"])
+        c[f"D{i}"].number_format = "ddd, d mmm yyyy"
+        for cell in c[i]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    akhir = 6 + len(IMLEK_KANTOR_CHECKLIST) + 10
+    dropdown(c, f"F6:F{akhir}", ["Belum", "Jalan", "Beres"])
+    c.conditional_formatting.add(f"A6:F{akhir}", FormulaRule(formula=['$F6="Beres"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A6:F{akhir}", FormulaRule(formula=['AND($D6<>"",$D6<TODAY(),$F6<>"Beres")'], font=Font(color="B42318", bold=True)))
+
+    a = wb.create_sheet("Anggaran")
+    judul(a, "Anggaran Acara Imlek Kantor", "Isi sel kuning dari penawaran vendor; total dan biaya per orang dihitung otomatis.")
+    a["A3"], a["B3"] = "Jumlah peserta", None
+    a["A3"].font = Font(bold=True)
+    a["B3"].fill = INPUT_FILL
+    header(a, 5, ["Pos", "Biaya", "Catatan"], [36, 16, 40])
+    pos = ["Venue / sewa ruang", "Katering", "Dekorasi", "Barongsai", "Photobooth", "Hadiah lucky draw", "Angpao games",
+           "Sound system & MC", "Dokumentasi foto/video", "Lain-lain"]
+    for i, p in enumerate(pos, start=6):
+        a.append([p, None, None])
+        a[f"B{i}"].number_format = RP
+        a[f"B{i}"].fill = INPUT_FILL
+        for cell in a[i]:
+            cell.border = GARIS
+    t = 6 + len(pos)
+    a.append(["TOTAL", f"=SUM(B6:B{t - 1})", None])
+    a.append(["Biaya per orang", f'=IF(N(B3)=0,"",B{t}/B3)', None])
+    for rr in (t, t + 1):
+        a[f"A{rr}"].font = a[f"B{rr}"].font = Font(bold=True)
+        a[f"B{rr}"].number_format = RP
+
+    g = wb.create_sheet("Ide games")
+    judul(g, "Ide Games Imlek di Kantor", "Pilih dua atau tiga; satu games cukup 10 menit.")
+    header(g, 4, ["Games", "Cara main", "Alat"], [20, 64, 30])
+    for row in IMLEK_KANTOR_GAMES:
+        g.append(list(row))
+    for row in g.iter_rows(min_row=5, max_row=g.max_row):
+        for cell in row:
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    g.cell(row=g.max_row + 2, column=1, value=KAKI + slug).font = Font(color="7A7065")
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1071,4 +1284,6 @@ if __name__ == "__main__":
     buat_seserahan().save(OUT / "list-seserahan-pernikahan-tetra.xlsx")
     buat_family_gathering().save(OUT / "template-family-gathering-tetra.xlsx")
     buat_bukber().save(OUT / "template-bukber-tetra.xlsx")
+    buat_persiapan_imlek().save(OUT / "checklist-persiapan-imlek-tetra.xlsx")
+    buat_imlek_kantor().save(OUT / "kit-acara-imlek-kantor-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
