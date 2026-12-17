@@ -78,7 +78,7 @@ Keluarga Kristen dan Katolik keturunan Tionghoa umumnya merayakan Imlek sebagai 
 
 Hari pertama Imlek dimulai dengan mengunjungi orang tua dan kerabat tertua, lalu bergeser ke saudara yang lebih muda. Ucapan yang paling umum adalah *Gong Xi Fa Cai* (恭喜发财, selamat dan makmur) atau *Xin Nian Kuai Le* (新年快乐, selamat tahun baru). Keluarga keturunan Hokkien sering mengucapkannya *Kiong Hi Huat Cai*. Daftar lengkap beserta artinya ada di artikel [ucapan Imlek](/artikel/ucapan-imlek).
 
-Hari pertama juga satu-satunya waktu ketika tiga atau empat generasi berkumpul lengkap, jadi foto keluarga sebaiknya diambil di awal, sebelum ada yang pamit. Kalau keluarga menggelar open house atau makan siang besar di restoran, photobooth dengan cetak unlimited membuat setiap rumah tangga membawa pulang cetakan fotonya hari itu juga, dan oma-opa mendapat lembaran fisik untuk dipajang. Frame bisa dibuat merah dan emas dengan aksara 福 atau 恭喜发财, dan backdrop basic kami tersedia dalam warna Merah dan Gold.
+Hari pertama juga satu-satunya waktu ketika tiga atau empat generasi berkumpul lengkap, jadi foto keluarga sebaiknya diambil di awal, sebelum ada yang pamit. Ide pose, baju, dan propertinya ada di artikel [foto keluarga Imlek](/artikel/foto-keluarga-imlek). Kalau keluarga menggelar open house atau makan siang besar di restoran, photobooth dengan cetak unlimited membuat setiap rumah tangga membawa pulang cetakan fotonya hari itu juga, dan oma-opa mendapat lembaran fisik untuk dipajang. Frame bisa dibuat merah dan emas dengan aksara 福 atau 恭喜发财, dan backdrop basic kami tersedia dalam warna Merah dan Gold.
 
 | Paket | Durasi | Harga |
 |---|---|---|

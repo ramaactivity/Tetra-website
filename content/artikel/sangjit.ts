@@ -27,7 +27,7 @@ Sangjit berbeda dari dua acara lain yang sering tertukar:
 |---|---|---|
 | Lamaran (*tingjing*, 订婚) | Lebih dulu, saat keluarga meminang | Keluarga pria meminta restu dan menyepakati rencana pernikahan |
 | Sangjit | Seminggu sampai enam bulan sebelum pernikahan, sering sekitar sebulan | Keluarga pria mengantar baki seserahan ke rumah pihak wanita |
-| *Tea pai* | Hari pernikahan, setelah pemberkatan dan sebelum resepsi | Mempelai menyuguhkan teh kepada orang tua dan kerabat yang lebih tua |
+| [Tea pai](/artikel/tea-pai) | Hari pernikahan, setelah pemberkatan dan sebelum resepsi | Mempelai menyuguhkan teh kepada orang tua dan kerabat yang lebih tua |
 
 Tanggal sangjit biasanya dipilih dengan bantuan *Tong Shu*, almanak Tionghoa untuk mencari hari baik. Acaranya umumnya siang, antara pukul 10.00 dan 13.00, supaya bisa ditutup dengan makan siang bersama. Sangjit adalah adat, tidak terikat agama, sehingga juga dijalankan oleh pasangan Tionghoa yang beragama Katolik dan Kristen. Kalau keluarga besar lebih nyaman dengan adat lamaran pada umumnya, panduan [seserahan pernikahan](/artikel/seserahan-pernikahan) bisa jadi pembanding.
 

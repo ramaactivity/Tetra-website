@@ -125,7 +125,7 @@ Setiap tahun Imlek punya shio, dan ucapan pola "[shio] 年大吉" (*[shio] nián
 
 ## Teks pendek untuk caption dan frame foto Imlek
 
-Caption media sosial dan teks di frame foto sebaiknya pendek; di frame cetakan, lebih dari tujuh kata biasanya terlalu kecil untuk terbaca. Contoh:
+Caption media sosial dan teks di frame foto sebaiknya pendek; di frame cetakan, lebih dari tujuh kata biasanya terlalu kecil untuk terbaca. Ide pose dan baju untuk fotonya ada di artikel [foto keluarga Imlek](/artikel/foto-keluarga-imlek). Contoh:
 
 - 新年快乐 · Xin Nian Kuai Le · [nama keluarga]
 - Gong Xi Fa Cai dari Keluarga Besar [marga]

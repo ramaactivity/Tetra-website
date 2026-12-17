@@ -1353,6 +1353,50 @@ def buat_sangjit():
     return wb
 
 
+TEA_PAI_PERLENGKAPAN = [
+    "Teko", "Cangkir", "Nampan", "Teh hitam atau teh merah", "Angco (kurma merah)", "Biji teratai", "Kelengkeng", "Gula",
+    "Kursi untuk penerima", "Bantal untuk berlutut", "Wadah angpao", "Kotak perhiasan", "Tisu dan lap",
+]
+
+
+def buat_tea_pai():
+    wb = Workbook()
+    slug = "tea-pai"
+    ws = wb.active
+    ws.title = "Penerima"
+    judul(ws, "Daftar Penerima Tea Pai", "Penerima = kerabat yang lebih tua dan sudah menikah. Urutkan sesuai kesepakatan kedua keluarga.")
+    header(ws, 4, ["Urutan", "Pihak", "Nama", "Hubungan", "Hadiah yang diterima", "Ucapan terima kasih"], [8, 18, 28, 22, 34, 18])
+    contoh = [("Keluarga wanita", "Orang tua"), ("Keluarga wanita", "Kakek dan nenek"), ("Keluarga wanita", "Paman dan bibi"),
+              ("Keluarga pria", "Orang tua"), ("Keluarga pria", "Kakek dan nenek"), ("Keluarga pria", "Paman dan bibi")]
+    for i in range(1, 41):
+        pihak, hub = contoh[i - 1] if i <= len(contoh) else (None, None)
+        ws.append([i, pihak, None, hub, None, "Belum"])
+        for cell in ws[4 + i]:
+            cell.border = GARIS
+    dropdown(ws, "B5:B44", ["Keluarga wanita", "Keluarga pria"])
+    dropdown(ws, "F5:F44", ["Belum", "Sudah"])
+    ws["H4"], ws["I4"] = "Penerima keluarga wanita", '=SUMPRODUCT((B5:B44="Keluarga wanita")*(C5:C44<>""))'
+    ws["H5"], ws["I5"] = "Penerima keluarga pria", '=SUMPRODUCT((B5:B44="Keluarga pria")*(C5:C44<>""))'
+    ws["H6"], ws["I6"] = "Menit per penerima (ubah)", 3
+    ws["I6"].fill = INPUT_FILL
+    ws["H7"], ws["I7"] = "Perkiraan lama (menit)", "=(I4+I5)*I6"
+    ws["H8"], ws["I8"] = "Terima kasih belum dikirim", '=SUMPRODUCT((C5:C44<>"")*(F5:F44="Belum"))'
+    for r in range(4, 9):
+        ws[f"H{r}"].font = Font(bold=True)
+    ws.column_dimensions["H"].width = 28
+    ws.column_dimensions["I"].width = 12
+    ws.cell(row=46, column=1, value="Isi nama dulu; baris tanpa nama tidak dihitung. Pasangan suami istri boleh ditulis di satu baris.")
+    ws.cell(row=47, column=1, value=KAKI + slug).font = Font(color="7A7065")
+
+    p = wb.create_sheet("Perlengkapan")
+    judul(p, "Perlengkapan Tea Pai", "Set teh idealnya merah bermotif 囍.")
+    header(p, 4, ["Barang", "Jumlah", "Penanggung jawab", "Sudah siap"], [30, 10, 24, 12])
+    for x in TEA_PAI_PERLENGKAPAN:
+        p.append([x, None, None, "Belum"])
+    dropdown(p, "D5:D30", ["Belum", "Sudah"])
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1368,4 +1412,5 @@ if __name__ == "__main__":
     buat_persiapan_imlek().save(OUT / "checklist-persiapan-imlek-tetra.xlsx")
     buat_imlek_kantor().save(OUT / "kit-acara-imlek-kantor-tetra.xlsx")
     buat_sangjit().save(OUT / "checklist-baki-sangjit-tetra.xlsx")
+    buat_tea_pai().save(OUT / "daftar-penerima-tea-pai-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
