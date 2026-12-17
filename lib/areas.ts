@@ -39,7 +39,14 @@ export interface Area {
   cakupan: string[];
   /** Pengganti "seluruh {name}" di kalimat transport, kalau perlu lebih tepat. */
   cakupanLabel?: string;
+  /** Acara nyata di area ini (data Tetra Ops) — tampil sebagai tabel bukti. */
+  acara?: { venue: string; wilayah: string; jenis: string; hasil: string }[];
+  /** Slug area bertetangga beda induk (mis. jakarta-utara ↔ pik-2) untuk tautan silang. */
+  tetangga?: string[];
 }
+
+/** Harga tambah 1 jam di hari H untuk Unlimited Photobooth (tier "OTS Extend"). */
+const extendUnlimited = PACKAGES.find((p) => p.id === "unlimited")!.tiers.find((t) => /extend/i.test(t.label))!.price;
 
 export const AREAS: Area[] = [
   {
@@ -95,13 +102,13 @@ export const AREAS: Area[] = [
     name: "Jakarta",
     title: "Sewa Photobooth Jakarta",
     description:
-      "Sewa photobooth di Jakarta Selatan, Pusat, Barat, Timur, dan Utara tanpa biaya transport: cetak instan unlimited, frame custom, dan kru untuk wedding dan acara kantor.",
+      "Jasa sewa photobooth Jakarta, transport gratis. Pernah di Kempinski, JW Marriott, Artotel Thamrin, Sea World Ancol. Cetak unlimited untuk wedding dan kantor.",
     h1Tail: "Jakarta",
     cakupan: ["Jakarta Selatan", "Jakarta Timur", "Jakarta Barat", "Jakarta Utara", "Jakarta Pusat"],
-    lead: "Dari ballroom hotel sampai lantai kantor, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
+    lead: "Dari ballroom hotel di Thamrin sampai gedung pertemuan di Jakarta Timur, Jakarta adalah rute yang paling sering kami tempuh setelah Bogor. Transportnya gratis, standarnya sama persis.",
     story: [
-      `Kami sudah melayani ${ACARA_TOTAL}, dan di luar Bogor, Jakarta yang paling sering kami datangi. Yang paling sering memanggil kami di sini adalah corporate event, brand activation, dan wedding, di ballroom hotel, aula kantor, dan gedung pertemuan dari Jakarta Selatan sampai Jakarta Utara.`,
-      "Kami tiba paling lambat satu jam sebelum acara, membawa semua kebutuhan sendiri, dan tamu bisa langsung membawa pulang cetakan sekitar 10 detik setelah berpose. Softfile-nya terkirim ke HP lewat QR, siap diunggah sebelum acara selesai.",
+      `Kami sudah melayani ${ACARA_TOTAL}, dan di luar Bogor, Jakarta yang paling sering kami datangi. Yang paling sering memanggil kami di sini adalah acara perusahaan, wedding, dan gathering: di Hotel Indonesia Kempinski dan Artotel Thamrin di Jakarta Pusat, JW Marriott di Jakarta Selatan, IS Plaza Ballroom di Jakarta Timur, sampai Sea World Ancol di Jakarta Utara.`,
+      `Acara di Jakarta sering berjalan sampai malam. Acara perusahaan kami di Kempinski berlangsung pukul 17.30 sampai 23.00 dan mencetak 361 lembar, dan paket tersedia sampai 8 jam. Kru tiba paling lambat satu jam sebelum acara, mengikuti aturan loading dock gedung, dan tamu membawa pulang cetakan sekitar 10 detik setelah berpose.`,
     ],
     points: [
       {
@@ -122,6 +129,14 @@ export const AREAS: Area[] = [
       { src: "/images/g-strip3.jpg", alt: "Photo strip brand activation dengan frame custom" },
       { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
     ],
+    acara: [
+      { venue: "Hotel Indonesia Kempinski", wilayah: "Jakarta Pusat", jenis: "Acara perusahaan, 17.30–23.00", hasil: "361 cetakan 4R" },
+      { venue: "Artotel Thamrin Ballroom", wilayah: "Jakarta Pusat", jenis: "Acara perusahaan, 3 jam", hasil: "187 cetakan 4R" },
+      { venue: "IS Plaza Ballroom", wilayah: "Jakarta Timur", jenis: "Resepsi malam, 19.00–21.00", hasil: "232 cetakan 4R" },
+      { venue: "JW Marriott Hotel Jakarta", wilayah: "Jakarta Selatan", jenis: "Resepsi pernikahan, 5 jam", hasil: "Cetak 2R photostrip" },
+      { venue: "Universitas Budi Luhur", wilayah: "Jakarta Selatan", jenis: "Resepsi pernikahan, 2 jam", hasil: "127 cetakan 2R" },
+      { venue: "Sea World Ancol", wilayah: "Jakarta Utara", jenis: "Gathering, 3 jam", hasil: "Cetak 4R" },
+    ],
     faq: [
       {
         q: "Apakah ada biaya transport untuk Jakarta?",
@@ -138,6 +153,14 @@ export const AREAS: Area[] = [
       {
         q: "Berapa lama sebelum acara tim datang?",
         a: "Tim kami datang paling lambat satu jam sebelum acara dan setup alat sekitar 30 menit, jadi booth sudah berdiri dan diuji sebelum tamu datang. Untuk gedung dengan antrean loading dock, kami berangkat lebih awal lagi.",
+      },
+      {
+        q: "Bisa sampai acara selesai malam?",
+        a: `Bisa. Paket tersedia sampai 8 jam, dan acara perusahaan kami di Hotel Indonesia Kempinski berjalan pukul 17.30 sampai 23.00. Kalau acara molor di hari H, Unlimited Photobooth bisa ditambah per jam (${fmtIDR(extendUnlimited)}).`,
+      },
+      {
+        q: "Melayani acara keluarga Tionghoa seperti sangjit, tea pai, atau Imlek?",
+        a: "Bisa. Frame dibuat custom, jadi bisa memakai aksara Mandarin seperti 囍 untuk pernikahan atau 福 untuk Imlek, dan backdrop basic tersedia dalam warna Merah dan Gold. Untuk makan bersama di restoran, Mingle Photobooth memotret tamu langsung di meja.",
       },
     ],
   },
@@ -890,26 +913,26 @@ export const AREAS: Area[] = [
     name: "Jakarta Utara",
     title: "Sewa Photobooth Jakarta Utara",
     description:
-      "Sewa photobooth di Jakarta Utara: Kelapa Gading, Pantai Indah Kapuk, Ancol, sampai Sunter, tanpa biaya transport. Pernah di Sea World Ancol. Cetak instan unlimited untuk wedding dan gathering.",
+      "Sewa photobooth Jakarta Utara: PIK, Pluit, Kelapa Gading, Sunter, Ancol, transport gratis. Untuk sangjit, wedding, Imlek, grand opening, dan acara malam.",
     h1Tail: "Jakarta Utara",
     cakupan: ["Cilincing", "Kelapa Gading", "Koja", "Pademangan", "Penjaringan", "Tanjung Priok"],
-    lead: "Dari ballroom Kelapa Gading sampai venue tepi laut di Ancol dan Pantai Indah Kapuk, Jakarta Utara adalah titik terjauh kami di ibu kota. Jaraknya kami tanggung sendiri: transport tetap gratis.",
+    lead: "Pantai Indah Kapuk, Pluit, dan Kelapa Gading penuh ballroom hotel, restoran, dan ruko baru: tempat sangjit, resepsi, makan malam Imlek, dan grand opening digelar. Jakarta Utara titik terjauh kami di ibu kota, tetapi transportnya tetap gratis.",
     story: [
-      "Kami pernah membawa booth ke Sea World Ancol untuk acara gathering dengan cetakan 4R selama tiga jam. Venue di kawasan Ancol dan Pantai Indah Kapuk sering semi-terbuka dan berangin, jadi tim memilih titik booth yang terlindung dari angin dan cipratan air sebelum memasang alat.",
-      "Kelapa Gading, Sunter, dan Pluit lebih banyak mengadakan resepsi di ballroom hotel dan mal, serta acara kantor di gedung perkantoran. Karena Jakarta Utara paling jauh dari basis kami di Bogor, tim berangkat lebih awal dari biasanya supaya booth tetap siap satu jam sebelum acara.",
+      "Banyak acara di PIK, Pluit, dan Kelapa Gading adalah acara keluarga dan usaha: sangjit dan tea pai di restoran atau hotel, resepsi yang berlanjut sampai malam, makan malam Imlek, dan pembukaan toko atau ruko baru. Frame bisa memakai aksara Mandarin, misalnya 囍 untuk pernikahan, 福 untuk Imlek, atau 开业大吉 untuk pembukaan usaha, dengan backdrop Merah atau Gold. Untuk makan bersama di meja bundar, Mingle Photobooth memotret tamu langsung di mejanya.",
+      "Kami pernah membawa booth ke Sea World Ancol untuk acara gathering dengan cetakan 4R selama tiga jam. Venue di Ancol dan Pantai Indah Kapuk sering semi-terbuka dan berangin, jadi tim memilih titik booth yang terlindung dari angin dan cipratan air. Karena Jakarta Utara paling jauh dari basis kami di Bogor, tim berangkat lebih awal supaya booth tetap siap satu jam sebelum acara.",
     ],
     points: [
       {
         h: "Transport gratis sampai pesisir",
-        p: "Penjaringan, Pademangan, Koja, sampai Cilincing masuk area bebas biaya perjalanan.",
+        p: "PIK, Pluit, Kelapa Gading, Sunter, sampai Cilincing masuk area bebas biaya perjalanan.",
       },
       {
-        h: "Siap untuk venue semi-terbuka",
-        p: `Untuk venue tepi laut kami cukup butuh area sekitar ${AREA_CLASSIC} yang beratap dan satu sumber listrik.`,
+        h: "Siap sampai acara selesai",
+        p: "Paket tersedia sampai 8 jam. Acara perusahaan kami di Hotel Indonesia Kempinski berjalan pukul 17.30 sampai 23.00.",
       },
       {
-        h: "Berangkat lebih awal",
-        p: "Jarak terjauh di Jakarta kami hitung sejak awal, jadi jam kedatangan tidak bergantung pada macet hari itu.",
+        h: "Frame beraksara Mandarin",
+        p: "Nama, tanggal, dan aksara seperti 囍, 福, atau 开业大吉 disusun di frame custom, sudah termasuk paket.",
       },
     ],
     prints: [
@@ -930,7 +953,20 @@ export const AREAS: Area[] = [
         q: "Bisa untuk acara outdoor di tepi pantai?",
         a: `Bisa, selama booth berada di bawah atap atau tenda dan ada listrik ${LISTRIK_CLASSIC}. Printer harus terlindung dari hujan dan angin laut, jadi kabari kami kalau venue-nya terbuka.`,
       },
+      {
+        q: "Bisa sampai acara selesai malam?",
+        a: `Bisa. Paket tersedia sampai 8 jam, dan kalau acara molor di hari H, Unlimited Photobooth bisa ditambah per jam (${fmtIDR(extendUnlimited)}). Untuk Jakarta Utara, tim tetap tiba paling lambat satu jam sebelum acara.`,
+      },
+      {
+        q: "Bisa frame bertuliskan aksara Mandarin?",
+        a: "Bisa. Frame dibuat custom untuk tiap acara, jadi bisa memakai aksara seperti 囍 untuk sangjit dan pernikahan, 福 atau 恭喜发财 untuk Imlek, dan 开业大吉 untuk grand opening. Desainnya dikirim untuk disetujui sebelum hari H.",
+      },
+      {
+        q: "PIK masuk Jakarta Utara?",
+        a: "PIK 1 (Pantai Indah Kapuk) masuk Kecamatan Penjaringan, Jakarta Utara. PIK 2 sebagian besar masuk Kabupaten Tangerang. Keduanya bebas biaya transport.",
+      },
     ],
+    tetangga: ["pik-2"],
   },
   {
     slug: "jakarta-pusat",
@@ -1722,13 +1758,13 @@ export const AREAS: Area[] = [
     name: "PIK 2 & Tangerang Utara",
     title: "Sewa Photobooth PIK 2 & Tangerang Utara",
     description:
-      "Sewa photobooth di PIK 2, Kosambi, Teluknaga, dan Tangerang utara tanpa biaya transport. Cetak instan unlimited untuk wedding, brand activation, dan acara di venue tepi laut.",
+      "Sewa photobooth PIK 2, Kosambi, Teluknaga, dan Tangerang utara tanpa biaya transport. Untuk grand opening ruko, pameran di NICE, wedding, dan acara tepi laut.",
     h1Tail: "PIK 2",
     cakupan: ["Kosambi", "Teluknaga", "Pakuhaji", "Sepatan", "Sepatan Timur", "Mauk", "Kemiri", "Sukadiri"],
     cakupanLabel: "PIK 2 & Tangerang utara",
-    lead: "PIK 2 tumbuh cepat di pesisir Kosambi dan Teluknaga, dengan venue tepi laut, restoran, dan ruang acara baru. Di sekelilingnya, Tangerang utara masih didominasi acara keluarga di rumah.",
+    lead: "PIK 2 tumbuh cepat di pesisir Kosambi dan Teluknaga: ruko dan toko yang terus dibuka, pusat konvensi dan pameran NICE, restoran, dan venue tepi laut. Di sekelilingnya, Tangerang utara masih didominasi acara keluarga di rumah.",
     story: [
-      "Kawasan PIK 2 membentang di Kosambi, Teluknaga, sampai Pakuhaji, bersebelahan dengan Pantai Indah Kapuk di Jakarta Utara. Banyak venue-nya semi-terbuka dan dekat laut, jadi tim memilih titik booth yang terlindung dari angin dan hujan sebelum memasang alat.",
+      `Banyak acara di PIK 2 adalah pembukaan usaha: grand opening ruko, toko, kantor cabang, dan restoran. Kalau ada ruang sekitar ${AREA_CLASSIC}, booth dan backdrop berdiri di depan toko. Kalau tempatnya sempit atau berada di dalam mal, Mingle Photobooth lebih pas: fotografer keliling memotret pengunjung, dan cetakannya diambil di meja cetak. Untuk pameran di NICE, frame dan cetakan bisa memakai logo brand di stan.`,
       `Di luar PIK 2, Sepatan, Mauk, sampai Kemiri lebih banyak mengadakan resepsi di rumah dengan tenda halaman. Booth kami cukup dengan area sekitar ${AREA_CLASSIC}, ${MEJA_KURSI}, dan satu sumber listrik.`,
     ],
     points: [
@@ -1737,12 +1773,12 @@ export const AREAS: Area[] = [
         p: "PIK 2, Kosambi, Teluknaga, sampai Mauk dan Kemiri bebas biaya perjalanan.",
       },
       {
-        h: "Siap untuk venue tepi laut",
-        p: `Booth berdiri di bawah atap atau tenda dengan listrik ${LISTRIK_CLASSIC}, dan printer kami lindungi dari angin laut.`,
+        h: "Grand opening & pameran",
+        p: "Photobooth untuk area depan toko, Mingle untuk ruang sempit dan mal. Frame memakai logo dan nama brand, atau aksara 开业大吉.",
       },
       {
-        h: "Resepsi tenda halaman",
-        p: "Cetak unlimited membuat tamu yang datang bergelombang sepanjang hari tetap pulang membawa lembarannya.",
+        h: "Siap untuk venue tepi laut",
+        p: `Booth berdiri di bawah atap atau tenda dengan listrik ${LISTRIK_CLASSIC}, dan printer kami lindungi dari angin laut.`,
       },
     ],
     prints: [
@@ -1763,7 +1799,16 @@ export const AREAS: Area[] = [
         q: "Bisa untuk acara malam di tepi laut?",
         a: "Bisa, asal ada atap atau tenda di atas booth. Beri tahu kami sejak awal supaya tim membawa penutup tambahan untuk printer.",
       },
+      {
+        q: "Photobooth atau Mingle untuk grand opening ruko?",
+        a: `Photobooth kalau ada ruang sekitar ${AREA_CLASSIC} di depan atau di dalam toko; Unlimited Photobooth mulai ${fmtIDR(fromPrice(PACKAGES.find((p) => p.id === "unlimited")!))} untuk 2 jam. Mingle Photobooth kalau tempatnya sempit atau di dalam mal, mulai ${fmtIDR(fromPrice(PACKAGES.find((p) => p.id === "mingle")!))} untuk 2 jam. Keduanya cetak unlimited.`,
+      },
+      {
+        q: "Bisa untuk stan pameran di NICE PIK 2?",
+        a: `Bisa. Kabari ukuran stan dan jam loading dari penyelenggara. Photobooth butuh area sekitar ${AREA_CLASSIC} dan listrik ${LISTRIK_CLASSIC}; kalau stan sempit, Mingle Photobooth cukup dengan satu meja cetak. Frame dan cetakan bisa memakai logo brand.`,
+      },
     ],
+    tetangga: ["jakarta-utara"],
   },
 ];
 

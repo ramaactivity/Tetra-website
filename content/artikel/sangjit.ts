@@ -90,7 +90,7 @@ Urutan sangjit di rumah umumnya seperti di bawah. Jamnya hanya contoh, dimulai p
 | 12.30 | Penyerahan barang kembalian, balasan, dan angpao pembawa baki | Keluarga wanita |
 | 12.45 | Rombongan pria pamit | Semua |
 
-Rumah keluarga yang kecil atau tamu yang banyak membuat sebagian keluarga memindahkan sangjit ke restoran atau hotel. Di Jakarta Utara dan PIK, pilihannya termasuk restoran Tionghoa seperti Angke Heritage PIK 2, Angke Kelapa Gading, Grand The Leaf PIK 2, dan The Chinese National di Swissôtel PIK Avenue, atau hotel seperti Mercure PIK. Tanyakan sejak awal apakah ruangannya boleh dipakai untuk prosesi penyerahan baki, bukan hanya makan.
+Rumah keluarga yang kecil atau tamu yang banyak membuat sebagian keluarga memindahkan sangjit ke restoran atau hotel. Di Jakarta Utara dan PIK, pilihannya termasuk restoran Tionghoa seperti Angke Heritage PIK 2, Angke Kelapa Gading, Grand The Leaf PIK 2, dan The Chinese National di Swissôtel PIK Avenue, atau hotel seperti Mercure PIK. Tanyakan sejak awal apakah ruangannya boleh dipakai untuk prosesi penyerahan baki, bukan hanya makan. Transport photobooth ke kawasan ini gratis, baik [Jakarta Utara](/sewa-photobooth/jakarta-utara) maupun [PIK 2](/sewa-photobooth/pik-2).
 
 ## Baju apa yang dipakai saat sangjit?
 

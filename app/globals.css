@@ -6495,10 +6495,15 @@ html.reduced .pita-grup span {
 .atbl--ringkas td {
   color: var(--ink);
 }
-.area-p a {
+.area-p a,
+.atbl--acara a {
   color: var(--gold);
   text-decoration: none;
   border-bottom: 1px solid rgba(200, 169, 106, 0.35);
+}
+/* tabel bukti acara nyata di bawah cerita area */
+.atbl--acara {
+  margin-top: clamp(28px, 5vh, 44px);
 }
 @media (max-width: 900px) {
   .atbl-grid {

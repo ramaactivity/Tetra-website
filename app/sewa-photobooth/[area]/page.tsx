@@ -127,7 +127,9 @@ export default async function AreaPage({ params }: Props) {
   if (!area) notFound();
 
   // Sesama level saja: kota utama saling menautkan, sub-area saling menautkan.
-  const others = AREAS.filter((a) => a.slug !== area.slug && a.parent === area.parent);
+  const others = AREAS.filter(
+    (a) => a.slug !== area.slug && (a.parent === area.parent || area.tetangga?.includes(a.slug)),
+  );
   const subs = AREAS.filter((a) => a.parent === area.slug);
   const parent = area.parent ? getArea(area.parent) : undefined;
 
@@ -211,6 +213,34 @@ export default async function AreaPage({ params }: Props) {
             </div>
             <UlasanSamping kunci={area.slug} />
           </div>
+          {area.acara && (
+            <div className="atbl atbl--acara" data-rv>
+              <table>
+                <caption>Acara yang pernah kami layani di {area.name}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Venue</th>
+                    <th scope="col">Wilayah</th>
+                    <th scope="col">Acara</th>
+                    <th scope="col">Hasil</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {area.acara.map((x) => {
+                    const w = AREAS.find((a) => a.name === x.wilayah);
+                    return (
+                      <tr key={x.venue}>
+                        <th scope="row">{x.venue}</th>
+                        <td>{w ? <a href={`/sewa-photobooth/${w.slug}`}>{x.wilayah}</a> : x.wilayah}</td>
+                        <td>{x.jenis}</td>
+                        <td>{x.hasil}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </section>
 

@@ -14,7 +14,7 @@ const artikel: Artikel = {
   sampulAlt:
     "Cetakan 4R photobooth acara sebuah perusahaan: dua foto rombongan besar karyawan, frame biru dengan logo perusahaan, nama acara, dan QR code",
   sampulStrip: "/images/a-sales-conference-strip.jpg",
-  terkait: ["/photobooth/corporate-event", "/photobooth/mingle", "/harga-sewa-photobooth"],
+  terkait: ["/photobooth/corporate-event", "/photobooth/mingle", "/sewa-photobooth/pik-2"],
   isi: `Grand opening adalah hari ketika toko, cafe, klinik, kantor cabang, atau toko brand di mal resmi dibuka untuk umum. Hari itu menentukan kesan pertama, dan dokumentasinya akan dipakai berbulan-bulan di media sosial. Karena itu, banyak pemilik usaha menyewa photobooth atau Mingle Photobooth: tamu undangan dan pengunjung pertama berfoto dengan frame berlogo toko, membawa pulang cetakannya, dan sebagian mengunggahnya. Artikel ini membahas cara memilih format booth, susunan acara grand opening, gunting pita dan adat pembukaan usaha, ide promo, dan biayanya. Semua bahannya sudah kami rangkum di [kit grand opening (Excel)](/unduh/kit-grand-opening-tetra.xlsx): checklist, susunan acara, dan naskah MC, gratis.
 
 ## Apa fungsi photobooth di grand opening?
@@ -90,7 +90,7 @@ Grand opening juga berbeda dari soft opening. Soft opening adalah uji coba terba
 | Mingle Photobooth | Rp 2.300.000 | Rp 2.800.000 |
 | Mingle File Only | Rp 1.600.000 | Rp 2.000.000 |
 
-Semua paket unlimited: tamu boleh berfoto sesering apa pun. Frame didesain mengikuti logo dan warna toko, dan transport gratis di seluruh Jabodetabek, termasuk Kelapa Gading, Pluit, dan PIK. Pemesanan dikunci dengan DP minimal Rp 500.000. Layanan untuk acara perusahaan dijelaskan di [photobooth corporate event](/photobooth/corporate-event) dan [Mingle Photobooth](/photobooth/mingle), area Jakarta di [sewa photobooth Jakarta](/sewa-photobooth/jakarta), dan semua paket di [harga sewa photobooth](/harga-sewa-photobooth).
+Semua paket unlimited: tamu boleh berfoto sesering apa pun. Frame didesain mengikuti logo dan warna toko, dan transport gratis di seluruh Jabodetabek, termasuk Kelapa Gading, Pluit, dan PIK. Pemesanan dikunci dengan DP minimal Rp 500.000. Layanan untuk acara perusahaan dijelaskan di [photobooth corporate event](/photobooth/corporate-event) dan [Mingle Photobooth](/photobooth/mingle), area Jakarta di [sewa photobooth Jakarta](/sewa-photobooth/jakarta) dan [sewa photobooth PIK 2](/sewa-photobooth/pik-2), dan semua paket di [harga sewa photobooth](/harga-sewa-photobooth).
 
 ## Unduh kit grand opening
 
