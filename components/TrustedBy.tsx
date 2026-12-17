@@ -6,16 +6,10 @@ import { useEffect, useRef, useState } from "react";
 // names lead, smaller venues/partners trail — so the strongest trust signals land
 // first as the strip scrolls in.
 //
-// Each logo image is forced to a flat off-white silhouette in CSS
-// (`filter: brightness(0) invert(1)` + reduced opacity → "putih agak abu"), so any
-// source artwork — full-colour SVG or PNG — reads as one cohesive monochrome wall
-// and brightens to pure white on hover. See `.mq-logo` in app/globals.css and the
-// Logo notes in docs/07_ASSETS.md.
-//
-// IMPORTANT: logo files MUST have a TRANSPARENT background. A white/dark backdrop
-// gets flattened into a solid white rectangle by the monochrome filter. Vectors
-// (SVG) or large transparent PNGs are downscaled to ~34px tall so resolution is
-// never the issue; background + (for busy emblems) internal detail are.
+// Logos keep their ORIGINAL company colours (Rama 17 Des 2026 — no grayscale or
+// silhouette filters) on uniform 200×84 opaque white "glass" tiles; see
+// `.marquee-group .mq-logo` in app/globals.css and `.trust-grid` in app/mobile.css.
+// Logo files need a TRANSPARENT background so the tile shows through.
 //
 // Entries with a `logo` render as an image; if that file is missing/fails to load
 // the item falls back to a flat-white wordmark so the strip never breaks — drop a
@@ -26,22 +20,34 @@ const CLIENTS: Client[] = [
   // — verified official logos, heaviest names first —
   { name: "Pertamina", logo: "/images/logos/pertamina.svg" },
   { name: "Bank Mandiri", logo: "/images/logos/mandiri.svg" },
+  { name: "Coca-Cola", logo: "/images/logos/coca-cola.svg" },
+  { name: "Astra", logo: "/images/logos/astra.png" }, // klien: Astra Daihatsu Sales Operation (DSO)
+  { name: "CIMB Niaga", logo: "/images/logos/cimb-niaga.svg" },
   { name: "Pelindo", logo: "/images/logos/pelindo.png" },
   { name: "Danantara", logo: "/images/logos/danantara.svg" },
+  { name: "Jamkrindo", logo: "/images/logos/jamkrindo.png" },
   { name: "SeaBank", logo: "/images/logos/seabank.svg" },
-  { name: "BAZNAS", logo: "/images/logos/baznas.svg", tall: true },
-  { name: "Indocement", logo: "/images/logos/indocement.svg", tall: true },
   { name: "United Tractors", logo: "/images/logos/united-tractors.svg" },
+  { name: "Indocement", logo: "/images/logos/indocement.svg", tall: true },
+  { name: "BAZNAS", logo: "/images/logos/baznas.svg", tall: true },
+  // — sisanya: di HP ada di balik tombol "Lihat … klien lainnya" —
   { name: "JW Marriott", logo: "/images/logos/jw-marriott.svg", tall: true },
   // NOTE: logo provided is "Kementerian Pendidikan Dasar & Menengah"
   // (Kemendikdasmen), which differs from the previous "Kemenag DKI" entry.
   { name: "Kemendikdasmen", logo: "/images/logos/kemendikdasmen.svg", tall: true },
+  // PT Mitra Transaksi Indonesia tidak punya logo korporat terpisah; merek resminya Yokke.
+  { name: "Mitra Transaksi Indonesia (Yokke)", logo: "/images/logos/mitra-transaksi.svg" },
   { name: "Ancol", logo: "/images/logos/ancol.svg" },
+  { name: "Captain Barbershop", logo: "/images/logos/captain-barbershop.png" },
   { name: "Implora", logo: "/images/logos/implora.png" },
   // PAI's mark was white-on-dark; recoloured to near-black on transparent so it
   // sits on the same white tile as the rest (consistent wall).
   { name: "Prima Audio Indonesia", logo: "/images/logos/prima-audio.png", tall: true },
 ];
+
+// HP: papan diam 3 kolom × 4 baris; logo tidak dikecilkan (masih kebaca), sisanya
+// dibuka di tempat lewat tombol supaya papan tidak penuh sesak.
+const HP_SHOWN = 12;
 
 function Item({ c }: { c: Client }) {
   const [failed, setFailed] = useState(false);
@@ -82,6 +88,15 @@ function Group({ items, hidden = false }: { items: Client[]; hidden?: boolean })
   );
 }
 
+function GridLogo({ c }: { c: Client }) {
+  return (
+    <li className={c.tall ? "tall" : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+    </li>
+  );
+}
+
 // Row B uses the reversed order so the two opposing lanes never show the same
 // name side-by-side. The second lane is decorative (the first already names
 // every client).
@@ -103,14 +118,21 @@ export default function TrustedBy() {
       </div>
       {/* HP: papan logo diam satu kartu putih (12 nama terbesar), bukan pita berjalan yang terpotong di tepi
           layar. Pita di atas disembunyikan di HP, jadi grid inilah yang dibaca pembaca layar di sana. */}
-      <ul className="trust-grid" aria-label="Klien Tetra Photobooth">
-        {CLIENTS.slice(0, 12).map((c) => (
-          <li key={c.name} className={c.tall ? "tall" : undefined}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
-          </li>
-        ))}
-      </ul>
+      <div className="trust-grid">
+        <ul aria-label="Klien Tetra Photobooth">
+          {CLIENTS.slice(0, HP_SHOWN).map((c) => (
+            <GridLogo key={c.name} c={c} />
+          ))}
+        </ul>
+        <details>
+          <summary>Lihat {CLIENTS.length - HP_SHOWN} klien lainnya</summary>
+          <ul aria-label="Klien lainnya">
+            {CLIENTS.slice(HP_SHOWN).map((c) => (
+              <GridLogo key={c.name} c={c} />
+            ))}
+          </ul>
+        </details>
+      </div>
       <div className="marquee rev" aria-hidden>
         <div className="marquee-track">
           <Group items={CLIENTS_B} />

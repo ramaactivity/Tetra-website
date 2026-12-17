@@ -1142,7 +1142,9 @@ html.terang .tema-btn .tema-moon {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite;
+  /* jalan ke KANAN — lawan arah pita running text di atasnya (kanan→kiri), supaya
+     dua pita yang berdekatan tidak terbaca sebagai satu arus (Rama 17 Des) */
+  animation: marquee 60s linear infinite reverse;
   will-change: transform;
 }
 .marquee:hover .marquee-track {
@@ -1154,68 +1156,63 @@ html.terang .tema-btn .tema-moon {
   margin-top: -20px;
 }
 .marquee.rev .marquee-track {
-  animation-direction: reverse;
+  animation-direction: normal;
   animation-duration: 52s;
 }
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: clamp(30px, 4.5vw, 64px);
-  padding-right: clamp(30px, 4.5vw, 64px);
+  gap: 28px;
+  padding-right: 28px;
   flex: 0 0 auto;
 }
-/* Logo chips — full-colour marks ride on soft white "print" tiles (var(--card),
-   the brand's white-paper colour). Flattening to a white silhouette destroyed
-   every detailed emblem (Tiga Roda, Tut Wuri, griffin), and plain colour on the
-   near-black wall would hide dark/black-text logos (United Tractors, Kemendik-
-   dasmen). White tiles keep colour fidelity AND legibility, and echo the white
-   prints that glow against the dark elsewhere on the page. */
+/* Logo chips — "papan nama" seragam: tiap klien satu ubin kaca putih PEJAL
+   (glassmorphism tanpa transparansi, Rama 17 Des) dengan UKURAN SAMA. Ciri kaca
+   dibangun dari kilau diagonal, tepi atas terang, dan bayangan berlapis — bukan
+   backdrop-filter (berat di pita berjalan, dan latar harus tetap putih supaya
+   logo gelap tetap kontras). Logo WAJIB warna asli perusahaan — jangan diberi
+   filter abu/siluet (Rama 17 Des). */
 .marquee-group span,
 .marquee-group .mq-logo {
   box-sizing: border-box;
+  width: 200px;
   height: 84px;
   border-radius: 16px;
-  /* bright "frosted glass" tile: a warm near-white gradient (ties to the brand
-     paper), a luminous top edge + hairline, and layered depth. Reads premium
-     without a real backdrop-filter, which would thrash on a scrolling marquee. */
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(246, 242, 235, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, #ffffff 0%, #eef0f3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 6px rgba(0, 0, 0, 0.16),
-    0 16px 38px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(20, 24, 32, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 18px 40px -14px rgba(0, 0, 0, 0.6);
   flex: 0 0 auto;
-  transition: transform 0.5s var(--ease-out-quart), box-shadow 0.5s;
+  transition: transform 0.5s var(--ease-out-quart);
 }
 .marquee-group span:hover,
 .marquee-group .mq-logo:hover {
   transform: translateY(-4px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 10px rgba(0, 0, 0, 0.2),
-    0 22px 46px rgba(0, 0, 0, 0.36);
 }
 .marquee-group .mq-logo {
   display: block;
-  width: auto;
-  max-width: clamp(180px, 20vw, 280px);
-  padding: 16px 28px;
+  padding: 20px 26px;
   object-fit: contain;
 }
-/* stacked emblem+text lockups (Tiga Roda, Tut Wuri, griffin, BAZNAS) carry two
-   tiers of content, so they need minimal padding to fill the tile and read at a
-   size comparable to the single-line wordmarks. */
+/* lambang bertumpuk (Tiga Roda, Tut Wuri, griffin, BAZNAS) butuh tinggi penuh */
 .marquee-group .mq-logo.tall {
-  padding: 8px 18px;
+  padding: 9px 30px;
 }
-/* wordmark fallback (Implora, Prima Audio) — dark text on the same white tile */
+/* wordmark fallback — teks gelap di ubin yang sama */
 .marquee-group span {
   display: flex;
   align-items: center;
-  padding: 0 30px;
+  justify-content: center;
+  padding: 0 18px;
   font-family: var(--disp);
-  font-size: clamp(18px, 2vw, 25px);
-  color: var(--paper);
+  font-size: 20px;
+  color: #2a241c;
   white-space: nowrap;
 }
 @keyframes marquee {
