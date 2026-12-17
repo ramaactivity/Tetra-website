@@ -5,7 +5,7 @@
 // basis Bogor, transport gratis se-Jabodetabek, setup ±1 jam sebelum acara,
 // butuh listrik ±500 W + area ±3×4 m.
 
-import { AREA_CLASSIC, LISTRIK_CLASSIC, MEJA_KURSI } from "./facts";
+import { AREA_CLASSIC, AREA_SPIN, LISTRIK_CLASSIC, MEJA_KURSI } from "./facts";
 import { PACKAGES, fromPrice, fmtIDR } from "./pricelist";
 
 export interface AreaFaq {
@@ -195,7 +195,7 @@ export const AREAS: Area[] = [
     description:
       "Sewa photobooth di Tangerang, BSD, Gading Serpong & Alam Sutera dengan transport gratis: cetak instan unlimited, frame custom, dan kru profesional untuk wedding dan gathering.",
     h1Tail: "Tangerang",
-    cakupan: ["Kota Tangerang", "Tangerang Selatan", "Kabupaten Tangerang"],
+    cakupan: ["Kota Tangerang (13 kecamatan)", "Tangerang Selatan (7 kecamatan)", "Kabupaten Tangerang (29 kecamatan)"],
     cakupanLabel: "seluruh Tangerang Raya",
     lead: "Tangerang Raya, dari kota sampai BSD, Gading Serpong, dan Alam Sutera, semuanya masuk rute reguler kami. Jauh di peta, dekat di hati, gratis di transport.",
     story: [
@@ -1418,6 +1418,350 @@ export const AREAS: Area[] = [
       {
         q: "Bisa masuk kawasan industri Jababeka atau Deltamas?",
         a: "Bisa. Kirim ketentuan izin masuk dari pengelola kawasan atau HRD, lalu kami lengkapi data kru dan kendaraan sebelum hari H.",
+      },
+    ],
+  },
+  // ── 17 Des 2026: sub-area Tangerang Raya (Rama: "selengkap Bogor"). Tujuh
+  //    halaman menutup 49 kecamatan: Kota Tangerang 13, Tangsel 7, Kabupaten 29.
+  {
+    slug: "bsd-serpong",
+    parent: "tangerang",
+    name: "BSD & Serpong",
+    title: "Sewa Photobooth BSD & Serpong",
+    description:
+      "Sewa photobooth di BSD City, Serpong, Pagedangan, dan Cisauk tanpa biaya transport. Cetak instan unlimited untuk resepsi ballroom, pameran, brand activation, dan acara kantor.",
+    h1Tail: "BSD",
+    cakupan: ["Serpong", "Serpong Utara", "Setu", "Pagedangan", "Cisauk"],
+    cakupanLabel: "BSD & Serpong",
+    lead: "BSD City dan Serpong punya pusat konvensi, ballroom hotel, dan perkantoran besar dalam satu kawasan. Acaranya sering berskala besar, dan tamunya datang serentak.",
+    story: [
+      "Kawasan BSD membentang dari Serpong di Tangerang Selatan sampai Pagedangan dan Cisauk di Kabupaten Tangerang. Di sini ada pusat konvensi seperti ICE BSD, hotel, kampus, dan perkantoran yang ramai oleh pameran, peluncuran produk, gathering, sampai resepsi di ballroom.",
+      "Untuk pameran dan brand activation, 360° spin booth sering lebih efektif karena videonya langsung dibagikan pengunjung ke media sosial. Untuk resepsi dan acara kantor, photobooth cetak tetap jadi pilihan: satu lembar sekitar 10 detik, dan satu booth melayani sekitar 200 orang dalam tiga jam.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "BSD, Serpong, Pagedangan, dan Cisauk masuk Tangerang Raya, jadi tidak ada biaya perjalanan.",
+      },
+      {
+        h: "Muat di stand pameran",
+        p: `Photobooth butuh area sekitar ${AREA_CLASSIC}, 360° spin booth sekitar ${AREA_SPIN}. Keduanya cukup dengan satu sumber listrik.`,
+      },
+      {
+        h: "Pilihan 360° untuk aktivasi",
+        p: "Video 360° spin booth siap dibagikan pengunjung ke media sosial, cocok untuk aktivasi yang mengejar unggahan.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-strip3.jpg", alt: "Photo strip brand activation dengan frame custom" },
+      { src: "/images/g-corp1.jpg", alt: "Photobooth corporate event dengan cetak 4R" },
+      { src: "/images/g-wed1.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
+    ],
+    faq: [
+      {
+        q: "Apakah BSD kena biaya transport?",
+        a: "Tidak. BSD City, Serpong, Pagedangan, dan Cisauk termasuk area transport gratis kami se-Jabodetabek.",
+      },
+      {
+        q: "Bisa untuk pameran di convention center?",
+        a: `Bisa. Sebutkan ukuran stand dan aturan listrik dari pengelola. Photobooth butuh area sekitar ${AREA_CLASSIC} dan listrik ${LISTRIK_CLASSIC}; 360° spin booth butuh area sekitar ${AREA_SPIN}.`,
+      },
+      {
+        q: "Photobooth cetak atau 360° untuk brand activation?",
+        a: "Kalau tujuannya unggahan di media sosial, pilih 360° spin booth. Kalau pengunjung perlu membawa pulang sesuatu dengan logo brand, pilih photobooth cetak dengan frame custom.",
+      },
+    ],
+  },
+  {
+    slug: "gading-serpong",
+    parent: "tangerang",
+    name: "Gading Serpong",
+    title: "Sewa Photobooth Gading Serpong & Lippo Karawaci",
+    description:
+      "Sewa photobooth di Gading Serpong, Lippo Village Karawaci, Curug, dan Legok tanpa biaya transport. Cetak instan unlimited untuk resepsi, sweet seventeen, wisuda, dan acara komunitas.",
+    h1Tail: "Gading Serpong",
+    cakupan: ["Kelapa Dua", "Curug", "Legok"],
+    cakupanLabel: "Gading Serpong & sekitarnya",
+    lead: "Gading Serpong dan Lippo Village adalah kota mandiri yang padat sekolah, kampus, dan clubhouse. Acara keluarga dan sekolah di sini jalan hampir tiap akhir pekan.",
+    story: [
+      "Kecamatan Kelapa Dua menampung Gading Serpong dan Lippo Village, dengan sekolah swasta, kampus, rumah sakit, dan mal yang berdempetan. Clubhouse dan ballroom perumahan sering dipakai untuk ulang tahun, sweet seventeen, dan resepsi keluarga.",
+      "Ke arah barat dan selatan, Curug dan Legok lebih banyak diisi perumahan baru dan gedung serbaguna. Untuk pesta yang tamunya remaja, photostrip 2R sering dipilih karena tiap teman bisa membawa pulang lembarnya sendiri.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Gading Serpong, Lippo Village, Curug, dan Legok masuk Tangerang Raya, bebas biaya perjalanan.",
+      },
+      {
+        h: "Pas untuk pesta remaja",
+        p: "Sweet seventeen dan ulang tahun di clubhouse: frame mengikuti tema pesta, cetakan keluar sekitar 10 detik.",
+      },
+      {
+        h: "Wisuda sekolah & kampus",
+        p: "Satu booth untuk sekitar 200 orang dalam tiga jam. Angkatan yang lebih besar kami layani dengan dua titik.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-bday1.jpg", alt: "Cetakan photobooth pesta sweet seventeen" },
+      { src: "/images/g-bday4.jpg", alt: "Photo strip 2R pesta sweet seventeen" },
+      { src: "/images/g-grad1.jpg", alt: "Cetakan photobooth 4R wisuda sekolah" },
+    ],
+    faq: [
+      {
+        q: "Apakah Gading Serpong kena biaya transport?",
+        a: "Tidak. Gading Serpong dan Lippo Village ada di Kecamatan Kelapa Dua, Kabupaten Tangerang, dan termasuk area transport gratis kami.",
+      },
+      {
+        q: "Bisa untuk sweet seventeen di clubhouse?",
+        a: `Bisa. Kami butuh area sekitar ${AREA_CLASSIC} dan listrik ${LISTRIK_CLASSIC}. Frame bisa memuat nama, tanggal, dan tema pestanya.`,
+      },
+      {
+        q: "Format cetak apa yang cocok untuk pesta remaja?",
+        a: "Photostrip 2R cocok karena tiap teman bisa membawa lembar sendiri. Kalau mau foto rombongan yang lebih lega, pilih 4R.",
+      },
+    ],
+  },
+  {
+    slug: "bintaro",
+    parent: "tangerang",
+    name: "Bintaro & Ciledug",
+    title: "Sewa Photobooth Bintaro & Ciledug",
+    description:
+      "Sewa photobooth di Bintaro Jaya, Pondok Aren, Ciledug, dan Larangan tanpa biaya transport. Cetak instan unlimited untuk resepsi, ulang tahun, arisan, dan acara kantor.",
+    h1Tail: "Bintaro",
+    cakupan: ["Pondok Aren", "Ciledug", "Larangan", "Karang Tengah"],
+    cakupanLabel: "Bintaro & Ciledug",
+    lead: "Bintaro dan Ciledug ada di perbatasan Jakarta Selatan. Satu jalan bisa memisahkan dua provinsi, tapi untuk kami harganya sama.",
+    story: [
+      "Sektor-sektor Bintaro Jaya menyebar dari Pesanggrahan di Jakarta Selatan sampai Pondok Aren di Tangerang Selatan, sementara Ciledug, Larangan, dan Karang Tengah masuk Kota Tangerang. Kawasan ini penuh restoran keluarga, ballroom hotel kecil, dan gedung serbaguna yang dipakai untuk resepsi dan arisan besar.",
+      "Jalan di sini padat di jam pulang kantor, jadi untuk acara sore dan malam tim berangkat dengan margin waktu tambahan. Booth tetap siap satu jam sebelum acara, dan semua file foto masuk galeri digital yang bisa dibagikan setelah acara.",
+    ],
+    points: [
+      {
+        h: "Lintas provinsi, satu harga",
+        p: "Venue di sisi Jakarta Selatan maupun Tangerang sama-sama bebas biaya transport.",
+      },
+      {
+        h: "Pas untuk restoran keluarga",
+        p: `Booth cukup dengan area sekitar ${AREA_CLASSIC}, jadi ruang privat restoran pun bisa dipakai.`,
+      },
+      {
+        h: "Datang sebelum macet",
+        p: "Acara sore kami hitung dengan jam padat Ciledug dan Bintaro, jadi kru tidak datang terburu-buru.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed8.jpg", alt: "Cetakan photobooth resepsi pernikahan format 4R" },
+      { src: "/images/g-strip2.jpg", alt: "Photostrip 2R pesta ulang tahun" },
+      { src: "/images/g-corp3.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+    ],
+    faq: [
+      {
+        q: "Bintaro masuk Jakarta atau Tangerang?",
+        a: "Sebagian sektor Bintaro masuk Jakarta Selatan, sebagian besar masuk Pondok Aren, Tangerang Selatan. Keduanya bebas biaya transport, jadi harganya sama.",
+      },
+      {
+        q: "Apakah Ciledug kena biaya transport?",
+        a: "Tidak. Ciledug, Larangan, dan Karang Tengah termasuk Kota Tangerang, area transport gratis kami.",
+      },
+      {
+        q: "Bisa untuk arisan atau ulang tahun di restoran?",
+        a: "Bisa. Kirim foto ruangannya supaya kami pilih titik booth yang tidak menghalangi meja tamu. Untuk acara restoran, paket 2 jam biasanya sudah cukup.",
+      },
+    ],
+  },
+  {
+    slug: "ciputat-pamulang",
+    parent: "tangerang",
+    name: "Ciputat & Pamulang",
+    title: "Sewa Photobooth Ciputat & Pamulang",
+    description:
+      "Sewa photobooth di Ciputat, Cirendeu, dan Pamulang tanpa biaya transport. Pernah di Bale Ayu Pendopo Cirendeu dan Bali House Pamulang. Cetak instan unlimited untuk resepsi dan wisuda.",
+    h1Tail: "Ciputat",
+    cakupan: ["Ciputat", "Ciputat Timur", "Pamulang"],
+    cakupanLabel: "Ciputat & Pamulang",
+    lead: "Ciputat dan Pamulang ramai oleh kampus dan venue resepsi bergaya pendopo. Wilayah ini juga bersebelahan dengan Depok dan Jakarta Selatan.",
+    story: [
+      "November 2026 kami melayani resepsi di Bale Ayu Pendopo, Cirendeu: 126 lembar photostrip 2R tercetak dalam tiga jam. September 2025 kami di Bali House Pamulang, juga untuk resepsi tiga jam. Venue pendopo umumnya semi-terbuka, jadi tim memilih titik booth yang beratap dan dekat sumber listrik.",
+      "Ciputat juga kawasan kampus besar, dengan wisuda, pelepasan angkatan, dan seminar yang pesertanya ratusan orang. Satu booth melayani sekitar 200 orang dalam tiga jam; untuk angkatan yang lebih besar kami siapkan dua titik.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Ciputat, Ciputat Timur, dan Pamulang masuk Tangerang Selatan, bebas biaya perjalanan.",
+      },
+      {
+        h: "Terbiasa venue pendopo",
+        p: "Booth berdiri di bawah atap dengan printer terlindung, seperti di Bale Ayu Pendopo dan Bali House Pamulang.",
+      },
+      {
+        h: "Kapasitas untuk wisuda kampus",
+        p: "Angkatan di atas 200 orang yang berfoto serentak kami layani dengan dua titik booth.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed6.jpg", alt: "Hasil cetak photobooth 2R acara pernikahan" },
+      { src: "/images/g-wed4.jpg", alt: "Cetakan photobooth pernikahan format 4R" },
+      { src: "/images/g-grad2.jpg", alt: "Hasil photobooth acara wisuda" },
+    ],
+    faq: [
+      {
+        q: "Apakah Ciputat dan Pamulang kena biaya transport?",
+        a: "Tidak. Ciputat, Cirendeu, dan Pamulang termasuk Tangerang Selatan, area transport gratis kami.",
+      },
+      {
+        q: "Pernah melayani resepsi di Ciputat atau Pamulang?",
+        a: "Pernah, di Bale Ayu Pendopo Cirendeu (November 2026, 126 cetakan dalam tiga jam) dan Bali House Pamulang (September 2025).",
+      },
+      {
+        q: "Bisa untuk venue semi-terbuka?",
+        a: `Bisa, selama booth berada di bawah atap dan ada listrik ${LISTRIK_CLASSIC}. Kabari kami kalau venue-nya terbuka supaya printer kami lindungi dari hujan.`,
+      },
+    ],
+  },
+  {
+    slug: "kota-tangerang",
+    parent: "tangerang",
+    name: "Kota Tangerang",
+    title: "Sewa Photobooth Kota Tangerang",
+    description:
+      "Sewa photobooth di Kota Tangerang: Cikokol, Karawaci, Cipondoh, sampai Benda dekat bandara, tanpa biaya transport. Pernah di Novotel Tangerang. Cetak instan unlimited untuk wedding dan acara pabrik.",
+    h1Tail: "Kota Tangerang",
+    cakupan: ["Tangerang", "Karawaci", "Cibodas", "Cipondoh", "Pinang", "Jatiuwung", "Periuk", "Neglasari", "Batuceper", "Benda"],
+    lead: "Kota Tangerang adalah kota hotel, pabrik, dan pusat pemerintahan di tepi Cisadane. Acaranya bergantian antara resepsi ballroom dan acara karyawan kawasan industri.",
+    story: [
+      "Februari 2026 kami melayani resepsi di Novotel Tangerang dengan cetakan 4R selama lima jam. Hotel dan gedung pertemuan di sekitar Jalan Sudirman, Cikokol, dan Karawaci jadi tempat resepsi utama, sementara Cipondoh dan Pinang lebih banyak diisi perumahan dengan clubhouse dan aula komplek.",
+      "Jatiuwung, Periuk, dan Cibodas adalah kawasan pabrik dengan acara karyawan yang pesertanya ratusan orang. Untuk acara seperti itu kami ikuti aturan izin masuk dan jadwal loading pabrik, dan menyiapkan dua titik booth kalau pesertanya berfoto serentak.",
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "Seluruh kecamatan Kota Tangerang, sampai Benda dan Neglasari dekat bandara, bebas biaya perjalanan.",
+      },
+      {
+        h: "Resepsi hotel durasi panjang",
+        p: "Resepsi lima jam di Novotel Tangerang kami layani dengan cetak unlimited 4R sepanjang acara.",
+      },
+      {
+        h: "Siap untuk acara karyawan",
+        p: "Data kru dan kendaraan untuk izin masuk kawasan industri kami kirim sebelum hari H.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed5.jpg", alt: "Cetakan photobooth wedding format 4R" },
+      { src: "/images/g-corp6.jpg", alt: "Photo strip acara tahun baru hotel" },
+      { src: "/images/g-corp2.jpg", alt: "Cetakan photobooth 4R acara instansi" },
+    ],
+    faq: [
+      {
+        q: "Apakah Kota Tangerang kena biaya transport?",
+        a: "Tidak. Seluruh Kota Tangerang termasuk area transport gratis kami se-Jabodetabek.",
+      },
+      {
+        q: "Pernah melayani acara di Kota Tangerang?",
+        a: "Pernah, salah satunya resepsi di Novotel Tangerang pada Februari 2026 dengan cetakan 4R selama lima jam.",
+      },
+      {
+        q: "Ciledug ikut Kota Tangerang?",
+        a: "Ikut, bersama Larangan dan Karang Tengah. Ketiganya kami bahas di halaman Sewa Photobooth Bintaro & Ciledug, dengan harga yang sama.",
+      },
+    ],
+  },
+  {
+    slug: "cikupa-balaraja",
+    parent: "tangerang",
+    name: "Cikupa & Balaraja",
+    title: "Sewa Photobooth Cikupa, Balaraja & Tigaraksa",
+    description:
+      "Sewa photobooth di Cikupa, Citra Raya, Balaraja, Pasar Kemis, dan Tigaraksa tanpa biaya transport. Cetak instan unlimited untuk resepsi, family day pabrik, dan acara instansi Kabupaten Tangerang.",
+    h1Tail: "Cikupa",
+    cakupan: ["Cikupa", "Panongan", "Balaraja", "Tigaraksa", "Pasar Kemis", "Jambe", "Cisoka", "Solear", "Jayanti", "Sindang Jaya", "Rajeg", "Sukamulya", "Kresek", "Gunung Kaler", "Mekar Baru", "Kronjo"],
+    cakupanLabel: "Cikupa, Balaraja & Tangerang barat",
+    lead: "Tangerang barat adalah wilayah pabrik besar dan perumahan baru, dengan pusat pemerintahan Kabupaten Tangerang di Tigaraksa. Jaraknya paling jauh dari Bogor, tapi transportnya tetap gratis.",
+    story: [
+      "Cikupa, Balaraja, dan Pasar Kemis dipenuhi kawasan industri di sepanjang tol Jakarta–Merak, dengan family day dan acara akhir tahun karyawan yang pesertanya bisa ratusan sampai ribuan orang. Di Tigaraksa ada pusat pemerintahan Kabupaten Tangerang yang rutin mengadakan acara dinas.",
+      "Perumahan seperti Citra Raya di Cikupa dan Panongan ramai oleh resepsi dan ulang tahun di clubhouse. Ke arah utara dan barat, Rajeg, Kresek, sampai Kronjo lebih banyak acara keluarga di rumah dan gedung desa. Karena ini area terjauh kami di Tangerang, tim berangkat lebih pagi supaya booth siap satu jam sebelum acara.",
+    ],
+    points: [
+      {
+        h: "Gratis sampai ujung barat",
+        p: "Dari Cikupa sampai Kronjo dan Gunung Kaler, seluruh Kabupaten Tangerang bebas biaya perjalanan.",
+      },
+      {
+        h: "Siap untuk family day pabrik",
+        p: "Untuk ribuan karyawan kami susun beberapa titik booth, hitungannya satu booth untuk sekitar 200 orang dalam tiga jam.",
+      },
+      {
+        h: "Dokumen untuk instansi",
+        p: "Penawaran dan invoice untuk acara dinas atau perusahaan kami siapkan sejak awal.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-corp5.jpg", alt: "Cetakan photobooth 4R acara perusahaan" },
+      { src: "/images/g-corp7.jpg", alt: "Photo strip 2R acara festival" },
+      { src: "/images/g-corp4.jpg", alt: "Cetakan photobooth malam penghargaan" },
+    ],
+    faq: [
+      {
+        q: "Apakah Balaraja dan Tigaraksa kena biaya transport?",
+        a: "Tidak. Seluruh Kabupaten Tangerang, termasuk Balaraja, Tigaraksa, dan Kronjo, bebas biaya perjalanan.",
+      },
+      {
+        q: "Bisa untuk family day pabrik dengan ribuan karyawan?",
+        a: "Bisa dengan beberapa titik booth. Sebutkan jumlah peserta dan rundown-nya, lalu kami hitung jumlah titik dan durasinya.",
+      },
+      {
+        q: "Jam berapa tim datang untuk acara di Tangerang barat?",
+        a: "Tetap paling lambat satu jam sebelum acara. Untuk wilayah ini tim berangkat lebih pagi karena jaraknya paling jauh dari basis kami.",
+      },
+    ],
+  },
+  {
+    slug: "pik-2",
+    parent: "tangerang",
+    name: "PIK 2 & Tangerang Utara",
+    title: "Sewa Photobooth PIK 2 & Tangerang Utara",
+    description:
+      "Sewa photobooth di PIK 2, Kosambi, Teluknaga, dan Tangerang utara tanpa biaya transport. Cetak instan unlimited untuk wedding, brand activation, dan acara di venue tepi laut.",
+    h1Tail: "PIK 2",
+    cakupan: ["Kosambi", "Teluknaga", "Pakuhaji", "Sepatan", "Sepatan Timur", "Mauk", "Kemiri", "Sukadiri"],
+    cakupanLabel: "PIK 2 & Tangerang utara",
+    lead: "PIK 2 tumbuh cepat di pesisir Kosambi dan Teluknaga, dengan venue tepi laut, restoran, dan ruang acara baru. Di sekelilingnya, Tangerang utara masih didominasi acara keluarga di rumah.",
+    story: [
+      "Kawasan PIK 2 membentang di Kosambi, Teluknaga, sampai Pakuhaji, bersebelahan dengan Pantai Indah Kapuk di Jakarta Utara. Banyak venue-nya semi-terbuka dan dekat laut, jadi tim memilih titik booth yang terlindung dari angin dan hujan sebelum memasang alat.",
+      `Di luar PIK 2, Sepatan, Mauk, sampai Kemiri lebih banyak mengadakan resepsi di rumah dengan tenda halaman. Booth kami cukup dengan area sekitar ${AREA_CLASSIC}, ${MEJA_KURSI}, dan satu sumber listrik.`,
+    ],
+    points: [
+      {
+        h: "Gratis transport",
+        p: "PIK 2, Kosambi, Teluknaga, sampai Mauk dan Kemiri bebas biaya perjalanan.",
+      },
+      {
+        h: "Siap untuk venue tepi laut",
+        p: `Booth berdiri di bawah atap atau tenda dengan listrik ${LISTRIK_CLASSIC}, dan printer kami lindungi dari angin laut.`,
+      },
+      {
+        h: "Resepsi tenda halaman",
+        p: "Cetak unlimited membuat tamu yang datang bergelombang sepanjang hari tetap pulang membawa lembarannya.",
+      },
+    ],
+    prints: [
+      { src: "/images/g-wed9.jpg", alt: "Cetakan photobooth pernikahan: lima tamu muda berpose di depan dekorasi bunga biru dan putih" },
+      { src: "/images/g-strip1.jpg", alt: "Photo strip acara reuni dengan frame custom" },
+      { src: "/images/g-wed2.jpg", alt: "Cetakan polaroid photobooth resepsi pernikahan" },
+    ],
+    faq: [
+      {
+        q: "PIK 2 masuk Jakarta atau Tangerang?",
+        a: "PIK 2 sebagian besar masuk Kabupaten Tangerang (Kosambi, Teluknaga, Pakuhaji), sedangkan PIK 1 masuk Jakarta Utara. Keduanya bebas biaya transport.",
+      },
+      {
+        q: "Apakah Mauk dan Sepatan kena biaya transport?",
+        a: "Tidak. Seluruh Kabupaten Tangerang, termasuk Tangerang utara, bebas biaya perjalanan.",
+      },
+      {
+        q: "Bisa untuk acara malam di tepi laut?",
+        a: "Bisa, asal ada atap atau tenda di atas booth. Beri tahu kami sejak awal supaya tim membawa penutup tambahan untuk printer.",
       },
     ],
   },

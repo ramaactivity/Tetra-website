@@ -5952,6 +5952,29 @@ html.reduced .gx-controls {
     letter-spacing: 0.08em;
   }
 }
+.hbn-ok {
+  white-space: nowrap;
+}
+.hbn-areas--2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 24px;
+}
+.hbn-areas--2 .hbn-ok {
+  display: none;
+}
+.hbn-areas--2 .hbn-row {
+  min-height: 48px;
+}
+.hbn-areas--2 li:last-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 560px) {
+  .hbn-ok {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+}
 /* baris cakupan non-tautan di banner area (sama dengan baris tautan) */
 .hbn-row {
   display: flex;
@@ -6061,7 +6084,7 @@ html.reduced .gx-controls {
     gap: 18px;
   }
   .area-prints {
-    --ap-h: 128px;
+    --ap-h: 112px;
     gap: 12px;
     margin-top: 34px;
   }

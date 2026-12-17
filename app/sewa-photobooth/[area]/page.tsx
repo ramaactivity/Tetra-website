@@ -222,7 +222,9 @@ export default async function AreaPage({ params }: Props) {
               <p className="hbn-note">Kecuali Magazine Box.</p>
               <WaButton label={`Cek Jadwal di ${area.name}`} asal="area-banner" lokasi={area.name} />
             </div>
-            <ul className="hbn-areas">
+            {/* Daftar kecamatan panjang (>8) jadi dua kolom tanpa label per baris,
+                supaya banner tidak setinggi layar; label cukup sekali di judul. */}
+            <ul className={subs.length === 0 && area.cakupan.length > 8 ? "hbn-areas hbn-areas--2" : "hbn-areas"}>
               {subs.length > 0
                 ? subs.map((sub) => (
                     <li key={sub.slug}>
