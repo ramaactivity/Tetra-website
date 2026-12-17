@@ -7,6 +7,8 @@ import Link from "next/link";
 import { AREAS } from "@/lib/areas";
 import { EVENTS } from "@/lib/events";
 import LipatFooter from "./LipatFooter";
+import KartuIkon from "./KartuIkon";
+import { TRANSPORT_FREE } from "@/lib/facts";
 
 // CTA + Footer. The prototype's "Preview situs" toast and the footer's preview
 // fine-print are intentionally removed for production.
@@ -54,14 +56,13 @@ export default function CtaFooter() {
       <footer>
         <LipatFooter />
         <div className="wrap">
-          <div className="top">
-            <div className="col">
-              <h3>Tetra Photobooth</h3>
-              <p>Sewa photobooth premium — Bogor, Jawa Barat</p>
-              <p>Melayani Jakarta, Bogor, Depok, Tangerang &amp; Bekasi</p>
-              <p>
-                {LEGAL.owner} · NIB {LEGAL.nib}
-              </p>
+          {/* Atas: identitas di kiri, tiga kelompok tautan di kanan. Kelompok = <details>
+              supaya di HP jadi akordeon (LipatFooter); di desktop selalu terbuka. */}
+          <div className="ftr-top">
+            <div className="ftr-brand">
+              <img src="/images/word-white.png" alt="Tetra Photobooth" width={140} height={34} />
+              <p>Sewa photobooth premium dari Bogor. Melayani Jakarta, Bogor, Depok, Tangerang &amp; Bekasi.</p>
+              <SocialLinks className="ftr-socials" />
             </div>
             <details className="col" open>
               <summary>
@@ -101,44 +102,44 @@ export default function CtaFooter() {
                 </a>
               ))}
             </details>
-            <details className="col" open>
-              <summary>
-                <h3>Area Layanan</h3>
-              </summary>
-              {/* Kota utama dulu, lalu sub-areanya. Semua halaman area
-                  ditaut dari sini supaya tidak ada yang hanya bergantung pada
-                  tautan dari halaman hub — sub-area sempat tidak terjangkau
-                  dari beranda sama sekali. */}
+          </div>
+
+          {/* Area layanan: satu panel, satu kolom per kota, sub-area tersusun ke bawah
+              (Rama 17 Des 2026: versi berderet "seperti tumpukan teks"). Semua halaman
+              area tetap ditaut dari sini supaya tidak bergantung pada halaman hub. */}
+          <details className="col ftr-areas" open>
+            <summary>
+              <h3>
+                <KartuIkon ikon="pin" />
+                Area layanan
+              </h3>
+              <span className="ftr-areas-note">{TRANSPORT_FREE}</span>
+            </summary>
+            <div className="ftr-areas-grid">
               {AREAS.filter((a) => !a.parent).map((kota) => (
-                <span className="ftr-area" key={kota.slug}>
-                  <a href={`/sewa-photobooth/${kota.slug}`}>
-                    Sewa Photobooth {kota.name}
+                <div className="ftr-kota" key={kota.slug}>
+                  <a className="ftr-kota-link" href={`/sewa-photobooth/${kota.slug}`}>
+                    <span className="ftr-kota-pre">Sewa Photobooth</span> {kota.name}
                   </a>
                   {AREAS.filter((s) => s.parent === kota.slug).map((sub) => (
-                    <a
-                      className="ftr-sub"
-                      key={sub.slug}
-                      href={`/sewa-photobooth/${sub.slug}`}
-                    >
+                    <a className="ftr-sub" key={sub.slug} href={`/sewa-photobooth/${sub.slug}`}>
                       {sub.name}
                     </a>
                   ))}
-                </span>
+                </div>
               ))}
-            </details>
-            <details className="col" open>
-              <summary>
-                <h3>Legal</h3>
-              </summary>
+            </div>
+          </details>
+
+          <div className="ftr-bottom">
+            <span>
+              © 2026 Tetra Photobooth · {LEGAL.owner} · NIB {LEGAL.nib}
+            </span>
+            <nav aria-label="Legal">
               <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
               <a href="/kebijakan-refund">Kebijakan Refund</a>
               <a href="/privasi">Kebijakan Privasi</a>
-            </details>
-          </div>
-          <div className="brand">
-            <img src="/images/word-white.png" alt="Tetra Photobooth" />
-            <SocialLinks className="ftr-socials" />
-            <div className="fine">© 2026 Tetra Photobooth</div>
+            </nav>
           </div>
         </div>
       </footer>

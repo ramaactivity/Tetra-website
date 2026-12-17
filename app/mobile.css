@@ -106,13 +106,6 @@ picture.rsp {
   footer {
     padding: 48px 0 36px;
   }
-  footer .top {
-    padding-bottom: 40px;
-    gap: 28px;
-  }
-  footer .brand {
-    padding-top: 32px;
-  }
 
   /* ---- typography: trim the largest display minimums so headings sit on a
      phone instead of dominating it (keeps gold italic accents intact) ---- */
@@ -913,11 +906,60 @@ footer details.col > summary::-webkit-details-marker {
   }
 
   /* ---- footer: kelompok tautan jadi akordeon, target sentuh lega ---- */
-  footer .top {
-    gap: 0;
+  .ftr-top {
+    display: block;
   }
-  footer .top > .col:first-child {
-    margin-bottom: 18px;
+  .ftr-brand {
+    margin-bottom: 22px;
+  }
+  .ftr-areas {
+    margin-top: 0;
+    padding: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .ftr-areas > summary {
+    flex-wrap: nowrap;
+    margin-bottom: 0;
+  }
+  .ftr-areas-note,
+  .ftr-areas .kartu-ikon {
+    display: none;
+  }
+  .ftr-areas-grid {
+    display: block;
+  }
+  .ftr-kota {
+    padding: 4px 0 12px;
+  }
+  .ftr-kota-pre {
+    display: inline;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    color: inherit;
+  }
+  footer .col .ftr-kota-link {
+    font-family: var(--sans);
+    font-size: 15px;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 2px;
+  }
+  .ftr-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ftr-bottom nav {
+    gap: 0 22px;
+  }
+  .ftr-bottom nav a {
+    padding: 10px 0;
   }
   footer details.col {
     width: 100%;
@@ -957,12 +999,11 @@ footer details.col > summary::-webkit-details-marker {
     padding: 9px 0;
     line-height: 1.5;
   }
-  footer .ftr-area .ftr-sub {
+  footer .col .ftr-sub {
+    display: inline-block;
     padding: 8px 12px 8px 0;
     font-size: 14px;
-  }
-  footer .brand .socials {
-    display: none;
+    line-height: 1.5;
   }
 }
 
@@ -1204,7 +1245,7 @@ footer details.col > summary::-webkit-details-marker {
   .gal-socials > span {
     font-size: 13px;
   }
-  footer .ftr-area .ftr-sub {
+  footer .col .ftr-sub {
     padding: 12px 14px 12px 0;
   }
   .artikel-remah a {

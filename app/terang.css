@@ -29,7 +29,7 @@ html.terang header.solid {
   box-shadow: 0 8px 30px -18px rgba(70, 48, 18, 0.35);
 }
 html.terang header .nlogo img,
-html.terang footer .brand img {
+html.terang footer .ftr-brand img {
   filter: brightness(0.16) sepia(0.5);
 }
 
@@ -260,5 +260,18 @@ html.terang .pl-download-inner::before {
 html.terang .hinc--gold .kartu-ikon,
 html.terang .pl-download-inner .kartu-ikon {
   color: var(--ink);
+}
+html.terang .ftr-areas {
+  border-color: rgba(122, 90, 34, 0.16);
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(200, 169, 106, 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, #fffdf9 0%, #faf2e4 100%);
+  box-shadow: inset 0 1px 0 #fff;
+}
+@media (max-width: 768px) {
+  html.terang .ftr-areas {
+    background: none;
+    box-shadow: none;
+  }
 }
 
