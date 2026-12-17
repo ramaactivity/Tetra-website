@@ -22,7 +22,7 @@ const artikel: Artikel = {
 Acara kantor kami di Jakarta terbagi ke dua jenis tempat:
 
 - **Gedung perkantoran**, untuk town hall, perayaan ulang tahun perusahaan, dan acara internal di lantai kantor atau aula gedung. Lima acara kami di Jakarta Selatan berlangsung di gedung seperti ini.
-- **Ballroom hotel**, untuk gala dinner, awarding, dan acara dengan tamu dari luar. Contohnya di Hotel Indonesia Kempinski dan Artotel Thamrin.
+- **Ballroom hotel**, untuk [gala dinner](/artikel/gala-dinner-perusahaan), awarding, dan acara dengan tamu dari luar. Contohnya di Hotel Indonesia Kempinski dan Artotel Thamrin.
 
 | Venue | Durasi dan format | Cetakan |
 |---|---|---|

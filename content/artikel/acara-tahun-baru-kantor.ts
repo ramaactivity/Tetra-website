@@ -27,7 +27,7 @@ Ada tiga konsep yang paling sering dipakai perusahaan. Pilih satu yang paling se
 | Malam pergantian tahun | 31 Desember malam | Perayaan bersama keluarga karyawan |
 | Kick-off awal tahun | Januari | Menyampaikan target dan arah baru |
 
-Gala dinner paling umum karena tidak mengambil malam tahun baru karyawan. Malam pergantian tahun cocok untuk perusahaan yang ingin merayakan bersama keluarga, biasanya di hotel dengan paket menginap. Kick-off lebih banyak berisi rapat dan presentasi, lalu ditutup dengan makan malam dan hiburan.
+Gala dinner paling umum karena tidak mengambil malam tahun baru karyawan. Persiapannya, dari venue sampai dress code, dibahas di artikel [gala dinner perusahaan](/artikel/gala-dinner-perusahaan). Malam pergantian tahun cocok untuk perusahaan yang ingin merayakan bersama keluarga, biasanya di hotel dengan paket menginap. Kick-off lebih banyak berisi rapat dan presentasi, lalu ditutup dengan makan malam dan hiburan.
 
 ## Seperti apa rundown acara tahun baru kantor?
 

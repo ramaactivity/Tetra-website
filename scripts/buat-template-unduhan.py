@@ -1505,6 +1505,125 @@ def buat_grand_opening():
     return wb
 
 
+GALA_RUNDOWN = [
+    ("Registrasi, welcome drink, photobooth dibuka", 60, "Panitia", "Foyer"),
+    ("MC membuka acara", 5, "MC", "Panggung"),
+    ("Indonesia Raya (opsional) dan doa", 10, "MC", "Panggung"),
+    ("Sambutan pimpinan (maksimal 10 menit)", 10, "Direksi", "Panggung"),
+    ("Opening performance", 10, "Penampil", "Panggung"),
+    ("Makan malam dengan musik pengiring; foto per meja sebelum dessert", 60, "Banquet / band", "Ballroom"),
+    ("Awarding karyawan", 30, "MC / HR", "Panggung"),
+    ("Hiburan utama", 30, "Band / penampil", "Panggung"),
+    ("Lucky draw hadiah utama", 20, "MC", "Panggung"),
+    ("Penutup dan foto bersama", 10, "MC / fotografer", "Panggung"),
+]
+GALA_CHECKLIST = [
+    ("H-4 bulan", 120, [
+        ("Tentukan tujuan acara, tanggal, perkiraan jumlah tamu, dan anggaran", "Konsep"),
+        ("Survei 2-3 venue; tanyakan kapasitas banquet (meja bundar), bukan kapasitas theater", "Venue"),
+        ("Booking venue; Desember termasuk musim ramai acara akhir tahun", "Venue"),
+    ]),
+    ("H-3 bulan", 90, [
+        ("Tentukan tema dan dress code", "Konsep"),
+        ("Pesan vendor: MC, hiburan, dekorasi, fotografer, photobooth", "Vendor"),
+        ("Tentukan kategori awarding dan cara penilaiannya", "Acara"),
+    ]),
+    ("H-2 bulan", 60, [
+        ("Kirim save the date ke peserta", "Tamu"),
+        ("Siapkan hadiah lucky draw; untuk hadiah besar atau peserta dari luar perusahaan, tanyakan ke bagian legal", "Hadiah"),
+        ("Kumpulkan data peserta: kehadiran dan pantangan makanan", "Tamu"),
+    ]),
+    ("H-1 bulan", 30, [
+        ("Susun draft susunan acara dan naskah MC", "Acara"),
+        ("Desain frame photobooth: logo, tema, nama acara, tanggal", "Vendor"),
+        ("Produksi video awarding dan materi layar", "Acara"),
+        ("Kirim undangan resmi beserta dress code dan contohnya", "Tamu"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Technical meeting dengan venue: layout, menu, jam loading vendor", "Venue"),
+        ("Konfirmasi jumlah pax final ke venue", "Venue"),
+        ("Susun denah meja, termasuk meja VIP", "Tamu"),
+    ]),
+    ("H-1 minggu", 7, [
+        ("Konfirmasi ulang semua vendor dan jam kedatangan", "Vendor"),
+        ("Cetak name tag, nomor meja, sertifikat, atau piala", "Perlengkapan"),
+        ("Siapkan daftar pemenang awarding dan urutan pemanggilan", "Acara"),
+    ]),
+    ("H-1", 1, [
+        ("Gladi resik bersama MC, operator sound, dan pemberi penghargaan", "Acara"),
+        ("Cek area photobooth: sekitar 3 x 4 meter, 1 meja, 2 kursi, listrik sekitar 500 watt", "Perlengkapan"),
+    ]),
+    ("Hari H", 0, [
+        ("Tes sound dan layar sebelum registrasi dibuka", "Acara"),
+        ("Tunjuk satu PIC per segmen dan satu PIC untuk semua vendor", "Acara"),
+        ("Foto per meja sebelum dessert, sebelum tamu mulai pulang", "Dokumentasi"),
+    ]),
+]
+GALA_NASKAH = [
+    ("Pembukaan", "Selamat malam Bapak, Ibu, dan rekan-rekan sekalian. Selamat datang di [nama acara] [nama perusahaan]. Saya [nama MC], yang akan memandu acara malam ini."),
+    ("Indonesia Raya (opsional)", "Sebelum acara dimulai, hadirin dimohon berdiri untuk bersama-sama menyanyikan lagu kebangsaan Indonesia Raya."),
+    ("Doa", "Supaya acara malam ini berjalan lancar, kita berdoa menurut agama dan kepercayaan masing-masing. Doa akan dipimpin oleh [nama]. Berdoa, dimulai."),
+    ("Sambutan", "Untuk membuka acara secara resmi, kami persilakan [nama dan jabatan] menyampaikan sambutan."),
+    ("Makan malam", "Hidangan makan malam sudah siap. Silakan menikmati makan malam bersama rekan semeja. Sambil makan, tim fotografer akan berkeliling untuk foto per meja."),
+    ("Awarding", "Kita sampai di acara yang paling ditunggu: [nama penghargaan]. Untuk kategori [nama kategori], penghargaan diberikan kepada... [nama pemenang]! Kami persilakan maju ke panggung, dan penghargaan akan diserahkan oleh [nama]."),
+    ("Lucky draw", "Saatnya lucky draw. Siapkan nomor undian Anda. Hadiah berikutnya adalah [hadiah], dan pemenangnya adalah nomor... [nomor]!"),
+    ("Penutup", "Terima kasih atas kerja keras dan kebersamaan selama [tahun ini / periode]. Sebelum pulang, jangan lupa berfoto di photobooth dan membawa pulang cetakannya. Selamat malam."),
+]
+
+
+def buat_gala_dinner():
+    wb = Workbook()
+    slug = "gala-dinner-perusahaan"
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    judul(ws, "Kit Gala Dinner Perusahaan", "Isi sel kuning; tenggat di tab Persiapan dan jumlah meja dihitung otomatis.")
+    isian = [("Tanggal gala dinner", date(2027, 12, 4), "dddd, d mmmm yyyy"), ("Jumlah tamu", 200, "0"), ("Kursi per meja bundar", 10, "0")]
+    for i, (label, nilai, fmt) in enumerate(isian, start=4):
+        ws[f"A{i}"], ws[f"B{i}"] = label, nilai
+        ws[f"B{i}"].number_format = fmt
+        ws[f"B{i}"].fill = INPUT_FILL
+        ws[f"A{i}"].font = Font(bold=True)
+    ws["A7"], ws["B7"] = "Jumlah meja", "=IF(B6>0,ROUNDUP(B5/B6,0),0)"
+    ws["A7"].font = Font(bold=True)
+    ws["A9"] = "Tab Persiapan: ubah status Belum / Proses / Selesai. Tugas lewat tenggat yang belum selesai berwarna merah."
+    ws["A10"] = "Tab Susunan acara: ubah jam mulai dan durasi; jam lainnya menyesuaikan."
+    ws["A11"] = "Tab Naskah MC: ganti teks dalam kurung siku."
+    ws["A13"] = KAKI + slug
+    ws["A13"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 24
+    ws.column_dimensions["B"].width = 34
+
+    c = wb.create_sheet("Persiapan")
+    header(c, 1, ["Tahap", "Tugas", "Kategori", "Penanggung jawab", "Hari sebelum acara", "Tenggat", "Status", "Catatan"],
+           [14, 62, 13, 18, 11, 20, 11, 28])
+    r = 2
+    for tahap, hari, tugas in GALA_CHECKLIST:
+        for t, kat in tugas:
+            c.append([tahap, t, kat, "", hari, f"='Mulai di sini'!$B$4-E{r}", "Belum", ""])
+            c[f"F{r}"].number_format = "ddd, d mmm yyyy"
+            for cell in c[r]:
+                cell.border = GARIS
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            r += 1
+    akhir = r + 30
+    dropdown(c, f"G2:G{akhir}", ["Belum", "Proses", "Selesai"])
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['$G2="Selesai"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['AND($F2<>"",$F2<TODAY(),$G2<>"Selesai")'], font=Font(color="B42318", bold=True)))
+    c.auto_filter.ref = f"A1:H{r - 1}"
+
+    sheet_rundown(wb, "Susunan acara", time(18, 0), GALA_RUNDOWN, slug=slug)
+
+    n = wb.create_sheet("Naskah MC")
+    judul(n, "Naskah MC Gala Dinner", "Ganti teks dalam kurung siku. Sambutan pimpinan idealnya tidak lebih dari 10 menit.")
+    header(n, 4, ["Segmen", "Naskah"], [22, 100])
+    for seg, teks in GALA_NASKAH:
+        n.append([seg, teks])
+        for cell in n[n.max_row]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    return wb
+
+
 PEMBERKATAN_CHECKLIST = [
     ("Katolik", 180, "Daftar ke paroki dan pilih slot pemberkatan (beberapa paroki minta 6-12 bulan sebelumnya)"),
     ("Katolik", 150, "Ikut Kursus Persiapan Perkawinan (KPP/MRT); jadwalnya hanya di bulan tertentu"),
@@ -1593,4 +1712,5 @@ if __name__ == "__main__":
     buat_tea_pai().save(OUT / "daftar-penerima-tea-pai-tetra.xlsx")
     buat_grand_opening().save(OUT / "kit-grand-opening-tetra.xlsx")
     buat_pemberkatan().save(OUT / "kit-pemberkatan-nikah-tetra.xlsx")
+    buat_gala_dinner().save(OUT / "kit-gala-dinner-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
