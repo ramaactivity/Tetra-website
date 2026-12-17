@@ -71,7 +71,7 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Jum 11 Des 2026 | acara-tahun-baru-kantor | acara tahun baru kantor |
 | Jum 11 Des 2026 | bukber-kantor | bukber kantor |
 | Jum 11 Des 2026 | halal-bihalal-kantor | halal bihalal kantor |
-| Jum 11 Des 2026 | photobooth-lebaran | photobooth lebaran |
+| Jum 11 Des 2026 | photobooth-lebaran | photobooth lebaran → backdrop halal bihalal (retarget 17 Des) |
 | Jum 11 Des 2026 | mingle-photobooth | mingle photobooth |
 | Jum 11 Des 2026 | mingle-photobooth-vs-photobooth | mingle photobooth vs photobooth |
 | Jum 11 Des 2026 | harga-photobooth-wedding | harga photobooth wedding |
