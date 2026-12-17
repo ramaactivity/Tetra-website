@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
         destination: "https://tetraphoto.com/:path*",
         permanent: true,
       },
+      // Artikel tren 2026 sempat tayang beberapa jam (17 Des 2026) lalu diganti
+      // versi 2027 atas permintaan Rama karena 2026 tinggal dua minggu.
+      {
+        source: "/artikel/tren-pernikahan-2026",
+        destination: "/artikel/tren-pernikahan-2027",
+        permanent: true,
+      },
     ];
   },
   // Link PDF pricelist (dari tombol maupun yang dikirim admin/bot WA) langsung

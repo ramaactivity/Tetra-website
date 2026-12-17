@@ -29,7 +29,7 @@ Jadi konsep wedding Gen Z bukan menolak tradisi. Yang berubah adalah cara meraya
 
 ## Apakah intimate wedding berarti tamunya sedikit sekali?
 
-Tidak selalu. Survei Bridestory terhadap 5.000 calon pengantin pada akhir 2025 mencatat 42% responden menyiapkan 101 sampai 300 tamu, dan hanya 3,5% yang tamunya di bawah 50 orang ([Liputan6](https://www.liputan6.com/lifestyle/read/6262327/survei-tren-pernikahan-2026-november-jadi-bulan-favorit-calon-pengantin-dengan-persiapan-lebih-dari-setahun)). Data Jakpat juga menunjukkan 86% Gen Z tetap mengundang keluarga besar. Angka lain dari survei Bridestory, termasuk bulan favorit dan venue, dirangkum di artikel [tren pernikahan 2026](/artikel/tren-pernikahan-2026).
+Tidak selalu. Survei Bridestory terhadap 5.000 calon pengantin pada akhir 2025 mencatat 42% responden menyiapkan 101 sampai 300 tamu, dan hanya 3,5% yang tamunya di bawah 50 orang ([Liputan6](https://www.liputan6.com/lifestyle/read/6262327/survei-tren-pernikahan-2026-november-jadi-bulan-favorit-calon-pengantin-dengan-persiapan-lebih-dari-setahun)). Data Jakpat juga menunjukkan 86% Gen Z tetap mengundang keluarga besar. Angka lain dari survei Bridestory, termasuk bulan favorit dan venue, dirangkum di artikel [tren pernikahan 2027](/artikel/tren-pernikahan-2027).
 
 Artinya, "intimate" lebih tepat dibaca sebagai suasana daripada angka. Tamu yang datang adalah orang yang memang kenal pengantin, sehingga resepsi bisa terasa akrab meski jumlahnya ratusan. Panduan jumlah tamu dan rundown versi kecil ada di artikel [intimate wedding](/artikel/intimate-wedding).
 
@@ -72,7 +72,7 @@ Contoh paling dekat datang dari pernikahan Rizka (Ceca) dan Iqbal, pemilik Tetra
 
 ![Pengantin berbusana adat Sunda berjoget di tengah kerumunan tamu di taman](/images/a-ceca-iqbal-joget.jpg "Pengantin berjoget bersama tamu di taman, tanpa duduk di pelaminan.")
 
-Kuncinya ada pada urutan: momen formal seperti akad dan sungkeman diletakkan di awal, lalu bagian yang lebih bebas menyusul setelahnya. Contoh susunan jam yang lebih umum ada di artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan), dan pilihan pengisi acara selain organ tunggal ada di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan).
+Kuncinya ada pada urutan: momen formal seperti akad dan sungkeman diletakkan di awal, lalu bagian yang lebih bebas menyusul setelahnya. Sebagian pengantin memisahkan bagian bebas ini menjadi pesta sendiri untuk teman, dibahas di artikel [after party wedding](/artikel/after-party-wedding). Contoh susunan jam yang lebih umum ada di artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan), dan pilihan pengisi acara selain organ tunggal ada di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan).
 
 ## Photobooth apa yang cocok untuk wedding Gen Z?
 
