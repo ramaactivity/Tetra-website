@@ -14,31 +14,39 @@ import { useEffect, useRef, useState } from "react";
 // Entries with a `logo` render as an image; if that file is missing/fails to load
 // the item falls back to a flat-white wordmark so the strip never breaks — drop a
 // correctly-named transparent file into /public/images/logos and it appears.
-type Client = { name: string; logo?: string; tall?: boolean; dark?: boolean };
+// pale: logo bergaris tipis yang butuh ruang lebih (Captain). Emas aslinya tidak
+// kontras di ubin putih → file-nya dibuat hitam polos atas permintaan Rama (17 Des);
+// jangan pakai CSS filter (latar ubin ada di <img> itu sendiri, ikut berubah).
+// big: logo ringkas (lambang BAZNAS, script Yokke) — ruang dalam ubin ditipiskan
+// supaya ukurannya setara wordmark lain.
+type Client = { name: string; logo?: string; tall?: boolean; pale?: boolean; big?: boolean };
 
 const CLIENTS: Client[] = [
   // — verified official logos, heaviest names first —
   { name: "Pertamina", logo: "/images/logos/pertamina.svg" },
   { name: "Bank Mandiri", logo: "/images/logos/mandiri.svg" },
+  { name: "BRI", logo: "/images/logos/bri.svg" },
   { name: "Coca-Cola", logo: "/images/logos/coca-cola.svg" },
-  { name: "Astra", logo: "/images/logos/astra.png" }, // klien: Astra Daihatsu Sales Operation (DSO)
+  { name: "Astra", logo: "/images/logos/astra.png" },
   { name: "CIMB Niaga", logo: "/images/logos/cimb-niaga.svg" },
   { name: "Pelindo", logo: "/images/logos/pelindo.png" },
   { name: "Danantara", logo: "/images/logos/danantara.svg" },
   { name: "Jamkrindo", logo: "/images/logos/jamkrindo.png" },
   { name: "SeaBank", logo: "/images/logos/seabank.svg" },
+  { name: "Bank Raya", logo: "/images/logos/bank-raya.svg", tall: true },
   { name: "United Tractors", logo: "/images/logos/united-tractors.svg" },
+  // — sisanya: di HP ada di balik tombol "Lihat klien lainnya" —
+  { name: "Daihatsu Sales Operation", logo: "/images/logos/daihatsu.svg" }, // divisi Astra
   { name: "Indocement", logo: "/images/logos/indocement.svg", tall: true },
-  { name: "BAZNAS", logo: "/images/logos/baznas.svg", tall: true },
-  // — sisanya: di HP ada di balik tombol "Lihat … klien lainnya" —
+  { name: "BAZNAS", logo: "/images/logos/baznas.svg", tall: true, big: true },
   { name: "JW Marriott", logo: "/images/logos/jw-marriott.svg", tall: true },
   // NOTE: logo provided is "Kementerian Pendidikan Dasar & Menengah"
   // (Kemendikdasmen), which differs from the previous "Kemenag DKI" entry.
   { name: "Kemendikdasmen", logo: "/images/logos/kemendikdasmen.svg", tall: true },
   // PT Mitra Transaksi Indonesia tidak punya logo korporat terpisah; merek resminya Yokke.
-  { name: "Mitra Transaksi Indonesia (Yokke)", logo: "/images/logos/mitra-transaksi.svg" },
+  { name: "Mitra Transaksi Indonesia (Yokke)", logo: "/images/logos/mitra-transaksi.svg", big: true },
   { name: "Ancol", logo: "/images/logos/ancol.svg" },
-  { name: "Captain Barbershop", logo: "/images/logos/captain-barbershop.png" },
+  { name: "Captain Barbershop", logo: "/images/logos/captain-barbershop.png", pale: true },
   { name: "Implora", logo: "/images/logos/implora.png" },
   // PAI's mark was white-on-dark; recoloured to near-black on transparent so it
   // sits on the same white tile as the rest (consistent wall).
@@ -64,7 +72,7 @@ function Item({ c }: { c: Client }) {
       // eslint-disable-next-line @next/next/no-img-element
       <img
         ref={ref}
-        className={["mq-logo", c.tall && "tall", c.dark && "dark"].filter(Boolean).join(" ")}
+        className={["mq-logo", c.tall && "tall", c.pale && "pale", c.big && "big"].filter(Boolean).join(" ")}
         src={c.logo}
         alt={c.name}
         loading="lazy"
@@ -90,7 +98,7 @@ function Group({ items, hidden = false }: { items: Client[]; hidden?: boolean })
 
 function GridLogo({ c }: { c: Client }) {
   return (
-    <li className={c.tall ? "tall" : undefined}>
+    <li className={[c.tall && "tall", c.pale && "pale", c.big && "big"].filter(Boolean).join(" ") || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
     </li>
@@ -125,13 +133,16 @@ export default function TrustedBy() {
           ))}
         </ul>
         <details>
-          <summary>Lihat {CLIENTS.length - HP_SHOWN} klien lainnya</summary>
+          <summary>Lihat klien lainnya</summary>
           <ul aria-label="Klien lainnya">
             {CLIENTS.slice(HP_SHOWN).map((c) => (
               <GridLogo key={c.name} c={c} />
             ))}
           </ul>
         </details>
+        <p className="more">
+          Dan deretan nama lain yang terus bertambah.
+        </p>
       </div>
       <div className="marquee rev" aria-hidden>
         <div className="marquee-track">

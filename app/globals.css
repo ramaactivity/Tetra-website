@@ -1117,6 +1117,21 @@ html.terang .tema-btn .tema-moon {
 
 /* trusted strip */
 .trust-strip {
+  /* kaca buram putih susu — dipakai ubin logo desktop & papan logo HP. Versi krem
+     sudah dicoba & ditolak (17 Des): logo jadi kurang jelas. Tetap putih. */
+  --frost:
+    radial-gradient(90% 120% at 0% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(70% 110% at 100% 100%, rgba(186, 204, 255, 0.5), rgba(186, 204, 255, 0) 65%),
+    radial-gradient(60% 90% at 8% 100%, rgba(226, 206, 255, 0.42), rgba(226, 206, 255, 0) 60%),
+    radial-gradient(55% 80% at 100% 0%, rgba(255, 228, 196, 0.45), rgba(255, 228, 196, 0) 60%),
+    linear-gradient(165deg, rgba(250, 250, 253, 0.84), rgba(233, 236, 246, 0.78));
+  --frost-sh:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 22px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(120, 130, 170, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 18px 40px -14px rgba(0, 0, 0, 0.6),
+    0 0 36px -14px rgba(190, 205, 255, 0.35);
   padding: 5vh 0;
 }
 .trust-strip .lbl {
@@ -1166,28 +1181,21 @@ html.terang .tema-btn .tema-moon {
   padding-right: 28px;
   flex: 0 0 auto;
 }
-/* Logo chips — "papan nama" seragam: tiap klien satu ubin kaca putih PEJAL
-   (glassmorphism tanpa transparansi, Rama 17 Des) dengan UKURAN SAMA. Ciri kaca
-   dibangun dari kilau diagonal, tepi atas terang, dan bayangan berlapis — bukan
-   backdrop-filter (berat di pita berjalan, dan latar harus tetap putih supaya
-   logo gelap tetap kontras). Logo WAJIB warna asli perusahaan — jangan diberi
-   filter abu/siluet (Rama 17 Des). */
+/* Logo chips — "papan nama" seragam: tiap klien satu ubin KACA BURAM putih susu
+   (frosted glass, Rama 17 Des: bukan putih rata, bukan tembus pandang) dengan
+   UKURAN SAMA. Semburat pastel lembut (lavender, biru es, sampanye) + kilau di
+   pojok + tepi terang memberi kesan kaca; dasarnya ~80% putih (sedikit tembus,
+   Rama 17 Des) — jangan lebih rendah, logo gelap harus tetap kontras. Tanpa backdrop-filter (berat di pita berjalan). Logo WAJIB
+   warna asli perusahaan — jangan diberi filter abu/siluet (Rama 17 Des). */
 .marquee-group span,
 .marquee-group .mq-logo {
   box-sizing: border-box;
   width: 200px;
   height: 84px;
   border-radius: 16px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
-    linear-gradient(180deg, #ffffff 0%, #eef0f3 100%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(20, 24, 32, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    0 18px 40px -14px rgba(0, 0, 0, 0.6);
+  background: var(--frost);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--frost-sh);
   flex: 0 0 auto;
   transition: transform 0.5s var(--ease-out-quart);
 }
@@ -1203,6 +1211,15 @@ html.terang .tema-btn .tema-moon {
 /* lambang bertumpuk (Tiga Roda, Tut Wuri, griffin, BAZNAS) butuh tinggi penuh */
 .marquee-group .mq-logo.tall {
   padding: 9px 30px;
+}
+.marquee-group .mq-logo.big {
+  padding: 4px 22px;
+}
+/* logo bergaris tipis (Captain) — diberi ruang lebih. File-nya sudah hitam polos
+   (Rama 17 Des); jangan pakai CSS filter di sini: latar ubin ada di <img> itu
+   sendiri, jadi filter ikut menggelapkan ubin. */
+.marquee-group .mq-logo.pale {
+  padding: 14px 18px;
 }
 /* wordmark fallback — teks gelap di ubin yang sama */
 .marquee-group span {
