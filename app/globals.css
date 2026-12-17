@@ -5958,7 +5958,10 @@ html.reduced .gx-controls {
   display: block;
   width: 100%;
   height: auto;
+  /* tinggi dipesan dari rasio file (HeroDinding) sebelum foto termuat */
+  aspect-ratio: var(--r, auto);
   border-radius: 2px;
+  background: rgba(200, 169, 106, 0.1);
 }
 @keyframes ahero-naik {
   to {

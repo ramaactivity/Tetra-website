@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import fs from "node:fs";
+import path from "node:path";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { PicThumb } from "./Pic";
 
@@ -63,6 +65,28 @@ function susun(seed: string[], kunci: string, kolom: number, tanpa: string[]): s
   );
 }
 
+/** Rasio lebar/tinggi cetakan dari header JPEG (marker SOF), dibaca saat build.
+ *  Tanpa ini kartu baru punya tinggi setelah foto termuat, jadi kolom melompat &
+ *  animasinya tersentak saat halaman dibuka (Rama 17 Des 2026: "ngeglitch"). */
+const RASIO = new Map<string, number | undefined>();
+function rasio(src: string): number | undefined {
+  if (RASIO.has(src)) return RASIO.get(src);
+  let r: number | undefined;
+  try {
+    const b = fs.readFileSync(path.join(process.cwd(), "public", src.replace(/\.jpg$/i, "-sm.jpg")));
+    for (let i = 2; i + 9 < b.length && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) {
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        r = b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5);
+        break;
+      }
+    }
+  } catch {}
+  if (!r) console.warn(`[HeroDinding] ukuran ${src} tidak terbaca; kartunya bisa melompat saat dimuat`);
+  RASIO.set(src, r);
+  return r;
+}
+
 /** Kolom-kolom cetakan yang pelan bergerak (diam di HP & reduced-motion). Gambar
  *  pakai varian kecil: kartunya cuma ±220 px, dan dinding ini dekorasi. */
 export function Dinding({
@@ -92,7 +116,7 @@ export function Dinding({
             {/* 4× ulang: animasi menggeser satu putaran (-25%), sisa tiga putaran
               cukup tinggi menutup layar walau kolomnya berisi cetakan landscape */}
             {[...col, ...col, ...col, ...col].map((src, j) => (
-              <div className="ahero-card" key={j}>
+              <div className="ahero-card" key={j} style={{ "--r": rasio(src) } as CSSProperties}>
                 <PicThumb src={src} />
               </div>
             ))}
