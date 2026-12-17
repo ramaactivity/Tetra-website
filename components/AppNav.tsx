@@ -1,8 +1,8 @@
 import { AREAS } from "@/lib/areas";
 import { EVENTS } from "@/lib/events";
-import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { INSTAGRAM_URL, TIKTOK_URL, THREADS_URL } from "@/lib/site";
 import { BookingLink } from "./BookingLink";
-import { IgIcon, TiktokIcon } from "./SocialIcons";
+import { IgIcon, TiktokIcon, ThreadsIcon } from "./SocialIcons";
 import MenuHp from "./MenuHp";
 
 // Isi menu HP (bottom sheet dari tombol ☰ di header). Dirender di server supaya EVENTS/AREAS tidak ikut ke
@@ -62,6 +62,10 @@ export default function AppNav() {
         <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
           <TiktokIcon />
           TikTok
+        </a>
+        <a href={THREADS_URL} target="_blank" rel="noopener noreferrer">
+          <ThreadsIcon />
+          Threads
         </a>
       </div>
     </MenuHp>

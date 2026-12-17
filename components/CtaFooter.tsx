@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, TIKTOK_HANDLE, TIKTOK_URL, EMAIL, LEGAL } from "@/lib/site";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, TIKTOK_HANDLE, TIKTOK_URL, THREADS_HANDLE, THREADS_URL, EMAIL, LEGAL } from "@/lib/site";
 import { SocialLinks } from "./SocialIcons";
 import { WaButton } from "./Wa";
 import Pic from "./Pic";
@@ -62,7 +62,7 @@ export default function CtaFooter() {
             <div className="ftr-brand">
               <img src="/images/word-white.png" alt="Tetra Photobooth" width={140} height={34} />
               <p>Sewa photobooth premium dari Bogor. Melayani Jakarta, Bogor, Depok, Tangerang &amp; Bekasi.</p>
-              <SocialLinks className="ftr-socials" />
+              <SocialLinks className="ftr-socials" threads />
             </div>
             <details className="col" open>
               <summary>
@@ -74,6 +74,9 @@ export default function CtaFooter() {
               </a>
               <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
                 TikTok {TIKTOK_HANDLE}
+              </a>
+              <a href={THREADS_URL} target="_blank" rel="noopener noreferrer">
+                Threads {THREADS_HANDLE}
               </a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </details>

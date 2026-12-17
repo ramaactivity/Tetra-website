@@ -15,7 +15,7 @@ import {
   TANPA_CETAK,
   PAJAK_NOTE,
 } from "@/lib/facts";
-import { LEGAL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/site";
+import { LEGAL, INSTAGRAM_URL, TIKTOK_URL, THREADS_URL } from "@/lib/site";
 import { artikelTayang, pathArtikel } from "@/lib/artikel";
 
 // Ringkasan situs untuk mesin AI (llmstxt.org). Semua angka diturunkan dari
@@ -63,8 +63,8 @@ Fakta ringkas:
 - ${PAJAK_NOTE}
 - Photobox (bilik swafoto di mal, bayar per sesi) berbeda dengan photobooth
   sewaan: Tetra datang ke acara dengan operator dan frame bertema acara.
-- Kontak utama lewat WhatsApp (tombol di setiap halaman). Instagram dan TikTok:
-  ${INSTAGRAM_URL} · ${TIKTOK_URL}
+- Kontak utama lewat WhatsApp (tombol di setiap halaman). Instagram, TikTok, dan Threads:
+  ${INSTAGRAM_URL} · ${TIKTOK_URL} · ${THREADS_URL}
 
 ## Paket
 

@@ -1,4 +1,4 @@
-import { WA_NUMBER, INSTAGRAM_URL, TIKTOK_URL, EMAIL } from "@/lib/site";
+import { WA_NUMBER, INSTAGRAM_URL, TIKTOK_URL, THREADS_URL, EMAIL } from "@/lib/site";
 import { PACKAGES, fromPrice, priceRange, fmtIDR } from "@/lib/pricelist";
 import { GBP_URL } from "@/lib/reviews";
 
@@ -58,7 +58,7 @@ const BUSINESS = {
   // Profil Google (Maps) ikut sameAs supaya mesin pencari & AI menyambungkan
   // situs ini dengan entitas bisnis yang punya ulasan.
   hasMap: GBP_URL,
-  sameAs: [GBP_URL, INSTAGRAM_URL, TIKTOK_URL],
+  sameAs: [GBP_URL, INSTAGRAM_URL, TIKTOK_URL, THREADS_URL],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Paket Photobooth",
