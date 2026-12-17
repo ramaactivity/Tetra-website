@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import CtaFooter from "@/components/CtaFooter";
 import Pic from "@/components/Pic";
+import KartuIkon from "@/components/KartuIkon";
 import PriceNav from "@/components/pricelist/PriceNav";
 import PackageBlock from "@/components/pricelist/PackageBlock";
 import { WaButton } from "@/components/Wa";
@@ -111,7 +112,10 @@ export default function PricelistPage() {
             </article>
 
             <article className="pl-addons-card" data-rv>
-              <h3 className="pl-includes-title">Layanan tambahan</h3>
+              <h3 className="pl-includes-title">
+                <KartuIkon ikon="tambah" />
+                Layanan tambahan
+              </h3>
               <ul className="pl-tiers">
                 {ADDITIONAL.map((a) => (
                   <li className="pl-tier" key={a.label}>
@@ -210,7 +214,10 @@ export default function PricelistPage() {
         <div className="wrap">
           <div className="pl-download-inner" data-rv>
             <div>
-              <span className="eyebrow">Versi PDF</span>
+              <span className="eyebrow">
+                <KartuIkon ikon="unduh" />
+                Versi PDF
+              </span>
               <h2 className="pl-download-title">Mau simpan versi lengkapnya?</h2>
               <p className="lead">Unduh pricelist resmi 2026 dalam format PDF full-size.</p>
             </div>

@@ -4763,27 +4763,27 @@ header nav a.lnk:hover .roll span {
 .artikel-faq .faql {
   margin-top: 18px;
 }
-/* FAQ artikel: sentuhan tipis dari kartu sorotan (gradasi hangat, tepi emas samar);
+/* FAQ (semua halaman, awalnya hanya artikel): sentuhan tipis dari kartu sorotan (gradasi hangat, tepi emas samar);
    saat dibuka muncul cahaya flash di pojok + tombol jadi bulatan emas */
-.artikel-faq .faql-item:hover {
+.faql-item:hover {
   border-color: rgba(200, 169, 106, 0.3);
 }
-.artikel-faq .faql-item[open] {
+.faql-item[open] {
   background:
     radial-gradient(90% 120% at 100% 0%, rgba(226, 200, 140, 0.16) 0%, transparent 60%),
     linear-gradient(160deg, #241c14 0%, #1a150f 100%);
   border-color: rgba(200, 169, 106, 0.4);
 }
-.artikel-faq .faql-pm {
+.faql-pm {
   background: rgba(200, 169, 106, 0.08);
   transition: background-color 0.3s var(--ease-out-quart), border-color 0.3s var(--ease-out-quart);
 }
-.artikel-faq .faql-item[open] .faql-pm {
+.faql-item[open] .faql-pm {
   border-color: transparent;
   background: radial-gradient(circle at 32% 28%, #f1dcaa 0%, #c8a96a 70%);
 }
-.artikel-faq .faql-item[open] .faql-pm::before,
-.artikel-faq .faql-item[open] .faql-pm::after {
+.faql-item[open] .faql-pm::before,
+.faql-item[open] .faql-pm::after {
   background: var(--paper);
 }
 
@@ -7212,21 +7212,41 @@ html.wa-open {
 .hinc-bd,
 .hinc-need,
 .atbl,
-.artikel-faq .faql-item {
+.hpk,
+.hadd-card,
+.hcmp-scroll,
+.pl-addons-card,
+.pl-layout-card,
+.faql-item {
   background:
     radial-gradient(90% 110% at 100% 0%, rgba(226, 200, 140, 0.07) 0%, transparent 60%),
     linear-gradient(160deg, #221b13 0%, #1a150f 100%);
   border-color: rgba(200, 169, 106, 0.14);
   box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05);
 }
-.manifest {
+.manifest,
+.atbl,
+.pl-addons-card,
+.pl-layout-card {
   box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05), var(--sh);
 }
-.hinc--gold {
-  border-color: rgba(200, 169, 106, 0.5);
+/* varian emas = kartu unggulan */
+.hinc--gold,
+.hpk--top,
+.pl-keychain-card,
+.pl-download-inner {
+  border-color: rgba(200, 169, 106, 0.45);
   background:
     radial-gradient(100% 90% at 100% 0%, rgba(226, 200, 140, 0.2) 0%, rgba(200, 169, 106, 0.07) 36%, transparent 64%),
     linear-gradient(160deg, #261e15 0%, #1a150f 100%);
+}
+.hpk--top {
+  border-color: rgba(200, 169, 106, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.07), var(--sh), 0 0 0 1px rgba(200, 169, 106, 0.22);
+}
+.pl-keychain-card,
+.pl-download-inner {
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.07), var(--sh);
 }
 .manifest,
 .tcard,
@@ -7234,7 +7254,13 @@ html.wa-open {
 .hinc-bd,
 .hinc-need,
 .atbl,
-.hbn {
+.hbn,
+.hpk,
+.hadd-card,
+.pl-addons-card,
+.pl-layout-card,
+.pl-keychain-card,
+.pl-download-inner {
   position: relative;
   isolation: isolate;
 }
@@ -7244,7 +7270,13 @@ html.wa-open {
 .hinc-bd::before,
 .hinc-need::before,
 .atbl::before,
-.hbn::before {
+.hbn::before,
+.hpk::before,
+.hadd-card::before,
+.pl-addons-card::before,
+.pl-layout-card::before,
+.pl-keychain-card::before,
+.pl-download-inner::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -7258,16 +7290,18 @@ html.wa-open {
 .hbn {
   box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.07), var(--sh);
 }
-/* ikon judul kartu "Yang sudah termasuk" (/harga-sewa-photobooth) */
+/* ikon bulat kecil di judul-label kartu (/harga-sewa-photobooth, /pricelist) */
 .hinc h3,
 .hinc-bd h3,
-.hinc-need h3 {
+.hinc-need h3,
+.pl-addons-card .pl-includes-title,
+.pl-download-inner .eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 10px;
 }
-.hinc-ikon {
+.kartu-ikon {
   display: grid;
   place-items: center;
   flex: none;
@@ -7278,7 +7312,8 @@ html.wa-open {
   background: rgba(200, 169, 106, 0.08);
   border: 1px solid rgba(200, 169, 106, 0.32);
 }
-.hinc--gold .hinc-ikon {
+.hinc--gold .kartu-ikon,
+.pl-download-inner .kartu-ikon {
   color: var(--paper);
   border-color: transparent;
   background: radial-gradient(circle at 32% 28%, #f1dcaa 0%, #c8a96a 70%);
