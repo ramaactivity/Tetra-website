@@ -127,3 +127,13 @@ mereka. Ini ide penjualan, bukan konten.
   internal, bukan isi artikel. Kueri berangka tahun (lebaran 2027, cuti bersama 2027) tidak disasar.
 - Bukber photobooth **belum terbukti** laku di data Tetra (0 acara bukber 2025–2026). Ukur hasil lewat
   GSC + Ops sesudah Ramadan 2027 sebelum menambah artikel bukber lagi.
+
+## Status (17 Des 2026)
+
+Tayang 17 Des: #1 `halal-bihalal-keluarga-besar` (+ naskah Word), #2 `menikah-bulan-syawal`, #3 `acara-bukber`
+(alumni/komunitas/organisasi + template Excel), dan tambahan korporat `bukber-perusahaan-jakarta` (+ kit Word) atas
+permintaan Rama: bukber korporat lebih banyak di **Jakarta**; di Bogor bukber di hotel kebanyakan alumni, komunitas,
+organisasi. Autocomplete korporat: "bukber perusahaan" & "halal bihalal perusahaan" → proposal, mc, sambutan, undangan,
+tema, rundown. Belum: #4 jadwal acara Ramadan–Syawal, #5 ide foto keluarga Lebaran (+ frame Lebaran /photobooth-online),
+#6 tempat bukber Bogor untuk rombongan, #7 halal bihalal sekolah, retarget `photobooth-lebaran`, dan kemungkinan
+"halal bihalal perusahaan Jakarta" (pasangan dari bukber-perusahaan-jakarta).

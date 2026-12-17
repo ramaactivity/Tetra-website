@@ -70,6 +70,10 @@ import konsepWeddingGenZ from "./konsep-wedding-gen-z.ts";
 import photostagePernikahan from "./photostage-pernikahan.ts";
 import trenPernikahan2027 from "./tren-pernikahan-2027.ts";
 import afterPartyWedding from "./after-party-wedding.ts";
+import halalBihalalKeluargaBesar from "./halal-bihalal-keluarga-besar.ts";
+import menikahBulanSyawal from "./menikah-bulan-syawal.ts";
+import acaraBukber from "./acara-bukber.ts";
+import bukberPerusahaanJakarta from "./bukber-perusahaan-jakarta.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
@@ -149,6 +153,10 @@ export const semuaArtikel: Artikel[] = [
   photostagePernikahan,
   trenPernikahan2027,
   afterPartyWedding,
+  halalBihalalKeluargaBesar,
+  menikahBulanSyawal,
+  acaraBukber,
+  bukberPerusahaanJakarta,
   photoboothHyroxGym,
   photoboothYogaPilates,
 ];

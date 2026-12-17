@@ -953,6 +953,112 @@ def buat_family_gathering():
     return wb
 
 
+# ---------------------------------------------------------------- bukber alumni/komunitas
+# Patokan maghrib 18.00 (Jabodetabek 17.45–18.15 tergantung musim); pengguna menggeser jam mulai.
+BUKBER_RUNDOWN = [
+    ("Peserta datang, registrasi dan bayar iuran, photobooth dibuka", 45, "Bendahara", "Meja registrasi"),
+    ("Pembukaan, sambutan ketua, perkenalan singkat", 20, "MC", "Ruang acara"),
+    ("Kultum atau tausiyah singkat", 15, "Pengisi kultum", "Ruang acara"),
+    ("Doa dan menunggu azan", 10, "MC", "Ruang acara"),
+    ("Berbuka dengan takjil", 10, "Konsumsi", "Meja"),
+    ("Salat maghrib berjamaah (photobooth dijeda)", 15, "Imam", "Musala"),
+    ("Makan besar dan ngobrol", 40, "Konsumsi", "Meja"),
+    ("Games, kuis angkatan, atau santunan", 25, "Koordinator acara", "Ruang acara"),
+    ("Doorprize, foto bersama angkatan, penutupan sebelum isya", 20, "MC", "Ruang acara"),
+]
+BUKBER_POS = [
+    ("Paket bukber per orang (resto/hotel)", True),
+    ("Minimum charge atau sewa ruang privat", False),
+    ("Photobooth", False),
+    ("Doorprize", False),
+    ("Banner, name tag, cetak", False),
+    ("Santunan (kalau ada)", False),
+    ("Cadangan tak terduga", False),
+]
+BUKBER_TUGAS = [
+    ("Ketua", "Tentukan tanggal, kontak utama ke venue dan vendor"),
+    ("Bendahara", "Pegang iuran, catat yang sudah bayar, bayar DP venue"),
+    ("Humas", "Sebar undangan, rekap konfirmasi hadir, grup WA"),
+    ("Acara", "MC, kultum, games, doorprize"),
+    ("Konsumsi dan venue", "Menu, takjil siap sebelum azan, musala, parkir"),
+    ("Dokumentasi", "Photobooth, foto bersama angkatan, unggah galeri"),
+]
+BUKBER_GAMES = [
+    ("Tebak foto lama", "Tampilkan foto masa sekolah/awal komunitas, tebak siapa", "Proyektor atau layar TV"),
+    ("Kuis angkatan", "Pertanyaan soal guru, kejadian, atau tempat nongkrong dulu", "Kertas jawaban"),
+    ("Tebak lagu religi", "Putar intro lagu Ramadan, tebak judulnya", "Speaker"),
+    ("Sambung ayat atau doa harian", "Untuk organisasi atau komunitas keagamaan", "-"),
+    ("Undian doorprize", "Nomor dari kartu registrasi, diundi setelah makan", "Kartu nomor, toples"),
+]
+
+
+def buat_bukber():
+    wb = Workbook()
+    slug = "acara-bukber"
+    sheet_rundown(wb, "Bukber", time(16, 30), BUKBER_RUNDOWN, pertama=True, slug=slug)
+    wb.active["A2"] = "Patokan maghrib 18.00. Ubah jam mulai di sel kuning mengikuti jadwal imsakiyah di tanggal acara."
+
+    a = wb.create_sheet("Iuran")
+    judul(a, "Kalkulator Iuran Bukber", "Isi sel kuning. Iuran per orang dibulatkan ke atas ke ribuan terdekat.")
+    a["A4"], a["B4"] = "Jumlah peserta yang sudah konfirmasi", None
+    a["A4"].font = Font(bold=True)
+    a["B4"].fill = INPUT_FILL
+    h = 6
+    for i, (k, w) in enumerate(zip(["Pos", "Per orang?", "Harga", "Total", "Catatan"], [40, 11, 16, 16, 34]), start=1):
+        c = a.cell(row=h, column=i, value=k)
+        c.font, c.fill = HEAD, HEAD_FILL
+        a.column_dimensions[c.column_letter].width = w
+    for j, (pos, per) in enumerate(BUKBER_POS, start=h + 1):
+        a.append([pos, "Ya" if per else "Tidak", None, f'=IF(C{j}="","",IF(B{j}="Ya",C{j}*$B$4,C{j}))', None])
+        a[f"B{j}"].fill = a[f"C{j}"].fill = INPUT_FILL
+        a[f"C{j}"].number_format = a[f"D{j}"].number_format = RP
+        for cell in a[j]:
+            cell.border = GARIS
+    dropdown(a, f"B{h + 1}:B{h + 15}", ["Ya", "Tidak"])
+    t = a.max_row + 1
+    a.append(["TOTAL", None, None, f"=SUM(D{h + 1}:D{t - 1})", None])
+    a.append(["Iuran per orang", None, None, f'=IF(N(B4)=0,"",ROUNDUP(D{t}/B4,-3))', "Total dibagi peserta, dibulatkan ke atas"])
+    for r in (t, t + 1):
+        a[f"A{r}"].font = a[f"D{r}"].font = Font(bold=True)
+        a[f"D{r}"].number_format = RP
+    a[f"A{t + 3}"] = "Isi harga dari penawaran venue dan vendor. Pos yang tidak dipakai biarkan kosong."
+    a[f"A{t + 4}"] = KAKI + slug
+    a[f"A{t + 4}"].font = Font(color="7A7065")
+
+    ps = wb.create_sheet("Peserta")
+    judul(ps, "Daftar Peserta dan Iuran", "Status hadir dan bayar memakai pilihan; rekap di kanan dihitung otomatis.")
+    header(ps, 4, ["No", "Nama", "Kelas / divisi", "No. WA", "Hadir", "Sudah bayar", "Catatan"], [5, 28, 16, 16, 12, 13, 26])
+    for i in range(1, 101):
+        ps.append([i, None, None, None, None, None, None])
+        for cell in ps[4 + i]:
+            cell.border = GARIS
+    dropdown(ps, "E5:E104", ["Ya", "Mungkin", "Tidak"])
+    dropdown(ps, "F5:F104", ["Sudah", "Belum"])
+    for r, (lbl, f) in enumerate([("Konfirmasi hadir", '=COUNTIF(E5:E104,"Ya")'), ("Masih ragu", '=COUNTIF(E5:E104,"Mungkin")'),
+                                  ("Sudah bayar", '=COUNTIF(F5:F104,"Sudah")'), ("Belum bayar (hadir)", '=COUNTIFS(E5:E104,"Ya",F5:F104,"Belum")')], start=4):
+        ps[f"I{r}"], ps[f"J{r}"] = lbl, f
+        ps[f"I{r}"].font = Font(bold=True)
+    ps.column_dimensions["I"].width = 20
+
+    pn = wb.create_sheet("Panitia & games")
+    judul(pn, "Pembagian Tugas dan Ide Games", "Satu orang bisa memegang dua tugas kalau panitianya kecil.")
+    header(pn, 4, ["Tugas", "Isi pekerjaan", "Nama", "Status"], [20, 52, 20, 12])
+    for tugas, isi in BUKBER_TUGAS:
+        pn.append([tugas, isi, None, "Belum"])
+    dropdown(pn, "D5:D20", ["Belum", "Jalan", "Beres"])
+    g0 = pn.max_row + 2
+    for i, k in enumerate(["Games", "Cara main", "Alat"], start=1):
+        c = pn.cell(row=g0, column=i, value=k)
+        c.font, c.fill = HEAD, HEAD_FILL
+    for row in BUKBER_GAMES:
+        pn.append(list(row))
+    for row in pn.iter_rows(min_row=5, max_row=pn.max_row):
+        for cell in row:
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    pn.cell(row=pn.max_row + 2, column=1, value=KAKI + slug).font = Font(color="7A7065")
+    return wb
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -964,4 +1070,5 @@ if __name__ == "__main__":
     buat_porsi().save(OUT / "kalkulator-porsi-katering-tetra.xlsx")
     buat_seserahan().save(OUT / "list-seserahan-pernikahan-tetra.xlsx")
     buat_family_gathering().save(OUT / "template-family-gathering-tetra.xlsx")
+    buat_bukber().save(OUT / "template-bukber-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))
