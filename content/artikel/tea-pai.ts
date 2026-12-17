@@ -21,7 +21,7 @@ const artikel: Artikel = {
 
 Tea pai adalah upacara menyuguhkan teh kepada orang tua dan kerabat yang lebih tua sebagai tanda hormat, terima kasih, dan permohonan restu untuk masuk ke keluarga baru. Dalam bahasa Mandarin, menyuguhkan teh dengan hormat disebut 敬茶 (*jìng chá*). Ejaannya beragam: tea pai, teapai, atau tehpai, dan semuanya merujuk ke prosesi yang sama. Tea pai dijalankan keluarga peranakan maupun totok.
 
-Tea pai berbeda dari [sangjit](/artikel/sangjit). Sangjit adalah seserahan dari keluarga pria ke rumah keluarga wanita, sebulan atau lebih sebelum pernikahan. Tea pai diadakan di hari pernikahan.
+Tea pai berbeda dari [sangjit](/artikel/sangjit). Sangjit adalah seserahan dari keluarga pria ke rumah keluarga wanita, sebulan atau lebih sebelum pernikahan. Tea pai diadakan di hari pernikahan. Urutan lengkap prosesinya, dari lamaran sampai kunjungan setelah menikah, ada di artikel [pernikahan Tionghoa](/artikel/pernikahan-tionghoa).
 
 ## Kapan tea pai diadakan, sebelum atau sesudah pemberkatan?
 

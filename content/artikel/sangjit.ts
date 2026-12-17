@@ -21,7 +21,7 @@ const artikel: Artikel = {
 
 Sangjit berasal dari bahasa Hokkien 送日頭 (*sang jit-thau*), kurang lebih "mengantar hari", karena acaranya menandai bahwa tanggal pernikahan sudah ditetapkan. Pada sangjit, keluarga calon mempelai pria datang ke rumah calon mempelai wanita membawa baki-baki seserahan. Pihak wanita menjadi tuan rumah dan menjamu rombongan dengan makan siang.
 
-Sangjit berbeda dari dua acara lain yang sering tertukar:
+Sangjit adalah salah satu tahap dalam rangkaian [adat pernikahan Tionghoa](/artikel/pernikahan-tionghoa), dan berbeda dari dua acara lain yang sering tertukar:
 
 | Acara | Kapan | Inti acaranya |
 |---|---|---|
