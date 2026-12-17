@@ -136,4 +136,4 @@ permintaan Rama: bukber korporat lebih banyak di **Jakarta**; di Bogor bukber di
 organisasi. Autocomplete korporat: "bukber perusahaan" & "halal bihalal perusahaan" → proposal, mc, sambutan, undangan,
 tema, rundown. Menyusul di hari yang sama: `halal-bihalal-perusahaan-jakarta` (+ kit Word) dan #5
 `ide-foto-keluarga-lebaran`, lalu #4 `jadwal-acara-ramadan-syawal` dan #7 `halal-bihalal-sekolah` (+ naskah Word).
-Belum: frame Lebaran di /photobooth-online, #6 tempat bukber Bogor untuk rombongan, retarget `photobooth-lebaran`.
+Lalu #6 `tempat-bukber-di-bogor`. Belum: frame Lebaran di /photobooth-online, retarget `photobooth-lebaran`.

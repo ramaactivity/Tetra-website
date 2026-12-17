@@ -87,7 +87,7 @@ Untuk caption media sosial setelah acara, tiga contoh yang bisa dipakai:
 
 Untuk rombongan di atas 30 orang, cari tempat dengan ruang privat atau ballroom, karena area umum restoran saat jam berbuka sangat penuh. Tanyakan empat hal ke pengelola: minimum charge, apakah takjil sudah tersaji di meja sebelum azan, kapasitas musala, dan parkir untuk peserta yang datang bersamaan menjelang maghrib.
 
-Di Bogor, hotel dan restoran dengan ruang pertemuan sering menjadi pilihan bukber alumni dan organisasi karena parkir dan musalanya memadai. Pesan sejak awal, karena tanggal di minggu kedua dan ketiga Ramadan cepat penuh. Layanan photobooth di kota ini dijelaskan di halaman [sewa photobooth Bogor](/sewa-photobooth/bogor).
+Di Bogor, hotel dan restoran dengan ruang pertemuan sering menjadi pilihan bukber alumni dan organisasi karena parkir dan musalanya memadai. Pesan sejak awal, karena tanggal di minggu kedua dan ketiga Ramadan cepat penuh. Daftar hotel, gedung, dan resto per kawasan beserta pertanyaan untuk venue ada di artikel [tempat bukber di Bogor](/artikel/tempat-bukber-di-bogor). Layanan photobooth di kota ini dijelaskan di halaman [sewa photobooth Bogor](/sewa-photobooth/bogor).
 
 ## Bagaimana menyiapkan photobooth untuk acara bukber?
 
