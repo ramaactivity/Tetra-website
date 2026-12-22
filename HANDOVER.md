@@ -25,8 +25,12 @@ Terakhir diperbarui: **Selasa, 22 Des 2026**. Dibuat pertama kali dari memori pr
 
 ## Menunggu Rama
 
-- [ ] **Search Console → Minta pengindeksan** artikel 17 Des yang belum sempat (kuota habis 17 Des); akun pemilik properti
-      `tetraphotobooth@gmail.com`. Bisa lewat Tetra Ops → Website → SEO & GEO.
+- [ ] **Search Console → Minta pengindeksan**, ±10/hari; akun pemilik properti `tetraphotobooth@gmail.com` (TIDAK login di
+      Chrome Mac ini — Chrome cuma punya workwithrama98, rama.activity98, dll). Bisa lewat Tetra Ops → Website → SEO & GEO.
+      Cek URL Inspection 22 Des: **26/94 artikel di Google, 68 belum** (52 "Ditemukan, belum diindeks", 16 "belum dikenal").
+      10 yang diminta 21 Des sudah masuk semua. Urutan saran: artikel jualan lokal (photobooth-wedding-bogor, vendor-photobooth-bogor,
+      photobooth-murah-bogor, photobox-bogor, harga-photobooth-wedding, sewa-photobooth-jabodetabek, photobooth-acara-kantor-jakarta)
+      + musiman yang dekat (Imlek 6 Feb 2027, Ramadan ±8 Feb: persiapan-imlek, ucapan-imlek, bukber-kantor, tempat-bukber-di-bogor).
 - [ ] **±14 Jan 2027**: cek GSC halaman area Jakarta, Jakarta Utara, PIK 2 setelah diperkuat 17 Des.
 - [ ] **Google Business Profile** masih belum terverifikasi (opsi satu-satunya: video). Detail percobaan di memori `seo-offpage-todo`.
 - [ ] **Backup LumaBooth** (153 acara, ±171,6 GB) — langganan habis **Januari 2027**. Rama bilang "nanti dulu"; perlu keputusan
