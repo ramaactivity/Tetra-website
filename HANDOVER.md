@@ -25,12 +25,14 @@ Terakhir diperbarui: **Selasa, 22 Des 2026**. Dibuat pertama kali dari memori pr
 
 ## Menunggu Rama
 
-- [ ] **Search Console → Minta pengindeksan**, ±10/hari; akun pemilik properti `tetraphotobooth@gmail.com` (TIDAK login di
-      Chrome Mac ini — Chrome cuma punya workwithrama98, rama.activity98, dll). Bisa lewat Tetra Ops → Website → SEO & GEO.
-      Cek URL Inspection 22 Des: **26/94 artikel di Google, 68 belum** (52 "Ditemukan, belum diindeks", 16 "belum dikenal").
-      10 yang diminta 21 Des sudah masuk semua. Urutan saran: artikel jualan lokal (photobooth-wedding-bogor, vendor-photobooth-bogor,
-      photobooth-murah-bogor, photobox-bogor, harga-photobooth-wedding, sewa-photobooth-jabodetabek, photobooth-acara-kantor-jakarta)
-      + musiman yang dekat (Imlek 6 Feb 2027, Ramadan ±8 Feb: persiapan-imlek, ucapan-imlek, bukber-kantor, tempat-bukber-di-bogor).
+- [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` kini ada di Chrome profil
+      workwithrama98 sebagai **/u/6** → Claude in Chrome bisa: buka `search.google.com/u/6/search-console?resource_id=sc-domain:tetraphoto.com`,
+      ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).
+      Cek URL Inspection 22 Des: **26/94 artikel di Google, 68 belum**. 10 yang diminta 21 Des sudah masuk semua.
+      **22 Des diminta 11** (photobooth-wedding-bogor, vendor-photobooth-bogor, photobooth-murah-bogor, photobox-bogor,
+      harga-photobooth-wedding, sewa-photobooth-jabodetabek, photobooth-acara-kantor-jakarta, persiapan-imlek, bukber-kantor,
+      tempat-bukber-di-bogor, ucapan-imlek); kuota habis di photobooth-unlimited → **mulai dari situ besok**. Sisa 57 ±6 hari.
+      Daftar lengkap yang belum di Google: jalankan ulang cek URL Inspection (GSC_SA_KEY di tetra-ops/.env.local) — jangan pakai daftar basi.
 - [ ] **±14 Jan 2027**: cek GSC halaman area Jakarta, Jakarta Utara, PIK 2 setelah diperkuat 17 Des.
 - [ ] **Google Business Profile** masih belum terverifikasi (opsi satu-satunya: video). Detail percobaan di memori `seo-offpage-todo`.
 - [ ] **Backup LumaBooth** (153 acara, ±171,6 GB) — langganan habis **Januari 2027**. Rama bilang "nanti dulu"; perlu keputusan
