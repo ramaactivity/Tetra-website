@@ -51,7 +51,7 @@ Umumkan dress code bersama undangan, sekitar satu minggu sebelum acara. Hindari 
 
 Menu halal bihalal biasanya mengikuti suasana Lebaran: ketupat atau lontong, opor ayam, rendang, sambal goreng ati, dan kue kering. Untuk acara pagi, sediakan kudapan ringan saat registrasi dan makan besar di akhir acara.
 
-Untuk karyawan yang banyak, katering prasmanan dengan dua jalur antre lebih cepat daripada satu jalur. Letakkan meja makan jauh dari jalur salam-salaman supaya keduanya tidak saling menghalangi.
+Untuk karyawan yang banyak, katering prasmanan dengan dua jalur antre lebih cepat daripada satu jalur. Letakkan meja makan jauh dari jalur salam-salaman supaya keduanya tidak saling menghalangi. Variasi menu supaya tidak sama dengan hidangan di rumah, format prasmanan dan gubukan, serta kapan memesan dibahas di panduan Tiska Catering tentang [menu halal bihalal kantor](https://tiskacatering.com/panduan/halal-bihalal-kantor).
 
 ## Bagaimana membuat foto bersama yang rapi untuk semua divisi?
 

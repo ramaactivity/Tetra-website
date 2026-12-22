@@ -68,7 +68,7 @@ Barongsai adalah bagian yang paling ditunggu, sekaligus yang paling cepat penuh 
 
 Menu Imlek kantor biasanya mengambil hidangan yang maknanya baik: mi panjang umur yang tidak dipotong, ikan yang melambangkan rezeki berlebih (年年有余, nián nián yǒu yú), jeruk mandarin, dan kue keranjang sebagai penutup. Banyak restoran Chinese di Jakarta juga menawarkan paket prasmanan Imlek untuk kantor.
 
-Kalau ada karyawan muslim, dan di kantor Jakarta jumlahnya biasanya banyak, pastikan katering atau restorannya halal. Sebagian masakan Chinese memakai babi, lemak babi, atau arak masak, jadi tanyakan langsung dan minta bukti sertifikat halalnya; nama menu saja tidak cukup jadi pegangan.
+Kalau ada karyawan muslim, dan di kantor Jakarta jumlahnya biasanya banyak, pastikan katering atau restorannya halal. Sebagian masakan Chinese memakai babi, lemak babi, atau arak masak, jadi tanyakan langsung dan minta bukti sertifikat halalnya; nama menu saja tidak cukup jadi pegangan. Bahan yang biasanya diganti dan contoh prasmanan Imlek halal dibahas di panduan Tiska Catering tentang [menu Imlek halal untuk acara kantor](https://tiskacatering.com/panduan/menu-imlek-halal-kantor).
 
 ## Bagaimana merayakan Imlek di kantor yang multi-agama?
 

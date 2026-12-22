@@ -33,7 +33,7 @@ Ada tiga pilihan, bergantung jumlah peserta:
 - **Restoran dengan ruang privat.** Praktis untuk 30 sampai 100 orang. Pilih yang dekat kantor atau dekat stasiun MRT dan KRL.
 - **Ballroom hotel.** Untuk ratusan karyawan atau bukber yang mengundang mitra dan klien, biasanya dengan paket buffet berbuka.
 
-Di mana pun tempatnya, pastikan ruang salat cukup untuk peserta yang salat bersamaan, takjil sudah di meja sebelum azan, dan akses lift atau parkir tidak membuat peserta terlambat berbuka. Layanan photobooth di Jakarta dijelaskan di halaman [sewa photobooth Jakarta](/sewa-photobooth/jakarta), dan contoh acara kantor yang kami tangani di sana ada di artikel [photobooth acara kantor Jakarta](/artikel/photobooth-acara-kantor-jakarta).
+Di mana pun tempatnya, pastikan ruang salat cukup untuk peserta yang salat bersamaan, takjil sudah di meja sebelum azan, dan akses lift atau parkir tidak membuat peserta terlambat berbuka. Takjil, menu utama yang ramah setelah berpuasa, dan pilihan prasmanan atau nasi box dibahas di panduan Tiska Catering tentang [menu buka puasa bersama kantor](https://tiskacatering.com/panduan/buka-puasa-bersama-kantor). Layanan photobooth di Jakarta dijelaskan di halaman [sewa photobooth Jakarta](/sewa-photobooth/jakarta), dan contoh acara kantor yang kami tangani di sana ada di artikel [photobooth acara kantor Jakarta](/artikel/photobooth-acara-kantor-jakarta).
 
 ## Bagaimana menyusun proposal bukber perusahaan?
 

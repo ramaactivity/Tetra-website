@@ -52,7 +52,7 @@ Halal bihalal keluarga tidak butuh panitia besar, tapi tiap tugas perlu satu nam
 1. **Ketua panitia.** Kontak utama, memegang daftar hadir dan iuran per cabang keluarga.
 2. **MC.** Sebaiknya anggota keluarga yang kenal semua cabang, supaya bisa memanggil nama dengan benar.
 3. **Pembaca ayat suci, pembaca ikrar, dan pemimpin doa.** Bisa diberikan ke cucu atau keponakan sebagai kehormatan.
-4. **Konsumsi.** Menghitung porsi dari daftar hadir, bukan dari jumlah undangan.
+4. **Konsumsi.** Menghitung porsi dari daftar hadir, bukan dari jumlah undangan. Contoh menu dan hitungan porsi untuk 100 sampai 300 orang ada di panduan Tiska Catering tentang [menu halal bihalal keluarga besar](https://tiskacatering.com/panduan/menu-halal-bihalal-keluarga-besar).
 5. **Penerima tamu dan dokumentasi.** Mengisi buku tamu, memegang urutan foto per keluarga.
 
 ## Seperti apa contoh teks MC dan sambutan halal bihalal keluarga?
