@@ -25,15 +25,15 @@ Terakhir diperbarui: **Senin, 28 Des 2026**. Dibuat pertama kali dari memori pro
 
 ## Menunggu Rama
 
-- [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` kini ada di Chrome profil
-      workwithrama98 sebagai **/u/6** → Claude in Chrome bisa: buka `search.google.com/u/6/search-console?resource_id=sc-domain:tetraphoto.com`,
+- [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
+      profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
       ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).
       Status 28 Des (URL Inspection): **89/143 halaman di Google, 54 belum (semuanya artikel)**. Diminta 28 Des: 11
       (photobooth-grand-opening, pernikahan-tionghoa, photostage-pernikahan, sangjit, susunan-acara-pemberkatan-nikah, tea-pai,
       tren-pernikahan-2027, tempat-gathering-di-puncak, wedding-di-puncak, ucapan-pernikahan, undangan-pernikahan); kuota habis di
       buku-tamu-pernikahan → **mulai dari situ besok**. Antrean Ops sisa 45, ±4–5 hari.
       Daftar lengkap yang belum di Google: jalankan ulang cek URL Inspection (GSC_SA_KEY di tetra-ops/.env.local) — jangan pakai daftar basi.
-- [ ] **Bing**: 47/143 di indeks (data 26 Des). 28 Des 93 halaman dikirim (SubmitUrlBatch + IndexNow): 68 belum pernah dirayapi + 25 yang
+- [ ] **Bing**: 47/143 di indeks (data 27 Des). 28 Des 93 halaman dikirim (SubmitUrlBatch + IndexNow): 68 belum pernah dirayapi + 25 yang
       statusnya tak terbaca (ThrottleHost). Cek ulang ±4 Jan lewat baris Bing di Ops; sisa kuota bulanan 307.
 - [ ] **±14 Jan 2027**: cek GSC halaman area Jakarta, Jakarta Utara, PIK 2 setelah diperkuat 17 Des.
 - [ ] **Google Business Profile** masih belum terverifikasi (opsi satu-satunya: video). Detail percobaan di memori `seo-offpage-todo`.
