@@ -1,6 +1,6 @@
 # HANDOVER — Tetra Photobooth Website
 
-Terakhir diperbarui: **Senin, 28 Des 2026**. Dibuat pertama kali dari memori proyek + `git log`; baca ini dulu, lalu
+Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori proyek + `git log`; baca ini dulu, lalu
 `git log --oneline -20` dan memori proyek (`~/.claude/projects/-Users-masrampc-Proyek-TETRA-PHOTOBOOTH-WEBSITE/memory/MEMORY.md`).
 
 ## Posisi sekarang
@@ -28,12 +28,14 @@ Terakhir diperbarui: **Senin, 28 Des 2026**. Dibuat pertama kali dari memori pro
 - [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
       profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
       ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).
-      Status 28 Des (URL Inspection): **89/143 halaman di Google, 54 belum (semuanya artikel)**. Diminta 28 Des: 11
-      (photobooth-grand-opening, pernikahan-tionghoa, photostage-pernikahan, sangjit, susunan-acara-pemberkatan-nikah, tea-pai,
-      tren-pernikahan-2027, tempat-gathering-di-puncak, wedding-di-puncak, ucapan-pernikahan, undangan-pernikahan); kuota habis di
-      buku-tamu-pernikahan → **mulai dari situ besok**. Antrean Ops sisa 45, ±4–5 hari.
+      Status 29 Des 13.36 WIB (URL Inspection): **107/143 di Google, 36 belum (semuanya artikel)**. Semua halaman yang pernah diminta
+      s.d. 28 Des sudah masuk, tidak ada yang ditolak. 36 sisanya tidak beda mutu dari yang sudah masuk (kata, kemiripan, tautan
+      masuk setara; teknis bersih) → belum dikunjungi, bukan perlu diperbaiki. 29 Des baru 2 yang berhasil (photobooth-unlimited,
+      sewa-360-video-booth), lalu kuota habis → **mulai dari photobooth-acara-kantor**; dahulukan yang dekat ke booking.
+      Kuota diduga reset ±15.00 WIB (tengah malam Pasifik) atau 24 jam berjalan, bukan tengah malam WIB → coba sesudah 15.00.
+      Jebakan: tab Inspeksi URL lama menampilkan hasil saat dibuka dulu (kasus Cinere) → ketik ulang URL-nya sebelum percaya.
       Daftar lengkap yang belum di Google: jalankan ulang cek URL Inspection (GSC_SA_KEY di tetra-ops/.env.local) — jangan pakai daftar basi.
-- [ ] **Bing**: 47/143 di indeks (data 27 Des). 28 Des 93 halaman dikirim (SubmitUrlBatch + IndexNow): 68 belum pernah dirayapi + 25 yang
+- [ ] **Bing**: 51/143 di indeks (cek 29 Des). Kirim otomatis tiap pagi dari Ops (DR-117), terbukti jalan 29 Des. 28 Des 93 halaman dikirim (SubmitUrlBatch + IndexNow): 68 belum pernah dirayapi + 25 yang
       statusnya tak terbaca (ThrottleHost). Cek ulang ±4 Jan lewat baris Bing di Ops; sisa kuota bulanan 307.
 - [ ] **±14 Jan 2027**: cek GSC halaman area Jakarta, Jakarta Utara, PIK 2 setelah diperkuat 17 Des.
 - [ ] **Google Business Profile** masih belum terverifikasi (opsi satu-satunya: video). Detail percobaan di memori `seo-offpage-todo`.
