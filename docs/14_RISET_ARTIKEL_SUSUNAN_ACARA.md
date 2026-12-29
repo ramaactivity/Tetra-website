@@ -49,10 +49,45 @@ Generator: `scripts/buat-naskah-acara-docx.py` (Word) dan `buat_hut_perusahaan()
 - Ukuran backdrop: rangkuman vendor cetak (photolabtech, wellenprint, vendorbackdrop). **Ukuran backdrop Tetra sendiri belum tercatat** →
   artikel tidak mengklaimnya; tanya Rama kalau mau ditambahkan.
 
-## 5. Antrean cadangan (belum ditulis)
+## 5. Batch 2, 29 Des 2026: antrean cadangan + artikel tanggal (18 artikel)
 
-ngunduh mantu · bridal shower · hashtag pernikahan · prom night · sambutan pernikahan · 17 Agustus di kantor · tema gathering ·
-venue wedding Depok/Bekasi/Tangerang.
+Permintaan Rama: habiskan antrean cadangan, plus "tanggal merah 2027" dan "tanggal cantik" untuk menikah, lamaran, jadian, 2027–2030.
+Artikel tanggal **sengaja memuat tahun**: pengecualian dari aturan evergreen, atas permintaan langsung Rama.
+
+| Slug | Keyword | Unduhan |
+|---|---|---|
+| tanggal-merah-2027 | tanggal merah 2027 | – |
+| tanggal-cantik-2027 | tanggal cantik 2027 | – |
+| tanggal-cantik-menikah-2027 | tanggal cantik menikah 2027 | – |
+| tanggal-cantik-menikah-2028 | tanggal cantik menikah 2028 | – |
+| tanggal-cantik-menikah-2029 | tanggal cantik menikah 2029 | – |
+| tanggal-cantik-menikah-2030 | tanggal cantik menikah 2030 | – |
+| tanggal-cantik-lamaran | tanggal cantik lamaran | – |
+| tanggal-cantik-jadian | tanggal cantik jadian | – |
+| susunan-acara-ngunduh-mantu | susunan acara ngunduh mantu | Word |
+| bridal-shower | bridal shower | – |
+| hashtag-pernikahan | hashtag pernikahan | – |
+| prom-night | prom night | – |
+| sambutan-pernikahan | sambutan pernikahan | Word |
+| lomba-17-agustus-di-kantor | lomba 17 agustus di kantor | Excel |
+| tema-gathering | tema gathering | – |
+| venue-wedding-depok | venue wedding depok | – |
+| venue-wedding-bekasi | venue wedding bekasi | – |
+| venue-wedding-tangerang | venue wedding tangerang | – |
+
+**Peran tiap artikel tanggal (jangan saling memakan):** `tanggal-cantik-2027` = semua keperluan per bulan; `tanggal-cantik-menikah-<tahun>`
+= akhir pekan untuk resepsi + catatan musim; `-lamaran` = pasangan tanggal lamaran dan nikah; `-jadian` = mudah diingat, hari kerja tidak masalah.
+
+**Sumber fakta**
+- Libur 2027: SKB 3 Menteri, dicocokkan di Setneg, Kemenko PMK, dan Katadata. Hari & pasaran dihitung skrip (patokan 1 Jan 2027 = Jumat Pon).
+- Ramadan/Lebaran/Imlek 2028–2030 = **perkiraan**; di artikel ditulis "diperkirakan".
+- Kapasitas venue: Nganten.id & Biayanikah.id (Depok), WeddingMarket (Bekasi), sewahttangerang.com (Tangerang). Tanpa harga, karena harga
+  direktori cepat basi. Catatan acara kami dari Tetra Ops.
+- Bendera: UU 24/2009 lewat detikEdu d-8037046. Kasus perpisahan di klub malam: detikNews d-7918147.
+- Tidak ada acara prom, bridal shower, ngunduh mantu, atau 17 Agustus di Ops → artikelnya tidak mengaku berpengalaman.
+
+**Perlu diperbarui:** SKB libur 2028 terbit ±September 2027 → perbarui `tanggal-cantik-menikah-2028`, lalu buat tanggal merah 2028.
+Antrean cadangan: habis.
 
 ## 6. Ukur hasil
 

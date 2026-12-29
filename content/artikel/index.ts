@@ -103,6 +103,24 @@ import susunanAcaraPerpisahanSekolah from "./susunan-acara-perpisahan-sekolah.ts
 import susunanAcaraWisudaTk from "./susunan-acara-wisuda-tk.ts";
 import sewaPolaroid from "./sewa-polaroid.ts";
 import ukuranBackdropPhotobooth from "./ukuran-backdrop-photobooth.ts";
+import tanggalMerah2027 from "./tanggal-merah-2027.ts";
+import tanggalCantik2027 from "./tanggal-cantik-2027.ts";
+import tanggalCantikMenikah2027 from "./tanggal-cantik-menikah-2027.ts";
+import tanggalCantikMenikah2028 from "./tanggal-cantik-menikah-2028.ts";
+import tanggalCantikMenikah2029 from "./tanggal-cantik-menikah-2029.ts";
+import tanggalCantikMenikah2030 from "./tanggal-cantik-menikah-2030.ts";
+import tanggalCantikLamaran from "./tanggal-cantik-lamaran.ts";
+import tanggalCantikJadian from "./tanggal-cantik-jadian.ts";
+import susunanAcaraNgunduhMantu from "./susunan-acara-ngunduh-mantu.ts";
+import bridalShower from "./bridal-shower.ts";
+import hashtagPernikahan from "./hashtag-pernikahan.ts";
+import promNight from "./prom-night.ts";
+import sambutanPernikahan from "./sambutan-pernikahan.ts";
+import lomba17AgustusDiKantor from "./lomba-17-agustus-di-kantor.ts";
+import temaGathering from "./tema-gathering.ts";
+import venueWeddingDepok from "./venue-wedding-depok.ts";
+import venueWeddingBekasi from "./venue-wedding-bekasi.ts";
+import venueWeddingTangerang from "./venue-wedding-tangerang.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -211,4 +229,22 @@ export const semuaArtikel: Artikel[] = [
   susunanAcaraWisudaTk,
   sewaPolaroid,
   ukuranBackdropPhotobooth,
+  tanggalMerah2027,
+  tanggalCantik2027,
+  tanggalCantikMenikah2027,
+  tanggalCantikMenikah2028,
+  tanggalCantikMenikah2029,
+  tanggalCantikMenikah2030,
+  tanggalCantikLamaran,
+  tanggalCantikJadian,
+  susunanAcaraNgunduhMantu,
+  bridalShower,
+  hashtagPernikahan,
+  promNight,
+  sambutanPernikahan,
+  lomba17AgustusDiKantor,
+  temaGathering,
+  venueWeddingDepok,
+  venueWeddingBekasi,
+  venueWeddingTangerang,
 ];

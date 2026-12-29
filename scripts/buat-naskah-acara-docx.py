@@ -5,6 +5,8 @@
 - public/unduh/naskah-perpisahan-karyawan-tetra.docx      (artikel susunan-acara-perpisahan-karyawan)
 - public/unduh/naskah-perpisahan-sekolah-tetra.docx       (artikel susunan-acara-perpisahan-sekolah)
 - public/unduh/naskah-wisuda-tk-tetra.docx                (artikel susunan-acara-wisuda-tk)
+- public/unduh/naskah-ngunduh-mantu-tetra.docx            (artikel susunan-acara-ngunduh-mantu)
+- public/unduh/naskah-sambutan-pernikahan-tetra.docx      (artikel sambutan-pernikahan)
 
 Jalankan: ~/.local/bin/uv run --with python-docx python scripts/buat-naskah-acara-docx.py
 Isi naskah = sumber kebenarannya; ubah di sini lalu jalankan ulang, jangan edit .docx langsung.
@@ -405,10 +407,117 @@ def wisuda_tk():
     n.simpan("naskah-wisuda-tk-tetra.docx")
 
 
+# ============================================================== ngunduh mantu
+def ngunduh_mantu():
+    n = buka("susunan-acara-ngunduh-mantu", "Naskah Ngunduh Mantu", "Susunan acara, teks pemandu, penyerahan, dan penerimaan", [
+        "Pilih satu susunan acara: adat Jawa, Islami, atau sederhana di rumah.",
+        "Cocokkan urutan adat dengan sesepuh atau pranatacara, karena tiap daerah berbeda.",
+        "Sepakati dengan keluarga besan siapa yang bicara dan jam berapa rombongan tiba.",
+    ], ["Susunan acara", "Teks pemandu acara", "Penyerahan dari keluarga wanita", "Penerimaan dari keluarga pria", "Doa penutup", "Daftar cek hari H"])
+
+    n.bagian(1, "Susunan acara")
+    n.p("Adat Jawa", tebal=True)
+    n.tabel(["Jam", "Acara", "Petugas"], [
+        ["10.00", "Rombongan pengantin dan keluarga wanita tiba", "Penerima tamu"],
+        ["10.10", "Iring-iringan menuju lokasi", "Pengantin, orang tua wanita"],
+        ["10.20", "Imbal wicara: penyerahan dan penerimaan", "[dua juru bicara]"],
+        ["10.35", "Minum air putih", "Orang tua pria"],
+        ["10.40", "Sindur dibentangkan, pengantin ke pelaminan", "Orang tua pria"],
+        ["10.50", "Sungkeman", "Pengantin"],
+        ["11.00", "Sambutan tuan rumah dan doa", "[nama]"],
+        ["11.15", "Makan dan foto bersama", "Semua"],
+    ], LEBAR)
+    n.p("Islami", tebal=True)
+    n.daftar(["Pembukaan dan salam", "Pembacaan ayat suci Al-Qur'an (5 menit)", "Penyerahan dari keluarga wanita", "Penerimaan dari keluarga pria", "Tausiah singkat (maksimal 15 menit)", "Doa", "Ramah tamah dan foto keluarga"])
+    n.p("Sederhana di rumah (40 menit)", tebal=True)
+    n.daftar(["Penyambutan di pintu", "Penyerahan", "Penerimaan", "Doa", "Makan bersama"])
+
+    n.bagian(2, "Teks pemandu acara")
+    naskah(n, [
+        ("Rombongan tiba", "Bapak, Ibu, dan para tamu, rombongan pengantin beserta keluarga [nama keluarga wanita] sudah tiba. Kami mohon hadirin berdiri untuk menyambut."),
+        ("Pembukaan", "Selamat datang di acara ngunduh mantu keluarga [nama keluarga pria]. Hari ini kita menyambut [nama pengantin wanita] sebagai anggota keluarga, sekaligus mendoakan pernikahannya dengan [nama pengantin pria]. Saya [nama pemandu]."),
+        ("Mempersilakan penyerahan", "Kepada [nama wakil wanita], mewakili keluarga [nama keluarga wanita], waktu kami persilakan."),
+        ("Mempersilakan penerimaan", "Selanjutnya [nama wakil pria] akan menyampaikan penerimaan dari keluarga [nama keluarga pria]."),
+        ("Sungkeman", "Pengantin akan memohon doa restu kepada orang tua kedua pihak. Hadirin kami mohon tenang sebentar."),
+        ("Doa", "Kita doakan bersama kedua pengantin, dipimpin oleh [nama]."),
+        ("Penutup", "Acara inti sudah selesai. Kami persilakan hadirin menikmati hidangan. Keluarga [nama keluarga pria] dan [nama keluarga wanita] kami minta tetap di depan untuk foto bersama."),
+    ])
+
+    n.bagian(3, "Penyerahan dari keluarga wanita")
+    naskah(n, [
+        ("Versi umum", "Bapak, Ibu, dan keluarga besar yang kami hormati. Hari ini kami mengantar [nama pengantin wanita] dan suaminya, [nama pengantin pria], ke rumah ini. Sejak akad, [nama pengantin wanita] sudah menjadi bagian dari keluarga Bapak dan Ibu. Kami titipkan ia untuk dibimbing seperti anak sendiri. Kalau masih ada yang kurang, tolong diingatkan dengan sabar. Terima kasih atas sambutannya, dan mohon maaf kalau ada sikap rombongan kami yang kurang berkenan."),
+        ("Versi Islami", "Assalamu'alaikum warahmatullahi wabarakatuh. Alhamdulillah, kami dapat mengantar putri kami, [nama pengantin wanita], ke tengah keluarga suaminya. Kami serahkan ia untuk dibimbing dalam kebaikan dan ketaatan. Mohon doa agar rumah tangga keduanya sakinah, mawaddah, wa rahmah. Mohon maaf atas segala kekurangan. Wassalamu'alaikum warahmatullahi wabarakatuh."),
+    ])
+
+    n.bagian(4, "Penerimaan dari keluarga pria")
+    naskah(n, [
+        ("Versi umum", "Terima kasih sudah mengantar anak kami. [nama pengantin wanita] kami terima dengan bahagia, sebagai anak dan bukan sebagai tamu. Rumah ini juga rumahnya. Kepada Bapak dan Ibu, pintu kami terbuka kapan pun ingin berkunjung. Kepada para tamu, terima kasih atas kehadiran dan doanya."),
+        ("Versi Islami", "Wa'alaikumussalam warahmatullahi wabarakatuh. Amanah dari Bapak dan Ibu kami terima dengan senang hati. Insyaallah [nama pengantin wanita] kami sayangi seperti anak sendiri. Kami mohon doa dari seluruh hadirin untuk kedua pengantin. Mohon maaf kalau penyambutan kami masih kurang."),
+    ])
+
+    n.bagian(5, "Doa penutup")
+    naskah(n, [
+        ("Doa umum", "Ya Tuhan, terima kasih atas pertemuan dua keluarga hari ini. Berkati rumah tangga [nama pengantin pria] dan [nama pengantin wanita]. Beri mereka kesabaran, kesehatan, dan rezeki yang cukup. Jaga orang tua dan keluarga kami. Amin."),
+        ("Doa untuk pengantin (Islami)", "Barakallahu laka, wa baraka 'alaika, wa jama'a bainakuma fi khair. Artinya: semoga Allah memberkahimu dan mempersatukan kalian berdua dalam kebaikan."),
+    ])
+
+    n.bagian(6, "Daftar cek hari H")
+    n.daftar([
+        "Jam tiba rombongan dan nomor kontak satu orang di dalam kendaraan",
+        "Tempat transit pengantin untuk merapikan baju",
+        "Air putih dan gelas, kain sindur, kursi sungkeman",
+        "Mikrofon dan baterai cadangan",
+        "Kursi depan untuk orang tua dan sesepuh kedua keluarga",
+        "Daftar urutan foto per keluarga",
+        "Izin RT untuk tenda dan parkir kalau acaranya di rumah",
+    ], cek=True)
+    n.simpan("naskah-ngunduh-mantu-tetra.docx")
+
+
+# ============================================================== sambutan pernikahan
+def sambutan():
+    n = buka("sambutan-pernikahan", "Naskah Sambutan Pernikahan", "8 contoh sambutan mewakili keluarga, tinggal ganti nama", [
+        "Pilih satu sambutan, lalu cetak halaman itu saja dengan huruf besar.",
+        "Ganti satu kalimat tentang kebiasaan pengantin dengan cerita keluargamu sendiri.",
+        "Latih dua kali sambil berdiri. Targetnya dua sampai tiga menit.",
+    ], ["Resepsi: keluarga wanita", "Resepsi: keluarga pria", "Sebelum akad: penyerahan dan penerimaan", "Versi singkat", "Versi Kristen", "Versi bahasa Sunda", "Versi bahasa Jawa", "Pantun penutup dan daftar cek"])
+
+    n.bagian(1, "Resepsi: keluarga mempelai wanita")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh. Selamat [pagi / siang / malam], Bapak, Ibu, dan saudara sekalian.\n\nSaya [nama], [hubungan] dari [nama pengantin wanita], mewakili orang tuanya, Bapak [nama] dan Ibu [nama]. Terima kasih sudah meluangkan waktu hadir di hari ini. Sebagian dari Bapak dan Ibu datang dari jauh, dan bagi kami itu berarti sekali.\n\n[nama pengantin wanita] anak yang [satu kebiasaan kecil, misalnya selalu menelepon rumah setiap malam]. Mulai hari ini ada yang menemaninya, dan kami ikut bahagia. [nama pengantin pria], kami titip [nama pengantin wanita]. Dengarkan ceritanya sampai selesai, walaupun panjang.\n\nKepada keluarga besar [nama pengantin pria], terima kasih sudah menerima anak kami dengan hangat. Kalau dalam penyambutan ini ada yang kurang, kami mohon maaf. Silakan menikmati hidangan. Wassalamu'alaikum warahmatullahi wabarakatuh.")
+    n.bagian(2, "Resepsi: keluarga mempelai pria")
+    n.p("Selamat [pagi / siang / malam], Bapak, Ibu, dan keluarga besar [nama pengantin wanita] yang kami hormati.\n\nSaya [nama], [hubungan] dari [nama pengantin pria]. Atas nama keluarga, terima kasih karena sudah mempercayakan [nama pengantin wanita] kepada kami. Sejak hari ini ia anak kami juga.\n\n[nama pengantin pria], menjadi suami itu pekerjaan sehari-hari. Hadirlah untuk istrimu. Pulanglah tepat waktu, dan kalau terlambat, kabari.\n\nKepada para tamu, terima kasih atas kehadiran dan doanya. Mohon maaf kalau ada sikap kami yang kurang berkenan. Mohon doakan keduanya rukun dan sehat. Terima kasih.")
+    n.bagian(3, "Sebelum akad: penyerahan dan penerimaan")
+    naskah(n, [
+        ("Penyerahan dari pihak pria", "Assalamu'alaikum warahmatullahi wabarakatuh. Kami, keluarga [nama pengantin pria], datang mengantar putra kami untuk melaksanakan akad nikah dengan putri Bapak dan Ibu. Bersama ini kami serahkan [nama pengantin pria], juga seserahan sebagai tanda kasih. Mohon diterima, dan mohon maaf atas segala kekurangan kami."),
+        ("Penerimaan dari pihak wanita", "Wa'alaikumussalam warahmatullahi wabarakatuh. Dengan senang hati kami terima kedatangan [nama pengantin pria] dan keluarga. Seserahannya kami terima dengan terima kasih. Silakan menempati tempat yang sudah disediakan, dan akad nikah kita mulai."),
+    ])
+    n.bagian(4, "Versi singkat (di bawah satu menit)")
+    n.p("Bapak, Ibu, dan teman-teman, terima kasih sudah datang dan mendoakan [nama pengantin wanita] dan [nama pengantin pria]. Hari ini dua keluarga jadi satu, dan kami bahagia sekali. Mohon maaf kalau ada yang kurang dalam jamuan kami. Silakan menikmati hidangan, dan jangan pulang sebelum foto bersama pengantin.")
+    n.bagian(5, "Versi Kristen")
+    n.p("Salam sejahtera untuk kita semua. Puji syukur kepada Tuhan, karena oleh kasih-Nya [nama pengantin pria] dan [nama pengantin wanita] dipersatukan hari ini. Mewakili kedua keluarga, saya berterima kasih kepada [Bapak Pendeta / Romo], [majelis / panitia gereja], dan semua yang hadir. [nama pengantin pria] dan [nama pengantin wanita], rumah tangga kalian akan melewati hari cerah dan hari hujan. Doakan satu sama lain di keduanya. Mohon maaf atas segala kekurangan, dan Tuhan memberkati.")
+    n.bagian(6, "Versi bahasa Sunda")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh. Hatur nuhun ka sadaya tamu anu parantos sumping. Abdi ngawakilan kulawargi [nama], ngahaturkeun panuhun kana kasumpingan sareng pidu'a. Hapunten bilih aya kakirangan dina panyambutan. Mugia [nama pengantin wanita] sareng [nama pengantin pria] sing runtut raut, sauyunan, salawasna.")
+    n.bagian(7, "Versi bahasa Jawa")
+    n.p("Assalamu'alaikum warahmatullahi wabarakatuh. Matur nuwun dhumateng para rawuh ingkang sampun kersa ngrawuhi. Kula makili kulawarga [nama] ngaturaken panuwun awit saking rawuh saha donga pangestunipun. Nyuwun pangapunten menawi wonten kekirangan. Mugi [nama pengantin wanita] lan [nama pengantin pria] tansah rukun, ayem, lan tentrem.")
+    n.catatan("Tingkat kehalusan bahasa daerah berbeda di tiap tempat. Minta satu sesepuh membacanya sebelum dipakai.")
+    n.bagian(8, "Pantun penutup dan daftar cek")
+    n.p("Pergi ke Puncak membeli talas,\ntalasnya manis dibawa pulang.\nDoa dari kami tulus dan ikhlas,\nhidup rukun sampai rambut beruban.")
+    n.daftar([
+        "Nama besan dan pengantin sudah benar, termasuk cara membacanya",
+        "MC tahu nama dan hubungan pemberi sambutan",
+        "Naskah dicetak di kertas dengan huruf besar",
+        "Sudah dilatih dengan penghitung waktu, maksimal tiga menit",
+        "Tahu kapan dipanggil dan di mana mikrofonnya",
+    ], cek=True)
+    n.simpan("naskah-sambutan-pernikahan-tetra.docx")
+
+
 if __name__ == "__main__":
     lamaran()
     resepsi()
     perpisahan_karyawan()
     perpisahan_sekolah()
     wisuda_tk()
+    ngunduh_mantu()
+    sambutan()
     print("ok")

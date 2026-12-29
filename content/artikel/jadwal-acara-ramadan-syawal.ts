@@ -58,7 +58,7 @@ Open house paling ramai di hari raya pertama dan kedua, ketika keluarga, tetangg
 
 Pernikahan berhenti hampir total selama Ramadan, lalu kembali cepat. Di musim terakhir yang kami catat, pernikahan pertama setelah Lebaran jatuh delapan hari sesudahnya, dan akhir pekan itu langsung terisi lima pernikahan dalam dua hari. Musim ini berlanjut sepanjang Syawal sampai menjelang Iduladha, sekitar dua bulan setelah Idul Fitri.
 
-Karena calon pengantin Syawal mengunci gedung, katering, dan vendor dokumentasi jauh sebelum Ramadan, tanggal-tanggal favorit di akhir pekan Syawal sering sudah penuh ketika Ramadan dimulai. Pertimbangan memilih bulan Syawal, termasuk hukumnya, ada di artikel [menikah bulan Syawal](/artikel/menikah-bulan-syawal).
+Karena calon pengantin Syawal mengunci gedung, katering, dan vendor dokumentasi jauh sebelum Ramadan, tanggal-tanggal favorit di akhir pekan Syawal sering sudah penuh ketika Ramadan dimulai. Pertimbangan memilih bulan Syawal, termasuk hukumnya, ada di artikel [menikah bulan Syawal](/artikel/menikah-bulan-syawal). Libur nasional sepanjang tahunnya ada di artikel [tanggal merah 2027](/artikel/tanggal-merah-2027).
 
 ## Berapa hari bulan Syawal dan apa yang perlu diperhatikan?
 

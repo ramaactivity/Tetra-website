@@ -111,7 +111,7 @@ Photobooth paling tepat dibuka bersamaan dengan pintu resepsi, bukan saat upacar
 
 Dua crew Tetra datang paling lambat 1 jam sebelum acara dan setup alat sekitar 30 menit, jadi pemasangan bisa berjalan saat foto keluarga atau jeda, tanpa mengganggu upacara. Yang perlu diatur sejak awal hanya titik pasang: pilih sudut yang tidak menghalangi jalur kirab pengantin. Tamu yang datang berkebaya dan berbeskap biasanya ingin berfoto dengan pakaiannya, sehingga photobooth di pernikahan adat cenderung ramai sejak resepsi dibuka. Paket dan contoh hasilnya ada di halaman [photobooth wedding](/photobooth/wedding), dan untuk acara di Bogor ada di [sewa photobooth Bogor](/sewa-photobooth/bogor).
 
-Kalau keluarga ingin kenangan berupa ucapan tamu, guest book photo bisa ditambahkan; pilihannya dibahas di artikel [buku tamu pernikahan](/artikel/buku-tamu-pernikahan). Biaya adat seperti sanggar, juru sawer, dan perlengkapan upacara bisa dimasukkan ke pos MC & hiburan di [kalkulator anggaran pernikahan](/artikel/rincian-biaya-pernikahan).
+Kalau keluarga ingin kenangan berupa ucapan tamu, guest book photo bisa ditambahkan; pilihannya dibahas di artikel [buku tamu pernikahan](/artikel/buku-tamu-pernikahan). Biaya adat seperti sanggar, juru sawer, dan perlengkapan upacara bisa dimasukkan ke pos MC & hiburan di [kalkulator anggaran pernikahan](/artikel/rincian-biaya-pernikahan). Acara di pihak pria sesudahnya dibahas di artikel [susunan acara ngunduh mantu](/artikel/susunan-acara-ngunduh-mantu).
 
 ## Template rundown adat Sunda gratis
 

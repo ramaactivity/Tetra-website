@@ -59,7 +59,7 @@ Biaya yang tidak ikut jumlah tamu membuat biaya per orang naik. Contohnya, biaya
 | Ruang hotel | Rapi dan siap pakai, ada paket per orang | Apa saja yang termasuk paket, charge vendor luar |
 | Villa atau taman di Puncak | Pemandangan dan suasana sejuk | Rencana hujan, akses jalan, waktu tempuh tamu |
 
-Di Bogor, pencarian intimate wedding paling banyak mengarah ke restoran, kafe, hotel, dan villa di jalur Puncak. Pilihan tempat yang lebih lengkap ada di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor), dan pernikahan di rumah dibahas di artikel [photobooth nikahan di rumah](/artikel/photobooth-nikahan-di-rumah). Pilih venue yang kapasitasnya pas: ruangan yang terlalu besar untuk enam puluh orang terasa kosong di foto.
+Di Bogor, pencarian intimate wedding paling banyak mengarah ke restoran, kafe, hotel, dan villa di jalur Puncak. Pilihan tempat yang lebih lengkap ada di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor), dan pernikahan di rumah dibahas di artikel [photobooth nikahan di rumah](/artikel/photobooth-nikahan-di-rumah). Pilih venue yang kapasitasnya pas: ruangan yang terlalu besar untuk enam puluh orang terasa kosong di foto. Untuk kota lain, lihat venue wedding di [Depok](/artikel/venue-wedding-depok), [Bekasi](/artikel/venue-wedding-bekasi), dan [Tangerang](/artikel/venue-wedding-tangerang). Pesta kecil bersama sahabat sebelum hari H dibahas di artikel [bridal shower](/artikel/bridal-shower).
 
 ## Seperti apa rundown intimate wedding?
 

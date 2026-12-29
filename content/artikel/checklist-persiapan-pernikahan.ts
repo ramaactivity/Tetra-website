@@ -43,7 +43,7 @@ Venue dipesan pertama karena venue menentukan tanggal. Setelah tanggal terkunci,
 
 Enam bulan sebelum akad, pesan MC dan hiburan, termasuk musik dan photobooth; pilihannya dibahas di artikel [hiburan pernikahan](/artikel/hiburan-pernikahan). Pesan [souvenir pernikahan](/artikel/souvenir-pernikahan-unik) sekarang karena produksi custom butuh waktu, lalu pesan cincin dan susun [daftar seserahan](/artikel/seserahan-pernikahan) serta mahar. Cari tahu juga syarat pemeriksaan kesehatan pranikah yang berlaku di daerahmu.
 
-Tiga bulan sebelum akad, mulai kumpulkan dokumen nikah. Desain undangan cetak atau digital bersama [buku tamu](/artikel/buku-tamu-pernikahan) yang senada, finalisasi daftar tamu, lakukan fitting busana pertama, dan rancang rundown kasar untuk akad dan resepsi. Contoh rundown jam per jam ada di artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan).
+Tiga bulan sebelum akad, mulai kumpulkan dokumen nikah. Desain undangan cetak atau digital bersama [buku tamu](/artikel/buku-tamu-pernikahan) yang senada, finalisasi daftar tamu, lakukan fitting busana pertama, dan rancang rundown kasar untuk akad dan resepsi. Contoh rundown jam per jam ada di artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan). Kalau ingin memakai [hashtag pernikahan](/artikel/hashtag-pernikahan), tentukan sebelum undangan dicetak.
 
 ## Bagaimana mengurus administrasi nikah di KUA?
 
@@ -66,7 +66,7 @@ Urusan KUA diatur dalam [PMA Nomor 30 Tahun 2024 tentang Pencatatan Pernikahan](
 | Souvenir | H-6 bulan | Produksi custom butuh waktu |
 | Undangan | H-3 bulan | Menunggu daftar tamu final |
 
-Daftar lengkap vendor dan pertanyaan yang perlu diajukan sebelum membayar DP ada di artikel [vendor pernikahan](/artikel/vendor-pernikahan). Untuk tanggal yang ramai, seperti akhir pekan setelah Lebaran atau akhir tahun, majukan semua jadwal booking. Photobooth biasanya dikunci dengan DP; di Tetra, tanggal dikunci dengan DP minimal Rp 500.000 dan pelunasan paling lambat H-1. Saat memesan, sampaikan jam resepsi supaya durasi booth menutup waktu kedatangan tamu; Unlimited Photobooth tiga jam Rp 2.500.000 sudah termasuk desain frame yang bisa diselaraskan dengan tema undangan. Contoh paketnya ada di halaman [photobooth wedding](/photobooth/wedding), dan perbandingan biayanya di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding).
+Daftar lengkap vendor dan pertanyaan yang perlu diajukan sebelum membayar DP ada di artikel [vendor pernikahan](/artikel/vendor-pernikahan). Untuk tanggal yang ramai, seperti akhir pekan setelah Lebaran atau akhir tahun, majukan semua jadwal booking. Photobooth biasanya dikunci dengan DP; di Tetra, tanggal dikunci dengan DP minimal Rp 500.000 dan pelunasan paling lambat H-1. Saat memesan, sampaikan jam resepsi supaya durasi booth menutup waktu kedatangan tamu; Unlimited Photobooth tiga jam Rp 2.500.000 sudah termasuk desain frame yang bisa diselaraskan dengan tema undangan. Contoh paketnya ada di halaman [photobooth wedding](/photobooth/wedding), dan perbandingan biayanya di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding). Pilihan tanggal per bulan ada di artikel [tanggal cantik menikah 2027](/artikel/tanggal-cantik-menikah-2027), [2028](/artikel/tanggal-cantik-menikah-2028), [2029](/artikel/tanggal-cantik-menikah-2029), dan [2030](/artikel/tanggal-cantik-menikah-2030).
 
 ## Bagaimana mengatur anggaran dalam checklist?
 

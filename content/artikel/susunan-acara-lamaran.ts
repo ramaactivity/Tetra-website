@@ -59,7 +59,7 @@ Lamaran dalam Islam disebut khitbah. Urutannya hampir sama, dengan pembukaan sal
 - **Pemasangan cincin.** Karena keduanya belum mahram, banyak keluarga meminta ibu calon mempelai pria yang memasangkan cincin ke calon menantunya.
 - **Peminangan boleh lewat perantara.** Pasal 11 membolehkannya, jadi tidak masalah kalau yang bicara adalah paman atau tokoh keluarga.
 
-Kalau keluargamu memakai adat Sunda, lamaran dikenal sebagai narosan dan didahului neundeun omong. Urutannya ada di artikel [susunan acara pernikahan adat Sunda](/artikel/susunan-acara-pernikahan-adat-sunda). Untuk keluarga Tionghoa, seserahan dan lamaran punya rangkaian sendiri yang kami bahas di artikel [sangjit](/artikel/sangjit).
+Kalau keluargamu memakai adat Sunda, lamaran dikenal sebagai narosan dan didahului neundeun omong. Urutannya ada di artikel [susunan acara pernikahan adat Sunda](/artikel/susunan-acara-pernikahan-adat-sunda). Untuk keluarga Tionghoa, seserahan dan lamaran punya rangkaian sendiri yang kami bahas di artikel [sangjit](/artikel/sangjit). Setelah menikah, sebagian keluarga pria mengadakan [ngunduh mantu](/artikel/susunan-acara-ngunduh-mantu).
 
 ## Apa isi sambutan pihak pria saat lamaran?
 
@@ -81,7 +81,7 @@ Jawaban calon mempelai wanita tidak perlu panjang. "Dengan restu Bapak dan Ibu, 
 
 Pukul 10.00 atau 16.00 adalah dua pilihan yang mudah, karena acara inti selesai tepat menjelang jam makan. Hindari mulai pukul 13.00: tamu datang setelah makan siang sendiri, dan hidangan yang sudah disiapkan jadi banyak tersisa.
 
-Jarak lamaran ke pernikahan umumnya tiga sampai enam bulan. Kalau pernikahannya direncanakan di musim ramai, misalnya setelah Lebaran, gedung dan vendor sebaiknya sudah dicari sebelum lamaran. Daftar pekerjaannya ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), dan isi bawaan lamaran ada di artikel [seserahan pernikahan](/artikel/seserahan-pernikahan).
+Jarak lamaran ke pernikahan umumnya tiga sampai enam bulan. Kalau pernikahannya direncanakan di musim ramai, misalnya setelah Lebaran, gedung dan vendor sebaiknya sudah dicari sebelum lamaran. Daftar pekerjaannya ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan), dan isi bawaan lamaran ada di artikel [seserahan pernikahan](/artikel/seserahan-pernikahan). Cara memilih harinya kami tulis di artikel [tanggal cantik lamaran](/artikel/tanggal-cantik-lamaran).
 
 ## Apa yang perlu disepakati dua keluarga sebelum hari H?
 

@@ -7,11 +7,11 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 
 - Live di https://tetraphoto.com. Deploy = `git push` ke `main` → GitHub Actions → Vercel (akun `visualtetra@gmail.com`,
   push sebagai `rama.activity98@gmail.com`) — detail di [deploy.md](deploy.md). Jangan deploy lewat Vercel CLI.
-- **105 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 29 Des; tidak ada yang terjadwal).
+- **123 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 29 Des; tidak ada yang terjadwal).
   Aturan, jadwal & cara menambah: `docs/08_ARTIKEL_SEO_GEO.md`; pengecek: `npm run cek-artikel`.
 - Riset aktif: `docs/12_RISET_RAMADAN_LEBARAN.md` (seri Ramadan–Syawal) dan `docs/13_RISET_JAKARTA_PIK_TIONGHOA.md`
   (seri Imlek/Tionghoa/grand opening/Jakarta) — antrean artikel keduanya sudah habis per 17 Des.
-  Terbaru: `docs/14_RISET_ARTIKEL_SUSUNAN_ACARA.md` (susunan acara + naskah unduhan; antrean cadangan ada di §5).
+  Terbaru: `docs/14_RISET_ARTIKEL_SUSUNAN_ACARA.md` (susunan acara + naskah unduhan; §5 = batch 2 artikel tanggal, venue, dan sisanya; antrean habis).
 - Fakta layanan satu sumber: `lib/facts.ts`. Format pesan WA = kontrak dengan bot (`npm run check`).
 
 ## Pekerjaan terakhir
@@ -27,11 +27,15 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 - **29 Des 2026**: 10 artikel baru (susunan acara lamaran, HUT perusahaan, perpisahan karyawan, launching produk, perpisahan sekolah,
   wisuda TK; teks MC resepsi; games gathering; sewa polaroid; ukuran backdrop) + 5 naskah Word + 2 kit Excel. 13 artikel lama diberi satu
   tautan masuk; angka cetak The Green Peak (80 lembar) dilengkapi di `tempat-gathering-di-puncak`. Alasan & sumber: `docs/14`.
+- **29 Des 2026 (batch 2)**: 18 artikel. Tanggal: merah 2027, cantik 2027, menikah 2027/2028/2029/2030, lamaran, jadian. Lainnya: ngunduh
+  mantu, bridal shower, hashtag, prom night, sambutan pernikahan, 17 Agustus di kantor, tema gathering, venue wedding Depok/Bekasi/Tangerang.
+  2 naskah Word + 1 kit Excel. 18 artikel lama diberi tautan masuk. Sumber & peran tiap artikel: `docs/14` §5.
 
 ## Menunggu Rama
 
-- [ ] **10 artikel 29 Des belum diminta pengindeksannya** ke Google (jatah hari itu sudah habis). Dahulukan sewa-polaroid,
+- [ ] **28 artikel 29 Des (dua batch) belum diminta pengindeksannya** ke Google (jatah hari itu sudah habis). Dahulukan tanggal-merah-2027, tanggal-cantik-menikah-2027, sewa-polaroid,
       ukuran-backdrop-photobooth, susunan-acara-lamaran, teks-mc-resepsi-pernikahan; yang sekolah paling lambat Februari.
+- [ ] **±September 2027**: SKB libur 2028 terbit → perbarui tanggal-cantik-menikah-2028 dan buat tanggal merah 2028.
 - [ ] **±Maret 2027**: cek ulang surat edaran perpisahan sekolah (Jabar & DKI) sebelum musimnya, lalu perbarui artikelnya.
 - [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
       profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
@@ -61,7 +65,7 @@ Kalkulator harga · halaman lokasi/kontak (menunggu GBP) · form cek ketersediaa
 
 - Ramadan 2027 (±8 Feb–9 Mar) adalah musim tersepi Tetra: ukur hasil seri bukber/halal bihalal di GSC & Ops setelah Lebaran
   sebelum menambah artikel bukber lagi (memori `segmen-ramadan`).
-- Artikel Tetra sengaja **tanpa tahun** (jadwal relatif H-/H+ Lebaran), kecuali judul tren seperti `tren-pernikahan-2027`.
+- Artikel Tetra sengaja **tanpa tahun** (jadwal relatif H-/H+ Lebaran), kecuali judul tren seperti `tren-pernikahan-2027` dan artikel tanggal merah/cantik (permintaan Rama 29 Des).
 
 ## Catatan kerja
 

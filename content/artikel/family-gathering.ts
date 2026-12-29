@@ -97,7 +97,7 @@ Pilih games yang bisa dimainkan anak dan orang dewasa dalam satu tim, alatnya mu
 | Estafet kelereng dengan sendok | Anak-anak | Kelereng, sendok |
 | Lomba mewarnai | Anak kecil, di tempat teduh | Kertas gambar, krayon |
 
-Tiga aturan praktis: buat tim campuran usia supaya anak tidak hanya menonton, siapkan games cadangan indoor kalau hujan, dan batasi tiap games 15 sampai 20 menit. Kalau pesertanya karyawan saja, pilihan yang lebih lengkap dengan cara mainnya ada di artikel [games gathering kantor](/artikel/games-gathering-kantor). Ide kegiatan untuk outing seharian ada juga di artikel [outing kantor di Sentul](/artikel/outing-kantor-sentul).
+Tiga aturan praktis: buat tim campuran usia supaya anak tidak hanya menonton, siapkan games cadangan indoor kalau hujan, dan batasi tiap games 15 sampai 20 menit. Kalau pesertanya karyawan saja, pilihan yang lebih lengkap dengan cara mainnya ada di artikel [games gathering kantor](/artikel/games-gathering-kantor). Ide kegiatan untuk outing seharian ada juga di artikel [outing kantor di Sentul](/artikel/outing-kantor-sentul). Judul dan kostumnya bisa dipilih dari artikel [tema gathering](/artikel/tema-gathering).
 
 ## Apa tema family gathering yang mudah dijalankan?
 

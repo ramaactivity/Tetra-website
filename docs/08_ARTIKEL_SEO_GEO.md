@@ -160,6 +160,24 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sel 29 Des 2026 | susunan-acara-wisuda-tk | susunan acara wisuda tk (riset di docs/14) |
 | Sel 29 Des 2026 | sewa-polaroid | sewa polaroid (riset di docs/14) |
 | Sel 29 Des 2026 | ukuran-backdrop-photobooth | ukuran backdrop photobooth (riset di docs/14) |
+| Sel 29 Des 2026 | tanggal-merah-2027 | tanggal merah 2027 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-2027 | tanggal cantik 2027 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-menikah-2027 | tanggal cantik menikah 2027 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-menikah-2028 | tanggal cantik menikah 2028 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-menikah-2029 | tanggal cantik menikah 2029 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-menikah-2030 | tanggal cantik menikah 2030 (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-lamaran | tanggal cantik lamaran (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tanggal-cantik-jadian | tanggal cantik jadian (riset di docs/14 §5) |
+| Sel 29 Des 2026 | susunan-acara-ngunduh-mantu | susunan acara ngunduh mantu (riset di docs/14 §5) |
+| Sel 29 Des 2026 | bridal-shower | bridal shower (riset di docs/14 §5) |
+| Sel 29 Des 2026 | hashtag-pernikahan | hashtag pernikahan (riset di docs/14 §5) |
+| Sel 29 Des 2026 | prom-night | prom night (riset di docs/14 §5) |
+| Sel 29 Des 2026 | sambutan-pernikahan | sambutan pernikahan (riset di docs/14 §5) |
+| Sel 29 Des 2026 | lomba-17-agustus-di-kantor | lomba 17 agustus di kantor (riset di docs/14 §5) |
+| Sel 29 Des 2026 | tema-gathering | tema gathering (riset di docs/14 §5) |
+| Sel 29 Des 2026 | venue-wedding-depok | venue wedding depok (riset di docs/14 §5) |
+| Sel 29 Des 2026 | venue-wedding-bekasi | venue wedding bekasi (riset di docs/14 §5) |
+| Sel 29 Des 2026 | venue-wedding-tangerang | venue wedding tangerang (riset di docs/14 §5) |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.

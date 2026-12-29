@@ -1904,6 +1904,76 @@ def buat_launching():
         "Ganti teks dalam kurung siku. Acara inti di panggung sebaiknya di bawah 75 menit.")
 
 
+AGUSTUS_CHECKLIST = [
+    ("H-6 minggu", 42, [
+        ("Tentukan tanggal: hari kerja terdekat atau tepat 17 Agustus", "Konsep"),
+        ("Hitung perkiraan peserta dan ajukan anggaran ke pimpinan", "Konsep"),
+        ("Bentuk panitia: ketua, acara, perlengkapan, konsumsi, dokumentasi", "Konsep"),
+        ("Pesan photobooth, sound, dan tenda kalau dipakai", "Vendor"),
+    ]),
+    ("H-1 bulan", 30, [
+        ("Pilih 4 sampai 5 lomba: dua sambil duduk, dua lomba tim, satu lomba besar", "Acara"),
+        ("Izin pengelola gedung untuk halaman, parkiran, dan pengeras suara", "Tempat"),
+        ("Desain spanduk dan frame bernuansa merah putih, tanpa menimpa gambar bendera dengan logo", "Perlengkapan"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Tulis aturan tiap lomba dalam tiga kalimat", "Acara"),
+        ("Bagi tim lintas divisi dan umumkan dress code", "Acara"),
+        ("Belanja hadiah dan bungkus", "Hadiah"),
+        ("Tanyakan siapa yang tidak bisa ikut lomba fisik, siapkan peran lain", "Peserta"),
+    ]),
+    ("H-1 minggu", 7, [
+        ("Belanja alat lomba dan siapkan cadangan", "Perlengkapan"),
+        ("Pesan jajanan pasar, tumpeng, dan makan siang", "Konsumsi"),
+        ("Cek bendera: bersih, tidak robek, 100 x 150 cm untuk ruangan atau 120 x 180 cm untuk lapangan umum", "Upacara"),
+    ]),
+    ("H-1", 1, [
+        ("Uji coba semua alat dan ukur waktu tiap lomba", "Acara"),
+        ("Tandai area lomba, pasang kerucut di akses kendaraan", "Tempat"),
+        ("Siapkan area photobooth: sekitar 3 x 4 meter, 1 meja, 2 kursi, listrik sekitar 500 watt", "Perlengkapan"),
+    ]),
+    ("Hari H", 0, [
+        ("Cek lantai licin, P3K, dan air minum", "Keselamatan"),
+        ("Foto seluruh karyawan sebelum lomba yang kotor dimulai", "Dokumentasi"),
+    ]),
+    ("H+1", -1, [
+        ("Bagikan foto dan umumkan pemenang di grup kantor", "Dokumentasi"),
+        ("Catat lomba yang paling ramai dan yang terlalu lama untuk panitia tahun depan", "Konsep"),
+    ]),
+]
+AGUSTUS_RUNDOWN = [
+    ("Kumpul, pembagian tim dan pita, photobooth dibuka", 20, "Panitia", "Lobi"),
+    ("Pembukaan, Indonesia Raya, mengheningkan cipta", 15, "MC", "Area utama"),
+    ("Sambutan pimpinan", 5, "Pimpinan", "Area utama"),
+    ("Lomba duduk: kuis kemerdekaan dan tebak lagu", 35, "Tim acara", "Area utama"),
+    ("Lomba tim: menara gelas dan estafet kelereng", 40, "Tim acara", "Area utama"),
+    ("Istirahat dan jajanan pasar", 20, "Konsumsi", "Area makan"),
+    ("Lomba halaman: balap sarung dan tarik tambang", 45, "Tim acara", "Halaman"),
+    ("Pembagian hadiah dan potong tumpeng", 20, "Pimpinan", "Area utama"),
+    ("Foto bersama dan makan siang", 60, "Semua", "Area makan"),
+]
+AGUSTUS_NASKAH = [
+    ("Pembukaan", "Selamat pagi rekan-rekan [nama perusahaan]. Merdeka! Hari ini kita memperingati kemerdekaan Indonesia yang ke-[angka]. Saya [nama MC]. Lomba pertama mulai pukul [jam], jadi sekarang silakan berkumpul dengan tim sesuai warna pita."),
+    ("Indonesia Raya", "Hadirin kami mohon berdiri. Kita nyanyikan bersama lagu Indonesia Raya."),
+    ("Mengheningkan cipta", "Untuk mengenang jasa para pahlawan, kita mengheningkan cipta sejenak. Mengheningkan cipta, mulai. [30 sampai 60 detik] Selesai."),
+    ("Mempersilakan pimpinan", "Sambutan singkat akan disampaikan oleh [nama dan jabatan]. Kami persilakan."),
+    ("Aturan umum lomba", "Aturannya tiga. Dengarkan penjelasan sebelum mulai. Keputusan juri tidak diperdebatkan. Kalau badan kurang sehat, silakan jadi suporter, karena ada hadiah untuk suporter paling heboh."),
+    ("Menuju lomba halaman", "Kita pindah ke [letak]. Mohon berjalan, jangan berlari. Untuk tarik tambang, jangan melilitkan tambang ke tangan."),
+    ("Pembagian hadiah", "Juara [nama lomba] adalah [nama tim]. Hadiahnya diserahkan oleh [nama]. Tim [nama tim] kami minta maju."),
+    ("Penutup", "Terima kasih untuk panitia dan semua peserta. Sebelum makan siang, kita foto bersama di [letak]. Photobooth masih buka sampai pukul [jam]. Merdeka!"),
+]
+
+
+def buat_agustusan():
+    return buat_kit(
+        "lomba-17-agustus-di-kantor", "17 Agustus di Kantor",
+        [("Tanggal acara", date(2027, 8, 13), "dddd, d mmmm yyyy"), ("Jumlah karyawan", 100, "0"),
+         ("Perkiraan yang hadir (%)", 0.85, "0%"), ("Orang per tim", 10, "0")],
+        [("Perkiraan peserta", "=ROUND(B5*B6,0)"), ("Jumlah tim", "=ROUNDUP(B8/B7,0)")],
+        AGUSTUS_CHECKLIST, time(8, 30), AGUSTUS_RUNDOWN, AGUSTUS_NASKAH,
+        "Ganti teks dalam kurung siku. Bacakan aturan tiap lomba sebelum mulai.")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1925,4 +1995,5 @@ if __name__ == "__main__":
     buat_gala_dinner().save(OUT / "kit-gala-dinner-tetra.xlsx")
     buat_hut_perusahaan().save(OUT / "kit-ulang-tahun-perusahaan-tetra.xlsx")
     buat_launching().save(OUT / "kit-launching-produk-tetra.xlsx")
+    buat_agustusan().save(OUT / "kit-17-agustus-kantor-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

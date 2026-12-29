@@ -215,7 +215,7 @@ Tulis hanya yang memang berlaku, supaya tamu tidak bingung di hari H:
 - **Parkir dan peta.** Tautan Google Maps dan lokasi parkir terdekat.
 - **Protokol khusus.** Misalnya jam berbeda untuk tamu keluarga dan tamu umum.
 
-Desain undangan yang sudah jadi juga bisa dipakai sebagai acuan frame [photobooth pernikahan](/photobooth/wedding), supaya nama, tanggal, dan warna di cetakan foto tamu senada dengan undangannya.
+Desain undangan yang sudah jadi juga bisa dipakai sebagai acuan frame [photobooth pernikahan](/photobooth/wedding), supaya nama, tanggal, dan warna di cetakan foto tamu senada dengan undangannya. Tagar untuk undangan digital bisa disusun dengan rumus di artikel [hashtag pernikahan](/artikel/hashtag-pernikahan).
 
 ## Template teks undangan pernikahan Word gratis
 

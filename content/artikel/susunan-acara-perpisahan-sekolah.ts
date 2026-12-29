@@ -90,7 +90,7 @@ Kesan yang baik menyebut satu kejadian yang dikenal seluruh angkatan. Contoh unt
 
 > Bapak dan Ibu Guru, terima kasih untuk tiga tahun ini. Kami ingat waktu lampu aula mati saat pentas seni, dan Pak Joko menerangi panggung dengan lampu motor. Kami juga ingat waktu kami bikin Bapak dan Ibu kesal, dan untuk itu kami minta maaf. Untuk teman-teman, kalau nanti bertemu lagi, jangan pura-pura lupa. Untuk orang tua kami, terima kasih sudah membangunkan kami setiap pagi.
 
-Untuk kelas 6 SD, pendekkan jadi empat atau lima kalimat dan biarkan anak memakai kata-katanya sendiri. Contoh ucapan singkat lain ada di artikel [ucapan wisuda](/artikel/ucapan-wisuda).
+Untuk kelas 6 SD, pendekkan jadi empat atau lima kalimat dan biarkan anak memakai kata-katanya sendiri. Contoh ucapan singkat lain ada di artikel [ucapan wisuda](/artikel/ucapan-wisuda). Kalau siswa SMA juga ingin pesta malam, baca dulu soal aturannya di artikel [prom night](/artikel/prom-night).
 
 ## Tema dan ide perpisahan tanpa biaya besar
 

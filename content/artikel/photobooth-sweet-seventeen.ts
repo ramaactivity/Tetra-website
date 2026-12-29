@@ -78,7 +78,7 @@ Kirim nama yang berulang tahun dengan ejaan yang diinginkan, tanggal pesta, tema
 
 Kirim tanggal, venue, jam pesta, jumlah tamu, dan tema ke admin lewat WhatsApp. Tanggal dikunci dengan DP minimal Rp 500.000, dan pelunasan paling lambat H-1.
 
-Untuk pesta adik yang masih kecil, panduannya ada di artikel [photobooth ulang tahun anak](/artikel/photobooth-ulang-tahun-anak). Gambaran layanan pesta ulang tahun ada di halaman [photobooth ulang tahun](/photobooth/ulang-tahun), dan harga semua paket di halaman [harga sewa photobooth](/harga-sewa-photobooth).`,
+Untuk pesta adik yang masih kecil, panduannya ada di artikel [photobooth ulang tahun anak](/artikel/photobooth-ulang-tahun-anak). Gambaran layanan pesta ulang tahun ada di halaman [photobooth ulang tahun](/photobooth/ulang-tahun), dan harga semua paket di halaman [harga sewa photobooth](/harga-sewa-photobooth). Untuk pesta kelulusan, ada artikel [prom night](/artikel/prom-night).`,
   faq: [
     {
       q: "Lebih bagus photobooth atau 360° untuk sweet seventeen?",

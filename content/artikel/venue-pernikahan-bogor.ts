@@ -73,7 +73,7 @@ Format 2R photostrip paling sering dipilih untuk resepsi. Satu sesi menghasilkan
 
 Paket Unlimited Photobooth mulai Rp 2.000.000 untuk dua jam dan Rp 2.500.000 untuk tiga jam, sudah termasuk cetak unlimited, dua crew, frame custom sesuai undangan, softfile lewat QR code, dan galeri foto aktif 90 hari. Seluruh Kota dan Kabupaten Bogor bebas biaya transport. Khusus pernikahan, ada 15 menit sesi foto khusus pengantin.
 
-Rincian biaya dan paket lain untuk pernikahan ada di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding), dan gambaran layanan untuk resepsi di Bogor ada di halaman [sewa photobooth Bogor](/sewa-photobooth/bogor).`,
+Rincian biaya dan paket lain untuk pernikahan ada di artikel [harga photobooth wedding](/artikel/harga-photobooth-wedding), dan gambaran layanan untuk resepsi di Bogor ada di halaman [sewa photobooth Bogor](/sewa-photobooth/bogor). Untuk kota tetangga, baca [venue wedding Depok](/artikel/venue-wedding-depok), [venue wedding Bekasi](/artikel/venue-wedding-bekasi), dan [venue wedding Tangerang](/artikel/venue-wedding-tangerang).`,
   faq: [
     {
       q: "Venue pernikahan apa yang paling sering dipakai di Bogor?",

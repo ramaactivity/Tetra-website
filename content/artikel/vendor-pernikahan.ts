@@ -122,7 +122,7 @@ Supaya contoh di atas tidak hanya teori, berikut jawaban Tetra sebagai vendor ph
 - **Hari H:** dua crew datang paling lambat 1 jam sebelum acara dan setup alat sekitar 30 menit. Venue perlu menyediakan area sekitar 3 × 4 meter, 1 meja dan 2 kursi, dan listrik ±500 watt.
 - **Hasil:** link galeri foto berisi semua file dikirim di hari H setelah acara selesai dan aktif 90 hari.
 
-Contoh hasil dan paket pernikahan ada di halaman [photobooth wedding](/photobooth/wedding). Untuk acara di Bogor, lihat juga [sewa photobooth Bogor](/sewa-photobooth/bogor) dan pilihan tempat acara di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor).
+Contoh hasil dan paket pernikahan ada di halaman [photobooth wedding](/photobooth/wedding). Untuk acara di Bogor, lihat juga [sewa photobooth Bogor](/sewa-photobooth/bogor) dan pilihan tempat acara di artikel [venue pernikahan Bogor](/artikel/venue-pernikahan-bogor). Daftar gedung lain ada di artikel venue wedding [Depok](/artikel/venue-wedding-depok), [Bekasi](/artikel/venue-wedding-bekasi), dan [Tangerang](/artikel/venue-wedding-tangerang).
 
 ## Template pembanding vendor pernikahan gratis
 

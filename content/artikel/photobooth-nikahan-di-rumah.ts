@@ -76,7 +76,7 @@ Di nikahan rumah, tamu terbanyak adalah keluarga, termasuk orang tua yang jarang
 - Siapkan satu atau dua kursi di depan backdrop, supaya kakek dan nenek bisa berfoto sambil duduk.
 - Panggil rombongan keluarga secara bergiliran, misalnya keluarga dari pihak laki-laki lalu perempuan.
 
-Kalau acara juga ada lamaran di rumah sebelumnya, panduannya ada di artikel [photobooth lamaran](/artikel/photobooth-lamaran).
+Kalau acara juga ada lamaran di rumah sebelumnya, panduannya ada di artikel [photobooth lamaran](/artikel/photobooth-lamaran). Untuk acara penyambutan menantu, lihat [susunan acara ngunduh mantu](/artikel/susunan-acara-ngunduh-mantu).
 
 ## Bagaimana cara memesan?
 

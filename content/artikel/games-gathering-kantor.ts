@@ -92,7 +92,7 @@ Hitung lama satu games sebagai tiga bagian: menjelaskan aturan, bermain, dan mer
 | 11.00 | Games final | Estafet air |
 | 11.30 | Bersih-bersih, ganti baju | Sebelum makan siang |
 
-Susunan acara satu hari dan dua hari penuh ada di artikel [family gathering](/artikel/family-gathering), termasuk games yang bisa diikuti anak-anak. Untuk memilih tempatnya, lihat [tempat gathering di Bogor](/artikel/tempat-gathering-di-bogor) atau [outing kantor di Sentul](/artikel/outing-kantor-sentul).
+Susunan acara satu hari dan dua hari penuh ada di artikel [family gathering](/artikel/family-gathering), termasuk games yang bisa diikuti anak-anak. Untuk memilih tempatnya, lihat [tempat gathering di Bogor](/artikel/tempat-gathering-di-bogor) atau [outing kantor di Sentul](/artikel/outing-kantor-sentul). Untuk judul acara, lihat 50 ide [tema gathering](/artikel/tema-gathering), dan untuk bulan Agustus ada [lomba 17 Agustus di kantor](/artikel/lomba-17-agustus-di-kantor).
 
 ## Bagaimana supaya semua orang mau ikut?
 

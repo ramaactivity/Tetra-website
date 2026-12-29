@@ -79,7 +79,7 @@ Pernikahan di hari kerja belum muncul di pesanan 2027. Di 2026, pernikahan hari 
 
 Survei Bridestory mencatat 44,1% calon pengantin menyiapkan pernikahan lebih dari 12 bulan, dan 30,3% menyiapkan 9 sampai 12 bulan. Bulan terpopuler adalah November, dengan 40,9% responden memilih kuartal IV.
 
-Untuk pernikahan di semester pertama 2027, artinya pemesanan venue, katering, dan dokumentasi idealnya sudah berjalan sekarang. Vendor pendukung seperti photobooth biasanya menyusul setelah tanggal dan venue sudah tetap. Urutan lengkapnya ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan).
+Untuk pernikahan di semester pertama 2027, artinya pemesanan venue, katering, dan dokumentasi idealnya sudah berjalan sekarang. Vendor pendukung seperti photobooth biasanya menyusul setelah tanggal dan venue sudah tetap. Urutan lengkapnya ada di artikel [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan). Kalau tanggalnya belum ditentukan, lihat [tanggal cantik menikah 2027](/artikel/tanggal-cantik-menikah-2027) dan [tanggal merah 2027](/artikel/tanggal-merah-2027).
 
 ## Bagaimana memilih tren tanpa ikut-ikutan?
 

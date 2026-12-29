@@ -34,7 +34,7 @@ Resepsi dua sampai tiga jam biasanya butuh sepuluh kali bicara. Selebihnya, biar
 | Menjelang selesai | 20 detik | Jam tutup gedung |
 | Penutup | 1 menit | Ucapan terima kasih |
 
-Kalau jam acaranya belum tersusun, mulai dari artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan), lalu cocokkan naskah dengan jamnya.
+Kalau jam acaranya belum tersusun, mulai dari artikel [rundown acara pernikahan](/artikel/rundown-acara-pernikahan), lalu cocokkan naskah dengan jamnya. Teks untuk wakil keluarga ada di artikel [sambutan pernikahan](/artikel/sambutan-pernikahan).
 
 ## Apa contoh teks MC pembukaan resepsi?
 
