@@ -7,7 +7,7 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 
 - Live di https://tetraphoto.com. Deploy = `git push` ke `main` → GitHub Actions → Vercel (akun `visualtetra@gmail.com`,
   push sebagai `rama.activity98@gmail.com`) — detail di [deploy.md](deploy.md). Jangan deploy lewat Vercel CLI.
-- **123 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 29 Des; tidak ada yang terjadwal).
+- **122 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 29 Des; tidak ada yang terjadwal).
   Aturan, jadwal & cara menambah: `docs/08_ARTIKEL_SEO_GEO.md`; pengecek: `npm run cek-artikel`.
 - Riset aktif: `docs/12_RISET_RAMADAN_LEBARAN.md` (seri Ramadan–Syawal) dan `docs/13_RISET_JAKARTA_PIK_TIONGHOA.md`
   (seri Imlek/Tionghoa/grand opening/Jakarta) — antrean artikel keduanya sudah habis per 17 Des.
