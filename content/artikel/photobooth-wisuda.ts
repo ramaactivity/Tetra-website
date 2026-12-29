@@ -34,7 +34,7 @@ Kebutuhannya berbeda menurut jenjang, karena yang berfoto juga berbeda:
 | SMA dan SMK | Rombongan teman, foto angkatan | 2R untuk teman, 360° untuk konten |
 | Kampus dan tahfidz | Keluarga besar, kadang dari luar kota | Format 4R, durasi 3 jam atau lebih |
 
-Untuk wisuda tahfidz atau madrasah, tambahkan sesi foto guru dan pengurus yayasan di awal, sebelum tamu ramai. Frame dengan nama lembaga dan angkatan membuat cetakan itu layak dibingkai di rumah.
+Untuk TK, contoh acara di bawah 90 menit ada di artikel [susunan acara wisuda TK](/artikel/susunan-acara-wisuda-tk). Untuk wisuda tahfidz atau madrasah, tambahkan sesi foto guru dan pengurus yayasan di awal, sebelum tamu ramai. Frame dengan nama lembaga dan angkatan membuat cetakan itu layak dibingkai di rumah.
 
 ## Format cetak apa yang cocok untuk wisuda?
 

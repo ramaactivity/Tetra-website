@@ -72,6 +72,8 @@ Perlu diingat juga bahwa mati listrik, daya listrik yang tidak mencukupi, atau h
 
 ## Bagaimana kalau ruangannya sempit?
 
+Ukuran latar fotonya sendiri, dari 2 × 2 sampai 4 × 3 meter, kami bahas di artikel [ukuran backdrop photobooth](/artikel/ukuran-backdrop-photobooth).
+
 Kalau area yang tersedia lebih kecil dari ukuran di atas, kirim foto dan ukuran ruangannya ke admin sebelum booking. Kami bisa menyarankan paket yang lebih pas atau posisi alternatif. Untuk acara dengan ruang terbatas tapi tamu banyak, menambah jam biasanya lebih realistis daripada menambah titik booth; hitungannya ada di artikel [berapa jam sewa photobooth](/artikel/berapa-jam-sewa-photobooth). Kalau kamu masih menimbang jenis layanannya, baca juga [beda photobooth dan photobox](/artikel/beda-photobooth-dan-photobox).`,
   faq: [
     {

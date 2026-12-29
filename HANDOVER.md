@@ -7,10 +7,11 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 
 - Live di https://tetraphoto.com. Deploy = `git push` ke `main` → GitHub Actions → Vercel (akun `visualtetra@gmail.com`,
   push sebagai `rama.activity98@gmail.com`) — detail di [deploy.md](deploy.md). Jangan deploy lewat Vercel CLI.
-- **95 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 17 Des; tidak ada yang terjadwal).
+- **105 artikel** di `content/artikel/` (semua sudah tayang, terakhir terbit 29 Des; tidak ada yang terjadwal).
   Aturan, jadwal & cara menambah: `docs/08_ARTIKEL_SEO_GEO.md`; pengecek: `npm run cek-artikel`.
 - Riset aktif: `docs/12_RISET_RAMADAN_LEBARAN.md` (seri Ramadan–Syawal) dan `docs/13_RISET_JAKARTA_PIK_TIONGHOA.md`
   (seri Imlek/Tionghoa/grand opening/Jakarta) — antrean artikel keduanya sudah habis per 17 Des.
+  Terbaru: `docs/14_RISET_ARTIKEL_SUSUNAN_ACARA.md` (susunan acara + naskah unduhan; antrean cadangan ada di §5).
 - Fakta layanan satu sumber: `lib/facts.ts`. Format pesan WA = kontrak dengan bot (`npm run check`).
 
 ## Pekerjaan terakhir
@@ -23,8 +24,15 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
   halal-bihalal-keluarga-besar, acara-imlek-di-kantor, bukber-perusahaan-jakarta (Tiska menautkan balik). Aturan: panduan ↔ panduan
   untuk acara yang sama, satu kalimat, **jangan ditambah massal** atau ke halaman jualan.
 
+- **29 Des 2026**: 10 artikel baru (susunan acara lamaran, HUT perusahaan, perpisahan karyawan, launching produk, perpisahan sekolah,
+  wisuda TK; teks MC resepsi; games gathering; sewa polaroid; ukuran backdrop) + 5 naskah Word + 2 kit Excel. 13 artikel lama diberi satu
+  tautan masuk; angka cetak The Green Peak (80 lembar) dilengkapi di `tempat-gathering-di-puncak`. Alasan & sumber: `docs/14`.
+
 ## Menunggu Rama
 
+- [ ] **10 artikel 29 Des belum diminta pengindeksannya** ke Google (jatah hari itu sudah habis). Dahulukan sewa-polaroid,
+      ukuran-backdrop-photobooth, susunan-acara-lamaran, teks-mc-resepsi-pernikahan; yang sekolah paling lambat Februari.
+- [ ] **±Maret 2027**: cek ulang surat edaran perpisahan sekolah (Jabar & DKI) sebelum musimnya, lalu perbarui artikelnya.
 - [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
       profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
       ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).

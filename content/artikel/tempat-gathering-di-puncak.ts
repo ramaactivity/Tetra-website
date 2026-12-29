@@ -60,7 +60,7 @@ Sepanjang 2026, kami mencatat 13 acara di koridor Ciawi, Puncak, sampai Caringin
 | Gedung Wijaya Kusuma, Cisarua | Wedding, 5 jam polaroid | 190 |
 | Wisma Tugu, Cisarua | Wedding, 2 jam 2R | 67 |
 
-Di luar tabel, kami juga melayani culture camp perusahaan selama tiga hari, 18 sampai 20 Desember 2026, di The Green Peak; angka cetaknya kami tambahkan setelah acara selesai.
+Di luar tabel, kami juga melayani culture camp perusahaan selama tiga hari, 18 sampai 20 Desember 2026, di The Green Peak. Photobooth dibuka satu malam, pukul 18.30 sampai 22.00, dan mencetak 80 lembar 2R.
 
 Polanya mirip catatan kami di jalur Ciawi sampai Lido: acara yang mengumpulkan seluruh karyawan di satu waktu mencetak paling banyak, bahkan dengan durasi yang tidak panjang. Format 4R paling sering dipilih karena satu lembar muat satu tim.
 

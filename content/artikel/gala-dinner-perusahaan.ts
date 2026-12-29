@@ -60,7 +60,7 @@ Beberapa catatan dari susunan acara di atas:
 - **Jangan menaruh sambutan di jam dessert.** Tamu mulai berdiri dan mengobrol, jadi perhatian ke panggung turun.
 - **Taruh lucky draw hadiah utama di akhir.** Tamu yang menunggu pengumuman hadiah cenderung bertahan sampai penutup.
 
-Versi dengan hitung mundur malam pergantian tahun ada di artikel [acara tahun baru kantor](/artikel/acara-tahun-baru-kantor).
+Versi dengan hitung mundur malam pergantian tahun ada di artikel [acara tahun baru kantor](/artikel/acara-tahun-baru-kantor), dan versi siang hari untuk syukuran di kantor ada di artikel [susunan acara ulang tahun perusahaan](/artikel/susunan-acara-ulang-tahun-perusahaan).
 
 ## Tema gala dinner apa yang menarik?
 

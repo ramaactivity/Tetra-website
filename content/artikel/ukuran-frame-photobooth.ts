@@ -40,7 +40,7 @@ Dari 85 acara yang kami catat, 2R photostrip dipilih di 45 acara (54%), 4R di 32
 - **Corporate dan gathering.** 4R di 11 dari 15 acara. Rombongan kantor besar dan butuh foto yang lebih lebar.
 - **Wisuda.** 4R, karena foto bersama keluarga dan teman satu kelas memuat banyak orang.
 
-Polaroid-style paling cocok untuk foto berdua atau bertiga, misalnya di lamaran, sweet seventeen, atau acara dengan suasana yang lebih intim.
+Polaroid-style paling cocok untuk foto berdua atau bertiga, misalnya di lamaran, sweet seventeen, atau acara dengan suasana yang lebih intim. Bedanya dengan menyewa kamera instan kami bahas di artikel [sewa polaroid](/artikel/sewa-polaroid).
 
 ## Bagaimana memilih format yang tepat?
 

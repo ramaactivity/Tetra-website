@@ -93,6 +93,16 @@ import galaDinnerPerusahaan from "./gala-dinner-perusahaan.ts";
 import photoboothTurnamen from "./photobooth-turnamen-futsal-voli-basket.ts";
 import photoboothHyroxGym from "./photobooth-hyrox-gym.ts";
 import photoboothYogaPilates from "./photobooth-yoga-pilates.ts";
+import susunanAcaraLamaran from "./susunan-acara-lamaran.ts";
+import teksMcResepsiPernikahan from "./teks-mc-resepsi-pernikahan.ts";
+import susunanAcaraUlangTahunPerusahaan from "./susunan-acara-ulang-tahun-perusahaan.ts";
+import susunanAcaraPerpisahanKaryawan from "./susunan-acara-perpisahan-karyawan.ts";
+import gamesGatheringKantor from "./games-gathering-kantor.ts";
+import susunanAcaraLaunchingProduk from "./susunan-acara-launching-produk.ts";
+import susunanAcaraPerpisahanSekolah from "./susunan-acara-perpisahan-sekolah.ts";
+import susunanAcaraWisudaTk from "./susunan-acara-wisuda-tk.ts";
+import sewaPolaroid from "./sewa-polaroid.ts";
+import ukuranBackdropPhotobooth from "./ukuran-backdrop-photobooth.ts";
 
 // Registri artikel. Tambah artikel baru di sini; tayang otomatis saat tanggal
 // `terbit` (WIB) tiba. Aturan & jadwal: docs/08_ARTIKEL_SEO_GEO.md.
@@ -191,4 +201,14 @@ export const semuaArtikel: Artikel[] = [
   galaDinnerPerusahaan,
   photoboothHyroxGym,
   photoboothYogaPilates,
+  susunanAcaraLamaran,
+  teksMcResepsiPernikahan,
+  susunanAcaraUlangTahunPerusahaan,
+  susunanAcaraPerpisahanKaryawan,
+  gamesGatheringKantor,
+  susunanAcaraLaunchingProduk,
+  susunanAcaraPerpisahanSekolah,
+  susunanAcaraWisudaTk,
+  sewaPolaroid,
+  ukuranBackdropPhotobooth,
 ];

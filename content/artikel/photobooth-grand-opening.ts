@@ -25,7 +25,7 @@ Ada tiga fungsi yang langsung terasa di hari pembukaan:
 - **Konten dari pengunjung.** Foto yang diunggah pengunjung menjangkau teman-teman mereka. Ajak mereka mengunggah dengan menandai akun toko dan memakai hashtag khusus, dengan hadiah kecil untuk unggahan terpilih. Kalau foto pengunjung ingin dipakai ulang di akun toko, minta izin lebih dulu.
 - **Keramaian yang terlihat dari luar.** Antrean di depan booth memberi tanda kepada orang yang lewat bahwa ada sesuatu yang sedang terjadi.
 
-Untuk kampanye merek di luar hari pembukaan, misalnya di atrium mal atau pameran, kami membahasnya terpisah di artikel [photobooth brand activation](/artikel/photobooth-brand-activation).
+Untuk kampanye merek di luar hari pembukaan, misalnya di atrium mal atau pameran, kami membahasnya terpisah di artikel [photobooth brand activation](/artikel/photobooth-brand-activation). Kalau yang diluncurkan produknya, bukan tempatnya, pakai [susunan acara launching produk](/artikel/susunan-acara-launching-produk).
 
 ## Photobooth atau Mingle Photobooth untuk grand opening?
 

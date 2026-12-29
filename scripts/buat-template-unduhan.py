@@ -1694,6 +1694,216 @@ def buat_pemberkatan():
     return wb
 
 
+def buat_kit(slug, nama, isian, hitung, checklist, mulai, rundown, naskah, sub_naskah):
+    """Kit acara: Mulai di sini, Persiapan (tenggat otomatis), Susunan acara, Naskah MC. Tanggal acara selalu di B4."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Mulai di sini"
+    judul(ws, f"Kit {nama}", "Isi sel kuning; tenggat di tab Persiapan dihitung otomatis dari tanggal acara.")
+    for i, (label, nilai, fmt) in enumerate(isian, start=4):
+        ws[f"A{i}"], ws[f"B{i}"] = label, nilai
+        ws[f"B{i}"].number_format = fmt
+        ws[f"B{i}"].fill = INPUT_FILL
+        ws[f"A{i}"].font = Font(bold=True)
+    r = 4 + len(isian)
+    for label, rumus in hitung:
+        ws[f"A{r}"], ws[f"B{r}"] = label, rumus
+        ws[f"A{r}"].font = Font(bold=True)
+        r += 1
+    for i, teks in enumerate([
+        "Tab Persiapan: ubah status Belum / Proses / Selesai. Tugas lewat tenggat yang belum selesai berwarna merah.",
+        "Tab Susunan acara: ubah jam mulai dan durasi; jam lainnya menyesuaikan.",
+        "Tab Naskah MC: ganti teks dalam kurung siku.",
+    ], start=r + 1):
+        ws[f"A{i}"] = teks
+    ws[f"A{r + 5}"] = KAKI + slug
+    ws[f"A{r + 5}"].font = Font(color="7A7065")
+    ws.column_dimensions["A"].width = 30
+    ws.column_dimensions["B"].width = 34
+
+    c = wb.create_sheet("Persiapan")
+    header(c, 1, ["Tahap", "Tugas", "Kategori", "Penanggung jawab", "Hari sebelum acara", "Tenggat", "Status", "Catatan"],
+           [14, 62, 13, 18, 11, 20, 11, 28])
+    r = 2
+    for tahap, hari, tugas in checklist:
+        for t, kat in tugas:
+            c.append([tahap, t, kat, "", hari, f"='Mulai di sini'!$B$4-E{r}", "Belum", ""])
+            c[f"F{r}"].number_format = "ddd, d mmm yyyy"
+            for cell in c[r]:
+                cell.border = GARIS
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            r += 1
+    akhir = r + 30
+    dropdown(c, f"G2:G{akhir}", ["Belum", "Proses", "Selesai"])
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['$G2="Selesai"'], fill=PatternFill("solid", fgColor="E3F1E0")))
+    c.conditional_formatting.add(f"A2:H{akhir}", FormulaRule(formula=['AND($F2<>"",$F2<TODAY(),$G2<>"Selesai")'], font=Font(color="B42318", bold=True)))
+    c.auto_filter.ref = f"A1:H{r - 1}"
+
+    sheet_rundown(wb, "Susunan acara", mulai, rundown, slug=slug)
+
+    n = wb.create_sheet("Naskah MC")
+    judul(n, f"Naskah {nama}", sub_naskah)
+    header(n, 4, ["Segmen", "Naskah"], [24, 100])
+    for seg, teks in naskah:
+        n.append([seg, teks])
+        for cell in n[n.max_row]:
+            cell.border = GARIS
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+    return wb
+
+
+HUT_CHECKLIST = [
+    ("H-3 bulan", 90, [
+        ("Tentukan tujuan, tanggal, perkiraan peserta, dan anggaran", "Konsep"),
+        ("Putuskan bentuk acara: syukuran di kantor, gathering, atau gala dinner", "Konsep"),
+        ("Booking tempat kalau acaranya di luar kantor", "Tempat"),
+    ]),
+    ("H-2 bulan", 60, [
+        ("Tentukan tema, warna, dan dress code", "Konsep"),
+        ("Pesan vendor: katering, sound, MC, dokumentasi, photobooth", "Vendor"),
+        ("Tentukan penghargaan masa kerja dan minta data tanggal masuk dari HR", "Acara"),
+        ("Kumpulkan foto lama perusahaan untuk video dan pameran foto", "Acara"),
+    ]),
+    ("H-1 bulan", 30, [
+        ("Susun susunan acara dan naskah MC", "Acara"),
+        ("Produksi video perjalanan perusahaan, maksimal lima menit", "Acara"),
+        ("Pesan tumpeng, kue, plakat, dan suvenir", "Perlengkapan"),
+        ("Desain backdrop dan frame photobooth: logo, angka usia, tema", "Vendor"),
+        ("Undang tamu dari luar: mitra, pelanggan lama, pendiri", "Tamu"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Konfirmasi jumlah peserta dan pantangan makanan", "Tamu"),
+        ("Latihan penampilan antardivisi", "Acara"),
+        ("Cek ejaan nama di plakat dan sertifikat", "Perlengkapan"),
+    ]),
+    ("H-3 hari", 3, [
+        ("Konfirmasi jam kedatangan semua vendor", "Vendor"),
+        ("Kirim susunan acara ke pengisi sambutan, dengan batas waktu bicara", "Acara"),
+        ("Atur jadwal jaga untuk bagian yang tetap melayani pelanggan", "Tamu"),
+    ]),
+    ("H-1", 1, [
+        ("Gladi: urutan naik panggung, video, mikrofon", "Acara"),
+        ("Siapkan area photobooth: sekitar 3 x 4 meter, 1 meja, 2 kursi, listrik sekitar 500 watt", "Perlengkapan"),
+    ]),
+    ("Hari H", 0, [
+        ("Foto bersama seluruh karyawan sebelum makan", "Dokumentasi"),
+        ("Tunjuk satu orang pemegang waktu yang duduk di dekat MC", "Acara"),
+    ]),
+]
+HUT_RUNDOWN = [
+    ("Registrasi, photobooth dibuka", 30, "Panitia", "Lobi"),
+    ("Pembukaan MC", 5, "MC", "Panggung"),
+    ("Indonesia Raya (opsional) dan doa", 10, "MC", "Panggung"),
+    ("Sambutan pimpinan", 10, "Pimpinan", "Panggung"),
+    ("Video perjalanan perusahaan", 5, "Operator", "Layar"),
+    ("Penghargaan masa kerja", 25, "HR", "Panggung"),
+    ("Potong tumpeng dan tiup lilin", 10, "Pimpinan", "Panggung"),
+    ("Foto bersama seluruh karyawan", 10, "Fotografer", "Panggung"),
+    ("Makan bersama", 45, "Katering", "Area makan"),
+    ("Penampilan antardivisi dan games", 35, "MC", "Panggung"),
+    ("Doorprize", 15, "MC", "Panggung"),
+    ("Penutup", 5, "MC", "Panggung"),
+]
+HUT_NASKAH = [
+    ("Pembukaan", "Selamat siang Bapak, Ibu, dan rekan-rekan. Selamat datang di perayaan ulang tahun ke-[usia] [nama perusahaan]. Saya [nama MC] dari [divisi], dan saya akan memandu acara hari ini."),
+    ("Doa", "Sebelum acara inti, kita berdoa menurut agama dan kepercayaan masing-masing, dipimpin oleh [nama]. Berdoa, dimulai."),
+    ("Mempersilakan pimpinan", "Untuk sambutan, kami persilakan [nama dan jabatan]."),
+    ("Contoh sambutan pimpinan", "Selamat siang, rekan-rekan. [usia] tahun lalu perusahaan ini mulai dengan [jumlah] orang di [tempat]. Tahun ini kita sudah [satu pencapaian nyata]. Ada juga yang belum beres, yaitu [satu hal yang diakui]. Tahun depan kita akan fokus ke [satu prioritas]. Terima kasih kepada rekan-rekan dan keluarga di rumah yang ikut menanggung jam kerja kita."),
+    ("Video", "Kita lihat sebentar perjalanan [nama perusahaan] dari tahun ke tahun. Kalau menemukan wajah Anda di foto lama, silakan angkat tangan."),
+    ("Penghargaan masa kerja", "Berikutnya, penghargaan untuk rekan yang sudah bekerja [lama] tahun. Kami panggil [nama], [jabatan], bergabung sejak [tahun]."),
+    ("Potong tumpeng", "Kami undang [nama pimpinan] untuk memotong tumpeng. Potongan pertama akan diberikan kepada [karyawan dengan masa kerja terlama / termuda]."),
+    ("Foto bersama", "Sebelum makan, seluruh karyawan kami minta naik ke depan panggung untuk satu foto lengkap. Yang tinggi di belakang, ya."),
+    ("Doa ulang tahun perusahaan", "Ya Tuhan, terima kasih atas [usia] tahun perjalanan perusahaan ini. Jagalah kesehatan karyawan dan keluarganya, beri pimpinan kebijaksanaan, dan jadikan pekerjaan kami bermanfaat bagi orang lain. Amin."),
+    ("Penutup", "Terima kasih, rekan-rekan. Photobooth di [letak] masih buka sampai [jam]. Selamat ulang tahun, [nama perusahaan]!"),
+]
+
+
+def buat_hut_perusahaan():
+    return buat_kit(
+        "susunan-acara-ulang-tahun-perusahaan", "Ulang Tahun Perusahaan",
+        [("Tanggal acara", date(2027, 6, 18), "dddd, d mmmm yyyy"), ("Tahun perusahaan berdiri", 2017, "0"), ("Jumlah peserta", 150, "0")],
+        [("Ulang tahun ke-", '=IF(B5>0,YEAR(B4)-B5,"")')],
+        HUT_CHECKLIST, time(13, 30), HUT_RUNDOWN, HUT_NASKAH,
+        "Ganti teks dalam kurung siku. Sambutan pimpinan sebaiknya tidak lebih dari 10 menit.")
+
+
+LAUNCHING_CHECKLIST = [
+    ("H-2 bulan", 60, [
+        ("Tulis satu kalimat pesan utama produk; semua materi mengikuti kalimat ini", "Konsep"),
+        ("Tentukan tamu utama: pelanggan, media, mitra, atau pengunjung umum", "Konsep"),
+        ("Tentukan ukuran berhasil: jumlah tamu, pesanan, liputan, atau kontak calon pembeli", "Konsep"),
+        ("Booking tempat dan cek izin keramaian atau aturan pengelola mal", "Tempat"),
+    ]),
+    ("H-6 minggu", 42, [
+        ("Pesan MC, sound, layar, dokumentasi, dan photobooth", "Vendor"),
+        ("Pastikan izin edar, label, atau sertifikat produk sudah terbit kalau diwajibkan", "Produk"),
+        ("Susun daftar undangan media dan pembuat konten", "Tamu"),
+    ]),
+    ("H-1 bulan", 30, [
+        ("Kirim undangan dengan jam acara inti yang jelas", "Tamu"),
+        ("Siapkan siaran pers dan foto produk resolusi tinggi", "Materi"),
+        ("Desain backdrop, booth demo, dan frame photobooth", "Materi"),
+        ("Tentukan promo khusus hari peluncuran dan batas waktunya", "Produk"),
+    ]),
+    ("H-2 minggu", 14, [
+        ("Latihan demo produk dengan orang yang akan membawakannya", "Acara"),
+        ("Siapkan unit cadangan untuk demo", "Produk"),
+        ("Konfirmasi ulang kehadiran media", "Tamu"),
+    ]),
+    ("H-3 hari", 3, [
+        ("Kirim susunan acara dan peta lokasi ke semua vendor", "Vendor"),
+        ("Uji halaman pemesanan, QR, dan mesin kasir", "Produk"),
+    ]),
+    ("H-1", 1, [
+        ("Gladi lengkap: masuk panggung, pembukaan selubung, demo, tanya jawab", "Acara"),
+        ("Siapkan area photobooth: sekitar 3 x 4 meter, 1 meja, 2 kursi, listrik sekitar 500 watt", "Perlengkapan"),
+    ]),
+    ("Hari H", 0, [
+        ("Tunjuk satu juru bicara untuk pertanyaan media", "Acara"),
+        ("Foto produk dan pimpinan sebelum tamu datang", "Dokumentasi"),
+    ]),
+    ("H+1", -1, [
+        ("Kirim siaran pers dan tautan foto ke media yang hadir", "Materi"),
+        ("Hubungi tamu yang meninggalkan kontak", "Tamu"),
+        ("Catat hasil dibanding ukuran berhasil yang ditetapkan", "Konsep"),
+    ]),
+]
+LAUNCHING_RUNDOWN = [
+    ("Registrasi, welcome drink, photobooth dibuka", 30, "Penerima tamu", "Lobi"),
+    ("Pembukaan MC", 5, "MC", "Panggung"),
+    ("Sambutan pimpinan", 5, "Pimpinan", "Panggung"),
+    ("Cerita masalah yang diselesaikan produk", 10, "Tim produk", "Panggung"),
+    ("Pembukaan selubung produk", 5, "Pimpinan", "Panggung"),
+    ("Demo produk", 15, "Tim produk", "Panggung"),
+    ("Harga, promo, dan cara membeli", 5, "Tim penjualan", "Panggung"),
+    ("Tanya jawab", 15, "MC", "Panggung"),
+    ("Foto bersama dan sesi media", 10, "Fotografer", "Panggung"),
+    ("Mencoba produk, makan ringan, photobooth", 45, "Tim produk", "Area demo"),
+    ("Penutup dan pembagian suvenir", 5, "MC", "Panggung"),
+]
+LAUNCHING_NASKAH = [
+    ("Pembukaan", "Selamat [pagi / siang / malam] Bapak, Ibu, dan rekan media. Selamat datang di peluncuran [nama produk] dari [nama perusahaan]. Saya [nama MC]. Acara inti berlangsung sekitar satu jam, setelah itu Anda bisa mencoba produknya langsung."),
+    ("Mempersilakan pimpinan", "Untuk membuka acara, kami undang [nama dan jabatan]."),
+    ("Contoh sambutan pimpinan", "Terima kasih sudah datang. [Jumlah] bulan lalu pelanggan kami mengeluhkan [satu masalah nyata]. Tim kami mencoba [jumlah] versi sebelum sampai ke produk yang Anda lihat hari ini. Saya tidak akan bicara lama, karena tim yang membuatnya lebih pantas menjelaskan. Silakan, [nama]."),
+    ("Menuju pembukaan produk", "Kita sampai di bagian yang ditunggu. Kamera silakan bersiap. Kami undang [nama] dan [nama] ke panggung. Kita hitung bersama: tiga, dua, satu! Inilah [nama produk]!"),
+    ("Demo", "Cara kerjanya akan ditunjukkan langsung oleh [nama]. Kalau ada yang ingin mencoba di panggung, silakan angkat tangan."),
+    ("Harga dan promo", "[nama produk] mulai dijual hari ini dengan harga [harga]. Untuk pembelian sampai [tanggal], ada [promo]. Pemesanan bisa lewat [cara]."),
+    ("Tanya jawab", "Kami buka tanya jawab untuk [jumlah] penanya. Mohon sebutkan nama dan asal media atau perusahaan."),
+    ("Kalau pertanyaan belum bisa dijawab", "Pertanyaan yang baik. Datanya belum bisa kami sampaikan sekarang, tetapi kami catat dan akan kami kirim jawabannya ke [kontak] paling lambat [waktu]."),
+    ("Penutup", "Terima kasih atas kehadirannya. Produk bisa dicoba di [letak], dan photobooth ada di [letak]. Suvenir bisa diambil di meja registrasi."),
+]
+
+
+def buat_launching():
+    return buat_kit(
+        "susunan-acara-launching-produk", "Launching Produk",
+        [("Tanggal peluncuran", date(2027, 5, 20), "dddd, d mmmm yyyy"), ("Nama produk", "[nama produk]", "@"),
+         ("Undangan disebar", 150, "0"), ("Perkiraan yang hadir (%)", 0.6, "0%")],
+        [("Perkiraan tamu hadir", "=ROUND(B6*B7,0)")],
+        LAUNCHING_CHECKLIST, time(10, 0), LAUNCHING_RUNDOWN, LAUNCHING_NASKAH,
+        "Ganti teks dalam kurung siku. Acara inti di panggung sebaiknya di bawah 75 menit.")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     buat_checklist().save(OUT / "template-checklist-persiapan-pernikahan-tetra.xlsx")
@@ -1713,4 +1923,6 @@ if __name__ == "__main__":
     buat_grand_opening().save(OUT / "kit-grand-opening-tetra.xlsx")
     buat_pemberkatan().save(OUT / "kit-pemberkatan-nikah-tetra.xlsx")
     buat_gala_dinner().save(OUT / "kit-gala-dinner-tetra.xlsx")
+    buat_hut_perusahaan().save(OUT / "kit-ulang-tahun-perusahaan-tetra.xlsx")
+    buat_launching().save(OUT / "kit-launching-produk-tetra.xlsx")
     print("ok", sorted(p.name for p in OUT.iterdir()))

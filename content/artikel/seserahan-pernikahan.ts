@@ -100,7 +100,7 @@ Seserahan balik tidak wajib; sebagian keluarga memberinya, sebagian tidak. Kalau
 
 Seserahan lamaran biasanya lebih kecil dan berisi makanan: kue tradisional, buah, dan bolu untuk keluarga wanita. Seserahan pernikahan berisi barang kebutuhan calon istri, dari ujung kepala sampai kaki. Sebagian keluarga menggabungkan keduanya dan membawa seserahan lengkap saat lamaran, terutama kalau lamaran dan akad hanya berjarak beberapa minggu.
 
-Lamaran sendiri biasanya dua sampai tiga jam, dengan penyerahan seserahan sebagai salah satu acara intinya. Cara menyusun acaranya ada di artikel [photobooth lamaran](/artikel/photobooth-lamaran).
+Lamaran sendiri biasanya dua sampai tiga jam, dengan penyerahan seserahan sebagai salah satu acara intinya. Contoh jam, teks MC, dan sambutannya ada di artikel [susunan acara lamaran](/artikel/susunan-acara-lamaran), dan pilihan sesi fotonya di artikel [photobooth lamaran](/artikel/photobooth-lamaran).
 
 ## Kapan seserahan diserahkan?
 

@@ -38,6 +38,8 @@ Cetakan di booth Tetra keluar sekitar sepuluh detik per lembar, dan crew mengara
 
 Mulai booth tepat setelah prosesi selesai. Di saat itulah siswa dan orang tua bergerak serentak mencari tempat berfoto, dan booth yang belum siap akan membuat antrean menumpuk.
 
+Contoh jam untuk SD, SMP, dan SMA, termasuk aturan dinas soal biaya perpisahan, ada di artikel [susunan acara perpisahan sekolah](/artikel/susunan-acara-perpisahan-sekolah).
+
 Crew datang paling lambat satu jam sebelum acara dan setup sekitar 30 menit, dan jam mulai booth disepakati bersama admin saat booking. Kalau anggaran terbatas, pilih durasi yang dimulai setelah prosesi dan berakhir saat acara ditutup. Kalau di tengah acara ada pentas seni atau sambutan panjang, ada layanan break time Rp 150.000 per jam; tanyakan cara kerjanya ke admin saat menyusun jadwal. Cara menghitung durasi lebih rinci ada di artikel [berapa jam sewa photobooth](/artikel/berapa-jam-sewa-photobooth).
 
 ## Frame foto perpisahan sebaiknya berisi apa?

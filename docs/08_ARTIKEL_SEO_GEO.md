@@ -150,6 +150,16 @@ Nilai acak (64 karakter hex), tipe *sensitive*: tidak bisa dibaca ulang di dashb
 | Sen 14 Des 2026 | photobooth-event-lari | photobooth event lari (+ fun run, 10K, HM, marathon) |
 | Sen 14 Des 2026 | photobooth-hyrox-gym | photobooth hyrox |
 | Sen 14 Des 2026 | photobooth-yoga-pilates | photobooth yoga |
+| Sel 29 Des 2026 | susunan-acara-lamaran | susunan acara lamaran (riset di docs/14) |
+| Sel 29 Des 2026 | teks-mc-resepsi-pernikahan | teks mc resepsi pernikahan (riset di docs/14) |
+| Sel 29 Des 2026 | susunan-acara-ulang-tahun-perusahaan | susunan acara ulang tahun perusahaan (riset di docs/14) |
+| Sel 29 Des 2026 | susunan-acara-perpisahan-karyawan | susunan acara perpisahan karyawan (riset di docs/14) |
+| Sel 29 Des 2026 | games-gathering-kantor | games gathering kantor (riset di docs/14) |
+| Sel 29 Des 2026 | susunan-acara-launching-produk | susunan acara launching produk (riset di docs/14) |
+| Sel 29 Des 2026 | susunan-acara-perpisahan-sekolah | susunan acara perpisahan sekolah (riset di docs/14) |
+| Sel 29 Des 2026 | susunan-acara-wisuda-tk | susunan acara wisuda tk (riset di docs/14) |
+| Sel 29 Des 2026 | sewa-polaroid | sewa polaroid (riset di docs/14) |
+| Sel 29 Des 2026 | ukuran-backdrop-photobooth | ukuran backdrop photobooth (riset di docs/14) |
 
 Kandidat berikutnya (dari Google autocomplete, Des 2026): photobooth wisuda, berapa harga
 photobooth wedding, photobooth untuk event kantor, photobooth ulang tahun anak.

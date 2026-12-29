@@ -89,6 +89,8 @@ Karena tamu mengisi nama sebelum memotret, album juga mencatat siapa pengirim se
 
 ## Kapan menyiapkan buku tamu pernikahan?
 
+Kalau masih memilih antara kamera instan dan photobooth untuk mengisi bukunya, baca artikel [sewa polaroid](/artikel/sewa-polaroid).
+
 Pesan buku tamu cetak bersamaan dengan undangan, karena desain, nama pengantin, dan tanggalnya biasanya sama. Guest book foto dan Snapbook dipesan bersamaan dengan photobooth, supaya desain frame dan kartu QR bisa disamakan dengan tema acara. Urutan lengkap kapan setiap vendor dipesan ada di [checklist persiapan pernikahan](/artikel/checklist-persiapan-pernikahan).
 
 Seminggu sebelum acara, siapkan perlengkapan meja: pena, perekat untuk guest book foto, kotak amplop, dan papan petunjuk. Tentukan juga siapa yang membawa pulang buku tamu dan kotak amplop setelah acara, karena barang ini paling sering tertinggal saat venue dibereskan.`,

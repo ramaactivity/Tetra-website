@@ -37,7 +37,7 @@ Keduanya mencetak unlimited dan sudah termasuk desain frame custom serta transpo
 
 Dua jam cukup untuk sebagian besar lamaran. Rangkaian acaranya, mulai dari penyambutan, sambutan kedua keluarga, sampai penyerahan seserahan, biasanya selesai dalam dua sampai tiga jam, dan tamu baru bebas berfoto setelah acara inti.
 
-Sebagai pembanding, di resepsi pernikahan yang kami layani, 26 dari 49 acara memilih dua jam dan 16 memilih tiga jam. Lamaran yang tamunya lebih sedikit jarang membutuhkan lebih dari itu. Pilih tiga jam kalau lamaran digabung dengan makan bersama yang panjang atau tamunya datang bergelombang.
+Sebagai pembanding, di resepsi pernikahan yang kami layani, 26 dari 49 acara memilih dua jam dan 16 memilih tiga jam. Lamaran yang tamunya lebih sedikit jarang membutuhkan lebih dari itu. Contoh jam per segmen, sambutan, dan naskahnya ada di artikel [susunan acara lamaran](/artikel/susunan-acara-lamaran). Pilih tiga jam kalau lamaran digabung dengan makan bersama yang panjang atau tamunya datang bergelombang.
 
 ## Kapan sesi photobooth sebaiknya dibuka?
 

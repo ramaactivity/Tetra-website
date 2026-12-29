@@ -73,7 +73,7 @@ Untuk outing sehari penuh, paket delapan jam paling praktis:
 
 Unlimited Photobooth menghasilkan cetakan unlimited selama durasi. [360° Spin Video Booth](/photobooth/360-spin-booth) menghasilkan video slow motion untuk media sosial perusahaan, tanpa cetakan fisik. Kalau kantor ingin keduanya, admin bisa menyusun penawaran gabungan.
 
-Sentul tidak dikenakan biaya transport karena masih Kabupaten Bogor. Panduan khusus memilih durasi, jam ramai, dan letak booth untuk acara di kawasan ini ada di artikel [photobooth gathering Sentul](/artikel/photobooth-gathering-sentul).
+Sentul tidak dikenakan biaya transport karena masih Kabupaten Bogor. Panduan khusus memilih durasi, jam ramai, dan letak booth untuk acara di kawasan ini ada di artikel [photobooth gathering Sentul](/artikel/photobooth-gathering-sentul). Untuk mengisi sesi kebersamaannya, lihat 20 ide [games gathering kantor](/artikel/games-gathering-kantor).
 
 ## Apa yang sering terlupa saat merencanakan outing?
 

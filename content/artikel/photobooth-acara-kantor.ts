@@ -71,7 +71,8 @@ Kami punya panduan terpisah untuk acara kantor yang paling sering ditanyakan:
 - Gathering dan outing: [photobooth gathering Sentul](/artikel/photobooth-gathering-sentul) dan [outing kantor di Sentul](/artikel/outing-kantor-sentul).
 - Akhir tahun: [acara Natal kantor](/artikel/acara-natal-kantor), [ide photobooth Natal](/artikel/photobooth-untuk-natal), dan [acara tahun baru kantor](/artikel/acara-tahun-baru-kantor).
 - Ramadan dan Lebaran: [bukber kantor](/artikel/bukber-kantor) dan [halal bihalal kantor](/artikel/halal-bihalal-kantor).
-- Aktivasi brand dan acara publik: [photobooth gratis untuk pengunjung](/artikel/photobooth-gratis-bogor).
+- Ulang tahun perusahaan dan pelepasan karyawan: [susunan acara ulang tahun perusahaan](/artikel/susunan-acara-ulang-tahun-perusahaan) dan [susunan acara perpisahan karyawan](/artikel/susunan-acara-perpisahan-karyawan).
+- Aktivasi brand dan acara publik: [susunan acara launching produk](/artikel/susunan-acara-launching-produk) dan [photobooth gratis untuk pengunjung](/artikel/photobooth-gratis-bogor).
 
 Kalau acaramu duduk di meja bundar dan peserta enggan antre, pertimbangkan Mingle Photobooth, yang fotografernya mendatangi peserta. Perbandingannya ada di artikel [mingle photobooth vs photobooth biasa](/artikel/mingle-photobooth-vs-photobooth).
 
