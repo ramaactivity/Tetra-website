@@ -30,10 +30,12 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 - **29 Des 2026 (batch 2)**: 18 artikel. Tanggal: merah 2027, cantik 2027, menikah 2027/2028/2029/2030, lamaran, jadian. Lainnya: ngunduh
   mantu, bridal shower, hashtag, prom night, sambutan pernikahan, 17 Agustus di kantor, tema gathering, venue wedding Depok/Bekasi/Tangerang.
   2 naskah Word + 1 kit Excel. 18 artikel lama diberi tautan masuk. Sumber & peran tiap artikel: `docs/14` §5.
+- **29 Des 2026**: `venue-pernikahan-bogor` ditulis ulang (slug tetap): Kota Bogor per kecamatan, Kabupaten per lima wilayah, kapasitas,
+  outdoor, 1.000 tamu, batas administrasi & KUA. `### ` di artikel sekarang punya gaya sendiri. Sumber: `docs/14` §5b.
 
 ## Menunggu Rama
 
-- [ ] **28 artikel 29 Des (dua batch) belum diminta pengindeksannya** ke Google (jatah hari itu sudah habis). Dahulukan tanggal-merah-2027, tanggal-cantik-menikah-2027, sewa-polaroid,
+- [ ] **28 artikel 29 Des (dua batch) belum diminta pengindeksannya** ke Google (jatah hari itu sudah habis). Tambah satu lagi: `venue-pernikahan-bogor` (isi baru). Dahulukan tanggal-merah-2027, tanggal-cantik-menikah-2027, sewa-polaroid,
       ukuran-backdrop-photobooth, susunan-acara-lamaran, teks-mc-resepsi-pernikahan; yang sekolah paling lambat Februari.
 - [ ] **±September 2027**: SKB libur 2028 terbit → perbarui tanggal-cantik-menikah-2028 dan buat tanggal merah 2028.
 - [ ] **±Maret 2027**: cek ulang surat edaran perpisahan sekolah (Jabar & DKI) sebelum musimnya, lalu perbarui artikelnya.

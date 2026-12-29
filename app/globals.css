@@ -7319,8 +7319,21 @@ html.wa-open {
   font-size: 13px;
   line-height: 1.5;
 }
+/* Judul kecil di dalam bagian (mis. per wilayah): lebih dekat ke isinya daripada ke atasnya. */
+.artikel-prose h3 {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(20px, 1.8vw, 23px);
+  line-height: 1.3;
+  color: var(--gold);
+  margin-top: 1.6em;
+  text-wrap: balance;
+}
 .artikel-prose h2 + * {
   margin-top: 0.7em;
+}
+.artikel-prose h3 + * {
+  margin-top: 0.4em;
 }
 .artikel-prose ul,
 .artikel-prose ol {

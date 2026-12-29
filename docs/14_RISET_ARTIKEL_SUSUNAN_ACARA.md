@@ -89,6 +89,17 @@ Artikel tanggal **sengaja memuat tahun**: pengecualian dari aturan evergreen, at
 **Perlu diperbarui:** SKB libur 2028 terbit ±September 2027 → perbarui `tanggal-cantik-menikah-2028`, lalu buat tanggal merah 2028.
 Antrean cadangan: habis.
 
+## 5b. Penguatan `venue-pernikahan-bogor` (29 Des 2026)
+
+Permintaan Rama: pisahkan Kota dan Kabupaten Bogor karena wilayahnya luas. Diperkuat, tidak dibuat artikel baru, supaya tidak berebut kata kunci.
+
+- Catatan acara kami (Tetra Ops, sejak April 2024): kota 40 dari 54 resepsi memakai 2 jam; kabupaten 16 dari 21 memakai 3 jam atau lebih.
+- Kapasitas & alamat: nganten.id (venue-wedding-bogor-2026, venue-wedding-bogor-kapasitas-besar), biayanikah.id (harga-sewa-gedung-pernikahan-bogor),
+  pernikahan.or.id (89 paket gedung Bogor, Grand Marico, Kebun Raya Cibinong, Al-Mansuriah), jejakpiknik.com (gedung Cibinong), archhotelbogor.com,
+  weddingku.com (Podium), mantenbaru.com (Dammara). Angka direktori sering berbeda, jadi ditulis rentang + "tanyakan ke pengelola". Harga sewa tidak dimuat.
+- Surat rekomendasi nikah beda kecamatan: metrotvnews.com NQAC0goo.
+- Puncak hanya diringkas dan ditautkan ke `wedding-di-puncak`.
+
 ## 6. Ukur hasil
 
 Cek GSC ±26 Jan 2027 (4 minggu) dan akhir Maret (sebelum musim sekolah). Pembanding: CTR `checklist-persiapan-pernikahan` 9,5%.
