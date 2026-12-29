@@ -28,11 +28,12 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 - [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
       profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
       ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).
-      Status 29 Des 13.36 WIB (URL Inspection): **107/143 di Google, 36 belum (semuanya artikel)**. Semua halaman yang pernah diminta
-      s.d. 28 Des sudah masuk, tidak ada yang ditolak. 36 sisanya tidak beda mutu dari yang sudah masuk (kata, kemiripan, tautan
-      masuk setara; teknis bersih) → belum dikunjungi, bukan perlu diperbaiki. 29 Des baru 2 yang berhasil (photobooth-unlimited,
-      sewa-360-video-booth), lalu kuota habis → **mulai dari photobooth-acara-kantor**; dahulukan yang dekat ke booking.
-      Kuota diduga reset ±15.00 WIB (tengah malam Pasifik) atau 24 jam berjalan, bukan tengah malam WIB → coba sesudah 15.00.
+      Status 29 Des 14.35 WIB (URL Inspection): **119/143 di Google, 24 belum (semuanya artikel)**. 29 Des diminta 13 (2 jam 13.38,
+      11 jam 14.24-14.35); 12 langsung masuk dalam hitungan menit, tinggal sewa-360-video-booth → cek ulang 30 Des, kalau masih belum
+      baru periksa halamannya. Kuota habis di seserahan-pernikahan → **mulai dari situ 30 Des, sesudah jam 14.40 WIB**.
+      Pola jatah: ±11 per putaran, terbuka lagi ±24 jam sesudah putaran sebelumnya (bukan tengah malam WIB).
+      Cek API dulu tepat sebelum minta: sebagian masuk sendiri (buku-tamu-pernikahan membuang 1 jatah).
+      24 sisanya tidak beda mutu dari yang sudah masuk (kata, kemiripan, tautan masuk setara; teknis bersih) → belum dikunjungi saja.
       Jebakan: tab Inspeksi URL lama menampilkan hasil saat dibuka dulu (kasus Cinere) → ketik ulang URL-nya sebelum percaya.
       Daftar lengkap yang belum di Google: jalankan ulang cek URL Inspection (GSC_SA_KEY di tetra-ops/.env.local) — jangan pakai daftar basi.
 - [ ] **Bing**: 51/143 di indeks (cek 29 Des). Kirim otomatis tiap pagi dari Ops (DR-117), terbukti jalan 29 Des. 28 Des 93 halaman dikirim (SubmitUrlBatch + IndexNow): 68 belum pernah dirayapi + 25 yang
