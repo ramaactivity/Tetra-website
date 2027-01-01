@@ -35,18 +35,19 @@ Terakhir diperbarui: **Selasa, 29 Des 2026**. Dibuat pertama kali dari memori pr
 
 ## Menunggu Rama
 
-- [ ] **33 artikel belum diminta pengindeksannya** (status 30 Des 16.15 WIB: **136/171 di Google**, 35 belum, semuanya artikel). Putaran
-      berikutnya **31 Des sesudah 16.15 WIB**. Dahulukan photobooth-outdoor, photobooth-brand-activation, gathering-kantor-puncak,
-      intimate-wedding, venue-gathering-ciawi, outing-kantor-sentul, susunan-acara-launching-produk, susunan-acara-ulang-tahun-perusahaan,
-      susunan-acara-pernikahan-adat-sunda, tanggal-cantik-menikah-2028, tanggal-cantik-lamaran; yang sekolah paling lambat Februari.
+- [ ] **22 artikel belum diminta pengindeksannya** (status 1 Jan 2027 20.22 WIB: **144/171 di Google**, 27 belum, semuanya artikel). Putaran
+      berikutnya **2 Jan sesudah 20.20 WIB**. Dahulukan tanggal-cantik-menikah-2028, susunan-acara-ngunduh-mantu, photobooth-reuni,
+      photobooth-untuk-perpisahan-sekolah, susunan-acara-perpisahan-sekolah, susunan-acara-wisuda-tk, photobooth-event-lari,
+      mingle-photobooth-vs-photobooth, sambutan-pernikahan, hashtag-pernikahan, bridal-shower; yang sekolah paling lambat Februari.
 - [ ] **±September 2027**: SKB libur 2028 terbit → perbarui tanggal-cantik-menikah-2028 dan buat tanggal merah 2028.
 - [ ] **±Maret 2027**: cek ulang surat edaran perpisahan sekolah (Jabar & DKI) sebelum musimnya, lalu perbarui artikelnya.
 - [ ] **Search Console → Minta pengindeksan**, jatah ±11/hari. Akun pemilik `tetraphotobooth@gmail.com` ada di Chrome
       profil "t" (tersambung ke Claude in Chrome sejak 28 Des, juga login Ops) → buka `search.google.com/search-console?resource_id=sc-domain:tetraphoto.com`,
       ketik URL di kolom atas, klik "Minta pengindeksan", tunggu ±1 menit, lalu catat di Ops (tabel `website_index_requests`).
-      30 Des 15.55-16.10 WIB: 11 diminta, ke-12 "Kuota Terlampaui"; 10 langsung masuk dalam hitungan menit. Sudah diminta tapi belum
-      dikunjungi: ukuran-backdrop-photobooth (30 Des) dan sewa-360-video-booth (29 Des). Keduanya teknis bersih (200, canonical benar,
-      tanpa noindex, ada tautan masuk) → cek ulang 31 Des, minta sekali lagi kalau masih belum.
+      1 Jan 20.08-20.20 WIB: 11 diminta, ke-12 "Kuota Terlampaui"; 6 masuk dalam hitungan menit. Diminta tapi belum dikunjungi:
+      photobooth-outdoor, photobooth-brand-activation, gathering-kantor-puncak, intimate-wedding, sewa-360-video-booth (permintaan kedua;
+      yang pertama 29 Des, teknis bersih). Cek ulang dulu sebelum putaran berikutnya, jangan langsung minta lagi.
+      Chrome tidak mau terbuka (1 Jan)? Biasanya Chrome headless sisa sesi lain → `open -na "Google Chrome"`, lalu menu Profiles → tetra.
       Pola jatah: ±11 per putaran, terbuka lagi ±24 jam sesudah putaran sebelumnya (bukan tengah malam WIB).
       Cek API dulu tepat sebelum minta: sebagian masuk sendiri (buku-tamu-pernikahan membuang 1 jatah).
       Jebakan: tab Inspeksi URL lama menampilkan hasil saat dibuka dulu (kasus Cinere) → ketik ulang URL-nya sebelum percaya.
